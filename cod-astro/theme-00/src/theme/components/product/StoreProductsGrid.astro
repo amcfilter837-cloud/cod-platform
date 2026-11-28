@@ -1,6 +1,5 @@
 ---
 import { storefrontPath, type ProductList } from "@wocart/storefront";
-import { getStoreClient } from "@/theme/sdk";
 import ProductCard from "@/theme/components/product/ProductCard.astro";
 import { productCardCopy } from "@/theme/bridges/island-props";
 
@@ -14,7 +13,7 @@ interface Props {
 const { title, excludeProductId, categoryHandle, limit = 8 } = Astro.props;
 const store = Astro.locals.store;
 const { config, content } = store;
-const client = getStoreClient();
+const client = store.client;
 
 const allProducts: ProductList[] = await client.products
   .list({ limit: limit + 4 })

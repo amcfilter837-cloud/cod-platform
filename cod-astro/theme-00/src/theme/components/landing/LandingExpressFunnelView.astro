@@ -85,18 +85,18 @@ const rootStyle = [
 <div class="lp-express-root" style={rootStyle}>
   {/* 1. Compact Store Header */}
   <header class="lp-ex-header">
-    <a href="/cart" class="lp-ex-cart" aria-label={content.cartTitle}>
+    <a href={Astro.locals.store.href("/cart")} class="lp-ex-cart" aria-label={content.cartTitle}>
       <Icon name="heroicons:shopping-cart" class="lp-ex-ico" aria-hidden="true" />
       <span>{content.cartTitle}</span>
     </a>
-    <a href="/" class="lp-ex-brand">
+    <a href={Astro.locals.store.href("/")} class="lp-ex-brand">
       {config.logo?.url ? (
         <img src={imageSource(config.logo.url, config.media, 160)} alt={config.name} class="lp-ex-logo" />
       ) : (
         <span>{config.name}</span>
       )}
     </a>
-    <a href="/" class="lp-ex-menu" aria-label={config.name}>
+    <a href={Astro.locals.store.href("/")} class="lp-ex-menu" aria-label={config.name}>
       <Icon name="heroicons:bars-3" class="lp-ex-ico" aria-hidden="true" />
     </a>
   </header>

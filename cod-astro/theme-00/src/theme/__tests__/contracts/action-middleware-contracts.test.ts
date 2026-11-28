@@ -55,7 +55,20 @@ vi.mock("astro:actions", () => ({
   getActionContext: (...args: unknown[]) => getActionContext(...args),
 }));
 
-vi.mock("astro:middleware", () => ({ defineMiddleware: (fn: unknown) => fn }));
+vi.mock("astro:middleware", () => ({
+  defineMiddleware: (fn: unknown) => fn,
+  sequence:
+    (...fns: Array<(ctx: unknown, next: (rewrite?: unknown) => Promise<Response>) => Promise<Response>>) =>
+    (ctx: unknown, next: (rewrite?: unknown) => Promise<Response>) => {
+      let current = next;
+      for (let i = fns.length - 1; i >= 0; i--) {
+        const fn = fns[i]!;
+        const inner = current;
+        current = (rewrite?: unknown) => fn(ctx, (nextRewrite?: unknown) => inner(nextRewrite ?? rewrite));
+      }
+      return current();
+    },
+}));
 
 const { server } = await import("@/actions/index");
 const { onRequest } = await import("@/middleware");

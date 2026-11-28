@@ -1,14 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
 import { storefrontPath, type Category, type ProductList } from "@wocart/storefront";
-import { getStoreClient } from "@/theme/sdk";
 import { imageSource } from "@/theme/utils/images";
 import { formatCurrency } from "@/theme/utils/money";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 
 const store = Astro.locals.store;
 const { config, content } = store;
-const client = getStoreClient();
+const client = store.client;
 
 const [categories, catalogProducts]: [Category[], ProductList[]] = await Promise.all([
   client.categories.list().catch(() => [] as Category[]),

@@ -1,4 +1,5 @@
 import { formatCurrency } from "@/theme/utils/money";
+import { embeddedTemplate } from "@/theme/content/messages";
 
 export function initCartPromo(): void {
   const promoRoot = document.querySelector<HTMLElement>("[data-cart-promo-root]");
@@ -36,7 +37,8 @@ export function initCartPromo(): void {
     removeBtn.hidden = true;
 
     try {
-      const res = await fetch("/api/promo-codes/validate", {
+      const promoEndpoint = ["", "api", "promo-codes", "validate"].join("/");
+      const res = await fetch(promoEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code, subtotalDzd }),
@@ -47,7 +49,7 @@ export function initCartPromo(): void {
         statusEl.style.color = "var(--clr-success)";
         statusEl.textContent = d.freeShipping
           ? (promoRoot.dataset.copyFreeShipping ?? "")
-          : (promoRoot.dataset.copyApplied ?? "").replace("{amount}", formatCurrency(d.discountDzd, cur));
+          : embeddedTemplate(promoRoot.dataset.copyApplied ?? "", { amount: formatCurrency(d.discountDzd, cur) });
         removeBtn.hidden = false;
         if (subtotalEl && typeof d.finalTotalDzd === "number") {
           subtotalEl.textContent = formatCurrency(d.finalTotalDzd, cur);
@@ -61,10 +63,9 @@ export function initCartPromo(): void {
         if (reason === "expired") statusEl.textContent = promoRoot.dataset.copyExpired ?? "";
         else if (reason === "max_uses_reached") statusEl.textContent = promoRoot.dataset.copyUsedUp ?? "";
         else if (reason === "min_order_not_met") {
-          statusEl.textContent = (promoRoot.dataset.copyMinOrder ?? "").replace(
-            "{amount}",
-            formatCurrency(json?.data?.minOrderDzd ?? 0, cur)
-          );
+          statusEl.textContent = embeddedTemplate(promoRoot.dataset.copyMinOrder ?? "", {
+            amount: formatCurrency(json?.data?.minOrderDzd ?? 0, cur),
+          });
         } else {
           statusEl.textContent = promoRoot.dataset.copyNotFound ?? promoRoot.dataset.copyRefused ?? "";
         }

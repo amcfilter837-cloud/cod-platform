@@ -101,7 +101,10 @@ export default defineConfig({
           "magnifying-glass",  // search
           "bars-3",            // phone menu toggle
           "shopping-bag",      // HowItWorks, product card order btn
+          "shopping-cart",     // express funnel cart link
           "chat-bubble-left-right", // HowItWorks step 2
+          "chat-bubble-oval-left-ellipsis", // floating WhatsApp CTA
+          "globe-alt",         // store language / region
           "check",             // selected state checkmarks
           "chevron-down",      // dropdown toggle
           "chevron-left",      // announcement bar: previous message

@@ -10,7 +10,7 @@
  * - inline OTP verification helper (`POST /store/orders/:id/verify-otp`)
  */
 
-import { bindCheckoutKey } from "@wocart/storefront";
+import { bindCheckoutKey, toLocalAlgerianMobile } from "@wocart/storefront";
 import { onEachPage } from "@wocart/theme/lifecycle";
 
 const JUNK_NAMES = new Set([
@@ -35,8 +35,8 @@ const JUNK_NAMES = new Set([
   "1234",
   "12345",
   "123456",
-  "تست",
-  "تجربة",
+  "\u062a\u0633\u062a",
+  "\u062a\u062c\u0631\u0628\u0629",
 ]);
 
 export function isValidStorefrontName(raw: string): boolean {
@@ -49,12 +49,8 @@ export function isValidStorefrontName(raw: string): boolean {
 }
 
 export function isValidStorefrontAlgerianPhone(raw: string): boolean {
-  const digits = (raw ?? "").replace(/[\s\-().]/g, "");
-  let local = digits;
-  if (local.startsWith("+213")) local = `0${local.slice(4)}`;
-  else if (local.startsWith("00213")) local = `0${local.slice(5)}`;
-  else if (local.startsWith("213") && local.length === 12) local = `0${local.slice(3)}`;
-  if (!/^0[567]\d{8}$/.test(local)) return false;
+  const local = toLocalAlgerianMobile(raw ?? "");
+  if (!local) return false;
   const body = local.slice(2);
   if (/^(\d)\1{7}$/.test(body)) return false;
   if (body === "12345678" || body === "87654321" || body === "01234567") return false;

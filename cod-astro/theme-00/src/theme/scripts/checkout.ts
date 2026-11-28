@@ -296,12 +296,9 @@ export function initCheckout(): () => void {
     try {
       const fromUrl = new URLSearchParams(window.location.search).get(param);
       if (fromUrl) {
-        localStorage.setItem(storageKey, fromUrl);
         document.cookie = `${storageKey}=${encodeURIComponent(fromUrl)}; max-age=2592000; path=/; SameSite=Lax`;
         return fromUrl;
       }
-      const fromStorage = localStorage.getItem(storageKey);
-      if (fromStorage) return fromStorage;
       const cookieMatch = document.cookie.match(new RegExp(`(?:^|; )${storageKey}=([^;]*)`));
       return cookieMatch ? decodeURIComponent(cookieMatch[1]!) : "";
     } catch {
@@ -329,21 +326,7 @@ export function initCheckout(): () => void {
     input.value = value;
   };
 
-  let initiatedCheckout = false;
-  form?.addEventListener(
-    "focusin",
-    () => {
-      if (initiatedCheckout) return;
-      initiatedCheckout = true;
-      const w = window as unknown as {
-        fbq?: (...args: unknown[]) => void;
-        ttq?: { track?: (...args: unknown[]) => void };
-      };
-      if (typeof w.fbq === "function") w.fbq("track", "InitiateCheckout");
-      if (w.ttq && typeof w.ttq.track === "function") w.ttq.track("InitiateCheckout");
-    },
-    { signal },
-  );
+  // InitiateCheckout is fired once above via storefrontTracking().checkoutStarted().
 
   const formLoadedAt = Date.now();
   let interactionCount = 0;

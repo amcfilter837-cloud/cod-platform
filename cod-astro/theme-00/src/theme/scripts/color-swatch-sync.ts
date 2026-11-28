@@ -3,7 +3,7 @@ export interface ColorSelectedDetail {
   colorImageUrl: string | null;
 }
 
-const COLOR_OPT_RE = /color|colour|couleur|لون|اللون/i;
+const COLOR_OPT_RE = /color|colour|couleur|\u0644\u0648\u0646|\u0627\u0644\u0644\u0648\u0646/i;
 
 export function initColorSwatchSync(): void {
   const previewBox = document.querySelector<HTMLElement>("[data-selected-color-preview]");

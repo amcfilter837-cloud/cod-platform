@@ -42,7 +42,7 @@ const filled = rating ? Math.round(rating.avgRating) : 0;
 const variantsList = "variants" in product && Array.isArray(product.variants) ? product.variants : [];
 const productImages = "images" in product && Array.isArray(product.images) ? product.images : [];
 const imageMap = new Map(productImages.map((img) => [img.id, img.url]));
-const defaultVariant = variantsList.find((v) => v.isDefault) ?? variantsList[0] ?? null;
+const defaultVariant = "defaultVariant" in view ? view.defaultVariant : (variantsList[0] ?? null);
 ---
 
 <a

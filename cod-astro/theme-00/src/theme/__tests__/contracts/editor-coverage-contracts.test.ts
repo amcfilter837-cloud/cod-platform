@@ -40,6 +40,11 @@ const SHARED_UI_LABELS = new Set([
   "viewAllCta",
   "allProductsSection",
   "footerWhatsapp",
+  "footerQuickLinks",
+  "footerPrivacy",
+  "footerReturns",
+  "footerTerms",
+  "footerAbout",
   // A social link's accessible name when the merchant gave it none.
   "socialInstagram",
   "socialFacebook",

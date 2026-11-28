@@ -1,6 +1,7 @@
 ---
 import type { StoreFrontContent } from "@/theme/content/types";
 import { Icon } from "astro-icon/components";
+import { storefrontPath } from "@wocart/storefront";
 
 interface Props {
   content: StoreFrontContent;
@@ -22,7 +23,7 @@ const { content, currency } = Astro.props;
       </button>
     </div>
 
-    <form id="quick-cod-form" class="quick-cod-form" data-currency={currency}>
+    <form id="quick-cod-form" class="quick-cod-form" data-currency={currency} data-product-base={Astro.locals.store.href(storefrontPath("product", { handle: "__HANDLE__" }))}>
       <input type="hidden" name="productId" id="quick-cod-product-id" />
       <input type="hidden" name="productName" id="quick-cod-product-name" />
       <input type="hidden" name="pricePerUnit" id="quick-cod-price" />
@@ -96,7 +97,8 @@ const { content, currency } = Astro.props;
           productLabel.textContent = [detail.productName, detail.variantLabel].filter(Boolean).join(" — ");
         }
         if (fullLink && detail.handle) {
-          fullLink.href = `/products/${encodeURIComponent(detail.handle)}`;
+          const base = form?.dataset.productBase ?? "";
+          if (base) fullLink.href = base.replace("__HANDLE__", encodeURIComponent(detail.handle));
         }
         if (errorEl) errorEl.hidden = true;
         if (successEl) successEl.hidden = true;

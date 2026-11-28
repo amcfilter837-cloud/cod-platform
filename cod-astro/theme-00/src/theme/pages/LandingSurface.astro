@@ -70,11 +70,7 @@ const landingExt = landing as LandingPage & {
   tiktokPixelId?: string | null;
   navigationMode?: "full_store" | "focused_funnel";
 };
-const pageConfig = {
-  ...config,
-  pixelId: landingExt.metaPixelId || landing.tracking.pixelId,
-  ...(landingExt.tiktokPixelId ? { tiktokPixelId: landingExt.tiktokPixelId } : {}),
-};
+const pageConfig = { ...config, pixelId: landing.tracking.pixelId };
 const navMode = landingExt.navigationMode ?? "full_store";
 const title = landing.metaTitle || (landing.product ? `${landing.product.name} — ${config.name}` : config.name);
 const designColors = (builderConfig as { pageDesign?: { colors?: Record<string, string>; fontFamilyAr?: string; shape?: { borderRadius?: string } } } | null)?.pageDesign;

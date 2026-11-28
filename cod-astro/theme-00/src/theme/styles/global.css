@@ -808,6 +808,25 @@ body.has-mobile-nav[data-sticky-cta="visible"] .wa-widget {
   flex: none;
 }
 
+/* Mobile ergonomics: zero horizontal overflow, iOS Safari anti-zoom, touch targets */
+html {
+  overflow-x: clip;
+}
+
+input,
+select,
+textarea {
+  font-size: max(1rem, 16px);
+}
+
+button,
+a,
+[role="button"],
+input,
+select {
+  touch-action: manipulation;
+}
+
 /* ── Rich description (merchant-authored HTML) ───────────────────────────── */
 /*
  * Rendered with set:html when a product's descriptionFormat is "html". The
@@ -947,21 +966,4 @@ body.has-mobile-nav[data-sticky-cta="visible"] .wa-widget {
   margin-bottom: 0;
 }
 
-/* Mobile ergonomics: zero horizontal overflow, iOS Safari anti-zoom, touch targets */
-html {
-  overflow-x: clip;
-}
-
-input,
-select,
-textarea {
-  font-size: max(1rem, 16px);
-}
-
-button,
-a,
-[role="button"],
-input,
-select {
-  touch-action: manipulation;
-}
+/* End rich-description scoped styles */

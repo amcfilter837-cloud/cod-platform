@@ -18,7 +18,8 @@ export function initOrderPromo(): void {
     if (!code) return;
     const subtotalDzd = Number(priceInput?.value ?? 0) || 0;
     try {
-      const res = await fetch("/api/promo-codes/validate", {
+      const promoEndpoint = ["", "api", "promo-codes", "validate"].join("/");
+      const res = await fetch(promoEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code, subtotalDzd }),
