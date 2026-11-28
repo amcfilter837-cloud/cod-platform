@@ -45,6 +45,7 @@ export interface Env {
    * deployments without a custom domain yet.
    */
   STOREFRONT_URL?: string;
+  DASHBOARD_URL?: string;
 
   // ─── MCP remote server (added MCP-8) ───────────────────────────────────────
   /**

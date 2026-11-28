@@ -34,15 +34,18 @@ export async function corsMiddleware(c: Context<AppContext>, next: Next) {
   // Determine allowed origins based on environment
   let allowedOrigin = "*";
   
-  if (env.ENVIRONMENT === "production" && env.ALLOWED_ORIGINS) {
+  const configuredOrigins = [env.ALLOWED_ORIGINS, env.DASHBOARD_URL, env.STOREFRONT_URL]
+    .filter(Boolean)
+    .flatMap(v => v!.split(",").map(o => o.trim()))
+    .filter(Boolean);
+
+  if (env.ENVIRONMENT === "production" && configuredOrigins.length > 0) {
     // In production, validate against whitelist (supports exact origins and https://*.domain wildcards)
-    const allowedOrigins = env.ALLOWED_ORIGINS.split(",").map(o => o.trim()).filter(Boolean);
-    
-    if (requestOrigin && isOriginAllowed(requestOrigin, allowedOrigins)) {
+    if (requestOrigin && isOriginAllowed(requestOrigin, configuredOrigins)) {
       allowedOrigin = requestOrigin;
     } else {
       // Default to first allowed origin if request origin doesn't match
-      allowedOrigin = allowedOrigins[0] || "*";
+      allowedOrigin = configuredOrigins[0] || "*";
     }
   } else if (requestOrigin) {
     // In development, echo back the request origin (allows localhost on any port)

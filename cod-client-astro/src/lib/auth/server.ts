@@ -85,6 +85,7 @@ export function createAuth(env: AuthEnv, cloudflare?: AuthCloudflareContext) {
         trustedOrigins: [
           ...(import.meta.env.DEV ? ["http://localhost:4321"] : []),
           ...(env.PUBLIC_APP_URL ? [env.PUBLIC_APP_URL] : []),
+          ...(env.PUBLIC_APP_URL?.startsWith("https://") ? ["https://*.pages.dev", "https://*.workers.dev"] : []),
           ...(env.PUBLIC_TRUSTED_ORIGINS ?? "")
             .split(",")
             .map((o) => o.trim())
@@ -102,6 +103,15 @@ export function createAuth(env: AuthEnv, cloudflare?: AuthCloudflareContext) {
           ipAddress: {
             ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"],
           },
+          ...(env.PUBLIC_APP_URL?.startsWith("https://")
+            ? {
+                defaultCookieAttributes: {
+                  sameSite: "none",
+                  secure: true,
+                  httpOnly: true,
+                },
+              }
+            : {}),
         },
         rateLimit: {
           enabled: true,
