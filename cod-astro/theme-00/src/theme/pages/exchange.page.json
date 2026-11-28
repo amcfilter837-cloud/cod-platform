@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "surface": "exchange",
+  "sections": [
+    { "id": "exchange-main", "type": "exchange-main" }
+  ]
+}

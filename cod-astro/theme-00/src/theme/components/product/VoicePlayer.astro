@@ -1,0 +1,274 @@
+---
+// A review's voice note in the theme's own player: a familiar, warm WhatsApp-style
+// voice note bubble from a verified real customer.
+// The audio is not fetched until it is played (`preload="none"`).
+// Its behaviour is `scripts/voice-player.ts`.
+import { Icon } from "astro-icon/components";
+import { formatClock } from "@/theme/utils/clock";
+import { message } from "@/theme/content/messages";
+
+interface Props {
+  /** The note's address; empty for a card a script fills in later. */
+  src: string;
+  /** The note's length; null while it is not known. */
+  durationMs: number | null;
+  copy: { label: string; play: string; pause: string; seek: string; retry: string; error: string; position: string };
+  customerName?: string;
+  wilayaName?: string;
+}
+
+const { src, durationMs, copy, customerName, wilayaName } = Astro.props;
+const length = durationMs && durationMs > 0 ? durationMs : 0;
+const total = formatClock(length);
+const position = message({ position: copy.position }, "position", { elapsed: formatClock(0), total }, Astro.locals.store.locale);
+---
+
+<div
+  class="voice"
+  data-voice
+  data-state="idle"
+  role="group"
+  aria-label={copy.label}
+  aria-busy="false"
+  data-duration-ms={length}
+  data-play-label={copy.play}
+  data-pause-label={copy.pause}
+  data-retry-label={copy.retry}
+  data-error-label={copy.error}
+  data-position-label={copy.position}
+>
+  <audio data-voice-audio preload="none" src={src || undefined}></audio>
+
+  {(customerName || wilayaName) && (
+    <div class="voice-header" aria-hidden="true">
+      <span class="voice-avatar">
+        <Icon name="heroicons:user" />
+      </span>
+      <div class="voice-meta">
+        <span class="voice-name" dir="auto">{customerName || ""}</span>
+        {wilayaName && <span class="voice-wilaya" dir="auto"> — {wilayaName}</span>}
+      </div>
+      <span class="voice-verified">
+        <Icon name="heroicons:check-badge" />
+      </span>
+    </div>
+  )}
+
+  <div class="voice-row">
+    <button type="button" class="voice-toggle" data-voice-toggle aria-label={copy.play}>
+      <Icon name="heroicons:play-solid" class="voice-icon voice-play" aria-hidden="true" />
+      <Icon name="heroicons:pause-solid" class="voice-icon voice-pause" aria-hidden="true" />
+      <Icon name="heroicons:arrow-path" class="voice-icon voice-retry" aria-hidden="true" />
+      <span class="voice-spinner" aria-hidden="true"></span>
+    </button>
+
+    <div class="voice-body">
+      <div class="voice-track-box">
+        <div class="voice-waveform" aria-hidden="true">
+          <span style="--h: 6px;"></span>
+          <span style="--h: 14px;"></span>
+          <span style="--h: 22px;"></span>
+          <span style="--h: 12px;"></span>
+          <span style="--h: 18px;"></span>
+          <span style="--h: 24px;"></span>
+          <span style="--h: 10px;"></span>
+          <span style="--h: 16px;"></span>
+          <span style="--h: 20px;"></span>
+          <span style="--h: 8px;"></span>
+          <span style="--h: 15px;"></span>
+          <span style="--h: 22px;"></span>
+          <span style="--h: 13px;"></span>
+          <span style="--h: 19px;"></span>
+          <span style="--h: 25px;"></span>
+          <span style="--h: 11px;"></span>
+          <span style="--h: 16px;"></span>
+          <span style="--h: 9px;"></span>
+          <span style="--h: 15px;"></span>
+          <span style="--h: 7px;"></span>
+        </div>
+        <input
+          type="range"
+          dir="ltr"
+          class="voice-seek"
+          data-voice-seek
+          min="0"
+          max={Math.max(1, Math.round(length / 1000))}
+          step="1"
+          value="0"
+          disabled={length === 0}
+          aria-label={copy.seek}
+          aria-valuetext={position}
+        />
+      </div>
+
+      <div class="voice-footer">
+        <span class="voice-time num" dir="ltr" data-voice-time aria-hidden="true">0:00 / {total}</span>
+        <span class="voice-checks" aria-hidden="true">✓✓</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="voice-error" data-voice-error role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  import { onEachPage } from "@wocart/theme/lifecycle";
+  import { initVoicePlayers } from "@/theme/scripts/voice-player";
+
+  onEachPage(() => initVoicePlayers(document));
+</script>
+
+<style>
+  .voice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 25rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid color-mix(in oklab, var(--clr-whatsapp) 25%, var(--clr-border));
+    border-radius: var(--radius-panel);
+    background: color-mix(in oklab, var(--clr-whatsapp) 6%, var(--clr-surface));
+    box-shadow: var(--shadow-sm);
+  }
+  .voice-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.375rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--clr-whatsapp) 15%, var(--clr-border));
+    font-size: var(--text-xs);
+  }
+  .voice-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: var(--radius-round);
+    background: color-mix(in oklab, var(--clr-whatsapp) 20%, transparent);
+    color: var(--clr-whatsapp-deep);
+  }
+  .voice-avatar :global(svg) { width: 0.875rem; height: 0.875rem; }
+  .voice-meta { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .voice-name { font-weight: 600; color: var(--clr-ink); }
+  .voice-wilaya { color: var(--clr-text); font-weight: 500; }
+  .voice-verified { color: var(--clr-whatsapp-deep); display: inline-flex; }
+  .voice-verified :global(svg) { width: 1rem; height: 1rem; }
+
+  .voice-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .voice-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.625rem;
+    height: 2.625rem;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: var(--clr-whatsapp);
+    color: var(--clr-on-primary);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .voice-toggle:hover { transform: scale(1.05); }
+  .voice-toggle:active { transform: scale(0.95); }
+  .voice-toggle:focus-visible { outline: 2px solid var(--clr-whatsapp); outline-offset: 2px; }
+  .voice-toggle :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .voice-toggle :global(.voice-icon) { display: none; }
+  .voice:is([data-state="idle"], [data-state="paused"]) .voice-toggle :global(.voice-play),
+  .voice[data-state="playing"] .voice-toggle :global(.voice-pause),
+  .voice[data-state="error"] .voice-toggle :global(.voice-retry) { display: block; }
+  .voice[data-state="error"] .voice-toggle { background: var(--clr-error); }
+  .voice-spinner { display: none; width: 1.125rem; height: 1.125rem; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: var(--radius-round); animation: voice-spin 0.8s linear infinite; }
+  .voice[data-state="loading"] .voice-spinner { display: block; }
+  @keyframes voice-spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .voice-spinner { animation-duration: 2.4s; } }
+
+  .voice-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .voice-track-box {
+    position: relative;
+    width: 100%;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+  }
+  .voice-waveform {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    pointer-events: none;
+  }
+  .voice-waveform span {
+    flex: 1;
+    height: var(--h, 10px);
+    border-radius: var(--radius-round);
+    background: var(--clr-border-strong);
+    transition: background 0.1s linear;
+  }
+  .voice-seek {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0.4;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .voice-seek::-webkit-slider-runnable-track {
+    height: 0.25rem;
+    border-radius: var(--radius-round);
+    background: linear-gradient(to right, var(--clr-whatsapp-deep) calc(var(--p, 0) * 1%), var(--clr-border) 0);
+  }
+  .voice-seek::-moz-range-track {
+    height: 0.25rem;
+    border-radius: var(--radius-round);
+    background: linear-gradient(to right, var(--clr-whatsapp-deep) calc(var(--p, 0) * 1%), var(--clr-border) 0);
+  }
+  .voice-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: -0.3125rem;
+    border: 2px solid var(--clr-surface);
+    border-radius: var(--radius-round);
+    background: var(--clr-whatsapp-deep);
+  }
+  .voice-seek::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--clr-surface);
+    border-radius: var(--radius-round);
+    background: var(--clr-whatsapp-deep);
+  }
+  .voice-seek:focus-visible { outline: 2px solid var(--clr-whatsapp); outline-offset: 2px; }
+  .voice-seek:disabled { cursor: default; opacity: 0.5; }
+
+  .voice-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-2xs);
+    color: var(--clr-text);
+  }
+  .voice-time { font-variant-numeric: tabular-nums; }
+  .voice-checks { color: var(--clr-whatsapp-deep); font-weight: 700; letter-spacing: -1px; }
+  .voice-error { flex-basis: 100%; color: var(--clr-error); font-size: var(--text-xs); }
+  .voice-error:empty { display: none; }
+</style>

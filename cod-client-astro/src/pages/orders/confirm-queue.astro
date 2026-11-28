@@ -1,0 +1,13 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { ConfirmationQueueApp } from "@/features/orders/components/ConfirmationQueueApp";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+
+  <div data-auth-gate="required" hidden>
+    <ConfirmationQueueApp client:only="react" />
+  </div>
+</DashboardLayout>

@@ -1,0 +1,78 @@
+{
+  "page_title": "المخزون (Stock)",
+  "page_subtitle": "متابعة الكميات الفعلية، القطع المحجوزة، خصم تأكيد Ecotrack، واسترجاع الروتور تلقائياً",
+  "search_placeholder": "ابحث باسم المنتج أو رمز SKU...",
+  "empty": "لا توجد منتجات مطابقة.",
+  "error_load": "تعذر تحميل بيانات المخزون.",
+  "error_adjust": "تعذر تحديث الكمية.",
+  "adjust_success": "تم تحديث المخزون بنجاح.",
+  "status_ok": "متوفر",
+  "status_low": "قارب على النفاد",
+  "status_out": "نفدت الكمية",
+  "status_untracked": "غير متتبع",
+  "btn_restock": "+ إدخال كمية",
+  "btn_set": "تعديل يدوي",
+  "modal_add_title": "إضافة كمية جديدة (شراء سلعة)",
+  "modal_set_title": "تعديل الجرد الفعلي يدوياً",
+  "field_add_qty": "الكمية المضافة",
+  "field_set_qty": "الكمية الفعلية الجديدة",
+  "field_reason": "السبب / الملاحظة",
+  "reason_placeholder": "مثال: دفعة جديدة من المورد",
+  "save_btn": "حفظ المخزون",
+  "kpi": {
+    "total_units": "إجمالي القطع في المخزون",
+    "stock_value": "قيمة المخزون (بسعر الشراء)",
+    "reserved_units": "محجوز قيد التأكيد",
+    "low_stock": "منتجات أوشكت على النفاد"
+  },
+  "tabs": {
+    "stock": "جرد المنتجات والمقاسات",
+    "ledger": "سجل حركات المخزون و Ecotrack"
+  },
+  "col": {
+    "physical": "الفعلي",
+    "reserved": "المحجوز",
+    "available": "المتاح"
+  },
+  "filters": {
+    "all": "الكل",
+    "dispatch": "خصم تأكيد Ecotrack",
+    "retour": "إرجاع روتور",
+    "restock": "إدخال سلعة",
+    "manual": "تعديل يدوي"
+  },
+  "ledger": {
+    "product": "المنتج / المقاس",
+    "delta": "التغيير",
+    "reason": "السبب",
+    "tracking": "الطلب / التتبع",
+    "date": "التاريخ"
+  },
+  "cump": {
+    "currency": "العملة",
+    "batch_unit_cost": "سعر شراء القطعة في الدفعة",
+    "exchange_rate": "سعر الصرف (بالدينار الجزائري)",
+    "supplier_name": "اسم المورد (اختياري)",
+    "supplier_placeholder": "مثال: جملة العلمة",
+    "update_avg_toggle": "تحديث سعر الشراء المتوسط في حاسبة الفائدة تلقائياً",
+    "prev_avg": "سعر الشراء السابق",
+    "next_avg": "سعر الشراء المتوسط الجديد",
+    "net_margin": "الفائدة الصافية المتوقعة للقطعة",
+    "new_avg_short": "المتوسط الجديد"
+  },
+  "matrix": {
+    "filter_all": "الكل",
+    "filter_in_stock": "متوفر",
+    "filter_depleted": "لون أو مقاس منتهي",
+    "filter_low": "قارب على النفاد",
+    "color_depleted": "نفد اللون {color} بالكامل",
+    "size_depleted": "نفد: {label}",
+    "matrix_btn": "إدخال سريع للمصفوفة",
+    "matrix_title": "جدول الإدخال السريع للمصفوفة",
+    "matrix_cost": "سعر الشراء للدفعة (دج)",
+    "matrix_submit": "حفظ كميات المصفوفة",
+    "matrix_saved": "تم تحديث كميات المصفوفة",
+    "preset_fill_label": "تعبئة سريعة (+5) حسب مجموعة المقاس"
+  },
+  "error_save": "تعذّر حفظ المخزون"
+}

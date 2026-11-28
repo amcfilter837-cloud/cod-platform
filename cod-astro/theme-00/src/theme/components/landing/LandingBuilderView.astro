@@ -1,0 +1,563 @@
+---
+import type { LandingPage } from "@wocart/storefront";
+import type { StoreFrontContent } from "@/theme/content";
+import LandingImages from "./LandingImages.astro";
+import LandingOrder from "./LandingOrder.astro";
+import StoreProductsGrid from "@/theme/components/product/StoreProductsGrid.astro";
+
+interface BlockStyle {
+  backgroundColor?: string;
+  textColor?: string;
+  paddingY?: number;
+  textAlign?: "start" | "center" | "end";
+}
+
+interface BuilderBlock {
+  id: string;
+  type:
+    | "HeroBanner"
+    | "ImageStack"
+    | "VideoEmbed"
+    | "ProblemSolution"
+    | "FeaturesGrid"
+    | "OfferTiers"
+    | "CountdownTimer"
+    | "ReviewsVoiceNotes"
+    | "FaqAccordion"
+    | "TrustBadges"
+    | "CodOrderForm"
+    | "StoreProductsGrid";
+  visible: boolean;
+  content: Record<string, unknown>;
+  style?: BlockStyle;
+}
+
+interface PageDesign {
+  fontFamilyAr?: string;
+  fontFamilyLatin?: string;
+  baseFontSize?: number;
+  colors?: {
+    background?: string;
+    surface?: string;
+    textPrimary?: string;
+    textSecondary?: string;
+    primaryButton?: string;
+    primaryButtonText?: string;
+    accentBadge?: string;
+  };
+  shape?: {
+    borderRadius?: "none" | "sm" | "md" | "lg" | "full";
+    buttonStyle?: "solid" | "outline" | "gradient";
+    buttonAnimation?: "none" | "pulse" | "bounce";
+    cardShadow?: "none" | "soft" | "strong";
+  };
+}
+
+export interface BuilderDocument {
+  templateId?: string;
+  pageDesign?: PageDesign;
+  blocks: BuilderBlock[];
+}
+
+interface Props {
+  landing: LandingPage;
+  content: StoreFrontContent;
+  builder: BuilderDocument;
+  preview?: boolean;
+}
+
+const { landing, content, builder, preview = false } = Astro.props;
+const design = builder.pageDesign ?? {};
+const colors = design.colors ?? {};
+const shape = design.shape ?? {};
+
+const FONT_MAP: Record<string, string> = {
+  "IBM Plex Sans Arabic": "var(--font-ibm-plex-sans-arabic, var(--font-body))",
+  "Readex Pro": "var(--font-readex-pro, var(--font-body))",
+  "Tajawal": "var(--font-tajawal, var(--font-body))",
+  "Almarai": "var(--font-almarai, var(--font-body))",
+  "Cairo": "var(--font-readex-pro, var(--font-body))",
+};
+
+const RADIUS_MAP: Record<string, string> = {
+  none: "0px",
+  sm: "6px",
+  md: "12px",
+  lg: "20px",
+  full: "9999px",
+};
+
+const SHADOW_MAP: Record<string, string> = {
+  none: "none",
+  soft: "0 4px 14px -2px rgba(0,0,0,0.08)",
+  strong: "0 12px 28px -4px rgba(0,0,0,0.16)",
+};
+
+const lpFontAr = FONT_MAP[design.fontFamilyAr ?? ""] ?? "var(--font-body)";
+const lpRadius = RADIUS_MAP[shape.borderRadius ?? "md"] ?? "12px";
+const lpShadow = SHADOW_MAP[shape.cardShadow ?? "soft"] ?? SHADOW_MAP.soft;
+const lpBaseSize = `${design.baseFontSize ?? 16}px`;
+
+const rootStyle = [
+  `--lp-bg: ${colors.background ?? "var(--clr-bg)"}`,
+  `--lp-surface: ${colors.surface ?? "var(--clr-surface)"}`,
+  `--lp-text: ${colors.textPrimary ?? "var(--clr-ink)"}`,
+  `--lp-muted: ${colors.textSecondary ?? "var(--clr-muted)"}`,
+  `--lp-btn-bg: ${colors.primaryButton ?? "var(--clr-primary)"}`,
+  `--lp-btn-text: ${colors.primaryButtonText ?? "var(--clr-on-primary)"}`,
+  `--lp-accent: ${colors.accentBadge ?? "var(--clr-primary)"}`,
+  `--lp-font: ${lpFontAr}`,
+  `--lp-radius: ${lpRadius}`,
+  `--lp-shadow: ${lpShadow}`,
+  `font-size: ${lpBaseSize}`,
+].join("; ");
+
+const visibleBlocks = (builder.blocks ?? []).filter((b) => b.visible);
+
+function blockStyleAttr(block: BuilderBlock): string {
+  const parts: string[] = [];
+  if (block.style?.backgroundColor) parts.push(`background-color: ${block.style.backgroundColor}`);
+  if (block.style?.textColor) parts.push(`color: ${block.style.textColor}`);
+  if (typeof block.style?.paddingY === "number") parts.push(`padding-block: ${block.style.paddingY}px`);
+  if (block.style?.textAlign) parts.push(`text-align: ${block.style.textAlign}`);
+  return parts.join("; ");
+}
+
+function asStr(val: unknown): string {
+  return typeof val === "string" ? val : "";
+}
+
+function asList(val: unknown): Array<Record<string, unknown>> {
+  return Array.isArray(val) ? (val as Array<Record<string, unknown>>) : [];
+}
+
+function toEmbedUrl(raw: string): string | null {
+  if (!raw) return null;
+  const yt = raw.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+  return raw.startsWith("https://") ? raw : null;
+}
+
+const btnAnimClass =
+  shape.buttonAnimation === "pulse"
+    ? "lp-anim-pulse"
+    : shape.buttonAnimation === "bounce"
+      ? "lp-anim-bounce"
+      : "";
+const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-btn-solid";
+---
+
+<div class="lp-builder-root" style={rootStyle}>
+  {visibleBlocks.map((block) => {
+    const c = block.content ?? {};
+    const bStyle = blockStyleAttr(block);
+
+    if (block.type === "ImageStack") {
+      return <LandingImages landing={landing} first={1} count={0} scheme="default" style={{}} />;
+    }
+
+    if (block.type === "CodOrderForm") {
+      return (
+        <LandingOrder
+          landing={landing}
+          content={content}
+          inline={preview}
+          showAssurance={true}
+          stickyCta={true}
+          scheme="default"
+          style={{}}
+        />
+      );
+    }
+
+    if (block.type === "StoreProductsGrid") {
+      return (
+        <StoreProductsGrid
+          title={asStr(c.title) || undefined}
+          excludeProductId={landing.product?.id}
+          categoryHandle={asStr(c.categoryFilter) || undefined}
+          limit={typeof c.limit === "number" ? c.limit : 8}
+        />
+      );
+    }
+
+    if (block.type === "HeroBanner") {
+      return (
+        <section class="lp-block lp-hero" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.badge) && <span class="lp-badge">{asStr(c.badge)}</span>}
+            {asStr(c.title) && <h1 class="lp-hero-title">{asStr(c.title)}</h1>}
+            {asStr(c.subtitle) && <p class="lp-hero-sub">{asStr(c.subtitle)}</p>}
+            {asStr(c.ctaText) && (
+              <a href="#order-section-wrapper" class={`lp-cta ${btnStyleClass} ${btnAnimClass}`}>
+                {asStr(c.ctaText)}
+              </a>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "VideoEmbed") {
+      const embedUrl = toEmbedUrl(asStr(c.videoUrl));
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            {embedUrl && (
+              <div class="lp-video-wrap">
+                <iframe
+                  src={embedUrl}
+                  title={asStr(c.title) || landing.name}
+                  loading="lazy"
+                  allowfullscreen
+                />
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "ProblemSolution") {
+      const problems = Array.isArray(c.problems) ? (c.problems as string[]) : [];
+      const solutions = Array.isArray(c.solutions) ? (c.solutions as string[]) : [];
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <div class="lp-two-col">
+              {problems.length > 0 && (
+                <div class="lp-card">
+                  <ul class="lp-list">
+                    {problems.map((p) => <li>{p}</li>)}
+                  </ul>
+                </div>
+              )}
+              {solutions.length > 0 && (
+                <div class="lp-card lp-card-accent">
+                  <ul class="lp-list">
+                    {solutions.map((s) => <li>{s}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "FeaturesGrid") {
+      const items = asList(c.items);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <div class="lp-grid">
+              {items.map((item) => (
+                <div class="lp-card">
+                  {asStr(item.title) && <h3 class="lp-card-title">{asStr(item.title)}</h3>}
+                  {asStr(item.desc) && <p class="lp-card-desc">{asStr(item.desc)}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "OfferTiers") {
+      const tiers = asList(c.tiers);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <div class="lp-tiers">
+              {tiers.map((tier) => (
+                <a href="#order-section-wrapper" class="lp-card lp-tier-card">
+                  <div class="lp-tier-head">
+                    <span class="lp-card-title">{asStr(tier.label)}</span>
+                    {asStr(tier.badge) && <span class="lp-badge">{asStr(tier.badge)}</span>}
+                  </div>
+                  {asStr(tier.discountText) && (
+                    <span class="lp-tier-discount">{asStr(tier.discountText)}</span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "CountdownTimer") {
+      const mins = typeof c.minutes === "number" ? c.minutes : 15;
+      return (
+        <section class="lp-block lp-countdown-sec" style={bStyle}>
+          <div class="lp-container lp-countdown-bar" data-lp-countdown={mins}>
+            {asStr(c.title) && <span class="lp-countdown-label">{asStr(c.title)}</span>}
+            <span class="lp-countdown-clock" data-lp-clock>
+              {String(mins).padStart(2, "0")}:00
+            </span>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "ReviewsVoiceNotes") {
+      const reviews = asList(c.reviews);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <div class="lp-grid">
+              {reviews.map((rev) => (
+                <div class="lp-card">
+                  <div class="lp-rev-head">
+                    <strong>{asStr(rev.name)}</strong>
+                    {asStr(rev.wilaya) && <span class="lp-card-desc">{asStr(rev.wilaya)}</span>}
+                  </div>
+                  {asStr(rev.text) && <p class="lp-card-desc">{asStr(rev.text)}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "FaqAccordion") {
+      const faqs = asList(c.faqs);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <div class="lp-faq-list">
+              {faqs.map((faq) => (
+                <details class="lp-card lp-faq-item">
+                  <summary class="lp-card-title">{asStr(faq.q)}</summary>
+                  <p class="lp-card-desc lp-faq-ans">{asStr(faq.a)}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "TrustBadges") {
+      const badges = asList(c.badges);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container lp-badges-row">
+            {badges.map((b) => (
+              <div class="lp-card lp-badge-item">
+                {asStr(b.label) && <span class="lp-card-title">{asStr(b.label)}</span>}
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    return null;
+  })}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lp-countdown]").forEach((bar) => {
+    const mins = Number(bar.dataset.lpCountdown || "15");
+    const clock = bar.querySelector<HTMLElement>("[data-lp-clock]");
+    if (!clock) return;
+    let remaining = Math.max(60, mins * 60);
+    const tick = () => {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      clock.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (remaining > 0) remaining -= 1;
+    };
+    tick();
+    window.setInterval(tick, 1000);
+  });
+</script>
+
+<style>
+  .lp-builder-root {
+    background-color: var(--lp-bg);
+    color: var(--lp-text);
+    font-family: var(--lp-font);
+  }
+  .lp-block {
+    padding-block: 1.5rem;
+  }
+  .lp-container {
+    width: min(44rem, 100%);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  .lp-hero {
+    padding-block: 2.25rem;
+    text-align: center;
+  }
+  .lp-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--lp-radius);
+    background-color: var(--lp-accent);
+    color: var(--lp-btn-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .lp-hero-title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .lp-hero-sub {
+    margin-top: 0.625rem;
+    color: var(--lp-muted);
+    font-size: var(--text-base, 1em);
+    line-height: 1.6;
+  }
+  .lp-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--lp-radius);
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .lp-btn-solid {
+    background-color: var(--lp-btn-bg);
+    color: var(--lp-btn-text);
+  }
+  .lp-btn-outline {
+    border: 2px solid var(--lp-btn-bg);
+    color: var(--lp-btn-bg);
+    background-color: transparent;
+  }
+  .lp-heading {
+    margin-bottom: 1rem;
+    font-size: var(--text-xl, 1.375em);
+    font-weight: 800;
+    text-align: center;
+  }
+  .lp-grid,
+  .lp-two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.875rem;
+  }
+  .lp-tiers,
+  .lp-faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .lp-card {
+    background-color: var(--lp-surface);
+    border-radius: var(--lp-radius);
+    box-shadow: var(--lp-shadow);
+    padding: 1rem;
+  }
+  .lp-card-accent {
+    border-inline-start: 4px solid var(--lp-accent);
+  }
+  .lp-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .lp-card-desc {
+    margin-top: 0.25rem;
+    color: var(--lp-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .lp-tier-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+  }
+  .lp-tier-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lp-tier-discount {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--lp-accent);
+  }
+  .lp-video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    border-radius: var(--lp-radius);
+    overflow: hidden;
+  }
+  .lp-video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .lp-countdown-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: var(--lp-radius);
+    background-color: var(--lp-accent);
+    color: var(--lp-btn-text);
+    font-weight: 700;
+  }
+  .lp-countdown-clock {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lg, 1.125em);
+    font-weight: 800;
+  }
+  .lp-badges-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .lp-faq-item summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .lp-faq-ans {
+    margin-top: 0.5rem;
+  }
+  .lp-list {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline-start: 1.25rem;
+    font-size: 0.9rem;
+  }
+  .lp-rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  @keyframes lpPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  @keyframes lpBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  .lp-anim-pulse {
+    animation: lpPulse 2s infinite;
+  }
+  .lp-anim-bounce {
+    animation: lpBounce 1.8s infinite;
+  }
+</style>

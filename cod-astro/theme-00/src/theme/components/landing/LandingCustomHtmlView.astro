@@ -1,0 +1,106 @@
+---
+import type { LandingPage } from "@wocart/storefront";
+import type { StoreFrontContent } from "@/theme/content";
+import LandingOrder from "./LandingOrder.astro";
+
+interface EditableSlot {
+  id: string;
+  type: "text" | "image" | "link";
+  label: string;
+  value: string;
+  href?: string;
+}
+
+export interface CustomHtmlPayload {
+  html: string;
+  css: string;
+  editableSlots?: EditableSlot[];
+  overrides?: {
+    fontFamilyAr?: string;
+    primaryButton?: string;
+    background?: string;
+    textPrimary?: string;
+  };
+}
+
+interface Props {
+  landing: LandingPage;
+  content: StoreFrontContent;
+  customHtml: CustomHtmlPayload;
+  preview?: boolean;
+}
+
+const { landing, content, customHtml, preview = false } = Astro.props;
+
+const FONT_MAP: Record<string, string> = {
+  "IBM Plex Sans Arabic": "var(--font-ibm-plex-sans-arabic, var(--font-body))",
+  "Readex Pro": "var(--font-readex-pro, var(--font-body))",
+  "Tajawal": "var(--font-tajawal, var(--font-body))",
+  "Almarai": "var(--font-almarai, var(--font-body))",
+  "Cairo": "var(--font-readex-pro, var(--font-body))",
+};
+
+function applySlots(html: string, slots: EditableSlot[]): string {
+  let out = html;
+  for (const slot of slots) {
+    const escapedId = slot.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (slot.type === "image") {
+      const imgRe = new RegExp(
+        `(<img\\b[^>]*\\bsrc=["'])([^"']*)(["'][^>]*data-lp-slot=["']${escapedId}["'][^>]*>)`,
+        "gi",
+      );
+      out = out.replace(imgRe, `$1${slot.value}$3`);
+    } else {
+      const elRe = new RegExp(
+        [
+          `(<([a-z0-9]+)\\b[^>]*data-lp-slot=["']${escapedId}["'][^>]*>)`,
+          "([\\s\\S]*?)",
+          "(</\\2>)",
+        ].join(""),
+        "gi",
+      );
+      out = out.replace(elRe, `$1${slot.value}$4`);
+    }
+  }
+  return out;
+}
+
+const processedHtml = applySlots(customHtml.html || "", customHtml.editableSlots ?? []);
+const parts = processedHtml.split("{{COD_ORDER_FORM}}");
+const beforeOrderHtml = parts[0] ?? "";
+const afterOrderHtml = parts.slice(1).join("");
+
+const overrides = customHtml.overrides ?? {};
+const lpFont = FONT_MAP[overrides.fontFamilyAr ?? ""] ?? "var(--font-body)";
+const rootVars = [
+  `--lp-font: ${lpFont}`,
+  overrides.background ? `--lp-bg: ${overrides.background}` : "",
+  overrides.textPrimary ? `--lp-text: ${overrides.textPrimary}` : "",
+  overrides.primaryButton ? `--lp-primary: ${overrides.primaryButton}` : "",
+]
+  .filter(Boolean)
+  .join("; ");
+---
+
+<div class="lp-custom-html-root" style={rootVars}>
+  {customHtml.css && <style set:html={customHtml.css} />}
+  <Fragment set:html={beforeOrderHtml} />
+  <LandingOrder
+    landing={landing}
+    content={content}
+    inline={preview}
+    showAssurance={true}
+    stickyCta={true}
+    scheme="default"
+    style={{}}
+  />
+  {afterOrderHtml && <Fragment set:html={afterOrderHtml} />}
+</div>
+
+<style>
+  .lp-custom-html-root {
+    font-family: var(--lp-font, var(--font-body));
+    background-color: var(--lp-bg, var(--clr-bg));
+    color: var(--lp-text, var(--clr-ink));
+  }
+</style>

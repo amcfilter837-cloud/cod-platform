@@ -1,0 +1,3 @@
+ALTER TABLE orders ADD COLUMN is_gift_order INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN gift_card_message TEXT;
+ALTER TABLE orders ADD COLUMN hide_price_on_parcel INTEGER NOT NULL DEFAULT 0;

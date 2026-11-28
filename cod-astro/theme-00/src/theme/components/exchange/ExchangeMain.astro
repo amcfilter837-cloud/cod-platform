@@ -1,0 +1,351 @@
+---
+import { Icon } from "astro-icon/components";
+import type { InferProps } from "@wocart/theme";
+import Section from "@/theme/components/ui/Section.astro";
+import type { exchangeMain } from "@/theme/catalog/exchange/exchange-main.def";
+
+type Props = Pick<InferProps<typeof exchangeMain>, "scheme" | "style"> & {
+  content: Record<string, string>;
+};
+
+const { scheme, style, content: overrides } = Astro.props;
+const { config, content: baseContent } = Astro.locals.store;
+const content = { ...baseContent, ...overrides };
+
+const i18nConfig = {
+  currencySymbol: config.currencySymbol,
+  missingFields: content.exchangeMissingFields,
+  notFound: content.exchangeNotFound,
+  notDelivered: content.exchangeNotDelivered,
+  windowExpired: content.exchangeWindowExpired,
+  eligibleBadge: content.exchangeEligibleBadge,
+  currentVariant: content.exchangeCurrentVariant,
+  newVariantLabel: content.exchangeNewVariantLabel,
+  submitBtn: content.exchangeSubmitBtn,
+  submitting: content.exchangeSubmitting,
+  submitError: content.exchangeSubmitError,
+  statusMap: {
+    pending: content.exchangeStatusPending,
+    approved: content.exchangeStatusApproved,
+    carrier_dispatched: content.exchangeStatusDispatched,
+    completed: content.exchangeStatusCompleted,
+    rejected: content.exchangeStatusRejected,
+  },
+};
+---
+
+<Section scheme={scheme} style={style}>
+  <div class="exchange-shell" data-exchange-root data-i18n={JSON.stringify(i18nConfig)}>
+    <header class="exchange-header">
+      <div class="exchange-icon-badge">
+        <Icon name="heroicons:arrow-path" class="w-6 h-6" />
+      </div>
+      <h1 class="exchange-title">{content.exchangeTitle}</h1>
+      <p class="exchange-intro">{content.exchangeIntro}</p>
+    </header>
+
+    <!-- Step 1: Lookup -->
+    <div class="exchange-card" data-step="lookup">
+      <h2 class="exchange-card-title">{content.exchangeLookupTitle}</h2>
+      <form class="exchange-form" data-lookup-form>
+        <div class="exchange-grid-2">
+          <label class="exchange-field">
+            <span class="exchange-label">{content.exchangeNumberLabel}</span>
+            <input type="text" name="orderNumber" class="input" required autocomplete="off" />
+          </label>
+          <label class="exchange-field">
+            <span class="exchange-label">{content.exchangePhoneLabel}</span>
+            <input type="tel" name="phone" class="input" dir="ltr" required autocomplete="tel" />
+          </label>
+        </div>
+        <p class="exchange-error" data-lookup-error hidden></p>
+        <button type="submit" class="btn-primary w-full" data-lookup-btn>
+          {content.exchangeFindOrder}
+        </button>
+      </form>
+    </div>
+
+    <!-- Step 2: Request Form -->
+    <div class="exchange-card" data-step="form" hidden>
+      <div class="exchange-eligible-bar">
+        <span class="exchange-badge" data-eligible-badge>{content.exchangeEligibleBadge}</span>
+        <span class="exchange-order-ref" data-order-ref></span>
+      </div>
+
+      <div data-existing-requests hidden class="exchange-existing">
+        <h3 class="exchange-sub-title">{content.exchangeExistingTitle}</h3>
+        <ul class="exchange-existing-list" data-existing-list></ul>
+      </div>
+
+      <form class="exchange-form" data-submit-form>
+        <div class="exchange-field">
+          <span class="exchange-label">{content.exchangeTypeLabel}</span>
+          <div class="exchange-type-toggle">
+            <label class="exchange-radio-card">
+              <input type="radio" name="type" value="exchange" checked />
+              <span>{content.exchangeTypeSwap}</span>
+            </label>
+            <label class="exchange-radio-card">
+              <input type="radio" name="type" value="return" />
+              <span>{content.exchangeTypeReturn}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="exchange-field">
+          <span class="exchange-label">{content.exchangeSelectItem}</span>
+          <div class="exchange-items-list" data-items-list></div>
+        </div>
+
+        <label class="exchange-field">
+          <span class="exchange-label">{content.exchangeReasonLabel}</span>
+          <select name="reason" class="input" required>
+            <option value={content.exchangeReasonSize}>{content.exchangeReasonSize}</option>
+            <option value={content.exchangeReasonColor}>{content.exchangeReasonColor}</option>
+            <option value={content.exchangeReasonDefect}>{content.exchangeReasonDefect}</option>
+            <option value={content.exchangeReasonOther}>{content.exchangeReasonOther}</option>
+          </select>
+        </label>
+
+        <label class="exchange-field">
+          <span class="exchange-label">{content.exchangeNotesLabel}</span>
+          <textarea name="customerNotes" rows="3" class="input" placeholder={content.exchangeNotesPlaceholder}></textarea>
+        </label>
+
+        <div class="exchange-field">
+          <span class="exchange-label">{content.exchangePhotosLabel}</span>
+          <p class="exchange-hint">{content.exchangePhotosHint}</p>
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple class="input" data-photo-input />
+          <div class="exchange-photos-preview" data-photos-preview></div>
+        </div>
+
+        <div class="exchange-summary" data-exchange-summary>
+          <div class="exchange-summary-row">
+            <span>{content.exchangePriceDiffLabel}</span>
+            <strong data-price-diff>0 {config.currencySymbol}</strong>
+          </div>
+          <div class="exchange-summary-row">
+            <span>{content.exchangeShippingFeeLabel}</span>
+            <strong data-shipping-fee>0 {config.currencySymbol}</strong>
+          </div>
+          <div class="exchange-summary-row exchange-summary-total">
+            <span>{content.exchangeTotalCollectLabel}</span>
+            <strong data-total-collect>0 {config.currencySymbol}</strong>
+          </div>
+        </div>
+
+        <p class="exchange-error" data-submit-error hidden></p>
+        <button type="submit" class="btn-primary w-full" data-submit-btn>
+          {content.exchangeSubmitBtn}
+        </button>
+      </form>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div class="exchange-card exchange-success" data-step="success" hidden>
+      <div class="exchange-icon-badge">
+        <Icon name="heroicons:check-circle" class="w-7 h-7" />
+      </div>
+      <h2 class="exchange-card-title">{content.exchangeSuccessTitle}</h2>
+      <p class="exchange-intro">{content.exchangeSuccessBody}</p>
+      <button type="button" class="btn-secondary" data-reset-btn>
+        {content.exchangeAnotherOrder}
+      </button>
+    </div>
+  </div>
+</Section>
+
+<script src="../../scripts/exchange.ts"></script>
+
+<style>
+  .exchange-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .exchange-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .exchange-icon-badge {
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-round);
+    background: var(--clr-plate);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exchange-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .exchange-intro {
+    color: var(--clr-text);
+    font-size: var(--text-sm);
+    max-width: 32rem;
+  }
+  .exchange-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .exchange-card-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .exchange-sub-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--clr-ink);
+    margin-bottom: 0.5rem;
+  }
+  .exchange-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .exchange-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .exchange-grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .exchange-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .exchange-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--clr-ink);
+  }
+  .exchange-hint {
+    font-size: var(--text-xs);
+    color: var(--clr-text);
+  }
+  .exchange-error {
+    color: var(--clr-danger);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .exchange-eligible-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--clr-border);
+  }
+  .exchange-badge {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-round);
+    background: var(--clr-plate);
+    color: var(--clr-primary);
+  }
+  .exchange-order-ref {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .exchange-type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .exchange-radio-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-btn);
+    background: var(--clr-plate);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--clr-ink);
+  }
+  .exchange-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .exchange-items-list :global(.exchange-item-row) {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-btn);
+    padding: 0.875rem;
+    background: var(--clr-plate);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .exchange-photos-preview {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .exchange-photos-preview :global(img) {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--clr-border);
+  }
+  .exchange-summary {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-btn);
+    background: var(--clr-plate);
+    padding: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .exchange-summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--clr-text);
+  }
+  .exchange-summary-total {
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--clr-border);
+    color: var(--clr-ink);
+    font-size: var(--text-base);
+  }
+  .exchange-existing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: var(--text-xs);
+    color: var(--clr-text);
+  }
+  .exchange-success {
+    text-align: center;
+    align-items: center;
+  }
+</style>

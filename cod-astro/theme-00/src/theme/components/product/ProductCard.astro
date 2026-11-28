@@ -1,0 +1,368 @@
+---
+// A product as the shopper browses it: a tall photo filling the card, a tag
+// for what they must know first (a saving, the last pieces, sold out),
+// inline color/size variant swatches, a quick order button (`اطلب الآن`) +
+// 1-tap cart button, the stars, the name and the price.
+import { message } from "@/theme/content/messages";
+import { Image } from "astro:assets";
+import { getProductListView, getProductView, type Product, type ProductList } from "@wocart/storefront";
+import type { ProductCardCopy } from "@/theme/bridges/island-props";
+import { Icon } from "astro-icon/components";
+import { formatAmount, formatCurrency } from "@/theme/utils/money";
+import { storefrontPath } from "@wocart/storefront";
+
+interface Props {
+  product: ProductList | Product;
+  currencySymbol: string;
+  eager?: boolean;
+  copy: ProductCardCopy;
+  action?: boolean;
+  sizes?: string;
+}
+
+const {
+  product,
+  currencySymbol,
+  eager = false,
+  copy,
+  action = true,
+  sizes = "(min-width: 1280px) 300px, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 46vw",
+} = Astro.props;
+const locale = Astro.locals.store.locale;
+
+const image = ("coverImage" in product ? product.coverImage : product.images[0]) ?? null;
+const view = "variants" in product ? getProductView(product) : getProductListView(product);
+const { hasDiscount, discountPct, isOutOfStock, isLowStock, comparePrice, basePrice } = view;
+const savingsAmount = hasDiscount && comparePrice != null && comparePrice > basePrice ? comparePrice - basePrice : 0;
+const rating = product.reviewStats && product.reviewStats.reviewCount > 0 ? product.reviewStats : null;
+const cardLabel = message(copy, "ariaProductCard", { name: product.name, price: formatAmount(basePrice), currency: currencySymbol }, locale);
+const cardStatus = isOutOfStock ? copy.outOfStock : action ? copy.orderCta : null;
+const filled = rating ? Math.round(rating.avgRating) : 0;
+
+const variantsList = "variants" in product && Array.isArray(product.variants) ? product.variants : [];
+const productImages = "images" in product && Array.isArray(product.images) ? product.images : [];
+const imageMap = new Map(productImages.map((img) => [img.id, img.url]));
+const defaultVariant = variantsList.find((v) => v.isDefault) ?? variantsList[0] ?? null;
+---
+
+<a
+  href={Astro.locals.store.href(storefrontPath("product", { handle: product.handle }))}
+  data-astro-prefetch="hover"
+  class:list={["product-card", isOutOfStock && "is-sold-out"]}
+  aria-label={cardStatus ? message(copy, "ariaProductCardAction", { card: cardLabel, action: cardStatus }, locale) : cardLabel}
+  data-card-product-id={product.id}
+  data-card-product-name={product.name}
+  data-card-product-price={String(basePrice)}
+  data-card-product-handle={product.handle}
+  data-card-product-image={image?.url ?? ""}
+  data-card-selected-variant-id={defaultVariant?.id ?? ""}
+  data-card-selected-variant-label={defaultVariant ? Object.values(defaultVariant.variations ?? {}).join(" / ") : ""}
+>
+  <div class="plate card-photo">
+    {image ? (
+      <Image
+        src={image.url}
+        alt={image.altText ?? product.name}
+        width={600}
+        height={800}
+        widths={[300, 450, 600, 900]}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        quality={82}
+        class="card-main-img"
+      />
+    ) : (
+      <div class="card-empty" aria-hidden="true">
+        <Icon name="heroicons:photo" />
+      </div>
+    )}
+
+    <div class="card-tags" aria-hidden="true">
+      {isOutOfStock ? (
+        <span class="badge badge-ink">{copy.outOfStock}</span>
+      ) : (
+        <>
+          {savingsAmount > 0 ? (
+            <span class="badge badge-sale num">-{formatCurrency(savingsAmount, currencySymbol)}</span>
+          ) : hasDiscount ? (
+            <span class="badge badge-sale num">-{discountPct}%</span>
+          ) : null}
+          {product.trackInventory && product.inventory === 1 ? (
+            <span class="badge badge-urgent">{copy.lastOneUrgent}</span>
+          ) : isLowStock ? (
+            <span class="badge badge-warn">{message(copy, "lowStock", { count: product.inventory }, locale)}</span>
+          ) : product.trackInventory ? (
+            <span class="badge badge-avail">{copy.limitedStockAvailable}</span>
+          ) : null}
+        </>
+      )}
+    </div>
+
+    {action && !isOutOfStock && (
+      <span class="card-quick" aria-hidden="true">
+        <Icon name="heroicons:shopping-bag" />
+        <span class="card-quick-label">{copy.orderCta}</span>
+      </span>
+    )}
+  </div>
+
+  <div class="card-body">
+    {rating && (
+      <p class="card-rating" aria-hidden="true">
+        <span class="stars">
+          {[1, 2, 3, 4, 5].map((star) => <Icon name="heroicons:star-solid" class:list={[star > filled && "is-empty"]} />)}
+        </span>
+        <span class="num card-rating-count">{rating.avgRating} ({rating.reviewCount})</span>
+      </p>
+    )}
+    <p class="card-name">{product.name}</p>
+
+    {variantsList.length > 0 && (
+      <div class="card-variants" aria-hidden="true">
+        {variantsList.slice(0, 6).map((variant, idx) => {
+          const vLabel = Object.values(variant.variations ?? {}).join(" · ");
+          const vImg = variant.imageId ? imageMap.get(variant.imageId) : undefined;
+          const vOos = product.trackInventory && variant.inventory <= 0;
+          return (
+            <button
+              type="button"
+              class:list={["card-var-pill", idx === 0 && "is-active", vOos && "is-oos"]}
+              data-card-var-btn
+              data-variant-id={variant.id}
+              data-variant-label={vLabel}
+              data-variant-img={vImg ?? ""}
+              disabled={vOos || undefined}
+            >
+              {vLabel}
+            </button>
+          );
+        })}
+      </div>
+    )}
+
+    <p class="card-price">
+      <span class:list={["price", hasDiscount && "is-sale"]}>{formatAmount(basePrice)}<span class="price-cur">{currencySymbol}</span></span>
+      {hasDiscount && comparePrice != null && <span class="price-was">{formatCurrency(comparePrice, currencySymbol)}</span>}
+    </p>
+
+    {action && !isOutOfStock && (
+      <div class="card-actions" aria-hidden="true">
+        <button type="button" class="btn-primary card-cod-btn" data-quick-cod-trigger>
+          {copy.orderCta}
+        </button>
+        <button type="button" class="btn-outline card-cart-btn" data-quick-add-cart aria-label={copy.orderCta}>
+          <Icon name="heroicons:shopping-bag" />
+        </button>
+      </div>
+    )}
+  </div>
+</a>
+
+<script>
+  import { bindEach } from "@wocart/theme/lifecycle";
+
+  bindEach<HTMLAnchorElement>(".product-card", (card) => {
+    const img = card.querySelector<HTMLImageElement>(".card-main-img");
+    const varBtns = Array.from(card.querySelectorAll<HTMLButtonElement>("[data-card-var-btn]"));
+
+    for (const btn of varBtns) {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        varBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        card.dataset.cardSelectedVariantId = btn.dataset.variantId ?? "";
+        card.dataset.cardSelectedVariantLabel = btn.dataset.variantLabel ?? "";
+        if (img && btn.dataset.variantImg) {
+          img.src = btn.dataset.variantImg;
+          img.removeAttribute("srcset");
+        }
+      });
+    }
+
+    const codBtn = card.querySelector<HTMLButtonElement>("[data-quick-cod-trigger]");
+    codBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.dispatchEvent(
+        new CustomEvent("wocart:quick-cod", {
+          detail: {
+            productId: card.dataset.cardProductId ?? "",
+            productName: card.dataset.cardProductName ?? "",
+            price: Number(card.dataset.cardProductPrice ?? 0),
+            handle: card.dataset.cardProductHandle ?? "",
+            image: card.dataset.cardProductImage ?? "",
+            variantId: card.dataset.cardSelectedVariantId ?? "",
+            variantLabel: card.dataset.cardSelectedVariantLabel ?? "",
+          },
+        }),
+      );
+    });
+
+    const cartBtn = card.querySelector<HTMLButtonElement>("[data-quick-add-cart]");
+    cartBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.dispatchEvent(
+        new CustomEvent("wocart:quick-add-cart", {
+          detail: {
+            productId: card.dataset.cardProductId ?? "",
+            productName: card.dataset.cardProductName ?? "",
+            price: Number(card.dataset.cardProductPrice ?? 0),
+            image: card.dataset.cardProductImage ?? "",
+            variantId: card.dataset.cardSelectedVariantId || undefined,
+            variantLabel: card.dataset.cardSelectedVariantLabel || undefined,
+            quantity: 1,
+          },
+        }),
+      );
+    });
+  });
+</script>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    height: 100%;
+    min-width: 0;
+    color: var(--clr-ink);
+    text-decoration: none;
+    padding: 0.625rem;
+    border-radius: var(--radius-card);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), border-color 0.2s ease;
+  }
+  @media (hover: hover) {
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--clr-border-strong);
+    }
+  }
+  .card-photo {
+    aspect-ratio: var(--card-aspect, 3 / 4);
+    border-radius: var(--radius-media);
+    overflow: hidden;
+  }
+  .card-photo :global(img) { transition: transform 0.8s var(--ease-out-expo), opacity 0.3s ease; }
+  @media (hover: hover) {
+    .product-card:hover .card-photo :global(img) { transform: scale(1.05); }
+  }
+  .is-sold-out .card-photo :global(img) { opacity: 0.6; }
+  .card-empty {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-muted);
+  }
+  .card-empty :global(svg) { width: 2.5rem; height: 2.5rem; }
+  .card-tags {
+    position: absolute;
+    top: 0.625rem;
+    inset-inline-start: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+  .card-quick { display: none; }
+  .card-body { display: flex; flex: 1; flex-direction: column; gap: 0.375rem; }
+  .card-rating { display: flex; align-items: center; gap: 0.375rem; font-size: var(--text-xs); }
+  .card-rating-count { color: var(--clr-muted); }
+  .card-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--clr-ink);
+  }
+  @media (min-width: 1024px) { .card-name { font-size: var(--text-base); } }
+  .card-variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .card-var-pill {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-field);
+    color: var(--clr-ink);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .card-var-pill.is-active {
+    border-color: var(--clr-primary);
+    background: var(--clr-primary);
+    color: var(--clr-on-primary);
+  }
+  .card-var-pill.is-oos {
+    opacity: 0.4;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .card-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.625rem;
+    margin-top: auto;
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+  @media (min-width: 1024px) { .card-price { font-size: var(--text-md); } }
+  .card-price .price { font-weight: 700; color: var(--clr-ink); }
+  .card-price .price.is-sale { color: var(--clr-accent); }
+  .card-price .price-was { font-size: var(--text-xs); color: var(--clr-muted); opacity: 0.8; }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.375rem;
+    margin-top: 0.25rem;
+    min-width: 0;
+  }
+  .badge-urgent {
+    background: var(--clr-error);
+    color: var(--clr-on-primary);
+    animation: card-pulse 1.8s ease-in-out infinite;
+  }
+  .badge-avail {
+    background: var(--clr-surface);
+    color: var(--clr-ink);
+    border: 1px solid var(--clr-border);
+  }
+  @keyframes card-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+  }
+  .card-cod-btn {
+    flex: 1;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    touch-action: manipulation;
+  }
+  .card-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    touch-action: manipulation;
+  }
+  .card-cart-btn :global(svg) { width: 1rem; height: 1rem; }
+</style>

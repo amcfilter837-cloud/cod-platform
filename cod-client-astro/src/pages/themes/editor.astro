@@ -1,0 +1,12 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { WocartStudioApp } from "@/features/themes/components/WocartStudioApp";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+  <div data-auth-gate="required" hidden>
+    <WocartStudioApp client:only="react" />
+  </div>
+</DashboardLayout>

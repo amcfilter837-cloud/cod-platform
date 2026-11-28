@@ -1,0 +1,90 @@
+{
+  "sidebar": {
+    "dashboard": "Accueil",
+    "orders": "Commandes",
+    "orders_abandoned": "Abandonnées",
+    "orders_exchanges": "Échanges & Retours",
+    "confirm_queue": "Centre d'appels",
+    "customers": "Clients",
+    "products": "Produits",
+    "collections": "Collections",
+    "categories": "Catégories",
+    "customer_groups": "Groupes",
+    "customer_tags": "Étiquettes",
+    "delivery": "Livraison",
+    "delivery_drivers": "Livreurs",
+    "delivery_companies": "Transporteurs",
+    "delivery_shipping": "Tarifs de livraison",
+    "team": "Équipe",
+    "settings": "Paramètres",
+    "general": "Menu principal",
+    "reviews": "Avis",
+    "offers": "Offres",
+    "coupons": "Codes promo",
+    "landing_pages": "Pages de vente",
+    "themes": "Thèmes",
+    "stock_management": "Stock",
+    "inventory": "Inventaire & Ecotrack",
+    "wilaya_shield": "Bouclier Retour Wilayas",
+    "mcp": "Agents IA",
+    "store_pages": "Pages",
+    "navigation_menus": "Navigation",
+    "checkout_form": "Formulaire de commande",
+    "online_store": "Boutique en ligne",
+    "delivery_labels": "Étiquettes",
+    "integrations": "Intégrations",
+    "apps": "Applications",
+    "orders_spam": "Spam",
+    "orders_antifraud": "Bouclier anti-fraude",
+    "reconciliation": "Rapprochement & Recouvrement",
+    "profit_analytics": "Bénéfices & Marges",
+    "marketing_broadcasts": "Campagnes Broadcast",
+    "influencer_coupons": "Codes Influenceurs"
+  },
+  "navbar": {
+    "search_placeholder": "Rechercher commandes, clients, suivi…"
+  },
+  "theme": {
+    "label": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "menu": {
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "collapse_group": "Masquer",
+    "expand_group": "Afficher"
+  },
+  "account": {
+    "label": "Votre compte",
+    "profile": "Votre profil",
+    "sign_out": "Se déconnecter"
+  },
+  "skip_to_content": "Aller au contenu",
+  "language": {
+    "label": "Langue",
+    "arabic": "العربية",
+    "english": "English",
+    "french": "Français"
+  },
+  "badge": {
+    "new": "Nouveau"
+  },
+  "pwa": {
+    "install_title": "Installer l'application Marchand",
+    "install_desc": "Ajoutez l'application à votre écran d'accueil pour recevoir les alertes.",
+    "ios_hint": "Appuyez sur Partager puis 'Sur l'écran d'accueil'",
+    "install_btn": "Installer",
+    "dismiss": "Fermer"
+  },
+  "alerts": {
+    "sound_toggle": "Sonnerie de nouvelles commandes",
+    "push_toggle": "Notifications Push mobiles",
+    "new_order_chime": "Nouvelle commande reçue ! {order}",
+    "push_enabled": "Notifications Push activées sur cet appareil.",
+    "push_disabled": "Notifications Push désactivées.",
+    "push_denied": "Permission de notification refusée.",
+    "push_unconfigured": "Les clés VAPID ne sont pas encore configurées sur le serveur.",
+    "push_unsupported": "Les notifications Push ne sont pas supportées sur ce navigateur."
+  }
+}

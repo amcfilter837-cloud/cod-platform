@@ -1,0 +1,140 @@
+---
+interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+interface BreadcrumbEntry {
+  name: string;
+  url: string;
+}
+
+interface ProductSchemaInput {
+  name: string;
+  description: string;
+  images: string[];
+  sku?: string;
+  brand?: string;
+  price: number;
+  inStock: boolean;
+  url: string;
+  ratingValue?: number | null;
+  reviewCount?: number | null;
+}
+
+interface Props {
+  storeName: string;
+  storeUrl: string;
+  product?: ProductSchemaInput | null;
+  faqs?: FaqEntry[] | null;
+  breadcrumbs?: BreadcrumbEntry[] | null;
+}
+
+const { storeName, storeUrl, product = null, faqs = null, breadcrumbs = null } = Astro.props;
+
+const schemas: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    name: storeName,
+    url: storeUrl,
+  },
+];
+
+if (product) {
+  const productLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: product.images,
+    sku: product.sku || undefined,
+    brand: {
+      "@type": "Brand",
+      name: product.brand || storeName,
+    },
+    offers: {
+      "@type": "Offer",
+      url: product.url,
+      priceCurrency: "DZD",
+      price: String(product.price),
+      availability: product.inStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "DZ",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 3,
+            unitCode: "DAY",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "DZ",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 7,
+      },
+    },
+  };
+
+  if (product.ratingValue && product.reviewCount && product.reviewCount > 0) {
+    productLd.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: String(product.ratingValue),
+      reviewCount: String(product.reviewCount),
+    };
+  }
+
+  schemas.push(productLd);
+}
+
+if (faqs && faqs.length > 0) {
+  const validFaqs = faqs.filter((f) => f.question?.trim() && f.answer?.trim());
+  if (validFaqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: validFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.question.trim(),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer.trim(),
+        },
+      })),
+    });
+  }
+}
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: b.name,
+      item: b.url,
+    })),
+  });
+}
+---
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

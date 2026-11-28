@@ -1,0 +1,85 @@
+---
+import { storefrontPath, type ProductList } from "@wocart/storefront";
+import { getStoreClient } from "@/theme/sdk";
+import ProductCard from "@/theme/components/product/ProductCard.astro";
+import { productCardCopy } from "@/theme/bridges/island-props";
+
+interface Props {
+  title?: string;
+  excludeProductId?: string;
+  categoryHandle?: string;
+  limit?: number;
+}
+
+const { title, excludeProductId, categoryHandle, limit = 8 } = Astro.props;
+const store = Astro.locals.store;
+const { config, content } = store;
+const client = getStoreClient();
+
+const allProducts: ProductList[] = await client.products
+  .list({ limit: limit + 4 })
+  .catch(() => [] as ProductList[]);
+
+const filtered = allProducts
+  .filter((p) => (excludeProductId ? p.id !== excludeProductId : true))
+  .filter((p) => (categoryHandle ? p.categoryId === categoryHandle : true))
+  .slice(0, limit);
+
+const cardCopy = productCardCopy(content);
+---
+
+{filtered.length > 0 && (
+  <section class="lp-more-products">
+    <div class="lp-more-head">
+      <h2 class="lp-more-title">{title || content.navProducts}</h2>
+      <a href={store.href(storefrontPath("catalog"))} class="lp-more-all">
+        {content.navProducts} ←
+      </a>
+    </div>
+    <div class="lp-more-grid">
+      {filtered.map((product) => (
+        <ProductCard
+          product={product}
+          currencySymbol={config.currencySymbol}
+          copy={cardCopy}
+          action={true}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .lp-more-products {
+    width: min(68rem, 100%);
+    margin-inline: auto;
+    padding: 1.5rem 1rem;
+  }
+  .lp-more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    gap: 0.75rem;
+  }
+  .lp-more-title {
+    margin: 0;
+    font-weight: 800;
+  }
+  .lp-more-all {
+    color: var(--clr-primary);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .lp-more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 2.5vw, 14px);
+  }
+  @media (min-width: 1024px) {
+    .lp-more-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

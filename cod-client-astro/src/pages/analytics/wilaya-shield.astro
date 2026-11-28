@@ -1,0 +1,12 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import WilayaRetourShieldApp from "@/features/analytics/components/WilayaRetourShieldPanel";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+  <div data-auth-gate="required" hidden>
+    <WilayaRetourShieldApp client:only="react" />
+  </div>
+</DashboardLayout>

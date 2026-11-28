@@ -1,0 +1,294 @@
+{
+  "version": "1.0",
+  "mode": "builder",
+  "templateId": "cod-direct-winning-v1",
+  "name": "قالب المنتج الرابح — بيع مباشر (COD الجزائر)",
+  "category": "direct-response",
+  "pageDesign": {
+    "fontFamilyAr": "IBM Plex Sans Arabic",
+    "fontFamilyLatin": "Inter",
+    "baseFontSize": "16px",
+    "colors": {
+      "background": "#F9FAFB",
+      "surface": "#FFFFFF",
+      "textPrimary": "#111827",
+      "textSecondary": "#4B5563",
+      "primaryButton": "#059669",
+      "primaryButtonText": "#FFFFFF",
+      "accentBadge": "#FEF3C7"
+    },
+    "shape": {
+      "borderRadius": "12px",
+      "buttonStyle": "solid",
+      "buttonAnimation": "pulse",
+      "cardShadow": "soft"
+    }
+  },
+  "blocks": [
+    {
+      "id": "blk-hero-01",
+      "type": "HeroBanner",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "textColor": "#111827",
+        "paddingY": "40px",
+        "borderRadius": "0px",
+        "textAlign": "center"
+      },
+      "content": {
+        "badgeText": "🔥 الأكثر مبيعاً في الجزائر — توصيل سريع لـ 69 ولاية",
+        "headline": "تخلّص من آلام الرقبة والكتفين في 15 دقيقة يومياً وأنت في منزلك",
+        "subheadline": "جهاز التدليك الحراري الذكي بتقنية النبضات العميقة — مريح، لاسلكي، ومناسب للعمل والسيارة والمنزل.",
+        "imageUrl": "https://placehold.co/900x600/111827/FFFFFF?text=Product+Hero+Image",
+        "ctaText": "اطلب الآن والدفع عند الاستلام 👇",
+        "ctaTarget": "#cod-order-form",
+        "priceDisplay": "3,900 دج",
+        "compareAtPrice": "5,500 دج"
+      }
+    },
+    {
+      "id": "blk-trust-02",
+      "type": "TrustBadges",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#F3F4F6",
+        "textColor": "#111827",
+        "paddingY": "24px",
+        "borderRadius": "12px",
+        "textAlign": "center"
+      },
+      "content": {
+        "items": [
+          {
+            "icon": "cash",
+            "title": "الدفع عند الاستلام",
+            "subtitle": "لا تدفع شيئاً حتى يصلك الطرد"
+          },
+          {
+            "icon": "eye",
+            "title": "حق المعاينة",
+            "subtitle": "افحص منتجك قبل الدفع للموزع"
+          },
+          {
+            "icon": "truck",
+            "title": "توصيل 69 ولاية",
+            "subtitle": "للمنزل أو لمكتب شركة التوصيل"
+          },
+          {
+            "icon": "shield",
+            "title": "ضمان الاستبدال",
+            "subtitle": "استبدال فوري في حال أي عيب مصنعي"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-problem-03",
+      "type": "ProblemSolution",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "textColor": "#111827",
+        "paddingY": "36px",
+        "borderRadius": "12px",
+        "textAlign": "right"
+      },
+      "content": {
+        "sectionTitle": "لماذا يختار المئات هذا الجهاز يومياً؟",
+        "problemTitle": "المعاناة اليومية المعتادة ❌",
+        "problems": [
+          "تيبّس الرقبة والكتفين بعد ساعات العمل أو القيادة الطويلة",
+          "ارتفاع تكاليف جلسات التدليك والعلاج الطبيعي المتكررة",
+          "الأجهزة التقليدية الثقيلة التي تحتاج لأسلاك ومقبس كهربائي دائم"
+        ],
+        "solutionTitle": "الحل الذكي والعملي ✅",
+        "solutions": [
+          "تدليك حراري مريح بدرجة حرارة 42° مئوية لتنشيط الدورة الدموية",
+          "بطارية تدوم طويلاً تُشحن عبر كابل USB-C في أي مكان",
+          "تصميم خفيف ومريح يلتف بانسيابية حول الرقبة دون أي إزعاج"
+        ]
+      }
+    },
+    {
+      "id": "blk-features-04",
+      "type": "FeaturesGrid",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#F9FAFB",
+        "textColor": "#111827",
+        "paddingY": "36px",
+        "borderRadius": "12px",
+        "textAlign": "right"
+      },
+      "content": {
+        "sectionTitle": "مواصفات تقنية مصممة لراحتك",
+        "features": [
+          {
+            "title": "4 أوضاع تدليك احترافية",
+            "description": "تحكم كامل في نمط التدليك و15 مستوى من الشدة حسب حاجتك."
+          },
+          {
+            "title": "خاصية التدفئة المهدئة",
+            "description": "كمادة دافئة مدمجة تفكك تشنج العضلات خلال دقائق معدودة."
+          },
+          {
+            "title": "إيقاف تلقائي ذكي",
+            "description": "مؤقت أمان تلقائي بعد 15 دقيقة لحماية العضلات وتوفير البطارية."
+          },
+          {
+            "title": "هدوء تام أثناء التشغيل",
+            "description": "يعمل بصمت تام ليمنحك استرخاءً كاملاً أثناء القراءة أو الراحة."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-timer-05",
+      "type": "CountdownTimer",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#111827",
+        "textColor": "#FFFFFF",
+        "paddingY": "24px",
+        "borderRadius": "12px",
+        "textAlign": "center"
+      },
+      "content": {
+        "title": "⚡ عرض التخفيض والتوصيل المجاني ينتهي خلال:",
+        "durationMinutes": 180,
+        "stockRemainingText": "الكمية المتبقية في المخزون: 14 قطعة فقط"
+      }
+    },
+    {
+      "id": "blk-offers-06",
+      "type": "OfferTiers",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "textColor": "#111827",
+        "paddingY": "32px",
+        "borderRadius": "12px",
+        "textAlign": "right"
+      },
+      "content": {
+        "sectionTitle": "اختر العرض المناسب لك",
+        "tiers": [
+          {
+            "id": "tier-1",
+            "quantity": 1,
+            "title": "قطعة واحدة (1x)",
+            "subtitle": "سعر التجزئة المخفض",
+            "priceDzd": 3900,
+            "badge": "",
+            "freeShipping": false
+          },
+          {
+            "id": "tier-2",
+            "quantity": 2,
+            "title": "قطعتان (2x) — العرض الأكثر طلباً",
+            "subtitle": "وفّر 1,000 دج + توصيل مجاني للمكتب",
+            "priceDzd": 6800,
+            "badge": "الأكثر مبيعاً 🔥",
+            "freeShipping": true
+          },
+          {
+            "id": "tier-3",
+            "quantity": 3,
+            "title": "عرض العائلة (3x)",
+            "subtitle": "وفّر 2,200 دج + توصيل مجاني لباب المنزل",
+            "priceDzd": 9500,
+            "badge": "أفضل قيمة ⭐",
+            "freeShipping": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-form-07",
+      "type": "CodOrderForm",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "textColor": "#111827",
+        "paddingY": "32px",
+        "borderRadius": "16px",
+        "borderColor": "#059669",
+        "textAlign": "right"
+      },
+      "content": {
+        "formTitle": "أدخل معلوماتك لتأكيد الطلب",
+        "formSubtitle": "سيتصل بك فريقنا هاتفياً لتأكيد العنوان قبل إرسال الطرد",
+        "submitButtonText": "تأكيد الطلب الآن — الدفع عند الاستلام",
+        "showOfferSelector": true,
+        "showDeliveryType": true
+      }
+    },
+    {
+      "id": "blk-reviews-08",
+      "type": "Reviews",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#F9FAFB",
+        "textColor": "#111827",
+        "paddingY": "36px",
+        "borderRadius": "12px",
+        "textAlign": "right"
+      },
+      "content": {
+        "sectionTitle": "آراء زبائننا بعد الاستلام والتجربة",
+        "averageRating": 4.9,
+        "totalReviews": 148,
+        "items": [
+          {
+            "author": "كريم ب. — الجزائر العاصمة",
+            "rating": 5,
+            "comment": "وصلني الطرد في 24 ساعة، جربته في المكتب بعد الخدمة وفعلاً يريّح الرقبة بزاف. يعطيكم الصحة.",
+            "verified": true
+          },
+          {
+            "author": "سميرة م. — وهران",
+            "rating": 5,
+            "comment": "طلبت عرض القطعتين لي وللوالدة، الجودة ممتازة والتدفئة هايلة خاصة في المساء.",
+            "verified": true
+          },
+          {
+            "author": "يوسف د. — قسنطينة",
+            "rating": 5,
+            "comment": "تعامل راقي وسمحولي نفتح الطرد ونشوفو قبل ما نخلص. ننصح بيه.",
+            "verified": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-faq-09",
+      "type": "FaqAccordion",
+      "visible": true,
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "textColor": "#111827",
+        "paddingY": "32px",
+        "borderRadius": "12px",
+        "textAlign": "right"
+      },
+      "content": {
+        "sectionTitle": "الأسئلة الشائعة",
+        "items": [
+          {
+            "question": "كم يستغرق وصول الطلب إلى ولايتي؟",
+            "answer": "يستغرق التوصيل من 24 إلى 48 ساعة لولايات الشمال والوسط، ومن 2 إلى 4 أيام لولايات الجنوب."
+          },
+          {
+            "question": "هل يمكنني معاينة المنتج قبل الدفع؟",
+            "answer": "نعم بالتأكيد، نمنحك حق فتح الطرد والتأكد من مطابقة المنتج قبل تسليم المبلغ لعون التوصيل."
+          },
+          {
+            "question": "كيف يتم شحن الجهاز وكم تدوم بطاريته؟",
+            "answer": "يُشحن عبر كابل Type-C المرفق في العلبة، وتكفي الشحنة الواحدة لعدة أيام من الاستخدام اليومي."
+          }
+        ]
+      }
+    }
+  ]
+}

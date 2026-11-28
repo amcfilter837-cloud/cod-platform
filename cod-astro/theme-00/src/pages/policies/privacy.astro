@@ -1,0 +1,7 @@
+---
+import LegalPolicyView from "@/theme/components/layout/LegalPolicyView.astro";
+
+const { content } = Astro.locals.store;
+---
+
+<LegalPolicyView title={content.footerPrivacy} policyKey="privacyPolicy" />

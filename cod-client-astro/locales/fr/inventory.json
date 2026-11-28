@@ -1,0 +1,78 @@
+{
+  "page_title": "Stock & Inventaire",
+  "page_subtitle": "Suivez les unités physiques, commandes réservées, déductions Ecotrack et retours",
+  "search_placeholder": "Rechercher par produit ou SKU...",
+  "empty": "Aucun produit trouvé.",
+  "error_load": "Échec du chargement de l'inventaire.",
+  "error_adjust": "Échec de la mise à jour du stock.",
+  "adjust_success": "Stock mis à jour avec succès.",
+  "status_ok": "En stock",
+  "status_low": "Stock faible",
+  "status_out": "Rupture",
+  "status_untracked": "Non suivi",
+  "btn_restock": "+ Ajouter stock",
+  "btn_set": "Ajuster",
+  "modal_add_title": "Ajouter du stock fournisseur",
+  "modal_set_title": "Définir le stock physique",
+  "field_add_qty": "Quantité à ajouter",
+  "field_set_qty": "Nouvelle quantité physique",
+  "field_reason": "Motif / Note",
+  "reason_placeholder": "ex. Nouvel arrivage fournisseur",
+  "save_btn": "Enregistrer",
+  "kpi": {
+    "total_units": "Unités physiques",
+    "stock_value": "Valeur du stock (achat)",
+    "reserved_units": "Réservé en attente",
+    "low_stock": "Stock faible / Rupture"
+  },
+  "tabs": {
+    "stock": "Inventaire produits & variantes",
+    "ledger": "Journal des mouvements & Ecotrack"
+  },
+  "col": {
+    "physical": "Physique",
+    "reserved": "Réservé",
+    "available": "Disponible"
+  },
+  "filters": {
+    "all": "Tout",
+    "dispatch": "Expédition Ecotrack",
+    "retour": "Retour (Retour)",
+    "restock": "Réapprovisionnement",
+    "manual": "Ajustement manuel"
+  },
+  "ledger": {
+    "product": "Produit / Variante",
+    "delta": "Variation",
+    "reason": "Motif",
+    "tracking": "Commande / Suivi",
+    "date": "Date"
+  },
+  "cump": {
+    "currency": "Devise",
+    "batch_unit_cost": "Coût unitaire du lot",
+    "exchange_rate": "Taux de change (vers DZD)",
+    "supplier_name": "Nom du fournisseur (Optionnel)",
+    "supplier_placeholder": "ex. Grossiste El Eulma",
+    "update_avg_toggle": "Mettre à jour le coût moyen pondéré automatiquement",
+    "prev_avg": "Ancien coût moyen",
+    "next_avg": "Nouveau coût moyen",
+    "net_margin": "Bénéfice net estimé / unité",
+    "new_avg_short": "Nouv. moy."
+  },
+  "matrix": {
+    "filter_all": "Tous",
+    "filter_in_stock": "En stock",
+    "filter_depleted": "Couleur / Taille épuisée",
+    "filter_low": "Stock faible",
+    "color_depleted": "Couleur {color} épuisée",
+    "size_depleted": "Épuisé : {label}",
+    "matrix_btn": "Saisie rapide matrice",
+    "matrix_title": "Réapprovisionnement rapide par matrice",
+    "matrix_cost": "Coût d'achat unitaire (DA)",
+    "matrix_submit": "Enregistrer la matrice",
+    "matrix_saved": "Stock matrice mis à jour",
+    "preset_fill_label": "Remplissage rapide (+5) par grille de tailles"
+  },
+  "error_save": "Impossible de mettre à jour le stock"
+}

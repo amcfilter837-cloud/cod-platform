@@ -1,0 +1,13 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import InfluencerCouponsPageApp from "@/features/marketing/components/InfluencerCouponsPageApp";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+
+  <div data-auth-gate="required" hidden>
+    <InfluencerCouponsPageApp client:only="react" />
+  </div>
+</DashboardLayout>

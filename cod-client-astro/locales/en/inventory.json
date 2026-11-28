@@ -1,0 +1,78 @@
+{
+  "page_title": "Inventory & Stock",
+  "page_subtitle": "Track physical units, reserved orders, Ecotrack dispatch deductions, and Retour restocks",
+  "search_placeholder": "Search by product name or SKU...",
+  "empty": "No products found.",
+  "error_load": "Failed to load inventory data.",
+  "error_adjust": "Failed to update stock.",
+  "adjust_success": "Stock updated successfully.",
+  "status_ok": "In Stock",
+  "status_low": "Low Stock",
+  "status_out": "Out of Stock",
+  "status_untracked": "Untracked",
+  "btn_restock": "+ Add Stock",
+  "btn_set": "Set Count",
+  "modal_add_title": "Add Supplier Stock",
+  "modal_set_title": "Set Physical Stock Count",
+  "field_add_qty": "Quantity to Add",
+  "field_set_qty": "New Physical Count",
+  "field_reason": "Note / Reason",
+  "reason_placeholder": "e.g., New shipment from supplier",
+  "save_btn": "Save Stock",
+  "kpi": {
+    "total_units": "Total Physical Units",
+    "stock_value": "Stock Value (Cost)",
+    "reserved_units": "Reserved in Pending",
+    "low_stock": "Low / Out of Stock"
+  },
+  "tabs": {
+    "stock": "Products & Variants Stock",
+    "ledger": "Movements & Ecotrack Ledger"
+  },
+  "col": {
+    "physical": "Physical",
+    "reserved": "Reserved",
+    "available": "Available"
+  },
+  "filters": {
+    "all": "All",
+    "dispatch": "Ecotrack Dispatch",
+    "retour": "Retour Restock",
+    "restock": "Supplier Restock",
+    "manual": "Manual Adjustment"
+  },
+  "ledger": {
+    "product": "Product / Variant",
+    "delta": "Change",
+    "reason": "Reason",
+    "tracking": "Order / Tracking",
+    "date": "Date"
+  },
+  "cump": {
+    "currency": "Currency",
+    "batch_unit_cost": "Batch Unit Cost",
+    "exchange_rate": "Exchange Rate (to DZD)",
+    "supplier_name": "Supplier Name (Optional)",
+    "supplier_placeholder": "e.g., El Eulma Wholesale",
+    "update_avg_toggle": "Auto-update weighted average purchase cost in Profit Tracker",
+    "prev_avg": "Previous Avg Cost",
+    "next_avg": "New Weighted Avg Cost",
+    "net_margin": "Est. Net Profit / Unit",
+    "new_avg_short": "New Avg"
+  },
+  "matrix": {
+    "filter_all": "All",
+    "filter_in_stock": "In Stock",
+    "filter_depleted": "Color / Size Depleted",
+    "filter_low": "Low Stock",
+    "color_depleted": "Color {color} out of stock",
+    "size_depleted": "Out: {label}",
+    "matrix_btn": "Matrix Restock",
+    "matrix_title": "Fast Matrix Restock",
+    "matrix_cost": "Batch Unit Cost (DZD)",
+    "matrix_submit": "Save Matrix Restock",
+    "matrix_saved": "Matrix stock updated",
+    "preset_fill_label": "Quick fill (+5) by size preset"
+  },
+  "error_save": "Could not update stock"
+}

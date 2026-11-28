@@ -1,0 +1,109 @@
+---
+import StoreLayout from "@/theme/layouts/StoreLayout.astro";
+import { message } from "@/theme/content/messages";
+
+interface Props {
+  title: string;
+  policyKey: "privacyPolicy" | "returnExchangePolicy" | "termsOfService" | "aboutUs";
+}
+
+const { title, policyKey } = Astro.props;
+const { config, content, locale } = Astro.locals.store;
+
+let bodyText = "";
+let contactPhone = "";
+let contactEmail = "";
+let businessAddress = "";
+
+try {
+  const apiUrl = import.meta.env.COD_SERVER_URL ?? import.meta.env.PUBLIC_API_URL ?? "";
+  const apiKey = import.meta.env.COD_STORE_API_KEY ?? "";
+  if (apiUrl) {
+    const res = await fetch(`${apiUrl.replace(/\/$/, "")}/store/legal-policies`, {
+      headers: apiKey ? { "X-Store-API-Key": apiKey } : undefined,
+    });
+    if (res.ok) {
+      const json = (await res.json()) as {
+        data?: Record<string, unknown>;
+      };
+      bodyText = String(json?.data?.[policyKey] ?? "");
+      contactPhone = String(json?.data?.contactPhone ?? "");
+      contactEmail = String(json?.data?.contactEmail ?? "");
+      businessAddress = String(json?.data?.businessAddress ?? "");
+    }
+  }
+} catch {
+  // Fallback handled below
+}
+
+const paragraphs = bodyText
+  .split(/\n+/)
+  .map((line) => line.trim())
+  .filter(Boolean);
+---
+
+<StoreLayout title={message(content, "documentTitle", { title, storeName: config.name }, locale)} description={title}>
+  <section class="legal-page">
+    <div class="legal-wrap">
+      <h1 class="legal-title">{title}</h1>
+      <div class="legal-card">
+        {paragraphs.length > 0 ? (
+          paragraphs.map((p) => <p class="legal-p">{p}</p>)
+        ) : (
+          <p class="legal-p">{config.name} — {title}</p>
+        )}
+
+        {(contactPhone || contactEmail || businessAddress) && (
+          <div class="legal-meta">
+            {contactPhone && <p class="legal-meta-item" dir="ltr">{contactPhone}</p>}
+            {contactEmail && <p class="legal-meta-item" dir="ltr">{contactEmail}</p>}
+            {businessAddress && <p class="legal-meta-item">{businessAddress}</p>}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</StoreLayout>
+
+<style>
+  .legal-page {
+    padding-block: 3rem;
+    padding-inline: 1rem;
+  }
+  .legal-wrap {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+  .legal-title {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .legal-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    background: var(--clr-surface);
+  }
+  .legal-p {
+    color: var(--clr-text);
+    line-height: 1.8;
+    font-size: var(--text-base);
+  }
+  .legal-meta {
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--clr-border);
+    display: grid;
+    gap: 0.375rem;
+  }
+  .legal-meta-item {
+    color: var(--clr-ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+</style>

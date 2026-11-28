@@ -1,0 +1,173 @@
+---
+interface NicheBlock {
+  id: string;
+  type: string;
+  visible?: boolean;
+  content?: Record<string, unknown>;
+}
+
+interface Props {
+  blocks: NicheBlock[];
+}
+
+const { blocks } = Astro.props;
+const specializedTypes = new Set([
+  "fragrance_pyramid",
+  "specs_table",
+  "before_after",
+  "usage_steps",
+  "box_contents",
+  "bundle_offer",
+]);
+const nicheBlocks = blocks.filter((b) => b.visible !== false && specializedTypes.has(b.type));
+---
+
+{nicheBlocks.length > 0 && (
+  <div class="niche-blocks-wrap">
+    {nicheBlocks.map((block) => {
+      const c = block.content ?? {};
+      const title = String(c.title ?? "");
+
+      if (block.type === "fragrance_pyramid") {
+        return (
+          <section class="niche-card">
+            {title && <h2 class="niche-card-title">{title}</h2>}
+            <div class="niche-grid-3">
+              <div class="niche-pill"><strong>{String(c.topNotes ?? "")}</strong></div>
+              <div class="niche-pill"><strong>{String(c.heartNotes ?? "")}</strong></div>
+              <div class="niche-pill"><strong>{String(c.baseNotes ?? "")}</strong></div>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.type === "specs_table" && Array.isArray(c.rows)) {
+        return (
+          <section class="niche-card">
+            {title && <h2 class="niche-card-title">{title}</h2>}
+            <dl class="niche-dl">
+              {(c.rows as Array<{ label?: string; value?: string }>).map((row) => (
+                <div class="niche-dl-row">
+                  <dt class="niche-dt">{row.label ?? ""}</dt>
+                  <dd class="niche-dd">{row.value ?? ""}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        );
+      }
+
+      if (block.type === "before_after") {
+        return (
+          <section class="niche-card">
+            {title && <h2 class="niche-card-title">{title}</h2>}
+            <div class="niche-grid-2">
+              <div class="niche-pill">{String(c.beforeLabel ?? "")}</div>
+              <div class="niche-pill is-highlight">{String(c.afterLabel ?? "")}</div>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.type === "usage_steps" && Array.isArray(c.steps)) {
+        return (
+          <section class="niche-card">
+            {title && <h2 class="niche-card-title">{title}</h2>}
+            <ol class="niche-list">
+              {(c.steps as string[]).map((step, idx) => (
+                <li class="niche-list-item">{`${idx + 1}. ${step}`}</li>
+              ))}
+            </ol>
+          </section>
+        );
+      }
+
+      if ((block.type === "box_contents" || block.type === "bundle_offer") && Array.isArray(c.items)) {
+        return (
+          <section class="niche-card">
+            {title && <h2 class="niche-card-title">{title}</h2>}
+            <ul class="niche-list">
+              {(c.items as string[]).map((item) => (
+                <li class="niche-list-item">{item}</li>
+              ))}
+            </ul>
+          </section>
+        );
+      }
+
+      return null;
+    })}
+  </div>
+)}
+
+<style>
+  .niche-blocks-wrap {
+    width: min(56rem, 100%);
+    margin-inline: auto;
+    padding: 1rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .niche-card {
+    padding: 1.25rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    background: var(--clr-surface);
+  }
+  .niche-card-title {
+    margin-bottom: 0.875rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .niche-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+  }
+  .niche-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem;
+  }
+  .niche-pill {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-input);
+    font-size: var(--text-sm);
+    color: var(--clr-ink);
+  }
+  .niche-pill.is-highlight {
+    border-color: var(--clr-primary);
+  }
+  .niche-dl {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .niche-dl-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--clr-border);
+    font-size: var(--text-sm);
+  }
+  .niche-dl-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .niche-dt {
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .niche-dd {
+    color: var(--clr-text);
+  }
+  .niche-list {
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--clr-text);
+  }
+</style>

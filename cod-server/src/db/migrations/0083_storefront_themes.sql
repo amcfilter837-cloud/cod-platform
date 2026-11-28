@@ -1,0 +1,12 @@
+-- Storefront themes registration: theme-00 through theme-05.
+-- Stores can select and switch between:
+--   - theme-00: Default (General Store)
+--   - theme-01: Fashion, Apparel & Footwear
+--   - theme-02: Electronics, Smartphones & Home Appliances
+--   - theme-03: Cosmetics, Skincare & Perfumes
+--   - theme-04: Auto Spare Parts, Tools & Hardware
+--   - theme-05: Direct-Response COD Funnel & Single Winning Product
+--
+-- Non-destructive: documents the supported storefront themes and ensures
+-- an index on theme_id exists for fast lookups.
+CREATE INDEX IF NOT EXISTS idx_stores_theme_id ON stores (theme_id);

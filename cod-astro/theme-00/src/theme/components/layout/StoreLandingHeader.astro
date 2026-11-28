@@ -1,0 +1,408 @@
+---
+import { Icon } from "astro-icon/components";
+import { storefrontPath, type Category, type ProductList } from "@wocart/storefront";
+import { getStoreClient } from "@/theme/sdk";
+import { imageSource } from "@/theme/utils/images";
+import { formatCurrency } from "@/theme/utils/money";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
+
+const store = Astro.locals.store;
+const { config, content } = store;
+const client = getStoreClient();
+
+const [categories, catalogProducts]: [Category[], ProductList[]] = await Promise.all([
+  client.categories.list().catch(() => [] as Category[]),
+  client.products.list({ limit: 40 }).catch(() => [] as ProductList[]),
+]);
+
+const waContact = storeWhatsApp(
+  { config, content },
+  { kind: "general", url: Astro.url.href },
+);
+
+const searchableProducts = catalogProducts.map((p) => ({
+  id: p.id,
+  name: p.name,
+  href: store.href(storefrontPath("product", { handle: p.handle })),
+  price: formatCurrency(p.price, config.currencySymbol),
+  image: p.coverImage?.url ? imageSource(p.coverImage.url, config.media, 160) : "",
+}));
+---
+
+<header class="lp-store-hdr">
+  <div class="lp-store-hdr-start">
+    <button type="button" class="lp-hdr-cart" data-cart-open aria-label={content.cartTitle}>
+      <Icon name="heroicons:shopping-cart" class="lp-hdr-ico" aria-hidden="true" />
+      <span>{content.cartTitle}</span>
+      <span class="lp-hdr-badge" data-cart-count>0</span>
+    </button>
+    <button
+      type="button"
+      class="lp-hdr-icon-btn"
+      data-lp-drawer-open="search"
+      aria-label={content.searchPlaceholder}
+    >
+      <Icon name="heroicons:magnifying-glass" class="lp-hdr-ico" aria-hidden="true" />
+    </button>
+  </div>
+
+  <a href={store.href("/")} class="lp-hdr-brand" aria-label={config.name}>
+    {config.logo?.url ? (
+      <img src={imageSource(config.logo.url, config.media, 200)} alt={config.name} class="lp-hdr-logo" />
+    ) : (
+      <span class="lp-hdr-name">{config.name}</span>
+    )}
+  </a>
+
+  <button
+    type="button"
+    class="lp-hdr-icon-btn"
+    data-lp-drawer-open="menu"
+    aria-label={content.navMenu}
+  >
+    <Icon name="heroicons:bars-3" class="lp-hdr-ico" aria-hidden="true" />
+  </button>
+</header>
+
+<div id="lp-drawer-backdrop" class="lp-drawer-backdrop" hidden></div>
+
+<aside id="lp-store-drawer" class="lp-store-drawer" aria-hidden="true">
+  <div class="lp-drawer-head">
+    <div class="lp-drawer-brand">
+      {config.logo?.url && (
+        <img src={imageSource(config.logo.url, config.media, 120)} alt={config.name} class="lp-drawer-logo" />
+      )}
+      <strong class="lp-drawer-title">{config.name}</strong>
+    </div>
+    <button type="button" id="lp-drawer-close" class="lp-hdr-icon-btn" aria-label={content.navMenu}>
+      <Icon name="heroicons:x-mark" class="lp-hdr-ico" aria-hidden="true" />
+    </button>
+  </div>
+
+  <form action={store.href(storefrontPath("search"))} method="get" class="lp-drawer-search">
+    <Icon name="heroicons:magnifying-glass" class="lp-search-ico" aria-hidden="true" />
+    <input
+      id="lp-drawer-search-input"
+      type="search"
+      name="q"
+      autocomplete="off"
+      placeholder={content.searchPlaceholder}
+      class="lp-search-input"
+    />
+  </form>
+
+  <div id="lp-drawer-results" class="lp-drawer-results" hidden></div>
+
+  <nav class="lp-drawer-nav">
+    <a href={store.href(storefrontPath("catalog"))} class="lp-drawer-all">
+      <Icon name="heroicons:shopping-bag" class="lp-hdr-ico" aria-hidden="true" />
+      <span>{content.navProducts}</span>
+    </a>
+
+    {categories.length > 0 && (
+      <div class="lp-drawer-section">
+        <div class="lp-drawer-sec-title">{content.navProducts}</div>
+        <div class="lp-drawer-cats">
+          {categories.map((cat) => (
+            <a
+              href={store.href(storefrontPath("category", { slug: cat.slug }))}
+              class="lp-drawer-cat-pill"
+            >
+              {cat.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="lp-drawer-section">
+      <div class="lp-drawer-sec-title">{content.contactTitle}</div>
+      <div class="lp-drawer-socials">
+        {waContact && (
+          <a
+            href={waContact.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lp-social-circle lp-social-wa"
+            aria-label={waContact.ctaLabel}
+          >
+            <Icon name="heroicons:chat-bubble-oval-left-ellipsis" class="lp-hdr-ico" aria-hidden="true" />
+          </a>
+        )}
+        <a
+          href={store.href(storefrontPath("contact"))}
+          class="lp-social-circle lp-social-fb"
+          aria-label={content.contactTitle}
+        >
+          <Icon name="heroicons:globe-alt" class="lp-hdr-ico" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<script define:vars={{ searchableProducts }}>
+  const drawer = document.getElementById("lp-store-drawer");
+  const backdrop = document.getElementById("lp-drawer-backdrop");
+  const closeBtn = document.getElementById("lp-drawer-close");
+  const searchInput = document.getElementById("lp-drawer-search-input");
+  const resultsBox = document.getElementById("lp-drawer-results");
+
+  function openDrawer(focusSearch) {
+    if (!drawer || !backdrop) return;
+    drawer.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    backdrop.hidden = false;
+    if (focusSearch && searchInput) {
+      window.setTimeout(() => searchInput.focus(), 120);
+    }
+  }
+
+  function closeDrawer() {
+    if (!drawer || !backdrop) return;
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    backdrop.hidden = true;
+  }
+
+  document.querySelectorAll("[data-lp-drawer-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openDrawer(btn.getAttribute("data-lp-drawer-open") === "search");
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeDrawer);
+
+  if (searchInput && resultsBox) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        resultsBox.hidden = true;
+        resultsBox.innerHTML = "";
+        return;
+      }
+      const matches = searchableProducts
+        .filter((p) => p.name.toLowerCase().includes(q))
+        .slice(0, 6);
+      if (matches.length === 0) {
+        resultsBox.hidden = true;
+        resultsBox.innerHTML = "";
+        return;
+      }
+      resultsBox.innerHTML = matches
+        .map(
+          (p) =>
+            `<a href="${p.href}" class="lp-res-row">${p.image ? `<img src="${p.image}" alt="" class="lp-res-img" />` : ""}<span class="lp-res-meta"><strong>${p.name}</strong><small>${p.price}</small></span></a>`,
+        )
+        .join("");
+      resultsBox.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .lp-store-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: var(--clr-bg);
+    border-bottom: 1px solid var(--clr-line);
+    position: sticky;
+    top: 0;
+    z-index: 35;
+  }
+  .lp-store-hdr-start {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lp-hdr-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .lp-hdr-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.3rem;
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--clr-ink);
+    color: var(--clr-bg);
+    font-weight: 800;
+  }
+  .lp-hdr-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.4rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .lp-hdr-ico {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .lp-hdr-brand {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 800;
+  }
+  .lp-hdr-logo {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+  }
+  .lp-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--clr-backdrop, rgba(0, 0, 0, 0.45));
+  }
+  .lp-store-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 55;
+    width: min(21rem, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--clr-bg);
+    color: var(--clr-ink);
+    padding: 1rem;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+  }
+  :global([dir="ltr"]) .lp-store-drawer {
+    transform: translateX(-100%);
+  }
+  .lp-store-drawer.is-open {
+    transform: translateX(0);
+  }
+  .lp-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lp-drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lp-drawer-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill, 9999px);
+    object-fit: cover;
+  }
+  .lp-drawer-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--clr-surface);
+    border: 1px solid var(--clr-line);
+  }
+  .lp-search-ico {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--clr-muted);
+  }
+  .lp-search-input {
+    border: 0;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    color: inherit;
+  }
+  .lp-drawer-results {
+    display: grid;
+    gap: 0.5rem;
+  }
+  :global(.lp-res-row) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    border-radius: var(--radius-btn);
+    background-color: var(--clr-surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  :global(.lp-res-img) {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-btn);
+    object-fit: cover;
+  }
+  :global(.lp-res-meta) {
+    display: grid;
+  }
+  .lp-drawer-all {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-btn);
+    background-color: var(--clr-surface);
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .lp-drawer-section {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lp-drawer-sec-title {
+    font-weight: 700;
+    color: var(--clr-muted);
+  }
+  .lp-drawer-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .lp-drawer-cat-pill {
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--clr-surface);
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+  }
+  .lp-drawer-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .lp-social-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill, 9999px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-on-primary);
+    background-color: var(--clr-primary);
+  }
+</style>

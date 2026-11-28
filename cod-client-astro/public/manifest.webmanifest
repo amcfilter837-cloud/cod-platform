@@ -1,0 +1,21 @@
+{
+  "name": "متجري",
+  "short_name": "My Store",
+  "description": "تسوق بسهولة والدفع عند الاستلام",
+  "start_url": "/orders",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#111827",
+  "background_color": "#F1F2F4",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

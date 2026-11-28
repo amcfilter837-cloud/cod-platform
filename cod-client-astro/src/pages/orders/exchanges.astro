@@ -1,0 +1,13 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import RmaRequestsApp from "@/features/orders/components/RmaRequestsApp";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+
+  <div data-auth-gate="required" hidden>
+    <RmaRequestsApp client:only="react" />
+  </div>
+</DashboardLayout>

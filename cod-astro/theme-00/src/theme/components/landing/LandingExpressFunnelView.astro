@@ -1,0 +1,532 @@
+---
+import { getProductView, type LandingPage } from "@wocart/storefront";
+import { Icon } from "astro-icon/components";
+import type { StoreFrontContent } from "@/theme/content";
+import { imageSource, imageSrcset } from "@/theme/utils/images";
+import { formatCurrency } from "@/theme/utils/money";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
+import LandingImages from "./LandingImages.astro";
+import LandingOrder from "./LandingOrder.astro";
+import type { BuilderDocument } from "./LandingBuilderView.astro";
+
+interface ExpressOptions {
+  showStickyMiniHeader?: boolean;
+  showOrderSummary?: boolean;
+  showFloatingWhatsapp?: boolean;
+  offerPillText?: string;
+  ctaText?: string;
+}
+
+interface Props {
+  landing: LandingPage;
+  content: StoreFrontContent;
+  builder: BuilderDocument & { expressOptions?: ExpressOptions };
+  preview?: boolean;
+}
+
+const { landing, content, builder, preview = false } = Astro.props;
+const { config } = Astro.locals.store;
+const product = landing.product ?? null;
+const view = product ? getProductView(product) : null;
+const images = [...landing.images].sort((a, b) => a.position - b.position);
+const mainImage = images[0];
+
+const express = builder.expressOptions ?? {};
+const showSticky = express.showStickyMiniHeader !== false;
+const showSummary = express.showOrderSummary !== false;
+const showWhatsapp = express.showFloatingWhatsapp !== false;
+
+const heroBlock = builder.blocks.find((b) => b.type === "HeroBanner" && b.visible);
+const featuresBlock = builder.blocks.find((b) => b.type === "FeaturesGrid" && b.visible);
+
+const offerPill =
+  express.offerPillText ||
+  (typeof heroBlock?.content?.badge === "string" ? heroBlock.content.badge : "");
+const heroTitle =
+  (typeof heroBlock?.content?.title === "string" && heroBlock.content.title) ||
+  product?.name ||
+  landing.name;
+const heroSub =
+  (typeof heroBlock?.content?.subtitle === "string" && heroBlock.content.subtitle) ||
+  "";
+const ctaLabel = express.ctaText || content.orderCta;
+
+const featureItems = Array.isArray(featuresBlock?.content?.items)
+  ? (featuresBlock.content.items as Array<{ title?: string; desc?: string }>)
+  : [];
+
+const design = builder.pageDesign ?? {};
+const colors = design.colors ?? {};
+const primaryPrice = view ? formatCurrency(view.basePrice, config.currencySymbol) : "";
+const comparePrice =
+  product && product.compareAtPrice && product.compareAtPrice > (view?.basePrice ?? 0)
+    ? formatCurrency(product.compareAtPrice, config.currencySymbol)
+    : "";
+
+const waContact = showWhatsapp
+  ? storeWhatsApp(
+      { config, content },
+      { kind: "product", product: product?.name ?? landing.name, url: Astro.url.href },
+    )
+  : null;
+const waLink = waContact?.href ?? null;
+
+const rootStyle = [
+  `--lp-bg: ${colors.background ?? "var(--clr-bg)"}`,
+  `--lp-surface: ${colors.surface ?? "var(--clr-surface)"}`,
+  `--lp-text: ${colors.textPrimary ?? "var(--clr-ink)"}`,
+  `--lp-muted: ${colors.textSecondary ?? "var(--clr-muted)"}`,
+  `--lp-primary: ${colors.primaryButton ?? "var(--clr-primary)"}`,
+  `--lp-on-primary: ${colors.primaryButtonText ?? "var(--clr-on-primary)"}`,
+  `--lp-accent: ${colors.accentBadge ?? "var(--clr-warning)"}`,
+].join("; ");
+---
+
+<div class="lp-express-root" style={rootStyle}>
+  {/* 1. Compact Store Header */}
+  <header class="lp-ex-header">
+    <a href="/cart" class="lp-ex-cart" aria-label={content.cartTitle}>
+      <Icon name="heroicons:shopping-cart" class="lp-ex-ico" aria-hidden="true" />
+      <span>{content.cartTitle}</span>
+    </a>
+    <a href="/" class="lp-ex-brand">
+      {config.logo?.url ? (
+        <img src={imageSource(config.logo.url, config.media, 160)} alt={config.name} class="lp-ex-logo" />
+      ) : (
+        <span>{config.name}</span>
+      )}
+    </a>
+    <a href="/" class="lp-ex-menu" aria-label={config.name}>
+      <Icon name="heroicons:bars-3" class="lp-ex-ico" aria-hidden="true" />
+    </a>
+  </header>
+
+  {/* 2. Sticky Scroll Mini-Header */}
+  {showSticky && (
+    <div id="lp-ex-sticky-top" class="lp-ex-sticky-top" aria-hidden="true">
+      <div class="lp-ex-sticky-row">
+        {offerPill && <span class="lp-ex-pill">{offerPill}</span>}
+        <strong class="lp-ex-sticky-name">{heroTitle}</strong>
+      </div>
+      <div class="lp-ex-sticky-row">
+        <span class="lp-ex-stars">★★★★☆ (4.0)</span>
+        {primaryPrice && <strong class="lp-ex-sticky-price">{primaryPrice}</strong>}
+      </div>
+    </div>
+  )}
+
+  <main class="lp-ex-main">
+    {/* 3. Hero Product Showcase */}
+    <section id="lp-ex-hero" class="lp-ex-hero">
+      <div class="lp-ex-title-row">
+        {offerPill && <span class="lp-ex-pill">{offerPill}</span>}
+        <h1 class="lp-ex-title">{heroTitle}</h1>
+      </div>
+      {heroSub && <p class="lp-ex-sub">{heroSub}</p>}
+
+      <div class="lp-ex-price-meta">
+        <span class="lp-ex-stars">★★★★☆ (4.0)</span>
+        <div class="lp-ex-prices">
+          {comparePrice && <del class="lp-ex-old-price">{comparePrice}</del>}
+          {primaryPrice && <strong class="lp-ex-price">{primaryPrice}</strong>}
+        </div>
+      </div>
+
+      {mainImage && (
+        <div class="lp-ex-gallery">
+          <img
+            id="lp-ex-main-img"
+            src={imageSource(mainImage.url, config.media, 1080)}
+            srcset={imageSrcset(mainImage.url, config.media, [480, 720, 1080])}
+            sizes="(min-width: 768px) 520px, 100vw"
+            alt={mainImage.altText ?? heroTitle}
+            class="lp-ex-main-img"
+          />
+          {images.length > 1 && (
+            <div class="lp-ex-thumbs">
+              {images.map((img, i) => (
+                <button
+                  type="button"
+                  class={`lp-ex-thumb-btn ${i === 0 ? "is-active" : ""}`}
+                  data-lp-thumb={imageSource(img.url, config.media, 1080)}
+                >
+                  <img
+                    src={imageSource(img.url, config.media, 240)}
+                    alt={img.altText ?? heroTitle}
+                    loading="lazy"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+
+    {/* 4. Bordered Direct COD Checkout Card + Collapsible Summary */}
+    <section class="lp-ex-order-card">
+      <LandingOrder
+        landing={landing}
+        content={content}
+        inline={preview}
+        showAssurance={true}
+        stickyCta={false}
+        scheme="default"
+        style={{}}
+      />
+
+      {showSummary && product && (
+        <details class="lp-ex-summary" open>
+          <summary class="lp-ex-summary-head">
+            <span>{content.cartTitle}</span>
+            <Icon name="heroicons:chevron-down" class="lp-ex-ico" aria-hidden="true" />
+          </summary>
+          <div class="lp-ex-summary-body">
+            <div class="lp-ex-summary-item">
+              {mainImage && (
+                <img
+                  src={imageSource(mainImage.url, config.media, 160)}
+                  alt={product.name}
+                  class="lp-ex-sum-img"
+                />
+              )}
+              <span class="lp-ex-sum-name">{product.name}</span>
+              <span class="lp-ex-sum-qty">1x</span>
+              <strong class="lp-ex-sum-price">{primaryPrice}</strong>
+            </div>
+          </div>
+        </details>
+      )}
+    </section>
+
+    {/* 5. Features Checklist */}
+    {featureItems.length > 0 && (
+      <section class="lp-ex-features">
+        {typeof featuresBlock?.content?.title === "string" && (
+          <h2 class="lp-ex-sec-title">{featuresBlock.content.title}</h2>
+        )}
+        <ul class="lp-ex-checklist">
+          {featureItems.map((item) => (
+            <li>
+              <span aria-hidden="true">✔️</span>
+              <span>{item.title || item.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {/* 6. Promotional Infographic Image Block */}
+    {images.length > 1 && <LandingImages landing={landing} first={2} count={0} scheme="default" style={{}} />}
+  </main>
+
+  {/* 7. Curved Branded Footer */}
+  <footer class="lp-ex-footer">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="lp-ex-wave" aria-hidden="true">
+      <path d="M0,48 C360,0 1080,96 1440,32 L1440,80 L0,80 Z" fill="currentColor" />
+    </svg>
+    <div class="lp-ex-footer-inner">
+      <div class="lp-ex-footer-brand">{config.name}</div>
+      <p class="lp-ex-footer-copy">© {new Date().getFullYear()} {config.name}</p>
+    </div>
+  </footer>
+
+  {/* 8. Fixed Bottom Sticky CTA Bar + Floating WhatsApp Button */}
+  <div class="lp-ex-bottom-dock">
+    {waLink && (
+      <a href={waLink} target="_blank" rel="noopener noreferrer" class="lp-ex-wa-btn" aria-label={waContact?.ctaLabel ?? config.name}>
+        <Icon name="heroicons:chat-bubble-oval-left-ellipsis" class="lp-ex-ico" aria-hidden="true" />
+      </a>
+    )}
+    <a href="#order-section-wrapper" class="lp-ex-bottom-cta">
+      <span class="lp-ex-bottom-price">
+        <strong>{primaryPrice}</strong>
+        <small>1x {product?.name ?? landing.name}</small>
+      </span>
+      <span class="lp-ex-bottom-label">{ctaLabel}</span>
+      <span aria-hidden="true">←</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const hero = document.getElementById("lp-ex-hero");
+  const stickyTop = document.getElementById("lp-ex-sticky-top");
+  if (hero && stickyTop) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        stickyTop.classList.toggle("is-visible", !visible);
+        stickyTop.setAttribute("aria-hidden", String(visible));
+      },
+      { threshold: 0.1 },
+    );
+    io.observe(hero);
+  }
+
+  const mainImg = document.getElementById("lp-ex-main-img") as HTMLImageElement | null;
+  document.querySelectorAll<HTMLButtonElement>("[data-lp-thumb]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextSrc = btn.dataset.lpThumb;
+      if (mainImg && nextSrc) {
+        mainImg.src = nextSrc;
+      }
+      document.querySelectorAll("[data-lp-thumb]").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+    });
+  });
+</script>
+
+<style>
+  .lp-express-root {
+    background-color: var(--lp-bg);
+    color: var(--lp-text);
+    padding-bottom: 5rem;
+  }
+  .lp-ex-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--clr-line);
+    background-color: var(--lp-bg);
+  }
+  .lp-ex-cart,
+  .lp-ex-menu,
+  .lp-ex-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .lp-ex-logo {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+  }
+  .lp-ex-ico {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .lp-ex-sticky-top {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 40;
+    background-color: var(--lp-bg);
+    border-bottom: 1px solid var(--clr-line);
+    padding: 0.5rem 1rem;
+    transform: translateY(-100%);
+    transition: transform 0.2s ease;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .lp-ex-sticky-top.is-visible {
+    transform: translateY(0);
+  }
+  .lp-ex-sticky-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .lp-ex-pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--lp-accent);
+    color: var(--lp-text);
+    font-weight: 800;
+  }
+  .lp-ex-main {
+    width: min(34rem, 100%);
+    margin-inline: auto;
+    padding: 1rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .lp-ex-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lp-ex-title {
+    font-weight: 800;
+    margin: 0;
+  }
+  .lp-ex-sub {
+    margin-top: 0.5rem;
+    color: var(--lp-muted);
+    line-height: 1.6;
+  }
+  .lp-ex-price-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 0.75rem;
+  }
+  .lp-ex-stars {
+    color: var(--lp-accent);
+    font-weight: 700;
+  }
+  .lp-ex-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .lp-ex-price {
+    color: var(--lp-primary);
+    font-weight: 900;
+  }
+  .lp-ex-old-price {
+    color: var(--lp-muted);
+  }
+  .lp-ex-main-img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    display: block;
+    object-fit: cover;
+  }
+  .lp-ex-thumbs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+    overflow-x: auto;
+  }
+  .lp-ex-thumb-btn {
+    width: 3.75rem;
+    height: 3.75rem;
+    padding: 0;
+    border-radius: var(--radius-btn);
+    border: 2px solid var(--clr-line);
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lp-ex-thumb-btn.is-active {
+    border-color: var(--lp-text);
+  }
+  .lp-ex-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .lp-ex-order-card {
+    border: 1.5px solid var(--lp-text);
+    border-radius: var(--radius-card);
+    padding: 0.75rem;
+    background-color: var(--lp-bg);
+  }
+  .lp-ex-summary {
+    margin-top: 0.75rem;
+    border-radius: var(--radius-btn);
+    background-color: var(--lp-surface);
+    padding: 0.75rem;
+  }
+  .lp-ex-summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lp-ex-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .lp-ex-sum-img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-btn);
+    object-fit: cover;
+  }
+  .lp-ex-sum-name {
+    flex: 1;
+    font-weight: 600;
+  }
+  .lp-ex-sum-qty {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--lp-primary);
+    color: var(--lp-on-primary);
+    font-weight: 700;
+  }
+  .lp-ex-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lp-ex-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .lp-ex-footer {
+    margin-top: 2rem;
+    color: var(--lp-primary);
+  }
+  .lp-ex-wave {
+    display: block;
+    width: 100%;
+    height: 3rem;
+  }
+  .lp-ex-footer-inner {
+    background-color: var(--lp-primary);
+    color: var(--lp-on-primary);
+    text-align: center;
+    padding: 1.5rem 1rem 5rem;
+  }
+  .lp-ex-bottom-dock {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0.75rem;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline: auto;
+    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    width: min(34rem, calc(100% - 1.5rem));
+  }
+  .lp-ex-wa-btn {
+    min-width: 46px;
+    min-height: 46px;
+    border-radius: var(--radius-btn);
+    background-color: var(--lp-primary);
+    color: var(--lp-on-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .lp-ex-bottom-cta {
+    flex: 1;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-btn);
+    background-color: var(--lp-primary);
+    color: var(--lp-on-primary);
+    text-decoration: none;
+    font-weight: 800;
+    touch-action: manipulation;
+  }
+  .lp-ex-bottom-price {
+    display: grid;
+    line-height: 1.2;
+  }
+</style>

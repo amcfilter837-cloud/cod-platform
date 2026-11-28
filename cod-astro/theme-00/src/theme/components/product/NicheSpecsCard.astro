@@ -1,0 +1,75 @@
+---
+interface SpecItem {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  title: string;
+  specs: SpecItem[];
+}
+
+const { title, specs } = Astro.props;
+const visibleSpecs = specs.filter((s) => s.label?.trim() && s.value?.trim());
+---
+
+{visibleSpecs.length > 0 && (
+  <section class="niche-specs">
+    <div class="niche-specs-wrap">
+      <h2 class="niche-specs-title">{title}</h2>
+      <dl class="niche-specs-grid">
+        {visibleSpecs.map((item) => (
+          <div class="niche-specs-row">
+            <dt class="niche-specs-dt">{item.label}</dt>
+            <dd class="niche-specs-dd">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}
+
+<style>
+  .niche-specs {
+    width: min(68rem, 100%);
+    margin-inline: auto;
+    padding: 1.5rem 1rem;
+  }
+  .niche-specs-wrap {
+    padding: 1.25rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    background: var(--clr-surface);
+  }
+  .niche-specs-title {
+    margin-bottom: 1rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .niche-specs-grid {
+    display: grid;
+    gap: 0.625rem;
+  }
+  .niche-specs-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--clr-border);
+    font-size: var(--text-sm);
+  }
+  .niche-specs-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .niche-specs-dt {
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+  .niche-specs-dd {
+    color: var(--clr-text);
+  }
+</style>
