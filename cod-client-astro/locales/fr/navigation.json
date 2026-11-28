@@ -86,5 +86,26 @@
     "push_denied": "Permission de notification refusée.",
     "push_unconfigured": "Les clés VAPID ne sont pas encore configurées sur le serveur.",
     "push_unsupported": "Les notifications Push ne sont pas supportées sur ce navigateur."
+  },
+  "bottom_nav": {
+    "aria_label": "Navigation mobile",
+    "home": "Accueil",
+    "orders": "Commandes",
+    "quick_create": "Création rapide",
+    "inventory": "Stock",
+    "more": "Plus",
+    "hub_title": "Autres sections",
+    "create_landing": "Nouvelle page de vente",
+    "create_product": "Ajouter un produit",
+    "create_stock": "Ajouter du stock",
+    "create_order": "Commande téléphonique",
+    "hub_landings": "Pages de vente (16 secteurs / 50 modèles)",
+    "hub_categories": "Catégories",
+    "hub_analytics": "Statistiques & Bénéfices",
+    "hub_coupons": "Coupons d'influenceurs",
+    "hub_shield": "Bouclier Wilayas (Retours)",
+    "hub_team": "Équipe & Journal",
+    "hub_settings": "Paramètres & Domaine",
+    "dark_mode": "Mode sombre"
   }
 }

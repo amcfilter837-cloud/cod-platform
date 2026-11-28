@@ -26,6 +26,7 @@ const VARIABLES = [
 export function WhatsappArrivalSettingsCard() {
   const t = useT("settings");
   const [settings, setSettings] = useState<ArrivalSettings | null>(null);
+  const [confirmTemplate, setConfirmTemplate] = useState<string>("");
   const [testPhone, setTestPhone] = useState("");
   const [previewText, setPreviewText] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,6 +34,9 @@ export function WhatsappArrivalSettingsCard() {
   useEffect(() => {
     void apiFetch<{ success: boolean; data: ArrivalSettings }>("/api/orders/whatsapp-arrival/settings")
       .then((res) => setSettings(res.data))
+      .catch(() => null);
+    void apiFetch<{ success: boolean; data: { whatsappConfirmTemplate: string } }>("/api/orders/whatsapp-confirm/settings")
+      .then((res) => setConfirmTemplate(res.data.whatsappConfirmTemplate))
       .catch(() => null);
   }, []);
 
@@ -59,6 +63,11 @@ export function WhatsappArrivalSettingsCard() {
         },
       );
       setSettings(res.data);
+      await apiFetch("/api/orders/whatsapp-confirm/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ whatsappConfirmTemplate: confirmTemplate }),
+      }).catch(() => {});
       notify.success(t("whatsapp_arrival.saved"));
     } catch {
       notify.error(t("whatsapp_arrival.error"));
@@ -166,6 +175,18 @@ export function WhatsappArrivalSettingsCard() {
               {livePreview}
             </pre>
           </div>
+        </div>
+
+        <div className="space-y-1.5 border-t border-border pt-3">
+          <label className="block text-xs font-semibold text-foreground">
+            {t("whatsapp_arrival.confirm_template_label")}
+          </label>
+          <textarea
+            rows={3}
+            value={confirmTemplate}
+            onChange={(e) => setConfirmTemplate(e.target.value)}
+            className="w-full rounded-lg border border-input bg-card p-3 text-sm outline-none focus:border-ring"
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">

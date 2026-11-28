@@ -16,6 +16,7 @@ import {
 } from "@/features/dashboard/model";
 import { getOrderActivity } from "@/features/dashboard/api";
 import { TrendChart } from "@/features/dashboard/components/TrendChart";
+import { QuickStartChecklist } from "@/features/dashboard/components/QuickStartChecklist";
 import { getOrderStageCounts, listOrders } from "@/features/orders/api";
 import { formatMoney, orderTotal, viewCounts } from "@/features/orders/model";
 import type { OrderListItem, OrderStageCounts } from "@/features/orders/types";
@@ -318,6 +319,8 @@ function DashboardOverview() {
         deliveredRevenue={deliveredRevenue}
         locale={locale}
       />
+
+      <QuickStartChecklist />
 
       {header}
 

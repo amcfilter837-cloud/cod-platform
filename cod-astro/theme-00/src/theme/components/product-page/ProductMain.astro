@@ -63,13 +63,18 @@ const view = product ? getProductView(product) : null;
     </Section>
 
     {!view.isOutOfStock && (
-      <a href="#order-section" id="product-sticky-cta" class="sticky-buy">
-        <span class="sticky-buy-price">
-          <small>{content.orderCtaSubtext}</small>
-          <b class="num" id="sticky-price">{formatAmount(view.basePrice)}<span class="price-cur">{config.currencySymbol}</span></b>
-        </span>
-        <span class="btn-primary sticky-buy-cta">{content.orderCta}</span>
-      </a>
+      <div class="sticky-dual-bar">
+        {config.cartEnabled && (
+          <button type="button" class="sticky-pill-secondary" data-cart-open>
+            {content.cartAddToCart}
+          </button>
+        )}
+        <a href="#order-section" id="product-sticky-cta" class="sticky-pill-primary">
+          <span class="sr-only">{content.orderCtaSubtext}</span>
+          <span>{content.orderCta}</span>
+          <span class="num" id="sticky-price">{formatAmount(view.basePrice)} {config.currencySymbol}</span>
+        </a>
+      </div>
     )}
   </>
 )}

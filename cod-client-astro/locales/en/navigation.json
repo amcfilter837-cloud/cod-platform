@@ -86,5 +86,26 @@
     "push_denied": "Notification permission was denied.",
     "push_unconfigured": "VAPID keys are not configured on the server yet.",
     "push_unsupported": "Push notifications are not supported on this browser."
+  },
+  "bottom_nav": {
+    "aria_label": "Mobile navigation",
+    "home": "Home",
+    "orders": "Orders",
+    "quick_create": "Quick Create",
+    "inventory": "Inventory",
+    "more": "More",
+    "hub_title": "More Sections",
+    "create_landing": "New Landing Page",
+    "create_product": "Add Product",
+    "create_stock": "Add Stock",
+    "create_order": "Quick Phone Order",
+    "hub_landings": "Landing Pages (16 Sectors / 50 Templates)",
+    "hub_categories": "Categories",
+    "hub_analytics": "Analytics & Net Profit",
+    "hub_coupons": "Influencer Coupons",
+    "hub_shield": "Wilaya Shield (Returns)",
+    "hub_team": "Team & Audit Log",
+    "hub_settings": "Settings & Domain",
+    "dark_mode": "Dark Mode"
   }
 }

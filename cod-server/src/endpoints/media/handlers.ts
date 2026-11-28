@@ -10,7 +10,14 @@ const body = <T>(c: Context<AppContext>) => (c.req as unknown as { valid: (targe
 
 /** POST /api/media/uploads — an Upload Ticket for one image. */
 export async function requestUpload(c: Context<AppContext>) {
-  const ticket = await mediaOf(c.env).requestUpload(body<z.infer<typeof UploadRequestSchema>>(c));
+  const input = body<z.infer<typeof UploadRequestSchema>>(c);
+  if (c.env.DEMO_MODE === "true" && input.bytes > 5 * 1024 * 1024) {
+    return c.json(
+      { code: "DEMO_UPLOAD_LIMIT", error: "الحد الأقصى لحجم الملف في النسخة التجريبية هو 5 ميجابايت" },
+      400
+    );
+  }
+  const ticket = await mediaOf(c.env).requestUpload(input);
   return c.json({ success: true, data: ticket }, 201);
 }
 
@@ -23,6 +30,14 @@ export async function receiveUpload(c: Context<AppContext>) {
 /** POST /api/media/uploads/:id/complete — the upload, confirmed with the host. */
 export async function completeUpload(c: Context<AppContext>) {
   const image = await mediaOf(c.env).completeUpload(c.req.param("id")!, body<z.infer<typeof UploadReportSchema>>(c));
+  if (c.env.DEMO_MODE === "true" && image?.key) {
+    await c.env.DB.prepare(
+      `INSERT OR IGNORE INTO demo_ephemeral_media (id, r2_key, created_at) VALUES (?1, ?2, ?3)`
+    )
+      .bind(crypto.randomUUID(), image.key, new Date().toISOString())
+      .run()
+      .catch(() => {});
+  }
   return c.json({ success: true, data: image }, 200);
 }
 

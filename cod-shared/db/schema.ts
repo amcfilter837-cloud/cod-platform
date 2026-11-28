@@ -2817,6 +2817,20 @@ export const storeSettings = sqliteTable("store_settings", {
   defaultOgImageUrl: text("default_og_image_url"),
   autoFaqSchemaEnabled: integer("auto_faq_schema_enabled", { mode: "boolean" }).notNull().default(true),
   indexnowApiKey: text("indexnow_api_key"),
+  clientSlug: text("client_slug").notNull().default("demo"),
+  subscriptionPlan: text("subscription_plan").notNull().default("annual_pro"),
+  subscriptionStatus: text("subscription_status", { enum: ["active", "expiring_soon", "suspended"] }).notNull().default("active"),
+  subscriptionStartedAt: text("subscription_started_at"),
+  subscriptionExpiresAt: text("subscription_expires_at"),
+  agencyWhatsapp: text("agency_whatsapp").notNull().default(""),
+  lastDemoCleanupAt: text("last_demo_cleanup_at"),
+  whatsappConfirmTemplate: text("whatsapp_confirm_template"),
+});
+
+export const demoEphemeralMedia = sqliteTable("demo_ephemeral_media", {
+  id: text("id").primaryKey(),
+  r2Key: text("r2_key").notNull(),
+  createdAt: text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
 });
 
 export const seoSlugRedirects = sqliteTable("seo_slug_redirects", {

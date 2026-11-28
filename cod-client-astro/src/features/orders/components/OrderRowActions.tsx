@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Archive, ArchiveRestore, ArrowRight, Eye, MoreHorizontal, Send, Trash2, XCircle } from "lucide-react";
+import { Archive, ArchiveRestore, ArrowRight, Eye, MessageCircle, MoreHorizontal, Send, Trash2, XCircle } from "lucide-react";
 import { canScope, useIdentity } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
@@ -10,6 +10,8 @@ import type { DeliveryCompany, Driver, OrderListItem } from "@/features/orders/t
 import { DropdownItem, DropdownLink, DropdownMenu, useConfirmDialog } from "@/components/ui";
 import { HandoffDialog } from "@/features/orders/components/HandoffDialog";
 import { useStatusMove } from "@/features/orders/components/useStatusMove";
+import { openWhatsappConfirm } from "@/features/orders/whatsapp-confirm";
+import { orderTotal } from "@/features/orders/model";
 
 /** A row's menu: open the order, take its next step, ship it, delete it before handoff, or archive it once finished. */
 export function OrderRowActions({
@@ -131,6 +133,27 @@ export function OrderRowActions({
           </DropdownItem>
         )}
       </DropdownMenu>
+      {order.status === "new" && order.phone && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            void openWhatsappConfirm({
+              orderId: order.id,
+              phone: order.phone,
+              customerName: order.customerName,
+              productLabel: order.orderNumber,
+              amountDzd: orderTotal(order),
+              wilaya: order.wilaya ?? "",
+              commune: order.commune ?? "",
+            });
+          }}
+          className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+        >
+          <MessageCircle size={12} aria-hidden="true" />
+          {t("whatsapp_confirm_btn")}
+        </button>
+      )}
       {shipping && (
         <HandoffDialog
           order={order}

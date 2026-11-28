@@ -1,5 +1,6 @@
-import { useState, type SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { authClient } from "@/lib/auth/client";
+import { getSystemStatus } from "@/lib/api";
 import { postSignInTarget } from "@/lib/gate";
 import { notify } from "@/lib/notify";
 import { useT } from "@/i18n/react";
@@ -11,6 +12,26 @@ export function SignInForm({ next }: { next?: string | null }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    getSystemStatus()
+      .then((s) => {
+        if (alive) setDemoMode(s.demoMode);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  function fillDemoCredentials() {
+    setEmail(import.meta.env.PUBLIC_DEMO_EMAIL ?? "demo@codplatform.dz");
+    if (import.meta.env.PUBLIC_DEMO_PASSWORD) {
+      setPassword(import.meta.env.PUBLIC_DEMO_PASSWORD);
+    }
+  }
 
   async function onSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -108,6 +129,12 @@ export function SignInForm({ next }: { next?: string | null }) {
           t("sign_in")
         )}
       </Button>
+
+      {demoMode && (
+        <Button type="button" variant="outline" onClick={fillDemoCredentials} className="w-full">
+          {t("demo_quick_login")}
+        </Button>
+      )}
     </form>
   );
 }

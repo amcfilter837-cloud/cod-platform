@@ -160,6 +160,7 @@
   },
   "nav_label": "Settings navigation",
   "whatsapp_arrival": {
+    "confirm_template_label": "WhatsApp Order Confirmation Message Template",
     "title": "WhatsApp Parcel Arrival Notification",
     "enable_label": "Automatically message customer on WhatsApp when parcel arrives at their commune desk",
     "trigger_label": "Trigger Event",
@@ -253,5 +254,16 @@
     "save_btn": "Save Showcase Settings",
     "saved": "Brand showcase settings saved",
     "error_save": "Could not save brand showcase settings"
+  },
+  "subscription": {
+    "title": "Subscription & Domain Info",
+    "store_name": "Store Name",
+    "custom_domain": "Custom Domain",
+    "started_at": "Activation Date",
+    "expires_at": "Subscription Expiry Date",
+    "remaining_days": "{days} days left",
+    "status_active": "Active",
+    "status_expiring_soon": "Expiring Soon",
+    "status_suspended": "Suspended"
   }
 }

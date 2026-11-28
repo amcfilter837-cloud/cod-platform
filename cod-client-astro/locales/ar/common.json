@@ -107,5 +107,14 @@
   "confirm_type": "اكتب {text} للتأكيد",
   "confirm_copy": "نسخ",
   "clear": "مسح",
-  "remove_item": "إزالة {name}"
+  "remove_item": "إزالة {name}",
+  "demo_banner_text": "🧪 وضع التجربة الحر مفعّل: يمكنك إنشاء صفحات هبوط، إضافة منتجات، وتجربة الطلبات بحرية تامة (تُحذف تلقائياً بعد 24 ساعة)",
+  "demo_ephemeral_badge": "تجريبي • يُحذف بعد 24 ساعة",
+  "demo_banner_cta": "اطلب نسختك الخاصة الآن",
+  "demo_banner_whatsapp_prefill": "مرحباً، جرّبت النسخة التجريبية وأريد طلب نسختي الخاصة بدومين خاص.",
+  "subscription_expiring_banner": "تنبيه: ينتهي اشتراكك السنوي بعد {days} يوم — تواصل معنا للتجديد وضمان استمرار متجرك",
+  "subscription_expired_title": "انتهت صلاحية الاشتراك السنوي — يرجى التجديد",
+  "subscription_expired_body": "تم إيقاف عمليات التعديل مؤقتاً لحين تجديد الاشتراك السنوي.",
+  "subscription_renew_cta": "تواصل للتجديد عبر واتساب",
+  "subscription_renew_whatsapp_prefill": "مرحباً، أريد تجديد الاشتراك السنوي لمتجري."
 }

@@ -9,6 +9,7 @@ import { Image } from "astro:assets";
 import type { ProductDetail } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
 import { Icon } from "astro-icon/components";
+import { storefrontPath } from "@wocart/storefront";
 
 interface Props {
   product: ProductDetail;
@@ -27,6 +28,25 @@ const goTo = (index: number) => message(content, "ariaGoToImage", { n: index + 1
 
 <div class:list={["gallery", total > 1 && thumbnails === "side" && "has-side-thumbs", shape === "square" && "is-square"]}>
   <div class="stage plate">
+    <div class="hero-floating-top">
+      <a href={Astro.locals.store.href(storefrontPath("home"))} class="hero-glass-btn" aria-label={content.navHome}>
+        <Icon name="heroicons:chevron-left" class="flip-ltr" aria-hidden="true" />
+      </a>
+      <div class="hero-floating-actions">
+        <button type="button" class="hero-glass-btn" data-hero-share aria-label={product.name}>
+          <Icon name="heroicons:share" aria-hidden="true" />
+        </button>
+        {Astro.locals.store.config.cartEnabled && (
+          <button type="button" class="hero-glass-btn relative" data-cart-open aria-label={content.cartOpenLabel}>
+            <Icon name="heroicons:shopping-bag" aria-hidden="true" />
+            <span class="mobile-nav-count num" data-cart-count hidden aria-hidden="true">0</span>
+          </button>
+        )}
+      </div>
+    </div>
+    <button type="button" class="hero-glass-btn hero-floating-wishlist" data-hero-wishlist aria-label={product.name}>
+      <Icon name="heroicons:heart" aria-hidden="true" />
+    </button>
     <div class="gallery-track" id="gallery">
       {total > 0 ? product.images.map((img, index) => (
         <div class="gallery-slide" data-image-id={img.id}>

@@ -107,5 +107,14 @@
   "confirm_type": "Type {text} to confirm",
   "confirm_copy": "Copy",
   "clear": "Clear",
-  "remove_item": "Remove {name}"
+  "remove_item": "Remove {name}",
+  "demo_banner_text": "Open Sandbox active: create landing pages, add products, and test COD orders freely (auto-deleted after 24 hours)",
+  "demo_ephemeral_badge": "Demo • auto-deletes in 24h",
+  "demo_banner_cta": "Order Your Own Store",
+  "demo_banner_whatsapp_prefill": "Hello, I tried the live Demo and want my own custom-domain store.",
+  "subscription_expiring_banner": "Notice: your annual subscription expires in {days} day(s) — contact us to renew and keep your store running",
+  "subscription_expired_title": "Annual Subscription Expired — Please Renew",
+  "subscription_expired_body": "Write actions are paused until your annual subscription is renewed.",
+  "subscription_renew_cta": "Renew via WhatsApp",
+  "subscription_renew_whatsapp_prefill": "Hello, I want to renew my store's annual subscription."
 }

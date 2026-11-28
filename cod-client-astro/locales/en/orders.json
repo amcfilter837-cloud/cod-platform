@@ -585,5 +585,6 @@
   "gift": {
     "badge": "🎁 Gift Order",
     "hide_price_note": "Hide price & invoice inside parcel"
-  }
+  },
+  "whatsapp_confirm_btn": "WhatsApp"
 }

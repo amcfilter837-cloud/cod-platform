@@ -20,6 +20,24 @@ vi.mock("@/lib/session", () => session);
 
 const settings = vi.hoisted(() => ({ getMyStore: vi.fn() }));
 vi.mock("@/features/settings/api", () => settings);
+vi.mock("@/features/orders/api", () => ({
+  getOrderStageCounts: vi.fn().mockResolvedValue({ stages: [], needsAttention: 0, archived: 0, deliveryRate: null }),
+}));
+vi.mock("@/lib/api", () => ({
+  getSystemStatus: vi.fn().mockResolvedValue({
+    demoMode: false,
+    storeName: "Maysa",
+    clientSlug: "maysa",
+    subscriptionPlan: "annual_pro",
+    subscriptionStatus: "active",
+    subscriptionStartedAt: null,
+    subscriptionExpiresAt: null,
+    remainingDays: null,
+    isExpired: false,
+    agencyWhatsapp: "",
+    customDomain: null,
+  }),
+}));
 
 let FrameSidebar: typeof import("./frame").FrameSidebar;
 let FrameTopbar: typeof import("./frame").FrameTopbar;

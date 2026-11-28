@@ -118,6 +118,8 @@ export default defineConfig({
           "fire",              // product page: stock running low
           "photo",             // image placeholder
           "home",              // mobile nav
+          "share",             // hero floating share button
+          "heart",             // hero floating wishlist toggle
           "squares-2x2",       // mobile nav products
           "check-circle",      // review success, verified buyer
           "credit-card",       // trust: COD payment

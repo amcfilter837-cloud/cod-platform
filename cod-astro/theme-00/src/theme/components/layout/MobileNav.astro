@@ -26,12 +26,16 @@ const page = matchStorefrontPath(store.pathname)?.type;
     <Icon name="heroicons:squares-2x2" aria-hidden="true" />
     <span>{content.navProducts}</span>
   </a>
-  {hasMenu && (
+  {hasMenu && !store.config.cartEnabled && (
     <button type="button" popovertarget="site-menu" class="mobile-nav-item">
       <Icon name="heroicons:bars-3" aria-hidden="true" />
       <span>{content.navMenu}</span>
     </button>
   )}
+  <a href={store.href(storefrontPath("trackOrder"))} aria-current={page === "trackOrder" ? "page" : undefined} class="mobile-nav-item">
+    <Icon name="heroicons:truck" aria-hidden="true" />
+    <span>{content.trackTitle}</span>
+  </a>
   {store.config.cartEnabled && (
     <button type="button" class="mobile-nav-item" data-cart-open hidden aria-label={content.cartOpenLabel}>
       <span class="mobile-nav-bag">

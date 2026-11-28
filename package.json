@@ -14,10 +14,16 @@
     "check:lockfile": "node scripts/check-workspace-lock.mjs",
     "sync:branding": "node scripts/sync-branding.mjs",
     "deploy:merchant": "node scripts/deploy-merchant.mjs",
+    "create:client": "node scripts/create-client.mjs",
+    "renew:client": "node scripts/renew-client.mjs",
+    "suspend:client": "node scripts/set-client-status.mjs --status=suspended",
+    "activate:client": "node scripts/set-client-status.mjs --status=active",
+    "verify:live": "node scripts/verify-live-site.mjs",
     "deploy:db:remote": "npm --prefix cod-server run db:migrate:remote",
     "deploy:server": "npm --prefix cod-server run deploy",
     "typecheck": "npm --prefix cod-server run typecheck && npm --prefix cod-client-astro run typecheck && (cd cod-astro/theme-00 && npx astro check)",
     "build:all": "npm --prefix cod-server run build:ci && npm --prefix cod-client-astro run build && (cd cod-astro/theme-00 && npm run build)",
+    "build:template": "npm --prefix cod-server run build:ci && npm --prefix cod-client-astro run build && (cd cod-astro/theme-00 && npm run build)",
     "test:load": "k6 run tests/load/k6-cod-funnel.js"
   },
   "overrides": {

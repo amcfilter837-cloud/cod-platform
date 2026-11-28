@@ -53,5 +53,20 @@
     "flat": "No change",
     "caption": "{metric}, {range}",
     "empty": "No orders in these days"
+  },
+  "quickstart": {
+    "title": "Quick-Start Checklist ({done}/{total} completed)",
+    "subtitle": "Complete these 4 steps to launch your COD store.",
+    "dismiss": "Dismiss checklist",
+    "step_store": "1. Store setup & phone",
+    "cta_store": "Store settings",
+    "step_courier": "2. Connect courier company",
+    "cta_courier": "Connect courier",
+    "step_product": "3. Add your first product",
+    "cta_product": "Add product",
+    "step_landing": "4. Create landing page",
+    "cta_landing": "Create page",
+    "copy_ad_link": "Copy ad link",
+    "copied": "Ad link copied"
   }
 }

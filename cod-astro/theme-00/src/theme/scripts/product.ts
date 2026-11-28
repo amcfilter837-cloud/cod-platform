@@ -802,6 +802,24 @@ export function initProductPage(): () => void {
     });
   }
 
+  const shareBtn = document.querySelector<HTMLButtonElement>("[data-hero-share]");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      if (navigator.share) {
+        void navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
+      } else {
+        void navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      }
+    });
+  }
+
+  const wishlistBtn = document.querySelector<HTMLButtonElement>("[data-hero-wishlist]");
+  if (wishlistBtn) {
+    wishlistBtn.addEventListener("click", () => {
+      wishlistBtn.classList.toggle("is-active");
+    });
+  }
+
   return () => {
     unbindCustomFields();
     unbindRequiredSelects();

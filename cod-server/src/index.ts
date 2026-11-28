@@ -9,8 +9,12 @@ import type { AppContext, Env } from "@/types";
 import { corsMiddleware } from "@/middleware/cors";
 import { processOrderIngestBatch, type OrderIngestMessage } from "@/endpoints/orders/order-ingest-queue";
 import { authMiddleware } from "@/middleware/auth";
+import { demoGuardMiddleware, resetDemoSandbox, subscriptionGuardMiddleware } from "@/middleware/demo-and-subscription";
 import { storeAuthMiddleware } from "@/middleware/storeAuth";
 import { errorHandler } from "@/middleware/error";
+import { systemSubscriptionRouter } from "@/endpoints/system/subscription";
+import { dashboardOnboardingRouter } from "@/endpoints/dashboard/onboarding";
+import { whatsappConfirmRouter } from "@/endpoints/orders/whatsapp-confirm";
 
 // Import routes
 import storeRoutes from "@/endpoints/store/routes";
@@ -136,8 +140,13 @@ app.get("/health", (c) => {
   return c.json({ status: "ok" });
 });
 
+// System subscription status & agency lifecycle endpoint
+app.route("/api/system", systemSubscriptionRouter);
+
 // Protected routes (require authentication)
 app.use("/api/*", authMiddleware);
+app.use("/api/*", demoGuardMiddleware);
+app.use("/api/*", subscriptionGuardMiddleware);
 
 // Mount endpoint routes
 app.route("/api/media", mediaUploadsRouter);
@@ -145,7 +154,9 @@ app.route("/api/activity-logs", activityLogsRoutes);
 app.route("/api/events", eventsRoutes);
 app.route("/api/event-consumers", eventConsumersRoutes);
 app.route("/api/event-deliveries", eventDeliveriesRoutes);
+app.route("/api/orders", whatsappConfirmRouter);
 app.route("/api/orders", ordersRoutes);
+app.route("/api/dashboard", dashboardOnboardingRouter);
 app.route("/api/rma", adminRmaRoutes);
 app.route("/api/shipments", shipmentsRoutes);
 app.route("/api/users", usersRoutes);
@@ -267,6 +278,9 @@ export default {
     if (event.cron === INBOUND_CRON) {
       ctx.waitUntil(runInboundCron(env));
       return;
+    }
+    if (event.cron === "0 */6 * * *") {
+      ctx.waitUntil(resetDemoSandbox(env));
     }
     ctx.waitUntil(sweepAbandonedOrders(env));
     ctx.waitUntil(runMediaSweep(env));

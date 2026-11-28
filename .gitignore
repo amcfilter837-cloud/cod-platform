@@ -13,6 +13,8 @@ cod-server/uploads/
 *.sqlite
 *.sqlite3
 *.db
+clients/*.json
+.wrangler.client.*
 
 .env
 .env.local

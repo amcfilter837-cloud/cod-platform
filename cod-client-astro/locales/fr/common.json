@@ -107,5 +107,14 @@
   "confirm_type": "Saisissez {text} pour confirmer",
   "confirm_copy": "Copier",
   "clear": "Effacer",
-  "remove_item": "Retirer {name}"
+  "remove_item": "Retirer {name}",
+  "demo_banner_text": "Mode Sandbox ouvert : créez des pages, ajoutez des produits et testez les commandes librement (supprimés après 24h)",
+  "demo_ephemeral_badge": "Démo • supprimé après 24h",
+  "demo_banner_cta": "Commander ma boutique",
+  "demo_banner_whatsapp_prefill": "Bonjour, j'ai testé la Démo et je souhaite commander ma boutique.",
+  "subscription_expiring_banner": "Attention : votre abonnement annuel expire dans {days} jour(s) — contactez-nous pour renouveler",
+  "subscription_expired_title": "Abonnement annuel expiré — Veuillez renouveler",
+  "subscription_expired_body": "Les modifications sont suspendues jusqu'au renouvellement de votre abonnement annuel.",
+  "subscription_renew_cta": "Renouveler via WhatsApp",
+  "subscription_renew_whatsapp_prefill": "Bonjour, je souhaite renouveler l'abonnement annuel de ma boutique."
 }

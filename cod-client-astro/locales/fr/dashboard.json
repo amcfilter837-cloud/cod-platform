@@ -61,5 +61,20 @@
     "flat": "Stable",
     "caption": "{metric}, {range}",
     "empty": "Aucune commande sur cette période"
+  },
+  "quickstart": {
+    "title": "Démarrage rapide ({done}/{total} complété)",
+    "subtitle": "Suivez ces 4 étapes pour lancer votre boutique COD.",
+    "dismiss": "Masquer",
+    "step_store": "1. Configurer la boutique",
+    "cta_store": "Paramètres",
+    "step_courier": "2. Connecter un livreur",
+    "cta_courier": "Connecter",
+    "step_product": "3. Ajouter votre 1er produit",
+    "cta_product": "Ajouter produit",
+    "step_landing": "4. Créer une page de vente",
+    "cta_landing": "Créer page",
+    "copy_ad_link": "Copier le lien",
+    "copied": "Lien copié"
   }
 }

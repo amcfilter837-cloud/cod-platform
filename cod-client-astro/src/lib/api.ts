@@ -20,6 +20,17 @@ export function publicApiUrl(): string {
     if (hostname.startsWith("app.")) {
       return `https://api.${hostname.slice("app.".length)}`;
     }
+    if (hostname.startsWith("admin.")) {
+      return `https://api.${hostname.slice("admin.".length)}`;
+    }
+    if (
+      (PUBLIC_API_URL === "auto" || !PUBLIC_API_URL) &&
+      hostname !== "localhost" &&
+      hostname !== "127.0.0.1" &&
+      !hostname.endsWith(".pages.dev")
+    ) {
+      return `https://api.${hostname.replace(/^www\./, "")}`;
+    }
   }
   return PUBLIC_API_URL;
 }
@@ -103,4 +114,26 @@ export async function apiFetchBlob(path: string): Promise<Blob> {
     throw new ApiError(message, res.status);
   }
   return res.blob();
+}
+
+export interface SystemStatus {
+  demoMode: boolean;
+  storeName: string;
+  clientSlug: string;
+  subscriptionPlan: string;
+  subscriptionStatus: "active" | "expiring_soon" | "suspended";
+  subscriptionStartedAt: string | null;
+  subscriptionExpiresAt: string | null;
+  remainingDays: number | null;
+  isExpired: boolean;
+  agencyWhatsapp: string;
+  customDomain: string | null;
+}
+
+export async function getSystemStatus(): Promise<SystemStatus> {
+  const res = await fetch(`${publicApiUrl()}/api/system/status`);
+  if (!res.ok) {
+    throw new ApiError(`Failed to load system status (${res.status})`, res.status);
+  }
+  return (await res.json()) as SystemStatus;
 }

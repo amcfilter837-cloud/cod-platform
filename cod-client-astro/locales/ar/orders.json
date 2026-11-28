@@ -649,5 +649,6 @@
   "gift": {
     "badge": "🎁 طلبية هدية",
     "hide_price_note": "إخفاء السعر والفاتورة داخل الطرد"
-  }
+  },
+  "whatsapp_confirm_btn": "واتساب"
 }

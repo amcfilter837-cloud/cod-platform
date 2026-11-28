@@ -37,6 +37,7 @@ const SHARED_UI_LABELS = new Set([
   "navHome",
   "orderCta",
   "orderCtaSubtext",
+  "cartAddToCart",
   "viewAllCta",
   "allProductsSection",
   "footerWhatsapp",

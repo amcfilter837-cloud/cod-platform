@@ -21,6 +21,7 @@ import { CartSettings } from "@/features/settings/components/CartSettings";
 import { WhatsappArrivalSettingsCard } from "@/features/settings/components/WhatsappArrivalSettingsCard";
 import { LegalPoliciesSettings } from "@/features/settings/components/LegalPoliciesSettings";
 import { CustomDomainSettings } from "@/features/settings/components/CustomDomainSettings";
+import { SubscriptionDomainCard } from "@/features/settings/components/SubscriptionDomainCard";
 
 function SettingsContent() {
   const t = useT("settings");
@@ -161,7 +162,10 @@ function SettingsContent() {
             variant="desktop"
           />
         </div>
-        <div className="min-w-0 w-full flex-1">{renderCategoryView()}</div>
+        <div className="min-w-0 w-full flex-1 space-y-6">
+          <SubscriptionDomainCard />
+          {renderCategoryView()}
+        </div>
       </div>
     </div>
   );

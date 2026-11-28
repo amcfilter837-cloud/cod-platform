@@ -601,5 +601,6 @@
   "gift": {
     "badge": "🎁 Commande Cadeau",
     "hide_price_note": "Masquer le prix et la facture dans le colis"
-  }
+  },
+  "whatsapp_confirm_btn": "WhatsApp"
 }

@@ -5,6 +5,8 @@ import { DashboardSidebar } from "@/components/layout/Sidebar";
 import { DashboardTopbar } from "@/components/layout/Topbar";
 import { MobileChrome } from "@/components/layout/MobileChrome";
 import { PwaInstallBanner } from "@/components/layout/PwaInstallBanner";
+import { SystemStatusBanners } from "@/components/layout/SystemStatusBanners";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { isFramelessPath } from "@/components/layout/frame-path";
 
 /** The current path. The frame survives navigation and keeps its first props, so it follows the router instead. */
@@ -40,6 +42,7 @@ export function FrameTopbar() {
   if (isFramelessPath(path)) return null;
   return (
     <SignedIn>
+      <SystemStatusBanners />
       <div className="hidden md:block">
         <DashboardTopbar />
       </div>
@@ -47,6 +50,7 @@ export function FrameTopbar() {
         <MobileChrome currentPath={path} />
       </div>
       <PwaInstallBanner />
+      <MobileBottomNav currentPath={path} />
     </SignedIn>
   );
 }

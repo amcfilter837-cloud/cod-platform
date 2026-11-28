@@ -163,6 +163,7 @@
   },
   "nav_label": "Navigation des paramètres",
   "whatsapp_arrival": {
+    "confirm_template_label": "Modèle de message de confirmation WhatsApp",
     "title": "Notification WhatsApp d'arrivée du colis",
     "enable_label": "Envoyer automatiquement un message WhatsApp dès l'arrivée du colis dans la commune",
     "trigger_label": "Déclencheur",
@@ -256,5 +257,16 @@
     "save_btn": "Enregistrer la vitrine",
     "saved": "Paramètres de vitrine enregistrés",
     "error_save": "Impossible d'enregistrer les paramètres"
+  },
+  "subscription": {
+    "title": "Informations d'abonnement et de domaine",
+    "store_name": "Nom de la boutique",
+    "custom_domain": "Domaine personnalisé",
+    "started_at": "Date d'activation",
+    "expires_at": "Date d'expiration",
+    "remaining_days": "{days} jours restants",
+    "status_active": "Actif",
+    "status_expiring_soon": "Expire bientôt",
+    "status_suspended": "Suspendu"
   }
 }

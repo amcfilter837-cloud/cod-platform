@@ -143,7 +143,7 @@ async function seed(env: Env) {
   if (key) {
     const hash = createHash("sha256").update(key).digest("hex");
     await execute(env, [
-      `INSERT OR IGNORE INTO stores (id, name, theme_id, lang, currency, currency_symbol, email, phone, domain, created_at, updated_at) VALUES (${q(storeId)}, ${q(defaultStoreName)}, ${q(selectedTheme)}, 'ar', 'DZD', 'دج', ${q(brand.supportEmail ?? "")}, ${q(brand.supportPhone ?? "")}, ${q(brand.domain ?? "")}, ${q(now)}, ${q(now)})`,
+      `INSERT OR IGNORE INTO stores (id, name, theme_id, lang, currency, currency_symbol, domain, created_at, updated_at) VALUES (${q(storeId)}, ${q(defaultStoreName)}, ${q(selectedTheme)}, 'ar', 'DZD', 'دج', ${q(brand.domain ?? "")}, ${q(now)}, ${q(now)})`,
       `INSERT OR IGNORE INTO store_locales (store_id, locale, published, created_at) SELECT id, lang, 1, ${q(now)} FROM stores WHERE id = ${q(storeId)}`,
       `INSERT OR REPLACE INTO store_api_keys (id, store_id, key_hash, name, created_at) VALUES (${q(`key-${storeId.replace(/^store-/, "")}`)}, ${q(storeId)}, ${q(hash)}, 'default', ${q(now)})`,
       `UPDATE stores SET store_api_key = ${q(key)} WHERE id = ${q(storeId)}`,

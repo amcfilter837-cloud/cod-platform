@@ -46,6 +46,8 @@ export interface Env {
    */
   STOREFRONT_URL?: string;
   DASHBOARD_URL?: string;
+  DEMO_MODE?: string;
+  AGENCY_MASTER_SECRET?: string;
 
   // ─── MCP remote server (added MCP-8) ───────────────────────────────────────
   /**
