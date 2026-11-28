@@ -84,6 +84,7 @@ export function createAuth(env: AuthEnv, cloudflare?: AuthCloudflareContext) {
         secondaryStorage,
         trustedOrigins: [
           ...(import.meta.env.DEV ? ["http://localhost:4321"] : []),
+          ...(env.PUBLIC_APP_URL ? [env.PUBLIC_APP_URL] : []),
           ...(env.PUBLIC_TRUSTED_ORIGINS ?? "")
             .split(",")
             .map((o) => o.trim())

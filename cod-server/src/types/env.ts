@@ -20,6 +20,7 @@ export interface Env {
   MEDIA_DELIVERY?: string;
   /** The URL a Media Key is appended to, e.g. `https://ik.imagekit.io/<id>/stores/<store>`. Required. */
   MEDIA_ORIGIN?: string;
+  PUBLIC_R2_URL?: string;
   /** ImageKit's public key (MEDIA_HOST `imagekit`). */
   IMAGEKIT_PUBLIC_KEY?: string;
   /** ImageKit's private key (secret; MEDIA_HOST `imagekit`). */

@@ -9,6 +9,24 @@
 import { Context, Next } from "hono";
 import type { AppContext } from "@/types/app";
 
+function isOriginAllowed(origin: string, allowedOrigins: string[]): boolean {
+  for (const pattern of allowedOrigins) {
+    if (pattern === origin) return true;
+    if (pattern.includes("://*.")) {
+      const [scheme, suffix] = pattern.split("://*.");
+      try {
+        const parsed = new URL(origin);
+        if (parsed.protocol === `${scheme}:` && (parsed.hostname === suffix || parsed.hostname.endsWith(`.${suffix}`))) {
+          return true;
+        }
+      } catch {
+        // Ignore malformed Origin header
+      }
+    }
+  }
+  return false;
+}
+
 export async function corsMiddleware(c: Context<AppContext>, next: Next) {
   const env = c.env;
   const requestOrigin = c.req.header("origin");
@@ -17,10 +35,10 @@ export async function corsMiddleware(c: Context<AppContext>, next: Next) {
   let allowedOrigin = "*";
   
   if (env.ENVIRONMENT === "production" && env.ALLOWED_ORIGINS) {
-    // In production, validate against whitelist
-    const allowedOrigins = env.ALLOWED_ORIGINS.split(",").map(o => o.trim());
+    // In production, validate against whitelist (supports exact origins and https://*.domain wildcards)
+    const allowedOrigins = env.ALLOWED_ORIGINS.split(",").map(o => o.trim()).filter(Boolean);
     
-    if (requestOrigin && allowedOrigins.includes(requestOrigin)) {
+    if (requestOrigin && isOriginAllowed(requestOrigin, allowedOrigins)) {
       allowedOrigin = requestOrigin;
     } else {
       // Default to first allowed origin if request origin doesn't match

@@ -31,7 +31,7 @@ export function mediaHostOf(env: Env): MediaHost {
 }
 
 export function mediaDeliveryOf(env: Env): MediaDelivery {
-  return mediaDelivery(env.MEDIA_DELIVERY, env.MEDIA_ORIGIN);
+  return mediaDelivery(env.MEDIA_DELIVERY, env.MEDIA_ORIGIN ?? env.PUBLIC_R2_URL);
 }
 
 export function mediaOf(env: Env): MediaLibrary {

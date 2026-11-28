@@ -7,6 +7,12 @@ node_modules/
 .wrangler-backpacks/
 cod-server/dist/
 cod-client-astro/dist/
+cod-astro/theme-00/dist/
+uploads/
+cod-server/uploads/
+*.sqlite
+*.sqlite3
+*.db
 
 .env
 .env.local
