@@ -19,6 +19,7 @@
     "suspend:client": "node scripts/set-client-status.mjs --status=suspended",
     "activate:client": "node scripts/set-client-status.mjs --status=active",
     "verify:live": "node scripts/verify-live-site.mjs",
+    "simulate:browser": "node scripts/simulate-browser-e2e.mjs",
     "ship": "node scripts/ship.mjs",
     "deploy:db:remote": "npm --prefix cod-server run db:migrate:remote",
     "deploy:server": "npm --prefix cod-server run deploy",
@@ -29,5 +30,8 @@
   },
   "overrides": {
     "vite": "^8.2.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
   }
 }
