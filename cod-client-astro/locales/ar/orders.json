@@ -629,7 +629,7 @@
     "quarantine_threshold": "عتبة الحجر الصحي (0–100)",
     "otp_threshold": "عتبة طلب رمز OTP (0–100)",
     "max_device_orders": "أقصى عدد طلبات / ساعة / جهاز",
-    "auto_retour_count": "الحظر التلقائي بعد عدد الروتور",
+    "auto_retour_count": "الحظر التلقائي بعد عدد المرتجعات",
     "block_foreign_ips": "حظر عناوين IP خارج الجزائر",
     "save_btn": "حفظ إعدادات الدرع",
     "saved_toast": "تم حفظ إعدادات الحماية",

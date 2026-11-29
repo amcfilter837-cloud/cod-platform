@@ -88,7 +88,7 @@
     "purchase_price_label": "سعر الشراء (COGS)",
     "packaging_cost_label": "سعر التغليف",
     "estimated_ad_cost_label": "تكلفة الإعلان التقديرية (CPA)",
-    "costs_and_profit_card_title": "التكاليف وحساب الفائدة الصافية للقطعة",
+    "costs_and_profit_card_title": "التكاليف وصافي الربح للقطعة",
     "net_profit_per_unit": "صافي الفائدة للقطعة",
     "total_cost_per_unit": "إجمالي التكلفة",
     "margin_label": "هامش الربح",
