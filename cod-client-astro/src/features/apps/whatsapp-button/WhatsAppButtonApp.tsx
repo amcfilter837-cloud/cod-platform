@@ -60,8 +60,8 @@ const PREVIEW_SAMPLES = {
     product_name: "حذاء رياضي مريح",
     wilaya: "الجزائر (Alger)",
     tracking_url: "https://yalidine.app/track/DZ-1042",
-    recovery_link: "https://wocart.dz/checkout?session=sess_94f8a1",
-    store_name: "متجر الوكارت",
+    recovery_link: "https://partix.dz/checkout?session=sess_94f8a1",
+    store_name: "متجر بارتكس",
   },
   fr: {
     customer_name: "Ahmed Benali",
@@ -70,8 +70,8 @@ const PREVIEW_SAMPLES = {
     product_name: "Chaussures Sport Confort",
     wilaya: "Alger",
     tracking_url: "https://yalidine.app/track/DZ-1042",
-    recovery_link: "https://wocart.dz/checkout?session=sess_94f8a1",
-    store_name: "Boutique Wocart",
+    recovery_link: "https://partix.dz/checkout?session=sess_94f8a1",
+    store_name: "Boutique Partix",
   },
   en: {
     customer_name: "Ahmed Benali",
@@ -80,8 +80,8 @@ const PREVIEW_SAMPLES = {
     product_name: "Comfort Sport Shoes",
     wilaya: "Algiers",
     tracking_url: "https://yalidine.app/track/DZ-1042",
-    recovery_link: "https://wocart.dz/checkout?session=sess_94f8a1",
-    store_name: "Wocart Store",
+    recovery_link: "https://partix.dz/checkout?session=sess_94f8a1",
+    store_name: "Partix Store",
   },
 };
 
