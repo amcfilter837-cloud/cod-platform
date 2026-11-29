@@ -7,6 +7,7 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import type { AppContext, Env } from "@/types";
 import { corsMiddleware } from "@/middleware/cors";
+import { edgeCacheMiddleware } from "@/lib/edge-cache";
 import { processOrderIngestBatch, type OrderIngestMessage } from "@/endpoints/orders/order-ingest-queue";
 import { authMiddleware } from "@/middleware/auth";
 import { demoGuardMiddleware, resetDemoSandbox, subscriptionGuardMiddleware } from "@/middleware/demo-and-subscription";
@@ -98,6 +99,11 @@ const app = new OpenAPIHono<AppContext>({ defaultHook: openApiValidationHook });
 
 // Global middleware
 app.use("*", corsMiddleware);
+app.use("*", async (c, next) => {
+  const start = Date.now();
+  await next();
+  c.header("Server-Timing", `api;dur=${Date.now() - start}`);
+});
 app.onError(errorHandler);
 
 // Media the store server serves itself (`direct` delivery) — public, cacheable
@@ -113,6 +119,7 @@ app.route("/webhooks", webhooksRouter);
 
 // Store API — separate auth (must be before /api/* authMiddleware)
 app.use("/store/*", storeAuthMiddleware);
+app.use("/store/*", edgeCacheMiddleware);
 app.route("/store", storeRoutes);
 app.route("/store", storeAbandonedRoutes);
 app.route("/store", storeOtpRoutes);

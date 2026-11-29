@@ -11,7 +11,7 @@ interface Props {
   lang?: "ar" | "en" | "fr";
 }
 
-const { title = brand.storeName, lang = "ar" } = Astro.props;
+const { title = "Partix", lang = "ar" } = Astro.props;
 const dir = lang === "ar" ? "rtl" : "ltr";
 ---
 
@@ -19,12 +19,14 @@ const dir = lang === "ar" ? "rtl" : "ltr";
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=partix2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=partix2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=partix2" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#1A1A1A" />
+    <meta name="theme-color" content="#1D4ED8" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=partix2" />
     <ClientRouter />
     <script is:inline>
       // Locale + theme live client-side, but prerendered shells ship ar/rtl/light

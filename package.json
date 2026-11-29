@@ -19,6 +19,7 @@
     "suspend:client": "node scripts/set-client-status.mjs --status=suspended",
     "activate:client": "node scripts/set-client-status.mjs --status=active",
     "verify:live": "node scripts/verify-live-site.mjs",
+    "ship": "node scripts/ship.mjs",
     "deploy:db:remote": "npm --prefix cod-server run db:migrate:remote",
     "deploy:server": "npm --prefix cod-server run deploy",
     "typecheck": "npm --prefix cod-server run typecheck && npm --prefix cod-client-astro run typecheck && (cd cod-astro/theme-00 && npx astro check)",

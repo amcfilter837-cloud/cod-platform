@@ -802,6 +802,23 @@ export function initProductPage(): () => void {
     });
   }
 
+  const preloadedUrls = new Set<string>();
+  const preloadVariantImage = (btn: Element) => {
+    const imgId = btn.getAttribute("data-image-id");
+    if (!imgId) return;
+    const imgEl = document.querySelector<HTMLImageElement>(`.gallery-slide[data-image-id="${imgId}"] img`);
+    const src = imgEl?.currentSrc || imgEl?.src;
+    if (src && !preloadedUrls.has(src)) {
+      preloadedUrls.add(src);
+      const preload = new Image();
+      preload.src = src;
+    }
+  };
+  document.querySelectorAll(".variant-opt").forEach((btn) => {
+    btn.addEventListener("pointerenter", () => preloadVariantImage(btn), { passive: true });
+    btn.addEventListener("touchstart", () => preloadVariantImage(btn), { passive: true });
+  });
+
   const shareBtn = document.querySelector<HTMLButtonElement>("[data-hero-share]");
   if (shareBtn) {
     shareBtn.addEventListener("click", () => {

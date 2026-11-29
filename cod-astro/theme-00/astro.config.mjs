@@ -66,7 +66,7 @@ export default defineConfig({
   },
   // Links prefetch only when they opt in with data-astro-prefetch, as before
   // ClientRouter; its default would prefetch every link on the page.
-  prefetch: { prefetchAll: false },
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   image: {
     service: { entrypoint: "./src/theme/utils/image-service.ts" },
     remotePatterns: [{ protocol: "https" }],

@@ -75,7 +75,10 @@ const extraPixels = config as unknown as { tiktokPixelId?: string | null; snapch
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   {softNavigation && <ClientRouter />}
-  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=partix2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=partix2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=partix2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=partix2" />
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex,nofollow" />}

@@ -17,6 +17,7 @@ clients/*.json
 .wrangler.client.*
 
 .env
+.env.agency
 .env.local
 .env.*.local
 .dev.vars

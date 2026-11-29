@@ -1,4 +1,4 @@
-const CACHE_NAME = "wocart-merchant-v1";
+const CACHE_NAME = "partix-merchant-v1";
 const SHELL_ASSETS = ["/", "/orders", "/manifest.webmanifest", "/icons/icon.svg", "/favicon.ico"];
 
 self.addEventListener("install", (event) => {
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  let data = { title: "Wocart", body: "", url: "/orders", tag: "wocart-order" };
+  let data = { title: "Partix", body: "", url: "/orders", tag: "partix-order" };
   try {
     if (event.data) {
       data = { ...data, ...event.data.json() };

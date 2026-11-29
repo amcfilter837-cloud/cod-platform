@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { uploadImageFile } from "./api";
 import type { ImageUploadFolder, MediaImage } from "./api";
+import { compressImageToWebp } from "./compress";
 
 /** null = idle; 0 while an upload is in flight. Uploads report no byte
  *  progress, so the value returns to null when the upload settles. */
@@ -13,7 +14,8 @@ export function useImageUpload(folder: ImageUploadFolder) {
     async (file: File): Promise<MediaImage> => {
       setProgress(0);
       try {
-        return await uploadImageFile(file, folder);
+        const prepared = await compressImageToWebp(file);
+        return await uploadImageFile(prepared, folder);
       } finally {
         setProgress(null);
       }
