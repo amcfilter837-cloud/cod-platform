@@ -368,6 +368,10 @@
   "niche_packs": {
     "title": "Product Niche Preset",
     "general": "General",
+    "men_apparel": "Men's Apparel",
+    "women_apparel": "Women's Apparel",
+    "kids_baby_apparel": "Kids & Baby",
+    "footwear": "Footwear",
     "perfumes": "Perfumes",
     "watches": "Watches",
     "cosmetics": "Cosmetics",

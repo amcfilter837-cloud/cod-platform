@@ -412,6 +412,10 @@
   "niche_packs": {
     "title": "مجال المنتج (Niche Preset)",
     "general": "عام",
+    "men_apparel": "ملابس رجال",
+    "women_apparel": "ملابس نساء",
+    "kids_baby_apparel": "ملابس أطفال ورضع",
+    "footwear": "أحذية",
     "perfumes": "عطور",
     "watches": "ساعات",
     "cosmetics": "مستحضرات تجميل",

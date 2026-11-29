@@ -379,6 +379,10 @@
   "niche_packs": {
     "title": "Secteur du produit (Niche)",
     "general": "Général",
+    "men_apparel": "Vêtements Homme",
+    "women_apparel": "Vêtements Femme",
+    "kids_baby_apparel": "Enfant & Bébé",
+    "footwear": "Chaussures",
     "perfumes": "Parfums",
     "watches": "Montres",
     "cosmetics": "Cosmétiques",

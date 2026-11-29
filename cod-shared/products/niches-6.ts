@@ -2,6 +2,10 @@ import type { ProductVariantMode } from "./variant-modes";
 
 export const PRODUCT_NICHES = [
   "general",
+  "men_apparel",
+  "women_apparel",
+  "kids_baby_apparel",
+  "footwear",
   "perfumes",
   "watches",
   "cosmetics",
@@ -34,6 +38,53 @@ export const NICHE_PACKS: Record<ProductNicheType, NichePackConfig> = {
     sizeOptionLabel: "المقاس",
     quickPresets: [],
     specsTemplate: [],
+  },
+  men_apparel: {
+    id: "men_apparel",
+    defaultVariantMode: "colors_and_sizes",
+    colorOptionLabel: "اللون",
+    sizeOptionLabel: "المقاس",
+    quickPresets: ["S", "M", "L", "XL", "XXL", "3XL"],
+    specsTemplate: [
+      { label: "الخامة", value: "قطن 100%" },
+      { label: "القصة", value: "Regular Fit" },
+      { label: "المعاينة عند الاستلام", value: "متاحة 100%" },
+    ],
+  },
+  women_apparel: {
+    id: "women_apparel",
+    defaultVariantMode: "colors_and_sizes",
+    colorOptionLabel: "اللون",
+    sizeOptionLabel: "المقاس",
+    quickPresets: ["36", "38", "40", "42", "44", "46"],
+    specsTemplate: [
+      { label: "نوع القماش", value: "" },
+      { label: "التفصيل", value: "متوفر حسب المقاس" },
+      { label: "المعاينة عند الاستلام", value: "متاحة 100%" },
+    ],
+  },
+  kids_baby_apparel: {
+    id: "kids_baby_apparel",
+    defaultVariantMode: "colors_and_sizes",
+    colorOptionLabel: "اللون",
+    sizeOptionLabel: "العمر / المقاس",
+    quickPresets: ["0-3M", "3-6M", "6-12M", "12-24M", "2", "4", "6", "8", "10", "12", "14"],
+    specsTemplate: [
+      { label: "الخامة", value: "قطن ناعم آمن للبشرة" },
+      { label: "الفئة العمرية", value: "0–24 شهر / 2–14 سنة" },
+      { label: "المعاينة عند الاستلام", value: "متاحة 100%" },
+    ],
+  },
+  footwear: {
+    id: "footwear",
+    defaultVariantMode: "colors_and_sizes",
+    colorOptionLabel: "اللون",
+    sizeOptionLabel: "رقم الحذاء",
+    quickPresets: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"],
+    specsTemplate: [
+      { label: "نوع النعل", value: "نعل مريح مانع للانزلاق" },
+      { label: "المعاينة عند الاستلام", value: "متاحة 100%" },
+    ],
   },
   perfumes: {
     id: "perfumes",

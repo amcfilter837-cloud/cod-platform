@@ -88,15 +88,33 @@ export function ProductVariantsCard({
     const pack = NICHE_PACKS[niche];
     handleSelectMode(pack.defaultVariantMode);
     if (pack.quickPresets.length > 0 && pack.defaultVariantMode !== "none") {
-      const targetOptName =
-        pack.defaultVariantMode === "colors_only" ? pack.colorOptionLabel : pack.sizeOptionLabel;
-      setVariantOptions([
-        {
-          id: crypto.randomUUID(),
-          name: targetOptName,
-          values: pack.quickPresets.map((v) => ({ id: crypto.randomUUID(), value: v, hexColor: "" })),
-        },
-      ]);
+      if (pack.defaultVariantMode === "colors_and_sizes") {
+        setVariantOptions([
+          {
+            id: crypto.randomUUID(),
+            name: pack.colorOptionLabel,
+            values: [
+              { id: crypto.randomUUID(), value: "أسود", hexColor: "#111827" },
+              { id: crypto.randomUUID(), value: "أبيض", hexColor: "#F8FAFC" },
+            ],
+          },
+          {
+            id: crypto.randomUUID(),
+            name: pack.sizeOptionLabel,
+            values: pack.quickPresets.map((v) => ({ id: crypto.randomUUID(), value: v, hexColor: "" })),
+          },
+        ]);
+      } else {
+        const targetOptName =
+          pack.defaultVariantMode === "colors_only" ? pack.colorOptionLabel : pack.sizeOptionLabel;
+        setVariantOptions([
+          {
+            id: crypto.randomUUID(),
+            name: targetOptName,
+            values: pack.quickPresets.map((v) => ({ id: crypto.randomUUID(), value: v, hexColor: "" })),
+          },
+        ]);
+      }
     }
   }
 
