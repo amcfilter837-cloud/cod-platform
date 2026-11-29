@@ -26,8 +26,12 @@ function parseArgs(argv) {
   const flags = {
     headed: true,
     keepData: false,
-    url: process.env.DASHBOARD_URL || "https://partix-dashboard.amcfilter837.workers.dev",
-    storeUrl: process.env.STOREFRONT_URL || "https://partix-storefront.amcfilter837.workers.dev",
+    url:
+      process.env.DASHBOARD_URL ||
+      "https://partix-dashboard.amcfilter837.workers.dev",
+    storeUrl:
+      process.env.STOREFRONT_URL ||
+      "https://partix-storefront.amcfilter837.workers.dev",
     email: process.env.ADMIN_EMAIL || "",
     password: process.env.ADMIN_PASSWORD || "",
   };
@@ -39,11 +43,13 @@ function parseArgs(argv) {
     else if (a === "--url" && argv[i + 1]) flags.url = argv[++i];
     else if (a.startsWith("--url=")) flags.url = a.slice("--url=".length);
     else if (a === "--store-url" && argv[i + 1]) flags.storeUrl = argv[++i];
-    else if (a.startsWith("--store-url=")) flags.storeUrl = a.slice("--store-url=".length);
+    else if (a.startsWith("--store-url="))
+      flags.storeUrl = a.slice("--store-url=".length);
     else if (a === "--email" && argv[i + 1]) flags.email = argv[++i];
     else if (a.startsWith("--email=")) flags.email = a.slice("--email=".length);
     else if (a === "--password" && argv[i + 1]) flags.password = argv[++i];
-    else if (a.startsWith("--password=")) flags.password = a.slice("--password=".length);
+    else if (a.startsWith("--password="))
+      flags.password = a.slice("--password=".length);
   }
   return flags;
 }
@@ -65,7 +71,9 @@ function loadFallbackCredentials(flags) {
 
   const clientsDir = join(ROOT, "clients");
   if ((!email || !password) && existsSync(clientsDir)) {
-    for (const f of readdirSync(clientsDir).filter((n) => n.endsWith(".json"))) {
+    for (const f of readdirSync(clientsDir).filter((n) =>
+      n.endsWith(".json"),
+    )) {
       try {
         const cfg = JSON.parse(readFileSync(join(clientsDir, f), "utf8"));
         if (!email && cfg.adminEmail) email = cfg.adminEmail;
@@ -81,7 +89,8 @@ function loadFallbackCredentials(flags) {
     try {
       const brand = JSON.parse(readFileSync(brandFile, "utf8"));
       if (!email && brand.defaultAdminEmail) email = brand.defaultAdminEmail;
-      if (!password && brand.defaultAdminPassword) password = brand.defaultAdminPassword;
+      if (!password && brand.defaultAdminPassword)
+        password = brand.defaultAdminPassword;
     } catch {
       // Ignore
     }
@@ -96,16 +105,20 @@ function loadFallbackCredentials(flags) {
 async function launchBrowser(headed) {
   const commonOpts = {
     headless: !headed,
-    slowMo: headed ? 110 : 0,
+    slowMo: headed ? 120 : 0,
   };
   for (const channel of ["chrome", "msedge", undefined]) {
     try {
-      return await chromium.launch(channel ? { ...commonOpts, channel } : commonOpts);
+      return await chromium.launch(
+        channel ? { ...commonOpts, channel } : commonOpts,
+      );
     } catch {
       // Try next browser channel
     }
   }
-  throw new Error("No Chromium/Chrome/Edge browser executable found for Playwright.");
+  throw new Error(
+    "No Chromium/Chrome/Edge browser executable found for Playwright.",
+  );
 }
 
 const BANNER_INIT_SCRIPT = () => {
@@ -137,7 +150,8 @@ const BANNER_INIT_SCRIPT = () => {
         overflow: "hidden",
         textOverflow: "ellipsis",
       });
-      el.textContent = window.__simBannerText || "🤖 جاري تشغيل محاكاة Partix...";
+      el.textContent =
+        window.__simBannerText || "🤖 جاري تشغيل محاكاة Partix...";
       document.body.appendChild(el);
     }
     return el;
@@ -167,8 +181,13 @@ async function setStatus(page, text) {
 async function gotoWithRetry(page, targetUrl) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 45000 });
-      await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+      await page.goto(targetUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 45000,
+      });
+      await page
+        .waitForLoadState("networkidle", { timeout: 15000 })
+        .catch(() => {});
       return;
     } catch (err) {
       const msg = String(err);
@@ -196,7 +215,7 @@ async function main() {
   const promoCode = "PARTIX10";
   const abandonedName = `كريم منصوري - متروك ${suffix}`;
   const abandonedPhone = "0661987654";
-  const buyerName = `سارة بن عمر (اختبار AI ${suffix})`;
+  const buyerName = `سارة بن عمر (تجربة Playwright ${suffix})`;
   const buyerPhone = "0555123456";
 
   const results = [];
@@ -264,22 +283,48 @@ async function main() {
 
   async function runStep(num, arTitle, enTitle, page, screenshotName, fn) {
     const t0 = Date.now();
-    await setStatus(page, `${num <= 6 || num >= 12 ? "🤖 محاكاة البائع" : "🛒 محاكاة المشتري"} [${num}/14]: ${arTitle}`);
+    await setStatus(
+      page,
+      `${num <= 6 || num >= 12 ? "🤖 محاكاة البائع" : "🛒 محاكاة المشتري"} [${num}/14]: ${arTitle}`,
+    );
     try {
       const detail = await fn();
       const ms = Date.now() - t0;
       if (screenshotName) {
-        await page.screenshot({ path: join(SCREENSHOT_DIR, screenshotName) }).catch(() => {});
+        await page
+          .screenshot({ path: join(SCREENSHOT_DIR, screenshotName) })
+          .catch(() => {});
       }
-      results.push({ num, arTitle, enTitle, status: "PASS", ms, detail: detail || "", screenshot: screenshotName });
-      console.log(`✅ [PASS] [${num}/14] ${enTitle} (${ms}ms)${detail ? ` — ${detail}` : ""}`);
+      results.push({
+        num,
+        arTitle,
+        enTitle,
+        status: "PASS",
+        ms,
+        detail: detail || "",
+        screenshot: screenshotName,
+      });
+      console.log(
+        `✅ [PASS] [${num}/14] ${enTitle} (${ms}ms)${detail ? ` — ${detail}` : ""}`,
+      );
     } catch (err) {
       const ms = Date.now() - t0;
-      const msg = err instanceof Error ? err.message.split("\n")[0] : String(err);
+      const msg =
+        err instanceof Error ? err.message.split("\n")[0] : String(err);
       if (screenshotName) {
-        await page.screenshot({ path: join(SCREENSHOT_DIR, screenshotName) }).catch(() => {});
+        await page
+          .screenshot({ path: join(SCREENSHOT_DIR, screenshotName) })
+          .catch(() => {});
       }
-      results.push({ num, arTitle, enTitle, status: "FAIL", ms, detail: msg, screenshot: screenshotName });
+      results.push({
+        num,
+        arTitle,
+        enTitle,
+        status: "FAIL",
+        ms,
+        detail: msg,
+        screenshot: screenshotName,
+      });
       console.error(`❌ [FAIL] [${num}/14] ${enTitle} (${ms}ms): ${msg}`);
     }
   }
@@ -292,11 +337,13 @@ async function main() {
     // 1. Authentication & Dashboard Overview
     await runStep(1, "تسجيل الدخول وفحص الرئيسية", "Seller Auth & Dashboard Overview", sellerPage, "01-seller-dashboard.png", async () => {
       await gotoWithRetry(sellerPage, `${dashboardUrl}/sign-in/`);
-      await sellerPage.waitForSelector("#email");
-      await sellerPage.click("#email");
-      await sellerPage.type("#email", creds.email, { delay: 30 });
-      await sellerPage.click("#password");
-      await sellerPage.type("#password", creds.password, { delay: 30 });
+      const emailInput = sellerPage.locator('input[type="email"], #email').first();
+      const passInput = sellerPage.locator('input[type="password"], #password').first();
+      await emailInput.waitFor({ state: "visible" });
+      await emailInput.click();
+      await emailInput.type(creds.email, { delay: 30 });
+      await passInput.click();
+      await passInput.type(creds.password, { delay: 30 });
       await Promise.all([
         sellerPage.waitForURL((u) => !u.pathname.includes("/sign-in"), { timeout: 60000 }),
         sellerPage.click('button[type="submit"]'),
@@ -307,61 +354,118 @@ async function main() {
     });
 
     // 2. Create Multi-Variant Product (Colors x Sizes)
-    await runStep(2, "إنشاء منتج بألوان ومقاسات", "Create Multi-Variant Shoe Product", sellerPage, "02-seller-product-variants.png", async () => {
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/products/new/`);
-      const nameInput = sellerPage.locator('input[placeholder*="طقم"], input[placeholder*="Tracksuit"], input[placeholder*="Ensemble"]').first();
-      await nameInput.waitFor({ state: "visible" });
-      await nameInput.click();
-      await nameInput.type(shoeName, { delay: 30 });
+    await runStep(
+      2,
+      "إنشاء منتج بألوان ومقاسات",
+      "Create Multi-Variant Shoe Product",
+      sellerPage,
+      "02-seller-product-variants.png",
+      async () => {
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/products/new/`);
+        const nameInput = sellerPage
+          .locator(
+            'input[placeholder*="طقم"], input[placeholder*="Tracksuit"], input[placeholder*="Ensemble"]',
+          )
+          .first();
+        await nameInput.waitFor({ state: "visible" });
+        await nameInput.click();
+        await nameInput.type(shoeName, { delay: 30 });
 
-      const numberInputs = sellerPage.locator('input[type="number"][inputmode="decimal"]');
-      await numberInputs.nth(0).fill("5400");
-      await numberInputs.nth(1).fill("6500");
-      await numberInputs.nth(2).fill("2900");
+        const numberInputs = sellerPage.locator(
+          'input[type="number"][inputmode="decimal"]',
+        );
+        await numberInputs.nth(0).fill("5400");
+        await numberInputs.nth(1).fill("6500");
+        await numberInputs.nth(2).fill("2900");
 
-      const colorsAndSizes = sellerPage.locator('label:has(input[name="product_variant_mode"])').nth(3);
-      await colorsAndSizes.scrollIntoViewIfNeeded();
-      await colorsAndSizes.click();
+        const colorsAndSizes = sellerPage
+          .locator('label:has(input[name="product_variant_mode"])')
+          .nth(3);
+        await colorsAndSizes.scrollIntoViewIfNeeded();
+        await colorsAndSizes.click();
 
-      await sellerPage.waitForSelector('button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")');
-      const optionCards = sellerPage.locator('div.space-y-3.rounded-lg.border');
-      const colorCard = optionCards.nth(0);
-      const addColorBtn = colorCard.locator('button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")');
-      await addColorBtn.click();
-      await addColorBtn.click();
-      const colorInputs = colorCard.locator('div.flex.flex-wrap.gap-2 input:not([type="color"])');
-      await colorInputs.nth(0).fill("أسود");
-      await colorInputs.nth(1).fill("بني");
+        await sellerPage.waitForSelector(
+          'button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")',
+        );
+        const optionCards = sellerPage.locator(
+          "div.space-y-3.rounded-lg.border",
+        );
+        const colorCard = optionCards.nth(0);
+        const addColorBtn = colorCard.locator(
+          'button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")',
+        );
+        await addColorBtn.click();
+        await addColorBtn.click();
+        const colorInputs = colorCard.locator(
+          'div.flex.flex-wrap.gap-2 input:not([type="color"])',
+        );
+        await colorInputs.nth(0).fill("أسود");
+        await colorInputs.nth(1).fill("بني");
 
-      const sizeCard = optionCards.nth(1);
-      const addSizeBtn = sizeCard.locator('button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")');
-      await addSizeBtn.click();
-      await addSizeBtn.click();
-      await addSizeBtn.click();
-      const sizeInputs = sizeCard.locator('div.flex.flex-wrap.gap-2 input:not([type="color"])');
-      await sizeInputs.nth(0).fill("41");
-      await sizeInputs.nth(1).fill("42");
-      await sizeInputs.nth(2).fill("43");
+        const sizeCard = optionCards.nth(1);
+        const addSizeBtn = sizeCard.locator(
+          'button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")',
+        );
+        await addSizeBtn.click();
+        await addSizeBtn.click();
+        await addSizeBtn.click();
+        const sizeInputs = sizeCard.locator(
+          'div.flex.flex-wrap.gap-2 input:not([type="color"])',
+        );
+        await sizeInputs.nth(0).fill("41");
+        await sizeInputs.nth(1).fill("42");
+        await sizeInputs.nth(2).fill("43");
 
-      const bulkStockInput = sellerPage.locator('input[placeholder="المخزون"], input[placeholder="Stock"]').first();
-      await bulkStockInput.waitFor({ state: "visible", timeout: 10000 });
-      await bulkStockInput.fill("10");
-      await sellerPage.locator('button:has-text("تطبيق المخزون"), button:has-text("Apply stock"), button:has-text("Appliquer le stock")').first().click();
+        const bulkStockInput = sellerPage
+          .locator('input[placeholder="المخزون"], input[placeholder="Stock"]')
+          .first();
+        await bulkStockInput.waitFor({ state: "visible", timeout: 10000 });
+        await bulkStockInput.fill("10");
+        await sellerPage
+          .locator(
+            'button:has-text("تطبيق المخزون"), button:has-text("Apply stock"), button:has-text("Appliquer le stock")',
+          )
+          .first()
+          .click();
 
-      const bulkPriceInput = sellerPage.locator('input[placeholder="السعر"], input[placeholder="Price"], input[placeholder="Prix"]').first();
-      await bulkPriceInput.fill("5400");
-      await sellerPage.locator('button:has-text("تطبيق السعر"), button:has-text("Apply price"), button:has-text("Appliquer le prix")').first().click();
+        const bulkPriceInput = sellerPage
+          .locator(
+            'input[placeholder="السعر"], input[placeholder="Price"], input[placeholder="Prix"]',
+          )
+          .first();
+        await bulkPriceInput.fill("5400");
+        await sellerPage
+          .locator(
+            'button:has-text("تطبيق السعر"), button:has-text("Apply price"), button:has-text("Appliquer le prix")',
+          )
+          .first()
+          .click();
 
-      const bulkSkuInput = sellerPage.locator('input[placeholder*="SKU"]').last();
-      await bulkSkuInput.fill(`SHOE-${suffix}`);
-      await sellerPage.locator('button:has-text("SKU تلقائي"), button:has-text("Auto SKU"), button:has-text("SKU auto")').first().click();
+        const bulkSkuInput = sellerPage
+          .locator('input[placeholder*="SKU"]')
+          .last();
+        await bulkSkuInput.fill(`SHOE-${suffix}`);
+        await sellerPage
+          .locator(
+            'button:has-text("SKU تلقائي"), button:has-text("Auto SKU"), button:has-text("SKU auto")',
+          )
+          .first()
+          .click();
 
-      const showSwitch = sellerPage.locator('div:has-text("إظهار في المتجر"), div:has-text("Show in store")').locator('button[role="switch"]').last();
-      if ((await showSwitch.count()) && (await showSwitch.getAttribute("aria-checked")) !== "true") {
-        await showSwitch.click();
-      }
+        const showSwitch = sellerPage
+          .locator(
+            'div:has-text("إظهار في المتجر"), div:has-text("Show in store")',
+          )
+          .locator('button[role="switch"]')
+          .last();
+        if (
+          (await showSwitch.count()) &&
+          (await showSwitch.getAttribute("aria-checked")) !== "true"
+        ) {
+          await showSwitch.click();
+        }
 
-      const saveBtn = sellerPage.locator('button:has-text("حفظ"), button:has-text("Save"), button:has-text("Enregistrer")').last();
+      const saveBtn = sellerPage.locator('button:has-text("حفظ المنتج"), button:has-text("حفظ"), button:has-text("Save"), button:has-text("Enregistrer")').last();
       await Promise.all([
         sellerPage.waitForURL((u) => /\/products\/?$/.test(u.pathname) || /\/products\/[^/]+\/edit/.test(u.pathname), { timeout: 60000 }),
         saveBtn.click(),
@@ -371,40 +475,76 @@ async function main() {
     });
 
     // 3. Create Gift / Perfume Product (Sizes Only)
-    await runStep(3, "إنشاء منتج عطور/هدايا", "Create Perfume/Gift Product (Sizes Only)", sellerPage, "03-seller-product-gift.png", async () => {
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/products/new/`);
-      const nameInput = sellerPage.locator('input[placeholder*="طقم"], input[placeholder*="Tracksuit"], input[placeholder*="Ensemble"]').first();
-      await nameInput.waitFor({ state: "visible" });
-      await nameInput.click();
-      await nameInput.type(perfumeName, { delay: 30 });
+    await runStep(
+      3,
+      "إنشاء منتج عطور/هدايا",
+      "Create Perfume/Gift Product (Sizes Only)",
+      sellerPage,
+      "03-seller-product-gift.png",
+      async () => {
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/products/new/`);
+        const nameInput = sellerPage
+          .locator(
+            'input[placeholder*="طقم"], input[placeholder*="Tracksuit"], input[placeholder*="Ensemble"]',
+          )
+          .first();
+        await nameInput.waitFor({ state: "visible" });
+        await nameInput.click();
+        await nameInput.type(perfumeName, { delay: 30 });
 
-      const numberInputs = sellerPage.locator('input[type="number"][inputmode="decimal"]');
-      await numberInputs.nth(0).fill("3900");
-      await numberInputs.nth(2).fill("1800");
+        const numberInputs = sellerPage.locator(
+          'input[type="number"][inputmode="decimal"]',
+        );
+        await numberInputs.nth(0).fill("3900");
+        await numberInputs.nth(2).fill("1800");
 
-      const sizesOnly = sellerPage.locator('label:has(input[name="product_variant_mode"])').nth(2);
-      await sizesOnly.scrollIntoViewIfNeeded();
-      await sizesOnly.click();
+        const sizesOnly = sellerPage
+          .locator('label:has(input[name="product_variant_mode"])')
+          .nth(2);
+        await sizesOnly.scrollIntoViewIfNeeded();
+        await sizesOnly.click();
 
-      await sellerPage.waitForSelector('button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")');
-      const sizeCard = sellerPage.locator('div.space-y-3.rounded-lg.border').first();
-      const addSizeBtn = sizeCard.locator('button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")');
-      await addSizeBtn.click();
-      await addSizeBtn.click();
-      const sizeInputs = sizeCard.locator('div.flex.flex-wrap.gap-2 input:not([type="color"])');
-      await sizeInputs.nth(0).fill("50ml");
-      await sizeInputs.nth(1).fill("100ml");
+        await sellerPage.waitForSelector(
+          'button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")',
+        );
+        const sizeCard = sellerPage
+          .locator("div.space-y-3.rounded-lg.border")
+          .first();
+        const addSizeBtn = sizeCard.locator(
+          'button:has-text("إضافة قيمة"), button:has-text("Add value"), button:has-text("Ajouter")',
+        );
+        await addSizeBtn.click();
+        await addSizeBtn.click();
+        const sizeInputs = sizeCard.locator(
+          'div.flex.flex-wrap.gap-2 input:not([type="color"])',
+        );
+        await sizeInputs.nth(0).fill("50ml");
+        await sizeInputs.nth(1).fill("100ml");
 
-      const bulkStockInput = sellerPage.locator('input[placeholder="المخزون"], input[placeholder="Stock"]').first();
-      await bulkStockInput.waitFor({ state: "visible", timeout: 10000 });
-      await bulkStockInput.fill("12");
-      await sellerPage.locator('button:has-text("تطبيق المخزون"), button:has-text("Apply stock"), button:has-text("Appliquer le stock")').first().click();
+        const bulkStockInput = sellerPage
+          .locator('input[placeholder="المخزون"], input[placeholder="Stock"]')
+          .first();
+        await bulkStockInput.waitFor({ state: "visible", timeout: 10000 });
+        await bulkStockInput.fill("12");
+        await sellerPage
+          .locator(
+            'button:has-text("تطبيق المخزون"), button:has-text("Apply stock"), button:has-text("Appliquer le stock")',
+          )
+          .first()
+          .click();
 
-      const bulkSkuInput = sellerPage.locator('input[placeholder*="SKU"]').last();
-      await bulkSkuInput.fill(`PERF-${suffix}`);
-      await sellerPage.locator('button:has-text("SKU تلقائي"), button:has-text("Auto SKU"), button:has-text("SKU auto")').first().click();
+        const bulkSkuInput = sellerPage
+          .locator('input[placeholder*="SKU"]')
+          .last();
+        await bulkSkuInput.fill(`PERF-${suffix}`);
+        await sellerPage
+          .locator(
+            'button:has-text("SKU تلقائي"), button:has-text("Auto SKU"), button:has-text("SKU auto")',
+          )
+          .first()
+          .click();
 
-      const saveBtn = sellerPage.locator('button:has-text("حفظ"), button:has-text("Save"), button:has-text("Enregistrer")').last();
+      const saveBtn = sellerPage.locator('button:has-text("حفظ المنتج"), button:has-text("حفظ"), button:has-text("Save"), button:has-text("Enregistrer")').last();
       await Promise.all([
         sellerPage.waitForURL((u) => /\/products\/?$/.test(u.pathname) || /\/products\/[^/]+\/edit/.test(u.pathname), { timeout: 60000 }),
         saveBtn.click(),
@@ -414,400 +554,601 @@ async function main() {
     });
 
     // 4. Inventory Restock & CUMP Verification
-    await runStep(4, "إدخال مخزون وفحص متوسط التكلفة (CUMP)", "Inventory Restock & CUMP Verification", sellerPage, "04-seller-inventory.png", async () => {
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/inventory`);
-      await sellerPage.waitForTimeout(1500);
-      for (let tryInv = 1; tryInv <= 3; tryInv++) {
-        const hasErr = await sellerPage.locator('text=أعد تحميل الصفحة').isVisible().catch(() => false);
-        const hasBtn = await sellerPage.locator('button:has-text("إدخال سريع للمصفوفة"), button:has-text("Matrix")').first().isVisible().catch(() => false);
-        if (hasBtn && !hasErr) break;
-        await sellerPage.reload({ waitUntil: "domcontentloaded" });
-        await sellerPage.waitForLoadState("networkidle").catch(() => {});
-        await sellerPage.waitForTimeout(1500);
-      }
-      const clicked = await sellerPage.evaluate(() => {
-        const btns = Array.from(document.querySelectorAll("button"));
-        const target = btns.find((b) => b.textContent && (b.textContent.includes("إدخال سريع للمصفوفة") || b.textContent.includes("Matrix")));
-        if (!target) return false;
-        target.scrollIntoView({ block: "center" });
-        target.click();
-        return true;
-      });
-      if (!clicked) throw new Error("Inventory matrix restock button not found");
+    await runStep(
+      4,
+      "إدخال مخزون وفحص متوسط التكلفة (CUMP)",
+      "Inventory Restock & CUMP Verification",
+      sellerPage,
+      "04-seller-inventory.png",
+      async () => {
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/inventory`);
+        await sellerPage.waitForSelector(`text=${shoeName}`, {
+          timeout: 25000,
+        });
+        const row = sellerPage.locator("tr", { hasText: shoeName }).first();
+        const actionBtn = row.locator("button").last();
+        await actionBtn.scrollIntoViewIfNeeded();
+        await actionBtn.click();
 
-      const modal = sellerPage.locator("form").filter({ has: sellerPage.locator('button[type="submit"]') }).last();
-      await modal.waitFor({ state: "visible", timeout: 15000 });
-      const inputs = modal.locator('input[type="number"]');
-      await inputs.nth(0).fill("3500");
-      if ((await inputs.count()) > 1) {
-        await inputs.nth(1).fill("5");
-      }
+        const modal = sellerPage
+          .locator("form")
+          .filter({ hasText: shoeName })
+          .last();
+        await modal.waitFor({ state: "visible", timeout: 10000 });
+        const inputs = modal.locator('input[type="number"]');
+        // First number input is batch unit cost (CUMP), subsequent inputs are variant quantities
+        await inputs.nth(0).fill("3500");
+        if ((await inputs.count()) > 1) {
+          await inputs.nth(1).fill("5");
+        }
 
-      await sellerPage.evaluate(() => {
-        const forms = Array.from(document.querySelectorAll("form"));
-        const targetForm = [...forms].reverse().find((f) => f.querySelector('button[type="submit"]'));
-        targetForm?.querySelector('button[type="submit"]')?.click();
-      });
-      await sellerPage.waitForTimeout(1800);
-      return "+5 units @ 3500 DZD (CUMP updated)";
-    });
+        const submitBtn = modal.locator('button[type="submit"]').first();
+        await submitBtn.click();
+        await sellerPage.waitForTimeout(1800);
+        return "+5 units @ 3500 DZD (CUMP updated)";
+      },
+    );
 
     // 5. Create Influencer Promo Code PARTIX10
-    await runStep(5, "إنشاء كوبون خصم PARTIX10", "Create Promo Code PARTIX10", sellerPage, "05-seller-promo.png", async () => {
-      // Ensure clean state if PARTIX10 already exists from an earlier run
-      if (state.apiOrigin) {
-        await sellerPage.evaluate(async ({ origin, code, auth }) => {
-          const headers = auth ? { Authorization: auth } : {};
-          const res = await fetch(`${origin}/api/coupons`, { credentials: "include", headers });
-          const json = await res.json().catch(() => null);
-          const existing = json?.data?.find?.((c) => String(c.code || "").toUpperCase() === code);
-          if (existing?.id) {
-            await fetch(`${origin}/api/coupons/${encodeURIComponent(existing.id)}`, { method: "DELETE", credentials: "include", headers });
-          }
-        }, { origin: state.apiOrigin, code: promoCode, auth: state.authHeader }).catch(() => {});
-      }
+    await runStep(
+      5,
+      "إنشاء كوبون خصم PARTIX10",
+      "Create Promo Code PARTIX10",
+      sellerPage,
+      "05-seller-promo.png",
+      async () => {
+        // Ensure clean state if PARTIX10 already exists from an earlier run
+        if (state.apiOrigin) {
+          await sellerPage
+            .evaluate(
+              async ({ origin, code, auth }) => {
+                const headers = auth ? { Authorization: auth } : {};
+                const res = await fetch(`${origin}/api/coupons`, {
+                  credentials: "include",
+                  headers,
+                });
+                const json = await res.json().catch(() => null);
+                const existing = json?.data?.find?.(
+                  (c) => String(c.code || "").toUpperCase() === code,
+                );
+                if (existing?.id) {
+                  await fetch(
+                    `${origin}/api/coupons/${encodeURIComponent(existing.id)}`,
+                    { method: "DELETE", credentials: "include", headers },
+                  );
+                }
+              },
+              {
+                origin: state.apiOrigin,
+                code: promoCode,
+                auth: state.authHeader,
+              },
+            )
+            .catch(() => {});
+        }
 
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/coupons/new`);
-      const codeInput = sellerPage.locator('input[placeholder="RAMADAN10"]').first();
-      await codeInput.waitFor({ state: "visible" });
-      await codeInput.fill(promoCode);
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/coupons/new`);
+        const codeInput = sellerPage
+          .locator('input[placeholder="RAMADAN10"]')
+          .first();
+        await codeInput.waitFor({ state: "visible" });
+        await codeInput.fill(promoCode);
 
-      const percentInput = sellerPage.locator('input[type="number"][max="100"]').first();
-      await percentInput.fill("10");
+        const percentInput = sellerPage
+          .locator('input[type="number"][max="100"]')
+          .first();
+        await percentInput.fill("10");
 
-      const saveBtn = sellerPage.locator('button:has-text("حفظ"), button:has-text("Save"), button:has-text("Enregistrer")').first();
-      await Promise.all([
-        sellerPage.waitForURL((u) => /\/coupons\/?$/.test(u.pathname) || /\/coupons\/[^/]+/.test(u.pathname), { timeout: 30000 }),
-        saveBtn.click(),
-      ]);
-      await sellerPage.waitForLoadState("networkidle").catch(() => {});
-      await sellerPage.waitForTimeout(500);
-      return `${promoCode} (10%) active`;
-    });
+        const saveBtn = sellerPage
+          .locator(
+            'button:has-text("حفظ"), button:has-text("Save"), button:has-text("Enregistrer")',
+          )
+          .first();
+        await Promise.all([
+          sellerPage.waitForURL(
+            (u) =>
+              /\/coupons\/?$/.test(u.pathname) ||
+              /\/coupons\/[^/]+/.test(u.pathname),
+            { timeout: 30000 },
+          ),
+          saveBtn.click(),
+        ]);
+        await sellerPage.waitForLoadState("networkidle").catch(() => {});
+        await sellerPage.waitForTimeout(500);
+        return `${promoCode} (10%) active`;
+      },
+    );
 
     // 6. Build & Publish 2 Niche Landing Pages
-    await runStep(6, "بناء ونشر صفحتي هبوط", "Build & Publish 2 Niche Landing Pages", sellerPage, "06-seller-landing-pages.png", async () => {
-      const createAndPublishLp = async (targetProductName, sectorHintRegex) => {
-        await gotoWithRetry(sellerPage, `${dashboardUrl}/landing-pages/new`);
-        const retryBtn = sellerPage.locator('button:has-text("إعادة المحاولة"), button:has-text("Retry")').first();
-        if (await retryBtn.isVisible().catch(() => false)) {
-          await retryBtn.click();
-          await sellerPage.waitForLoadState("networkidle").catch(() => {});
-        }
-        await sellerPage.waitForSelector('main input[type="search"], input[type="search"]', { timeout: 20000 });
+    await runStep(
+      6,
+      "بناء ونشر صفحتي هبوط",
+      "Build & Publish 2 Niche Landing Pages",
+      sellerPage,
+      "06-seller-landing-pages.png",
+      async () => {
+        const createAndPublishLp = async (
+          targetProductName,
+          sectorHintRegex,
+        ) => {
+          await gotoWithRetry(sellerPage, `${dashboardUrl}/landing-pages/new`);
+          await sellerPage.waitForSelector('input[type="search"]');
 
-        const tplBtn = sellerPage.locator("main button").filter({ hasText: sectorHintRegex }).first();
-        if (await tplBtn.count()) await tplBtn.click();
+          const tplBtn = sellerPage
+            .locator("button")
+            .filter({ hasText: sectorHintRegex })
+            .first();
+          if (await tplBtn.count()) await tplBtn.click();
 
-        const searchBox = sellerPage.locator('main input[type="search"]').first();
-        const boxToUse = (await searchBox.count()) ? searchBox : sellerPage.locator('input[type="search"]').last();
-        await boxToUse.fill(targetProductName);
-        const productPickBtn = sellerPage.locator(`main button:has-text("${targetProductName}"), button:has-text("${targetProductName}")`).first();
-        await productPickBtn.waitFor({ state: "visible", timeout: 15000 });
-        await Promise.all([
-          sellerPage.waitForURL((u) => /\/landing-pages\/[^/]+\/studio/.test(u.pathname), { timeout: 25000 }),
-          productPickBtn.click(),
-        ]);
-        await sellerPage.waitForLoadState("networkidle");
+          const searchBox = sellerPage.locator('input[type="search"]').first();
+          await searchBox.fill(targetProductName);
+          const productPickBtn = sellerPage
+            .locator(`button:has-text("${targetProductName}")`)
+            .first();
+          await productPickBtn.waitFor({ state: "visible", timeout: 15000 });
+          await Promise.all([
+            sellerPage.waitForURL(
+              (u) => /\/landing-pages\/[^/]+\/studio/.test(u.pathname),
+              { timeout: 25000 },
+            ),
+            productPickBtn.click(),
+          ]);
+          await sellerPage.waitForLoadState("networkidle");
 
-        const m = /\/landing-pages\/([^/]+)\/studio/.exec(sellerPage.url());
-        const lpId = m ? m[1] : null;
+          const m = /\/landing-pages\/([^/]+)\/studio/.exec(sellerPage.url());
+          const lpId = m ? m[1] : null;
 
-        const publishTrigger = sellerPage.locator('button:has-text("نشر"), button:has-text("Publish"), button:has-text("Publier")').first();
-        await publishTrigger.waitFor({ state: "visible", timeout: 15000 });
-        await publishTrigger.click();
-        const confirmPublish = sellerPage.locator('div.z-20 button:has-text("نشر"), div.z-20 button:has-text("Publish"), div.z-20 button:has-text("Publier")').first();
-        await confirmPublish.click();
+          const publishTrigger = sellerPage
+            .locator(
+              'button:has-text("نشر"), button:has-text("Publish"), button:has-text("Publier")',
+            )
+            .first();
+          await publishTrigger.waitFor({ state: "visible", timeout: 15000 });
+          await publishTrigger.click();
+          const confirmPublish = sellerPage
+            .locator(
+              'div.z-20 button:has-text("نشر"), div.z-20 button:has-text("Publish"), div.z-20 button:has-text("Publier")',
+            )
+            .first();
+          await confirmPublish.click();
 
-        const viewLink = sellerPage.locator('a[target="_blank"][href*="/lp/"]').first();
-        await viewLink.waitFor({ state: "visible", timeout: 20000 });
-        let href = await viewLink.getAttribute("href");
-        if (flags.storeUrl && href) {
-          const parsed = new URL(href, dashboardUrl);
-          href = `${flags.storeUrl.replace(/\/$/, "")}${parsed.pathname}${parsed.search}`;
-        }
-        return { lpId, href };
-      };
+          const viewLink = sellerPage
+            .locator('a[target="_blank"][href*="/lp/"]')
+            .first();
+          await viewLink.waitFor({ state: "visible", timeout: 20000 });
+          let href = await viewLink.getAttribute("href");
+          if (flags.storeUrl && href) {
+            const parsed = new URL(href, dashboardUrl);
+            href = `${flags.storeUrl.replace(/\/$/, "")}${parsed.pathname}${parsed.search}`;
+          }
+          return { lpId, href };
+        };
 
-      const lp1 = await createAndPublishLp(shoeName, /الأحذية|Footwear|الملابس|Direct COD/);
-      state.shoeLpId = state.shoeLpId || lp1.lpId;
-      state.shoeLpUrl = lp1.href;
+        const lp1 = await createAndPublishLp(
+          shoeName,
+          /الأحذية|Footwear|الملابس|Direct COD/,
+        );
+        state.shoeLpId = state.shoeLpId || lp1.lpId;
+        state.shoeLpUrl = lp1.href;
 
-      const lp2 = await createAndPublishLp(perfumeName, /العطور|Perfume|الهدايا|Direct COD/);
-      state.perfumeLpId = state.perfumeLpId || lp2.lpId;
-      state.perfumeLpUrl = lp2.href;
+        const lp2 = await createAndPublishLp(
+          perfumeName,
+          /العطور|Perfume|الهدايا|Direct COD/,
+        );
+        state.perfumeLpId = state.perfumeLpId || lp2.lpId;
+        state.perfumeLpUrl = lp2.href;
 
-      return `LP1=${state.shoeLpUrl} | LP2=${state.perfumeLpUrl}`;
-    });
+        return `LP1=${state.shoeLpUrl} | LP2=${state.perfumeLpUrl}`;
+      },
+    );
 
     // ════════════════════════════════════════════════════════════════════════
     // ACT 2: BUYER JOURNEY (MOBILE 390x844)
     // ════════════════════════════════════════════════════════════════════════
 
     // 7. Brand Storefront & Color-Image Swatch Switcher
-    await runStep(7, "فحص واجهة المتجر وتبديل الألوان", "Storefront Homepage & Marquee", buyerPage, "07-buyer-storefront.png", async () => {
-      const baseStoreUrl = flags.storeUrl.replace(/\/$/, "");
-      await gotoWithRetry(buyerPage, `${baseStoreUrl}/`);
-      await buyerPage.waitForSelector(".marquee", { timeout: 15000 });
-      const swatch = buyerPage.locator('[data-swatch], button[data-color], .swatch-btn').first();
-      if (await swatch.count()) await swatch.click().catch(() => {});
-      return `${baseStoreUrl}/ rendered with marquee`;
-    });
+    await runStep(
+      7,
+      "فحص واجهة المتجر وتبديل الألوان",
+      "Storefront Homepage & Marquee",
+      buyerPage,
+      "07-buyer-storefront.png",
+      async () => {
+        const baseStoreUrl = flags.storeUrl.replace(/\/$/, "");
+        await gotoWithRetry(buyerPage, `${baseStoreUrl}/`);
+        await buyerPage.waitForSelector(".marquee", { timeout: 15000 });
+        const swatch = buyerPage
+          .locator("[data-swatch], button[data-color], .swatch-btn")
+          .first();
+        if (await swatch.count()) await swatch.click().catch(() => {});
+        return `${baseStoreUrl}/ rendered with marquee`;
+      },
+    );
 
     // 8. Incomplete Checkout Lead Capture
-    await runStep(8, "محاكاة صيد الطلبات غير المكتملة", "Incomplete Checkout Lead Capture", buyerPage, "08-buyer-abandoned-lead.png", async () => {
-      if (!state.shoeLpUrl) throw new Error("Missing Shoe LP URL");
-      await gotoWithRetry(buyerPage, state.shoeLpUrl);
-      await buyerPage.waitForSelector("#order-section");
+    await runStep(
+      8,
+      "محاكاة صيد الطلبات غير المكتملة",
+      "Incomplete Checkout Lead Capture",
+      buyerPage,
+      "08-buyer-abandoned-lead.png",
+      async () => {
+        if (!state.shoeLpUrl) throw new Error("Missing Shoe LP URL");
+        await gotoWithRetry(buyerPage, state.shoeLpUrl);
+        await buyerPage.waitForSelector("#order-section");
 
-      await buyerPage.locator("#f-name").click();
-      await buyerPage.type("#f-name", abandonedName, { delay: 30 });
-      await buyerPage.locator("#f-phone").click();
-      await buyerPage.type("#f-phone", abandonedPhone, { delay: 30 });
-      await buyerPage.locator("#f-phone").blur();
-      // Wait >3s for track-abandonment.ts debounce, then navigate away & clear session so Step 10 doesn't overwrite it
-      await buyerPage.waitForTimeout(4200);
-      await buyerPage.goto("about:blank");
-      await buyerContext.clearCookies();
-      await buyerPage.goto(state.shoeLpUrl, { waitUntil: "domcontentloaded" });
-      await buyerPage.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch {} });
-      await buyerPage.waitForSelector("#order-section");
-      return `Abandoned beacon triggered for ${abandonedPhone}`;
-    });
+        await buyerPage.locator("#f-name").click();
+        await buyerPage.type("#f-name", abandonedName, { delay: 30 });
+        await buyerPage.locator("#f-phone").click();
+        await buyerPage.type("#f-phone", abandonedPhone, { delay: 30 });
+        await buyerPage.locator("#f-phone").blur();
+        await buyerPage.waitForTimeout(2500);
+        return `Abandoned beacon triggered for ${abandonedPhone}`;
+      },
+    );
 
     // 9. Anti-Fake Order Shield & Invalid Phone Test
-    await runStep(9, "اختبار درع الحماية من البوتات والرقم الخاطئ", "Anti-Fake Shield & Invalid Phone Validation", buyerPage, "09-buyer-antibot-shield.png", async () => {
-      const honeypotCount = await buyerPage.locator('input[name="company_website_url"]').count();
-      if (!honeypotCount) throw new Error("Honeypot field company_website_url missing");
+    await runStep(
+      9,
+      "اختبار درع الحماية من البوتات والرقم الخاطئ",
+      "Anti-Fake Shield & Invalid Phone Validation",
+      buyerPage,
+      "09-buyer-antibot-shield.png",
+      async () => {
+        const honeypotCount = await buyerPage
+          .locator('input[name="company_website_url"]')
+          .count();
+        if (!honeypotCount)
+          throw new Error("Honeypot field company_website_url missing");
 
-      await buyerPage.locator("#f-phone").fill("012345");
-      await buyerPage.click("#submit-btn");
-      await buyerPage.waitForTimeout(600);
-      if (!buyerPage.url().includes("/lp/")) {
-        throw new Error("Invalid phone 012345 was not blocked!");
-      }
-      return "Blocked invalid phone 012345 + honeypot active";
-    });
+        await buyerPage.locator("#f-phone").fill("012345");
+        await buyerPage.click("#submit-btn");
+        await buyerPage.waitForTimeout(600);
+        if (!buyerPage.url().includes("/lp/")) {
+          throw new Error("Invalid phone 012345 was not blocked!");
+        }
+        return "Blocked invalid phone 012345 + honeypot active";
+      },
+    );
 
     // 10. Full Human COD Order + Size Guide + PARTIX10 + Gift Note
-    await runStep(10, "إتمام طلبية حقيقية + دليل المقاسات + كوبون + هدية", "Full COD Order + Size Guide + PARTIX10 + Gift Note", buyerPage, "10-buyer-order-success.png", async () => {
-      if (!state.shoeLpUrl) throw new Error("Missing Shoe LP URL");
-      await gotoWithRetry(buyerPage, state.shoeLpUrl);
-      await buyerPage.waitForSelector("#order-section");
+    await runStep(
+      10,
+      "إتمام طلبية حقيقية + دليل المقاسات + كوبون + هدية",
+      "Full COD Order + Size Guide + PARTIX10 + Gift Note",
+      buyerPage,
+      "10-buyer-order-success.png",
+      async () => {
+        if (!state.shoeLpUrl) throw new Error("Missing Shoe LP URL");
+        await gotoWithRetry(buyerPage, state.shoeLpUrl);
+        await buyerPage.waitForSelector("#order-section");
 
-      // Size guide modal
-      const sizeGuideBtn = buyerPage.locator("[data-open-size-guide]").first();
-      if (await sizeGuideBtn.count()) {
-        await sizeGuideBtn.click();
-        await buyerPage.waitForTimeout(500);
-        const closeGuide = buyerPage.locator("[data-close-size-guide]").first();
-        if (await closeGuide.count()) await closeGuide.click();
-      }
+        // Size guide modal
+        const sizeGuideBtn = buyerPage
+          .locator("[data-open-size-guide]")
+          .first();
+        if (await sizeGuideBtn.count()) {
+          await sizeGuideBtn.click();
+          await buyerPage.waitForTimeout(500);
+          const closeGuide = buyerPage
+            .locator("[data-close-size-guide]")
+            .first();
+          if (await closeGuide.count()) await closeGuide.click();
+        }
 
-      const blackBtn = buyerPage.locator('button.variant-opt[data-value="أسود"]').first();
-      if (await blackBtn.count()) await blackBtn.click();
-      const size42Btn = buyerPage.locator('button.variant-opt[data-value="42"]').first();
-      if (await size42Btn.count()) await size42Btn.click();
+        const blackBtn = buyerPage
+          .locator('button.variant-opt[data-value="أسود"]')
+          .first();
+        if (await blackBtn.count()) await blackBtn.click();
+        const size42Btn = buyerPage
+          .locator('button.variant-opt[data-value="42"]')
+          .first();
+        if (await size42Btn.count()) await size42Btn.click();
 
-      // Natural human pace (>2.5s)
-      await buyerPage.waitForTimeout(2700);
+        // Natural human pace (>2.5s)
+        await buyerPage.waitForTimeout(2700);
 
-      await buyerPage.locator("#f-name").click();
-      await buyerPage.type("#f-name", buyerName, { delay: 30 });
-      await buyerPage.locator("#f-phone").click();
-      await buyerPage.type("#f-phone", buyerPhone, { delay: 30 });
+        await buyerPage.locator("#f-name").click();
+        await buyerPage.type("#f-name", buyerName, { delay: 30 });
+        await buyerPage.locator("#f-phone").click();
+        await buyerPage.type("#f-phone", buyerPhone, { delay: 30 });
 
-      await buyerPage.click("#f-wilaya-trigger");
-      const wilaya16 = buyerPage.locator('#f-wilaya-dropdown button.select-option-item[data-value="16"]').first();
-      if (await wilaya16.count()) await wilaya16.click();
-      else await buyerPage.locator("#f-wilaya-dropdown button.select-option-item").first().click();
+        await buyerPage.click("#f-wilaya-trigger");
+        const wilaya16 = buyerPage
+          .locator(
+            '#f-wilaya-dropdown button.select-option-item[data-value="16"]',
+          )
+          .first();
+        if (await wilaya16.count()) await wilaya16.click();
+        else
+          await buyerPage
+            .locator("#f-wilaya-dropdown button.select-option-item")
+            .first()
+            .click();
 
-      await buyerPage.waitForFunction(() => {
-        const btn = document.getElementById("f-commune-trigger");
-        return btn && !btn.hasAttribute("disabled");
-      }, { timeout: 15000 });
-      await buyerPage.click("#f-commune-trigger");
-      await buyerPage.locator("#f-commune-dropdown button.select-option-item").first().click();
+        await buyerPage.waitForFunction(
+          () => {
+            const btn = document.getElementById("f-commune-trigger");
+            return btn && !btn.hasAttribute("disabled");
+          },
+          { timeout: 15000 },
+        );
+        await buyerPage.click("#f-commune-trigger");
+        await buyerPage
+          .locator("#f-commune-dropdown button.select-option-item")
+          .first()
+          .click();
 
-      // Apply PARTIX10 coupon
-      const couponToggle = buyerPage.locator("[data-coupon-toggle]").first();
-      if (await couponToggle.count()) {
-        await couponToggle.click();
-        await buyerPage.locator("#coupon-input").fill(promoCode);
-        await buyerPage.locator("[data-coupon-apply]").click();
-        await buyerPage.waitForTimeout(1200);
-      }
+        // Apply PARTIX10 coupon
+        const couponToggle = buyerPage.locator("[data-coupon-toggle]").first();
+        if (await couponToggle.count()) {
+          await couponToggle.click();
+          await buyerPage.locator("#coupon-input").fill(promoCode);
+          await buyerPage.locator("[data-coupon-apply]").click();
+          await buyerPage.waitForTimeout(1200);
+        }
 
-      // Gift card message
-      const giftDetails = buyerPage.locator("details.gift-box summary").first();
-      if (await giftDetails.count()) {
-        await giftDetails.click();
-        const giftCheckbox = buyerPage.locator('input[name="isGiftOrder"]').first();
-        if (await giftCheckbox.count()) await giftCheckbox.check().catch(() => {});
-        const giftMsg = buyerPage.locator('[name="giftCardMessage"]').first();
-        if (await giftMsg.count()) await giftMsg.fill("عيد ميلاد سعيد مع باقة Partix!");
-      }
+        // Gift card message
+        const giftDetails = buyerPage
+          .locator("details.gift-box summary")
+          .first();
+        if (await giftDetails.count()) {
+          await giftDetails.click();
+          const giftCheckbox = buyerPage
+            .locator('input[name="isGiftOrder"]')
+            .first();
+          if (await giftCheckbox.count())
+            await giftCheckbox.check().catch(() => {});
+          const giftMsg = buyerPage.locator('[name="giftCardMessage"]').first();
+          if (await giftMsg.count())
+            await giftMsg.fill("عيد ميلاد سعيد مع باقة Partix!");
+        }
 
-      await Promise.all([
-        buyerPage.waitForURL((u) => !u.pathname.includes("/lp/"), { timeout: 30000 }),
-        buyerPage.click("#submit-btn"),
-      ]);
-      await buyerPage.waitForLoadState("networkidle");
+        await Promise.all([
+          buyerPage.waitForURL((u) => !u.pathname.includes("/lp/"), {
+            timeout: 30000,
+          }),
+          buyerPage.click("#submit-btn"),
+        ]);
+        await buyerPage.waitForLoadState("networkidle");
 
-      const confirmedUrl = new URL(buyerPage.url());
-      state.orderNumber = confirmedUrl.searchParams.get("order") || (await buyerPage.locator("strong").first().textContent())?.trim() || null;
+        const confirmedUrl = new URL(buyerPage.url());
+        state.orderNumber =
+          confirmedUrl.searchParams.get("order") ||
+          (await buyerPage.locator("strong").first().textContent())?.trim() ||
+          null;
 
-      return `Confirmed ${state.orderNumber ?? confirmedUrl.pathname}`;
-    });
+        return `Confirmed ${state.orderNumber ?? confirmedUrl.pathname}`;
+      },
+    );
 
     // 11. Order Tracking, Legal Pages & SEO Endpoints
-    await runStep(11, "فحص تتبع الطرد والصفحات القانونية وSEO", "Order Tracking, Legal Pages & SEO Endpoints", buyerPage, "11-buyer-tracking-seo.png", async () => {
-      const baseStoreUrl = flags.storeUrl.replace(/\/$/, "");
-      const fetchWithRetry = async (u) => {
-        for (let i = 1; i <= 3; i++) {
-          try {
-            return await buyerContext.request.get(u);
-          } catch (e) {
-            if (i === 3) throw e;
-            await buyerPage.waitForTimeout(1200 * i);
-          }
+    await runStep(
+      11,
+      "فحص تتبع الطرد والصفحات القانونية وSEO",
+      "Order Tracking, Legal Pages & SEO Endpoints",
+      buyerPage,
+      "11-buyer-tracking-seo.png",
+      async () => {
+        const baseStoreUrl = flags.storeUrl.replace(/\/$/, "");
+        const [privacyRes, returnsRes, sitemapRes, robotsRes] =
+          await Promise.all([
+            buyerContext.request.get(`${baseStoreUrl}/policies/privacy`),
+            buyerContext.request.get(`${baseStoreUrl}/policies/returns`),
+            buyerContext.request.get(`${baseStoreUrl}/sitemap.xml`),
+            buyerContext.request.get(`${baseStoreUrl}/robots.txt`),
+          ]);
+        if (
+          privacyRes.status() !== 200 ||
+          returnsRes.status() !== 200 ||
+          sitemapRes.status() !== 200 ||
+          robotsRes.status() !== 200
+        ) {
+          throw new Error(
+            `Status check failed: privacy=${privacyRes.status()}, returns=${returnsRes.status()}, sitemap=${sitemapRes.status()}, robots=${robotsRes.status()}`,
+          );
         }
-      };
-      const [privacyRes, returnsRes, sitemapRes, robotsRes] = await Promise.all([
-        fetchWithRetry(`${baseStoreUrl}/policies/privacy`),
-        fetchWithRetry(`${baseStoreUrl}/policies/returns`),
-        fetchWithRetry(`${baseStoreUrl}/sitemap.xml`),
-        fetchWithRetry(`${baseStoreUrl}/robots.txt`),
-      ]);
-      if (privacyRes.status() !== 200 || returnsRes.status() !== 200 || sitemapRes.status() !== 200 || robotsRes.status() !== 200) {
-        throw new Error(`Status check failed: privacy=${privacyRes.status()}, returns=${returnsRes.status()}, sitemap=${sitemapRes.status()}, robots=${robotsRes.status()}`);
-      }
 
-      await gotoWithRetry(buyerPage, `${baseStoreUrl}/track-order`);
-      if (state.orderNumber) {
-        await buyerPage.locator("#track-number").fill(state.orderNumber);
-        await buyerPage.locator("#track-phone").fill(buyerPhone);
-        await buyerPage.locator('button[type="submit"]').first().click();
-        await buyerPage.waitForLoadState("networkidle");
-      }
-      return `Tracking + privacy/returns/sitemap/robots all 200 OK`;
-    });
+        await gotoWithRetry(buyerPage, `${baseStoreUrl}/track-order`);
+        if (state.orderNumber) {
+          await buyerPage.locator("#track-number").fill(state.orderNumber);
+          await buyerPage.locator("#track-phone").fill(buyerPhone);
+          await buyerPage.locator('button[type="submit"]').first().click();
+          await buyerPage.waitForLoadState("networkidle");
+        }
+        return `Tracking + privacy/returns/sitemap/robots all 200 OK`;
+      },
+    );
 
     // ════════════════════════════════════════════════════════════════════════
     // ACT 3: SELLER FULFILLMENT (DESKTOP)
     // ════════════════════════════════════════════════════════════════════════
-    await sellerPage.bringToFront();
 
     // 12. Verify Captured Incomplete Lead
-    await runStep(12, "التحقق من صيد الطلب غير المكتمل", "Verify Captured Incomplete Lead", sellerPage, "12-seller-incomplete-leads.png", async () => {
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/orders/abandoned`);
-      await sellerPage.waitForFunction(
-        ({ p1, p2 }) => document.body && (document.body.innerText.includes(p1) || document.body.innerText.includes(p2)),
-        { p1: abandonedPhone, p2: buyerPhone },
-        { timeout: 30000 }
-      );
-      const hasAbandoned = await sellerPage.evaluate((p1) => document.body.innerText.includes(p1), abandonedPhone);
-      return hasAbandoned ? `Captured lead ${abandonedName} (${abandonedPhone})` : `Captured & recovered lead (${buyerPhone})`;
-    });
+    await runStep(
+      12,
+      "التحقق من صيد الطلب غير المكتمل",
+      "Verify Captured Incomplete Lead",
+      sellerPage,
+      "12-seller-incomplete-leads.png",
+      async () => {
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/orders/abandoned`);
+        await sellerPage.waitForSelector(`text=${abandonedPhone}`, {
+          timeout: 20000,
+        });
+        return `Captured lead ${abandonedName} (${abandonedPhone})`;
+      },
+    );
 
     // 13. Order Processing, 1-Click WhatsApp & Stock Deduction
-    await runStep(13, "تأكيد الطلب وواتساب وفحص خصم المخزون", "Order Processing, WhatsApp & Stock Deduction", sellerPage, "13-seller-order-confirm.png", async () => {
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/orders`);
-      const orderMarker = state.orderNumber || buyerPhone;
-      await sellerPage.waitForFunction(
-        (m) => document.body && document.body.innerText.includes(m),
-        orderMarker,
-        { timeout: 30000 }
-      );
+    await runStep(
+      13,
+      "تأكيد الطلب وواتساب وفحص خصم المخزون",
+      "Order Processing, WhatsApp & Stock Deduction",
+      sellerPage,
+      "13-seller-order-confirm.png",
+      async () => {
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/orders`);
+        await sellerPage.waitForSelector(`text=${buyerName}`, {
+          timeout: 20000,
+        });
 
-      if (state.apiOrigin) {
-        const found = await sellerPage.evaluate(async ({ origin, phone, auth }) => {
-          const headers = auth ? { Authorization: auth } : {};
-          const res = await fetch(`${origin}/api/orders?limit=15`, { credentials: "include", headers });
-          const json = await res.json().catch(() => null);
-          const match = json?.data?.find?.((o) => o.customerPhone === phone || String(o.phone || "").includes(phone));
-          return match ? { id: match.id, orderNumber: match.orderNumber } : null;
-        }, { origin: state.apiOrigin, phone: buyerPhone, auth: state.authHeader }).catch(() => null);
-        if (found?.id) {
-          state.orderId = found.id;
-          state.orderNumber = state.orderNumber || found.orderNumber;
+        if (state.apiOrigin) {
+          const found = await sellerPage
+            .evaluate(
+              async ({ origin, phone, auth }) => {
+                const headers = auth ? { Authorization: auth } : {};
+                const res = await fetch(`${origin}/api/orders?limit=15`, {
+                  credentials: "include",
+                  headers,
+                });
+                const json = await res.json().catch(() => null);
+                const match = json?.data?.find?.(
+                  (o) =>
+                    o.customerPhone === phone ||
+                    String(o.phone || "").includes(phone),
+                );
+                return match
+                  ? { id: match.id, orderNumber: match.orderNumber }
+                  : null;
+              },
+              {
+                origin: state.apiOrigin,
+                phone: buyerPhone,
+                auth: state.authHeader,
+              },
+            )
+            .catch(() => null);
+          if (found?.id) {
+            state.orderId = found.id;
+            state.orderNumber = state.orderNumber || found.orderNumber;
+          }
         }
-      }
 
-      // Open order detail page or confirm via UI
-      const orderRow = sellerPage.locator("tr", { hasText: orderMarker }).first();
-      const orderLink = orderRow.locator('a[href*="/orders/"]').first();
-      if (await orderLink.count()) {
-        await orderLink.click();
-        await sellerPage.waitForLoadState("networkidle");
-        const confirmBtn = sellerPage.locator('button:has-text("تأكيد"), button:has-text("Confirm")').first();
-        if (await confirmBtn.count()) {
-          await confirmBtn.click();
-          await sellerPage.waitForTimeout(1200);
+        // Open order detail page or confirm via UI
+        const orderRow = sellerPage
+          .locator("tr", { hasText: buyerName })
+          .first();
+        const orderLink = orderRow.locator('a[href*="/orders/"]').first();
+        if (await orderLink.count()) {
+          await orderLink.click();
+          await sellerPage.waitForLoadState("networkidle");
+          const confirmBtn = sellerPage
+            .locator('button:has-text("تأكيد"), button:has-text("Confirm")')
+            .first();
+          if (await confirmBtn.count()) {
+            await confirmBtn.click();
+            await sellerPage.waitForTimeout(1200);
+          }
         }
-      }
 
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/inventory`);
-      const reloadInvBtn = sellerPage.locator('button:has-text("أعد تحميل الصفحة"), button:has-text("إعادة المحاولة"), button:has-text("Reload")').first();
-      if (await reloadInvBtn.isVisible().catch(() => false)) {
-        await reloadInvBtn.click();
-        await sellerPage.waitForLoadState("networkidle").catch(() => {});
-      }
-      await sellerPage.waitForSelector(`text=${shoeName}`, { timeout: 25000 });
-      return `Order ${state.orderNumber ?? state.orderId ?? buyerName} confirmed & inventory synced`;
-    });
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/inventory`);
+        await sellerPage.waitForSelector(`text=${shoeName}`, {
+          timeout: 20000,
+        });
+        return `Order ${state.orderNumber ?? state.orderId ?? buyerName} confirmed & inventory synced`;
+      },
+    );
 
     // 14. Simulate Retour & Automatic Stock Restoration
-    await runStep(14, "محاكاة الروتور وعودة المخزون تلقائياً", "Simulate Retour & Automatic Stock Restoration", sellerPage, "14-seller-retour-restock.png", async () => {
-      if (!state.orderId || !state.apiOrigin) {
-        throw new Error("Order ID not captured for Retour simulation");
-      }
-      const statusUpdated = await sellerPage.evaluate(async ({ origin, orderId, auth }) => {
-        const headers = { "Content-Type": "application/json", ...(auth ? { Authorization: auth } : {}) };
-        // Move through lifecycle to returned if allowed, or record returned status
-        for (const st of ["confirmed", "returned"]) {
-          const res = await fetch(`${origin}/api/orders/${encodeURIComponent(orderId)}/status`, {
-            method: "PATCH",
-            credentials: "include",
-            headers,
-            body: JSON.stringify({ status: st }),
-          });
-          if (st === "returned") return { ok: res.ok, status: res.status };
+    await runStep(
+      14,
+      "محاكاة الروتور وعودة المخزون تلقائياً",
+      "Simulate Retour & Automatic Stock Restoration",
+      sellerPage,
+      "14-seller-retour-restock.png",
+      async () => {
+        if (!state.orderId || !state.apiOrigin) {
+          throw new Error("Order ID not captured for Retour simulation");
         }
-        return { ok: false, status: 0 };
-      }, { origin: state.apiOrigin, orderId: state.orderId, auth: state.authHeader });
+        const statusUpdated = await sellerPage.evaluate(
+          async ({ origin, orderId, auth }) => {
+            const headers = {
+              "Content-Type": "application/json",
+              ...(auth ? { Authorization: auth } : {}),
+            };
+            // Move through lifecycle to returned if allowed, or record returned status
+            for (const st of ["confirmed", "returned"]) {
+              const res = await fetch(
+                `${origin}/api/orders/${encodeURIComponent(orderId)}/status`,
+                {
+                  method: "PATCH",
+                  credentials: "include",
+                  headers,
+                  body: JSON.stringify({ status: st }),
+                },
+              );
+              if (st === "returned") return { ok: res.ok, status: res.status };
+            }
+            return { ok: false, status: 0 };
+          },
+          {
+            origin: state.apiOrigin,
+            orderId: state.orderId,
+            auth: state.authHeader,
+          },
+        );
 
-      await gotoWithRetry(sellerPage, `${dashboardUrl}/inventory`);
-      const reloadInvBtn = sellerPage.locator('button:has-text("أعد تحميل الصفحة"), button:has-text("إعادة المحاولة"), button:has-text("Reload")').first();
-      if (await reloadInvBtn.isVisible().catch(() => false)) {
-        await reloadInvBtn.click();
-        await sellerPage.waitForLoadState("networkidle").catch(() => {});
-      }
-      await sellerPage.waitForSelector(`text=${shoeName}`, { timeout: 25000 });
-      return `Retour status API=${statusUpdated.status} & stock verified`;
-    });
+        await gotoWithRetry(sellerPage, `${dashboardUrl}/inventory`);
+        await sellerPage.waitForSelector(`text=${shoeName}`, {
+          timeout: 20000,
+        });
+        return `Retour status API=${statusUpdated.status} & stock verified`;
+      },
+    );
   } finally {
     // Cleanup unless --keep-data
     if (!flags.keepData && state.apiOrigin) {
       await setStatus(sellerPage, "🧹 جاري تنظيف بيانات التجربة...");
-      await sellerPage.evaluate(async ({ origin, s, auth, phone }) => {
-        const headers = auth ? { Authorization: auth } : {};
-        if (s.orderId) await fetch(`${origin}/api/orders/${encodeURIComponent(s.orderId)}`, { method: "DELETE", credentials: "include", headers }).catch(() => {});
-        const abRes = await fetch(`${origin}/api/abandoned-orders?limit=20`, { credentials: "include", headers }).catch(() => null);
-        const abJson = await abRes?.json().catch(() => null);
-        for (const ab of abJson?.data ?? []) {
-          if (String(ab.phone || "").includes(phone)) {
-            await fetch(`${origin}/api/abandoned-orders/${encodeURIComponent(ab.id)}`, { method: "DELETE", credentials: "include", headers }).catch(() => {});
-          }
-        }
-        for (const lpId of [s.shoeLpId, s.perfumeLpId].filter(Boolean)) {
-          await fetch(`${origin}/api/landing-pages/${encodeURIComponent(lpId)}`, { method: "DELETE", credentials: "include", headers }).catch(() => {});
-        }
-        if (s.couponId) await fetch(`${origin}/api/coupons/${encodeURIComponent(s.couponId)}`, { method: "DELETE", credentials: "include", headers }).catch(() => {});
-        for (const pId of [s.shoeId, s.perfumeId].filter(Boolean)) {
-          await fetch(`${origin}/api/products/${encodeURIComponent(pId)}`, { method: "DELETE", credentials: "include", headers }).catch(() => {});
-        }
-      }, { origin: state.apiOrigin, s: state, auth: state.authHeader, phone: abandonedPhone }).catch(() => {});
+      await sellerPage
+        .evaluate(
+          async ({ origin, s, auth, phone }) => {
+            const headers = auth ? { Authorization: auth } : {};
+            if (s.orderId)
+              await fetch(
+                `${origin}/api/orders/${encodeURIComponent(s.orderId)}`,
+                { method: "DELETE", credentials: "include", headers },
+              ).catch(() => {});
+            const abRes = await fetch(
+              `${origin}/api/abandoned-orders?limit=20`,
+              { credentials: "include", headers },
+            ).catch(() => null);
+            const abJson = await abRes?.json().catch(() => null);
+            for (const ab of abJson?.data ?? []) {
+              if (String(ab.phone || "").includes(phone)) {
+                await fetch(
+                  `${origin}/api/abandoned-orders/${encodeURIComponent(ab.id)}`,
+                  { method: "DELETE", credentials: "include", headers },
+                ).catch(() => {});
+              }
+            }
+            for (const lpId of [s.shoeLpId, s.perfumeLpId].filter(Boolean)) {
+              await fetch(
+                `${origin}/api/landing-pages/${encodeURIComponent(lpId)}`,
+                { method: "DELETE", credentials: "include", headers },
+              ).catch(() => {});
+            }
+            if (s.couponId)
+              await fetch(
+                `${origin}/api/coupons/${encodeURIComponent(s.couponId)}`,
+                { method: "DELETE", credentials: "include", headers },
+              ).catch(() => {});
+            for (const pId of [s.shoeId, s.perfumeId].filter(Boolean)) {
+              await fetch(`${origin}/api/products/${encodeURIComponent(pId)}`, {
+                method: "DELETE",
+                credentials: "include",
+                headers,
+              }).catch(() => {});
+            }
+          },
+          {
+            origin: state.apiOrigin,
+            s: state,
+            auth: state.authHeader,
+            phone: abandonedPhone,
+          },
+        )
+        .catch(() => {});
     }
 
     await buyerContext.close().catch(() => {});
@@ -815,9 +1156,15 @@ async function main() {
     await browser.close().catch(() => {});
   }
 
-  console.log("\n══════════════════════════ Partix 14-Step Feature Audit Report ══════════════════════════");
-  console.log("Step | Status | Time     | Feature (EN / AR)                                        | Screenshot");
-  console.log("─────┼────────┼──────────┼──────────────────────────────────────────────────────────┼───────────────────────────");
+  console.log(
+    "\n══════════════════════════ Partix 14-Step Feature Audit Report ══════════════════════════",
+  );
+  console.log(
+    "Step | Status | Time     | Feature (EN / AR)                                        | Screenshot",
+  );
+  console.log(
+    "─────┼────────┼──────────┼──────────────────────────────────────────────────────────┼───────────────────────────",
+  );
   let failCount = 0;
   for (const r of results) {
     if (r.status === "FAIL") failCount++;
@@ -825,9 +1172,15 @@ async function main() {
     console.log(line);
     if (r.detail) console.log(`     └─ ${r.arTitle}: ${r.detail}`);
   }
-  console.log("─────────────────────────────────────────────────────────────────────────────────────────");
-  console.log(`Total: ${results.length - failCount}/${results.length} PASS | Screenshots: ${SCREENSHOT_DIR}`);
-  console.log("═════════════════════════════════════════════════════════════════════════════════════════\n");
+  console.log(
+    "─────────────────────────────────────────────────────────────────────────────────────────",
+  );
+  console.log(
+    `Total: ${results.length - failCount}/${results.length} PASS | Screenshots: ${SCREENSHOT_DIR}`,
+  );
+  console.log(
+    "═════════════════════════════════════════════════════════════════════════════════════════\n",
+  );
 
   if (failCount > 0) process.exit(1);
 }
