@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import {
@@ -38,7 +39,7 @@ const THEME_PALETTES: Record<StorefrontThemeId, string[]> = {
   "theme-05": ["#dc2626", "#ffffff", "#16a34a"],
 };
 
-export function ThemesLibraryPageApp() {
+function ThemesLibraryContent() {
   const t = useT("themes");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -502,5 +503,13 @@ export function ThemesLibraryPageApp() {
         </div>
       )}
     </div>
+  );
+}
+
+export function ThemesLibraryPageApp() {
+  return (
+    <RequireAuth>
+      <ThemesLibraryContent />
+    </RequireAuth>
   );
 }

@@ -13,8 +13,9 @@ import { STOREFRONT_THEME_REGISTRY, DEFAULT_STOREFRONT_THEME, type StorefrontThe
 import { notify } from "@/lib/notify";
 import { useT } from "@/i18n/react";
 import { Loader2 } from "lucide-react";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 
-export function WocartStudioApp() {
+function WocartStudioContent() {
   const t = useT("themes");
 
   // Read theme from URL query param e.g. /themes/editor?theme=theme-01
@@ -443,5 +444,13 @@ export function WocartStudioApp() {
         />
       </div>
     </div>
+  );
+}
+
+export function WocartStudioApp() {
+  return (
+    <RequireAuth>
+      <WocartStudioContent />
+    </RequireAuth>
   );
 }
