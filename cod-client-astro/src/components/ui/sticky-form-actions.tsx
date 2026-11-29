@@ -60,17 +60,15 @@ export function StickyFormActions({
   return (
     <div
       ref={barRef}
-      className={`sticky bottom-3 z-30 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-xl bg-card px-3 py-2.5 transition-shadow duration-200 ${
-        pinned ? "shadow-popover" : "shadow-card"
+      className={`sticky bottom-0 z-30 -mx-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border/80 bg-card/95 px-4 py-3.5 backdrop-blur-md transition-shadow duration-200 sm:-mx-6 sm:px-6 ${
+        pinned ? "shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" : ""
       } ${className}`}
       style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      {info && (
-        <div className="min-w-0 basis-full text-xs text-muted-foreground sm:me-auto sm:basis-auto">
-          {info}
-        </div>
-      )}
-      <div className="flex w-full items-center gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
+      <div className="min-w-0 text-xs text-muted-foreground">
+        {info}
+      </div>
+      <div className="flex w-full items-center justify-end gap-2.5 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
         {children}
       </div>
     </div>

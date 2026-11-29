@@ -10,7 +10,7 @@ export function Card({
   className = "",
   flush = false,
 }: {
-  title?: string;
+  title?: ReactNode;
   subtitle?: string;
   /** The why behind this card, behind an ⓘ beside its title. */
   help?: ReactNode;

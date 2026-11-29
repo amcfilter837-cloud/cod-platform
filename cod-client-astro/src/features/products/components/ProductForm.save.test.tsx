@@ -368,7 +368,7 @@ describe("turning a product's options off", () => {
 
   it("saves once the SKU is typed", async () => {
     await turnOptionsOff();
-    type(host.querySelector<HTMLInputElement>('input[placeholder="e.g., PROD-001"]')!, "KAF");
+    type(host.querySelector<HTMLInputElement>('input[placeholder="PROD-001"]')!, "KAF");
     await save();
     expect(api.updateProduct).toHaveBeenCalledWith(PRODUCT_ID, expect.objectContaining({ hasVariants: false, sku: "KAF" }));
   });

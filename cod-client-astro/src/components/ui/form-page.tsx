@@ -41,21 +41,31 @@ export function FormPage({
   const common = useT("common");
   return (
     <div>
-      <PageHeader title={title} badges={badges} backHref={backHref} backLabel={common("back")} />
+      <div className="sticky top-0 z-20 -mx-4 mb-5 border-b border-border/70 bg-card/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
+        <PageHeader title={title} badges={badges} backHref={backHref} backLabel={common("back")} />
+      </div>
       {error && (
         <Alert role="alert" tone="critical" className="mb-4">
           <span>{error}</span>
         </Alert>
       )}
       {aside ? (
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="min-w-0 space-y-4">{children}</div>
-          <aside className="space-y-4">{aside}</aside>
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0 space-y-5">{children}</div>
+          <aside className="space-y-5">{aside}</aside>
         </div>
       ) : (
-        <div className="space-y-4">{children}</div>
+        <div className="space-y-5">{children}</div>
       )}
-      <StickyFormActions className="mt-4">
+      <StickyFormActions
+        className="mt-6"
+        info={
+          <span className="inline-flex items-center gap-2">
+            <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span>{common("save_bar_ready")}</span>
+          </span>
+        }
+      >
         <LinkButton href={backHref} variant="secondary">
           {common("cancel")}
         </LinkButton>

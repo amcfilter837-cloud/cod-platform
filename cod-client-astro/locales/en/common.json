@@ -6,6 +6,7 @@
   },
   "move_up": "Move up",
   "move_down": "Move down",
+  "save_bar_ready": "Ready to save changes",
   "roles": {
     "admin": "Admin",
     "staff": "Staff"
