@@ -136,6 +136,9 @@ vi.mock("@/lib/api", () => ({
 
 const notifications = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 vi.mock("@/lib/notify", () => ({ notify: notifications }));
+vi.mock("@/features/auth/components/RequireAuth", () => ({
+  RequireAuth: ({ children }: { children: unknown }) => children,
+}));
 
 import ReconciliationPageApp from "./ReconciliationPageApp";
 

@@ -54,7 +54,7 @@ describe("Theme Zero — one store-context acquisition point", () => {
       .flatMap((f) =>
         [...f.content.matchAll(/(?:href|data-[a-z-]*href)=(?:"\/(?!\/)[^"]*"|\{`\/[^`]*`\})/g)]
           .map((m) => m[0])
-          .filter((attr) => !/\.[a-z0-9]+"$/.test(attr))
+          .filter((attr) => !/\.[a-z0-9]+(?:\?[^"]*)?"$/.test(attr))
           .map((attr) => `${f.relPath}: ${attr}`),
       );
 

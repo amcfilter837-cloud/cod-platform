@@ -83,9 +83,10 @@ const nicheBlocks = blocks.filter((b) => b.visible !== false && specializedTypes
       }
 
       if ((block.type === "box_contents" || block.type === "bundle_offer") && Array.isArray(c.items)) {
+        const boxTitle = title || Astro.locals.store.content.lpBoxSpecsTitle;
         return (
           <section class="niche-card">
-            {title && <h2 class="niche-card-title">{title}</h2>}
+            {boxTitle && <h2 class="niche-card-title">{boxTitle}</h2>}
             <ul class="niche-list">
               {(c.items as string[]).map((item) => (
                 <li class="niche-list-item">{item}</li>

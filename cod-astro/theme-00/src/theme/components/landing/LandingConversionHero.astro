@@ -3,7 +3,9 @@ import type { LandingPage } from "@wocart/storefront";
 import { getProductView } from "@wocart/storefront";
 import { Icon } from "astro-icon/components";
 import type { StoreFrontContent } from "@/theme/content";
+import { message } from "@/theme/content/messages";
 import { imageSource } from "@/theme/utils/images";
+import { formatCurrency } from "@/theme/utils/money";
 import VariantSelector from "@/theme/components/order/VariantSelector.astro";
 
 interface Props {
@@ -28,7 +30,7 @@ const {
   remainingStock = 7,
 } = Astro.props;
 
-const { config } = Astro.locals.store;
+const { config, locale } = Astro.locals.store;
 const product = landing.product;
 const view = product ? getProductView(product) : null;
 const cur = config.currencySymbol;
@@ -53,7 +55,7 @@ const heroTitle = headline || product?.name || landing.name;
 const heroSub = subtitle || product?.descriptionPlain || "";
 const tier2Price = Math.round(basePrice * 2 * 0.85);
 const tier3Price = Math.round(basePrice * 3 * 0.75);
-const scarcityText = content.lpScarcityText.replace("{count}", String(remainingStock));
+const scarcityText = message(content, "lpScarcityText", { count: remainingStock }, locale);
 const stockPercent = Math.max(12, Math.min(90, Math.round((remainingStock / 25) * 100)));
 ---
 
@@ -120,12 +122,12 @@ const stockPercent = Math.max(12, Math.min(90, Math.round((remainingStock / 25) 
 
       {product && (
         <div class="lp-price-row">
-          <span class="lp-price-main" data-lp-live-price>{`${basePrice.toLocaleString()} ${cur}`}</span>
+          <span class="lp-price-main" data-lp-live-price>{formatCurrency(basePrice, cur, locale)}</span>
           {hasDiscount && compareAt && (
-            <span class="lp-price-compare">{`${compareAt.toLocaleString()} ${cur}`}</span>
+            <span class="lp-price-compare">{formatCurrency(compareAt, cur, locale)}</span>
           )}
           {hasDiscount && (
-            <span class="lp-save-pill">{`${content.lpSavePrefix} ${saveAmount.toLocaleString()} ${cur}`}</span>
+            <span class="lp-save-pill">{`${content.lpSavePrefix} ${formatCurrency(saveAmount, cur, locale)}`}</span>
           )}
         </div>
       )}
@@ -156,7 +158,7 @@ const stockPercent = Math.max(12, Math.min(90, Math.round((remainingStock / 25) 
           <label class="lp-bundle-card is-selected" data-lp-bundle-qty="1" data-lp-bundle-price={basePrice}>
             <input type="radio" name="lp_bundle_tier" value="1" checked class="sr-only" />
             <span class="lp-bundle-label">{content.lpBundleOne}</span>
-            <span class="lp-bundle-price">{`${basePrice.toLocaleString()} ${cur}`}</span>
+            <span class="lp-bundle-price">{formatCurrency(basePrice, cur, locale)}</span>
           </label>
           <label class="lp-bundle-card" data-lp-bundle-qty="2" data-lp-bundle-price={tier2Price}>
             <input type="radio" name="lp_bundle_tier" value="2" class="sr-only" />
@@ -164,7 +166,7 @@ const stockPercent = Math.max(12, Math.min(90, Math.round((remainingStock / 25) 
               <span class="lp-bundle-label">{content.lpBundleTwo}</span>
               <span class="lp-bundle-badge">{content.lpBundleTwoBadge}</span>
             </span>
-            <span class="lp-bundle-price">{`${tier2Price.toLocaleString()} ${cur}`}</span>
+            <span class="lp-bundle-price">{formatCurrency(tier2Price, cur, locale)}</span>
           </label>
           <label class="lp-bundle-card" data-lp-bundle-qty="3" data-lp-bundle-price={tier3Price}>
             <input type="radio" name="lp_bundle_tier" value="3" class="sr-only" />
@@ -172,7 +174,7 @@ const stockPercent = Math.max(12, Math.min(90, Math.round((remainingStock / 25) 
               <span class="lp-bundle-label">{content.lpBundleThree}</span>
               <span class="lp-bundle-badge is-best">{content.lpBundleThreeBadge}</span>
             </span>
-            <span class="lp-bundle-price">{`${tier3Price.toLocaleString()} ${cur}`}</span>
+            <span class="lp-bundle-price">{formatCurrency(tier3Price, cur, locale)}</span>
           </label>
         </div>
       )}
