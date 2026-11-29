@@ -20,12 +20,14 @@ import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import {
   ARABIC_FONTS,
+  ARCHETYPE_PRESETS,
   BASE_FONT_SIZES,
   BORDER_RADII,
   BUILDER_BLOCK_TYPES,
   BUTTON_ANIMATIONS,
   BUTTON_STYLES,
   CARD_SHADOWS,
+  DESIGN_ARCHETYPES,
   LATIN_FONTS,
   SAVED_SECTION_CATEGORIES,
   cloneSavedSectionAsBlock,
@@ -39,6 +41,7 @@ import {
   type BuilderButtonAnimation,
   type BuilderButtonStyle,
   type BuilderCardShadow,
+  type DesignArchetype,
   type LandingBuilderDocument,
   type LatinFontFamily,
   type PageDesign,
@@ -741,6 +744,84 @@ export function VisualBuilderPanel({
                   </label>
                 </div>
               )}
+
+              <div className="space-y-2 rounded-lg border border-border bg-muted/20 p-3">
+                <p className="text-[11px] font-bold text-foreground">{t("builder.archetype_title")}</p>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {DESIGN_ARCHETYPES.map((arch) => {
+                    const active = (doc.pageDesign.archetype ?? "shopify") === arch;
+                    return (
+                      <button
+                        key={arch}
+                        type="button"
+                        onClick={() =>
+                          commit({
+                            ...doc,
+                            pageDesign: { ...ARCHETYPE_PRESETS[arch].pageDesign },
+                          })
+                        }
+                        className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                          active
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-card text-foreground hover:border-primary/40"
+                        }`}
+                      >
+                        {t(`builder.archetype_${arch}`)}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="space-y-1.5 pt-1 text-xs">
+                  <label className="flex items-center justify-between gap-2">
+                    <span>{t("builder.conversion_bundles")}</span>
+                    <input
+                      type="checkbox"
+                      checked={doc.conversionOptions?.showBundleTiers !== false}
+                      onChange={(e) =>
+                        commit({
+                          ...doc,
+                          conversionOptions: {
+                            ...doc.conversionOptions,
+                            showBundleTiers: e.currentTarget.checked,
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="flex items-center justify-between gap-2">
+                    <span>{t("builder.conversion_scarcity")}</span>
+                    <input
+                      type="checkbox"
+                      checked={doc.conversionOptions?.showScarcityMeter !== false}
+                      onChange={(e) =>
+                        commit({
+                          ...doc,
+                          conversionOptions: {
+                            ...doc.conversionOptions,
+                            showScarcityMeter: e.currentTarget.checked,
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="flex items-center justify-between gap-2">
+                    <span>{t("builder.conversion_histogram")}</span>
+                    <input
+                      type="checkbox"
+                      checked={doc.conversionOptions?.showRatingHistogram !== false}
+                      onChange={(e) =>
+                        commit({
+                          ...doc,
+                          conversionOptions: {
+                            ...doc.conversionOptions,
+                            showRatingHistogram: e.currentTarget.checked,
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
 
               <Field label={t("builder.font_ar")}>
                 <Select

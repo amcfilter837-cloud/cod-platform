@@ -3,6 +3,7 @@ import type { LandingPage } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
 import LandingImages from "./LandingImages.astro";
 import LandingOrder from "./LandingOrder.astro";
+import LandingConversionHero from "./LandingConversionHero.astro";
 import StoreProductsGrid from "@/theme/components/product/StoreProductsGrid.astro";
 
 interface BlockStyle {
@@ -25,6 +26,8 @@ interface BuilderBlock {
     | "ReviewsVoiceNotes"
     | "FaqAccordion"
     | "TrustBadges"
+    | "ComparisonTable"
+    | "StoryShowcase"
     | "CodOrderForm"
     | "StoreProductsGrid";
   visible: boolean;
@@ -33,6 +36,7 @@ interface BuilderBlock {
 }
 
 interface PageDesign {
+  archetype?: "shopify" | "amazon" | "etsy";
   fontFamilyAr?: string;
   fontFamilyLatin?: string;
   baseFontSize?: number;
@@ -56,6 +60,14 @@ interface PageDesign {
 export interface BuilderDocument {
   templateId?: string;
   pageDesign?: PageDesign;
+  conversionOptions?: {
+    showBundleTiers?: boolean;
+    showScarcityMeter?: boolean;
+    remainingStock?: number;
+    showComparisonTable?: boolean;
+    showBoxSpecs?: boolean;
+    showRatingHistogram?: boolean;
+  };
   blocks: BuilderBlock[];
 }
 
@@ -145,9 +157,11 @@ const btnAnimClass =
       ? "lp-anim-bounce"
       : "";
 const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-btn-solid";
+const archetype = design.archetype ?? "shopify";
+const convOpts = builder.conversionOptions ?? {};
 ---
 
-<div class="lp-builder-root" style={rootStyle}>
+<div class="lp-builder-root" data-archetype={archetype} style={rootStyle}>
   {visibleBlocks.map((block) => {
     const c = block.content ?? {};
     const bStyle = blockStyleAttr(block);
@@ -182,6 +196,20 @@ const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-b
     }
 
     if (block.type === "HeroBanner") {
+      if (landing.product) {
+        return (
+          <LandingConversionHero
+            landing={landing}
+            content={content}
+            badgeText={asStr(c.badge) || undefined}
+            headline={asStr(c.title) || undefined}
+            subtitle={asStr(c.subtitle) || undefined}
+            showBundleTiers={convOpts.showBundleTiers !== false}
+            showScarcityMeter={convOpts.showScarcityMeter !== false}
+            remainingStock={typeof convOpts.remainingStock === "number" ? convOpts.remainingStock : 7}
+          />
+        );
+      }
       return (
         <section class="lp-block lp-hero" style={bStyle}>
           <div class="lp-container">
@@ -306,18 +334,95 @@ const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-b
 
     if (block.type === "ReviewsVoiceNotes") {
       const reviews = asList(c.reviews);
+      const showHist = convOpts.showRatingHistogram !== false;
+      const dist = [
+        { stars: 5, pct: 84 },
+        { stars: 4, pct: 11 },
+        { stars: 3, pct: 3 },
+        { stars: 2, pct: 1 },
+        { stars: 1, pct: 1 },
+      ];
       return (
         <section class="lp-block" style={bStyle}>
           <div class="lp-container">
-            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <h2 class="lp-heading">{asStr(c.title) || content.lpRatingSummaryTitle}</h2>
+            {showHist && (
+              <div class="lp-card lp-hist-card">
+                <div class="lp-hist-score">
+                  <strong>4.9</strong>
+                  <span>★★★★★</span>
+                </div>
+                <div class="lp-hist-bars">
+                  {dist.map((row) => (
+                    <div class="lp-hist-row">
+                      <span>{`${row.stars}★`}</span>
+                      <div class="lp-hist-track">
+                        <div class="lp-hist-fill" style={`width: ${row.pct}%`}></div>
+                      </div>
+                      <span>{`${row.pct}%`}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <div class="lp-grid">
               {reviews.map((rev) => (
                 <div class="lp-card">
                   <div class="lp-rev-head">
                     <strong>{asStr(rev.name)}</strong>
-                    {asStr(rev.wilaya) && <span class="lp-card-desc">{asStr(rev.wilaya)}</span>}
+                    <span class="lp-verified-tag">{content.lpVerifiedBuyer}</span>
                   </div>
+                  {asStr(rev.wilaya) && <span class="lp-card-desc">{`📍 ${asStr(rev.wilaya)}`}</span>}
                   {asStr(rev.text) && <p class="lp-card-desc">{asStr(rev.text)}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "ComparisonTable") {
+      const rows = asList(c.rows);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            <h2 class="lp-heading">{asStr(c.title) || content.lpCompareTitle}</h2>
+            <div class="lp-card lp-compare-wrap">
+              <div class="lp-compare-head">
+                <span></span>
+                <strong class="lp-compare-us">{asStr(c.usLabel) || content.lpCompareUs}</strong>
+                <strong class="lp-compare-others">{asStr(c.othersLabel) || content.lpCompareOthers}</strong>
+              </div>
+              {rows.map((row) => (
+                <div class="lp-compare-row">
+                  <span class="lp-compare-feat">{asStr(row.feature)}</span>
+                  <span class="lp-compare-good">{`✓ ${asStr(row.us)}`}</span>
+                  <span class="lp-compare-bad">{`✕ ${asStr(row.others)}`}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (block.type === "StoryShowcase") {
+      const stories = asList(c.stories);
+      return (
+        <section class="lp-block" style={bStyle}>
+          <div class="lp-container">
+            {asStr(c.title) && <h2 class="lp-heading">{asStr(c.title)}</h2>}
+            <div class="lp-story-list">
+              {stories.map((st, idx) => (
+                <div class:list={["lp-card lp-story-card", idx % 2 === 1 && "is-flipped"]}>
+                  {asStr(st.imageUrl) && (
+                    <img src={asStr(st.imageUrl)} alt={asStr(st.heading)} loading="lazy" class="lp-story-img" />
+                  )}
+                  <div class="lp-story-copy">
+                    {asStr(st.heading) && <h3 class="lp-card-title">{asStr(st.heading)}</h3>}
+                    {asStr(st.copy) && <p class="lp-card-desc">{asStr(st.copy)}</p>}
+                  </div>
                 </div>
               ))}
             </div>
@@ -559,5 +664,108 @@ const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-b
   }
   .lp-anim-bounce {
     animation: lpBounce 1.8s infinite;
+  }
+  .lp-verified-tag {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--lp-accent, var(--clr-primary));
+  }
+  .lp-hist-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .lp-hist-score {
+    display: grid;
+    text-align: center;
+    gap: 0.25rem;
+  }
+  .lp-hist-score strong {
+    font-size: var(--text-2xl);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .lp-hist-bars {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .lp-hist-row {
+    display: grid;
+    grid-template-columns: 2rem 1fr 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .lp-hist-track {
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--clr-border);
+    overflow: hidden;
+  }
+  .lp-hist-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--lp-accent, var(--clr-primary));
+  }
+  .lp-compare-wrap {
+    display: grid;
+    gap: 0.75rem;
+    overflow-x: auto;
+  }
+  .lp-compare-head,
+  .lp-compare-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 0.75rem;
+    align-items: center;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--clr-border);
+    font-size: var(--text-sm);
+  }
+  .lp-compare-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .lp-compare-feat {
+    font-weight: 700;
+  }
+  .lp-compare-good {
+    font-weight: 700;
+    color: var(--lp-accent, var(--clr-primary));
+  }
+  .lp-compare-bad {
+    color: var(--lp-muted, var(--clr-muted));
+  }
+  .lp-story-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .lp-story-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .lp-story-card {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .lp-story-card.is-flipped .lp-story-img {
+      order: 2;
+    }
+  }
+  .lp-story-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--lp-radius, var(--radius-input));
+  }
+  .lp-story-copy {
+    display: grid;
+    gap: 0.5rem;
   }
 </style>

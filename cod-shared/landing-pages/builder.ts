@@ -30,7 +30,11 @@ export type BuilderButtonAnimation = (typeof BUTTON_ANIMATIONS)[number];
 export const CARD_SHADOWS = ["none", "soft", "elevated"] as const;
 export type BuilderCardShadow = (typeof CARD_SHADOWS)[number];
 
+export const DESIGN_ARCHETYPES = ["shopify", "amazon", "etsy"] as const;
+export type DesignArchetype = (typeof DESIGN_ARCHETYPES)[number];
+
 export interface PageDesign {
+  archetype?: DesignArchetype;
   fontFamilyAr: ArabicFontFamily;
   fontFamilyLatin: LatinFontFamily;
   baseFontSize: BaseFontSize;
@@ -62,6 +66,8 @@ export const BUILDER_BLOCK_TYPES = [
   "ReviewsVoiceNotes",
   "FaqAccordion",
   "TrustBadges",
+  "ComparisonTable",
+  "StoryShowcase",
   "CodOrderForm",
   "StoreProductsGrid",
 ] as const;
@@ -105,11 +111,21 @@ export interface ExpressFunnelOptions {
   ctaText?: string;
 }
 
+export interface ConversionOptions {
+  showBundleTiers?: boolean;
+  showScarcityMeter?: boolean;
+  remainingStock?: number;
+  showComparisonTable?: boolean;
+  showBoxSpecs?: boolean;
+  showRatingHistogram?: boolean;
+}
+
 export interface LandingBuilderDocument {
   templateId: LandingTemplateId;
   mode?: LandingPageMode;
   customHtml?: CustomHtmlTemplatePayload;
   expressOptions?: ExpressFunnelOptions;
+  conversionOptions?: ConversionOptions;
   showStoreHeader?: boolean;
   showMoreProducts?: boolean;
   pageDesign: PageDesign;
@@ -117,23 +133,108 @@ export interface LandingBuilderDocument {
 }
 
 export const DEFAULT_PAGE_DESIGN: PageDesign = {
+  archetype: "shopify",
   fontFamilyAr: "IBM Plex Sans Arabic",
   fontFamilyLatin: "Inter",
   baseFontSize: "16px",
   colors: {
-    background: "#FAF9F7",
+    background: "#F8F8F6",
     surface: "#FFFFFF",
-    textPrimary: "#111827",
-    textSecondary: "#6B7280",
-    primaryButton: "#111827",
+    textPrimary: "#0F172A",
+    textSecondary: "#64748B",
+    primaryButton: "#1B4332",
     primaryButtonText: "#FFFFFF",
-    accentBadge: "#10B981",
+    accentBadge: "#1D4ED8",
   },
   shape: {
     borderRadius: "16px",
-    buttonStyle: "solid",
+    buttonStyle: "pill",
     buttonAnimation: "pulse",
     cardShadow: "soft",
+  },
+};
+
+export interface ArchetypePreset {
+  id: DesignArchetype;
+  labelAr: string;
+  labelFr: string;
+  labelEn: string;
+  descAr: string;
+  descFr: string;
+  descEn: string;
+  pageDesign: PageDesign;
+}
+
+export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
+  shopify: {
+    id: "shopify",
+    labelAr: "Shopify التحريري الاحترافي",
+    labelFr: "Shopify Éditorial Pro",
+    labelEn: "Shopify Editorial Pro",
+    descAr: "تصميم نظيف وعالي الثقة مع أزرار دائرية وعرض باقات الكمية.",
+    descFr: "Design épuré et fiable avec boutons pilule et paliers de quantité.",
+    descEn: "Crisp white & warm stone surfaces with pill CTAs and bundle tiers.",
+    pageDesign: { ...DEFAULT_PAGE_DESIGN, archetype: "shopify" },
+  },
+  amazon: {
+    id: "amazon",
+    labelAr: "Amazon قوة الإقناع المباشر",
+    labelFr: "Amazon Puissance Direct-Response",
+    labelEn: "Amazon Direct-Response Power",
+    descAr: "بطاقات تحويل عالية التباين، شريط ندرة المخزون، وجدول مقارنة.",
+    descFr: "Cartes haute conversion, jauge de stock et tableau comparatif.",
+    descEn: "High-contrast conversion cards, stock meter, ratings & comparison.",
+    pageDesign: {
+      archetype: "amazon",
+      fontFamilyAr: "Cairo",
+      fontFamilyLatin: "Inter",
+      baseFontSize: "16px",
+      colors: {
+        background: "#F3F4F6",
+        surface: "#FFFFFF",
+        textPrimary: "#111827",
+        textSecondary: "#4B5563",
+        primaryButton: "#111827",
+        primaryButtonText: "#FFFFFF",
+        accentBadge: "#DC2626",
+      },
+      shape: {
+        borderRadius: "8px",
+        buttonStyle: "solid",
+        buttonAnimation: "pulse",
+        cardShadow: "elevated",
+      },
+    },
+  },
+  etsy: {
+    id: "etsy",
+    labelAr: "Etsy الحرفي والفاخر",
+    labelFr: "Etsy Artisanal & Luxe",
+    labelEn: "Etsy Artisan & Luxury Showcase",
+    descAr: "خلفية عاجية دافئة، معارض صور ناعمة، وقصص مصورة للعملاء.",
+    descFr: "Fond ivoire chaleureux, galeries douces et avis photo vérifiés.",
+    descEn: "Warm ivory canvas, rounded gallery frames & verified photo stories.",
+    pageDesign: {
+      archetype: "etsy",
+      fontFamilyAr: "Tajawal",
+      fontFamilyLatin: "Playfair Display",
+      baseFontSize: "16px",
+      colors: {
+        background: "#FAF9F6",
+        surface: "#FFFFFF",
+        textPrimary: "#292524",
+        textSecondary: "#78716C",
+        primaryButton: "#9F1239",
+        primaryButtonText: "#FFFFFF",
+        accentBadge: "#D97706",
+      },
+      shape: {
+        borderRadius: "24px",
+        buttonStyle: "pill",
+        buttonAnimation: "none",
+        cardShadow: "soft",
+      },
+    },
   },
 };
 
@@ -222,6 +323,25 @@ export function createDefaultBlock(type: BuilderBlockType): BuilderBlock {
     case "TrustBadges":
       return makeBlock(type, {
         items: ["الدفع عند الاستلام", "توصيل 58/69 ولاية", "ضمان الاستبدال السهل"],
+      });
+    case "ComparisonTable":
+      return makeBlock(type, {
+        title: "لماذا تختار منتجنا الأصلي؟",
+        usLabel: "منتجنا الأصلي",
+        othersLabel: "المنتجات المقلدة",
+        rows: [
+          { feature: "جودة الخامات والتشطيب", us: "خامات أصلية مضمونة 100%", others: "خامات رديئة سريعة التلف" },
+          { feature: "الضمان والاستبدال", us: "فحص قبل الدفع + استبدال فوري", others: "بدون ضمان أو خدمة ما بعد البيع" },
+          { feature: "التوصيل والدفع", us: "توصيل سريع لـ 69 ولاية — الدفع عند الاستلام", others: "تأخير ورسوم غير واضحة" },
+        ],
+      });
+    case "StoryShowcase":
+      return makeBlock(type, {
+        title: "مصمم بعناية ليمنحك أفضل تجربة يومية",
+        stories: [
+          { heading: "تفاصيل متقنة وجودة عالية", copy: "كل قطعة تمر بفحص جودة صارم قبل الشحن لضمان رضاك التام عند فتح الطرد.", imageUrl: "" },
+          { heading: "راحة وعملية تدوم طويلاً", copy: "توازن مثالي بين الأناقة والمتانة للاستخدام اليومي في كل الظروف.", imageUrl: "" },
+        ],
       });
     case "CodOrderForm":
       return makeBlock(type, {

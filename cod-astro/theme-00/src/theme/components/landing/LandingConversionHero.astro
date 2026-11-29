@@ -1,0 +1,489 @@
+---
+import type { LandingPage } from "@wocart/storefront";
+import { getProductView } from "@wocart/storefront";
+import { Icon } from "astro-icon/components";
+import type { StoreFrontContent } from "@/theme/content";
+import { imageSource } from "@/theme/utils/images";
+import VariantSelector from "@/theme/components/order/VariantSelector.astro";
+
+interface Props {
+  landing: LandingPage;
+  content: StoreFrontContent;
+  badgeText?: string;
+  headline?: string;
+  subtitle?: string;
+  showBundleTiers?: boolean;
+  showScarcityMeter?: boolean;
+  remainingStock?: number;
+}
+
+const {
+  landing,
+  content,
+  badgeText,
+  headline,
+  subtitle,
+  showBundleTiers = true,
+  showScarcityMeter = true,
+  remainingStock = 7,
+} = Astro.props;
+
+const { config } = Astro.locals.store;
+const product = landing.product;
+const view = product ? getProductView(product) : null;
+const cur = config.currencySymbol;
+const basePrice = view?.basePrice ?? product?.price ?? 0;
+const compareAt = product?.compareAtPrice ?? null;
+const hasDiscount = Boolean(compareAt && compareAt > basePrice);
+const discountPct = hasDiscount && compareAt ? Math.round(((compareAt - basePrice) / compareAt) * 100) : 0;
+const saveAmount = hasDiscount && compareAt ? compareAt - basePrice : 0;
+
+const galleryRaw = [
+  ...landing.images.map((img) => ({ id: img.id, url: img.url, alt: landing.name })),
+  ...(product?.images ?? []).map((img) => ({ id: img.id, url: img.url, alt: product?.name ?? landing.name })),
+];
+const seenUrls = new Set<string>();
+const gallery = galleryRaw.filter((g) => {
+  if (!g.url || seenUrls.has(g.url)) return false;
+  seenUrls.add(g.url);
+  return true;
+});
+
+const heroTitle = headline || product?.name || landing.name;
+const heroSub = subtitle || product?.descriptionPlain || "";
+const tier2Price = Math.round(basePrice * 2 * 0.85);
+const tier3Price = Math.round(basePrice * 3 * 0.75);
+const scarcityText = content.lpScarcityText.replace("{count}", String(remainingStock));
+const stockPercent = Math.max(12, Math.min(90, Math.round((remainingStock / 25) * 100)));
+---
+
+<section class="lp-conv-hero" data-lp-conversion-hero>
+  <div class="lp-conv-grid">
+    <div class="lp-gallery-col">
+      <div class="lp-gallery-main">
+        {gallery[0] ? (
+          <img
+            id="lp-hero-main-img"
+            src={imageSource(gallery[0].url, config.media, 1080)}
+            alt={gallery[0].alt}
+            fetchpriority="high"
+            class="lp-hero-img"
+          />
+        ) : (
+          <div class="lp-hero-placeholder">
+            <Icon name="heroicons:photo" class="w-12 h-12" aria-hidden="true" />
+          </div>
+        )}
+
+        {hasDiscount && (
+          <span class="lp-discount-pill">{`-${discountPct}%`}</span>
+        )}
+
+        <button
+          type="button"
+          class="lp-share-glass"
+          aria-label={content.lpShareLabel}
+          data-lp-share-btn
+        >
+          <Icon name="heroicons:share" class="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
+
+      {gallery.length > 1 && (
+        <div class="lp-thumb-strip" role="list">
+          {gallery.map((img, idx) => (
+            <button
+              type="button"
+              class:list={["lp-thumb-btn", idx === 0 && "is-active"]}
+              data-lp-thumb={imageSource(img.url, config.media, 1080)}
+              aria-label={heroTitle}
+            >
+              <img
+                src={imageSource(img.url, config.media, 300)}
+                alt={img.alt}
+                loading="lazy"
+                class="lp-thumb-img"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="lp-buybox-col">
+      <div class="lp-social-pill">
+        <span>{badgeText || content.lpBestSellerPill}</span>
+      </div>
+
+      <h1 class="lp-conv-title">{heroTitle}</h1>
+      {heroSub && <p class="lp-conv-sub">{heroSub}</p>}
+
+      {product && (
+        <div class="lp-price-row">
+          <span class="lp-price-main" data-lp-live-price>{`${basePrice.toLocaleString()} ${cur}`}</span>
+          {hasDiscount && compareAt && (
+            <span class="lp-price-compare">{`${compareAt.toLocaleString()} ${cur}`}</span>
+          )}
+          {hasDiscount && (
+            <span class="lp-save-pill">{`${content.lpSavePrefix} ${saveAmount.toLocaleString()} ${cur}`}</span>
+          )}
+        </div>
+      )}
+
+      <div class="lp-value-strip">
+        <div class="lp-value-item">
+          <Icon name="heroicons:truck" class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{content.lpValueDelivery}</span>
+        </div>
+        <div class="lp-value-item">
+          <Icon name="heroicons:banknotes" class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{content.lpValueCod}</span>
+        </div>
+        <div class="lp-value-item">
+          <Icon name="heroicons:arrow-path" class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{content.lpValueExchange}</span>
+        </div>
+      </div>
+
+      {product && product.hasVariants && (
+        <div class="lp-variant-wrap">
+          <VariantSelector product={product} />
+        </div>
+      )}
+
+      {showBundleTiers && product && (
+        <div class="lp-bundle-group" role="radiogroup" aria-label={content.lpBundleOne}>
+          <label class="lp-bundle-card is-selected" data-lp-bundle-qty="1" data-lp-bundle-price={basePrice}>
+            <input type="radio" name="lp_bundle_tier" value="1" checked class="sr-only" />
+            <span class="lp-bundle-label">{content.lpBundleOne}</span>
+            <span class="lp-bundle-price">{`${basePrice.toLocaleString()} ${cur}`}</span>
+          </label>
+          <label class="lp-bundle-card" data-lp-bundle-qty="2" data-lp-bundle-price={tier2Price}>
+            <input type="radio" name="lp_bundle_tier" value="2" class="sr-only" />
+            <span class="lp-bundle-main">
+              <span class="lp-bundle-label">{content.lpBundleTwo}</span>
+              <span class="lp-bundle-badge">{content.lpBundleTwoBadge}</span>
+            </span>
+            <span class="lp-bundle-price">{`${tier2Price.toLocaleString()} ${cur}`}</span>
+          </label>
+          <label class="lp-bundle-card" data-lp-bundle-qty="3" data-lp-bundle-price={tier3Price}>
+            <input type="radio" name="lp_bundle_tier" value="3" class="sr-only" />
+            <span class="lp-bundle-main">
+              <span class="lp-bundle-label">{content.lpBundleThree}</span>
+              <span class="lp-bundle-badge is-best">{content.lpBundleThreeBadge}</span>
+            </span>
+            <span class="lp-bundle-price">{`${tier3Price.toLocaleString()} ${cur}`}</span>
+          </label>
+        </div>
+      )}
+
+      {showScarcityMeter && (
+        <div class="lp-scarcity-box">
+          <p class="lp-scarcity-text">{scarcityText}</p>
+          <div class="lp-scarcity-track">
+            <div class="lp-scarcity-fill" style={`width: ${stockPercent}%`}></div>
+          </div>
+        </div>
+      )}
+
+      <a href="#order-section-wrapper" class="lp-hero-cta">
+        <span>{content.lpStickyOrderNow}</span>
+        <Icon name="heroicons:chevron-down" class="w-5 h-5" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initLandingConversionHero() {
+    const hero = document.querySelector("[data-lp-conversion-hero]");
+    if (!hero) return;
+
+    const mainImg = document.getElementById("lp-hero-main-img") as HTMLImageElement | null;
+    const thumbs = hero.querySelectorAll<HTMLButtonElement>("[data-lp-thumb]");
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-lp-thumb");
+        if (mainImg && src) mainImg.src = src;
+        thumbs.forEach((t) => t.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    const shareBtn = hero.querySelector<HTMLButtonElement>("[data-lp-share-btn]");
+    shareBtn?.addEventListener("click", async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url: window.location.href });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+        }
+      } catch {
+        // Ignore cancelled share
+      }
+    });
+
+    const bundleCards = hero.querySelectorAll<HTMLLabelElement>("[data-lp-bundle-qty]");
+    bundleCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        bundleCards.forEach((c) => c.classList.remove("is-selected"));
+        card.classList.add("is-selected");
+        const qty = card.getAttribute("data-lp-bundle-qty");
+        const qtyInput = document.querySelector<HTMLInputElement>('#order-section input[name="quantity"], #f-qty');
+        if (qtyInput && qty) {
+          qtyInput.value = qty;
+          qtyInput.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  }
+  initLandingConversionHero();
+  document.addEventListener("astro:after-swap", initLandingConversionHero);
+</script>
+
+<style>
+  .lp-conv-hero {
+    width: min(72rem, 100%);
+    margin-inline: auto;
+    padding: 1rem 1rem 2rem;
+  }
+  .lp-conv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .lp-conv-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      padding-top: 1rem;
+    }
+  }
+  .lp-gallery-col {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .lp-gallery-main {
+    position: relative;
+    aspect-ratio: 4 / 4;
+    border-radius: var(--lp-radius, var(--radius-card));
+    overflow: hidden;
+    background: var(--lp-surface, var(--clr-surface));
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--lp-shadow, var(--shadow-sm));
+  }
+  .lp-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .lp-hero-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--clr-muted);
+  }
+  .lp-discount-pill {
+    position: absolute;
+    top: 0.875rem;
+    inset-inline-start: 0.875rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--lp-accent, var(--clr-primary));
+    color: var(--lp-btn-text, var(--clr-on-primary));
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+  .lp-share-glass {
+    position: absolute;
+    top: 0.875rem;
+    inset-inline-end: 0.875rem;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: var(--radius-pill);
+    display: grid;
+    place-items: center;
+    background: var(--lp-surface, var(--clr-surface));
+    color: var(--lp-text, var(--clr-ink));
+    border: 1px solid var(--clr-border);
+    cursor: pointer;
+  }
+  .lp-thumb-strip {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+  .lp-thumb-btn {
+    width: 4.25rem;
+    height: 4.25rem;
+    flex: 0 0 auto;
+    border-radius: var(--radius-input);
+    overflow: hidden;
+    border: 2px solid var(--clr-border);
+    padding: 0;
+    cursor: pointer;
+    background: var(--lp-surface, var(--clr-surface));
+  }
+  .lp-thumb-btn.is-active {
+    border-color: var(--lp-btn-bg, var(--clr-primary));
+  }
+  .lp-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lp-buybox-col {
+    display: grid;
+    gap: 1rem;
+  }
+  .lp-social-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-pill);
+    background: var(--lp-surface, var(--clr-surface));
+    border: 1px solid var(--clr-border);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--lp-text, var(--clr-ink));
+  }
+  .lp-conv-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--lp-text, var(--clr-ink));
+    margin: 0;
+  }
+  .lp-conv-sub {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--lp-muted, var(--clr-muted));
+    margin: 0;
+  }
+  .lp-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .lp-price-main {
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    font-weight: 900;
+    color: var(--lp-text, var(--clr-ink));
+  }
+  .lp-price-compare {
+    font-size: var(--text-base);
+    text-decoration: line-through;
+    color: var(--lp-muted, var(--clr-muted));
+  }
+  .lp-save-pill {
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-pill);
+    background: var(--lp-accent, var(--clr-primary));
+    color: var(--lp-btn-text, var(--clr-on-primary));
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+  .lp-value-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--lp-radius, var(--radius-input));
+    background: var(--lp-surface, var(--clr-surface));
+    border: 1px solid var(--clr-border);
+  }
+  .lp-value-item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--lp-text, var(--clr-ink));
+  }
+  .lp-bundle-group {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lp-bundle-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--lp-radius, var(--radius-input));
+    border: 1.5px solid var(--clr-border);
+    background: var(--lp-surface, var(--clr-surface));
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .lp-bundle-card.is-selected {
+    border-color: var(--lp-btn-bg, var(--clr-primary));
+    box-shadow: var(--lp-shadow, var(--shadow-sm));
+  }
+  .lp-bundle-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lp-bundle-label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--lp-text, var(--clr-ink));
+  }
+  .lp-bundle-badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--lp-accent, var(--clr-primary));
+    color: var(--lp-btn-text, var(--clr-on-primary));
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+  .lp-bundle-price {
+    font-size: var(--text-sm);
+    font-weight: 900;
+    color: var(--lp-text, var(--clr-ink));
+  }
+  .lp-scarcity-box {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .lp-scarcity-text {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--lp-accent, var(--clr-primary));
+    margin: 0;
+  }
+  .lp-scarcity-track {
+    height: 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--clr-border);
+    overflow: hidden;
+  }
+  .lp-scarcity-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--lp-accent, var(--clr-primary));
+  }
+  .lp-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3.35rem;
+    border-radius: var(--radius-pill);
+    background: var(--lp-btn-bg, var(--clr-primary));
+    color: var(--lp-btn-text, var(--clr-on-primary));
+    font-size: var(--text-base);
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: var(--lp-shadow, var(--shadow-primary));
+  }
+</style>
