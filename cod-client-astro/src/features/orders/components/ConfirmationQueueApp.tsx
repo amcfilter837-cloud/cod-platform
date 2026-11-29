@@ -32,6 +32,7 @@ import {
   Textarea,
 } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { formatMoney } from "@/features/orders/model";
 import { listWilayas, listCommunes } from "@/features/geography/api";
 import type { Commune, Wilaya } from "@/features/geography/types";
@@ -47,7 +48,7 @@ import type {
   ConfirmationQueueStats,
 } from "@/features/orders/confirm-queue/types";
 
-export function ConfirmationQueueApp() {
+function ConfirmationQueueContent() {
   const t = useT("orders");
   const locale = useLocale();
 
@@ -630,5 +631,13 @@ export function ConfirmationQueueApp() {
         </div>
       )}
     </div>
+  );
+}
+
+export function ConfirmationQueueApp() {
+  return (
+    <RequireAuth>
+      <ConfirmationQueueContent />
+    </RequireAuth>
   );
 }

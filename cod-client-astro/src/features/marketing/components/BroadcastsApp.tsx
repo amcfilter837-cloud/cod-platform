@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Megaphone, RefreshCw, Send, Users } from "lucide-react";
 import { Badge, Button, Card, Field, Input, Select, Switch } from "@/components/ui";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
 import {
   createBroadcast,
@@ -25,7 +26,7 @@ function statusTone(status: BroadcastStatus): "neutral" | "info" | "success" | "
   }
 }
 
-export default function BroadcastsApp() {
+function BroadcastsContent() {
   const t = useT("marketing");
   const [name, setName] = useState("");
   const [segment, setSegment] = useState<BroadcastSegment>("delivered_buyers");
@@ -261,5 +262,13 @@ export default function BroadcastsApp() {
         )}
       </Card>
     </div>
+  );
+}
+
+export default function BroadcastsApp() {
+  return (
+    <RequireAuth>
+      <BroadcastsContent />
+    </RequireAuth>
   );
 }

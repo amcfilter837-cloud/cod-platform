@@ -33,6 +33,7 @@ import {
   Tabs,
 } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { notify } from "@/lib/notify";
 import {
   createCarrierSettlement,
@@ -47,7 +48,7 @@ import type {
   PendingRemittancesData,
 } from "../reconciliation/types";
 
-export default function ReconciliationPageApp() {
+function ReconciliationContent() {
   const t = useT("delivery");
   const locale = useLocale();
 
@@ -836,5 +837,13 @@ export default function ReconciliationPageApp() {
         </Dialog>
       )}
     </div>
+  );
+}
+
+export default function ReconciliationPageApp() {
+  return (
+    <RequireAuth>
+      <ReconciliationContent />
+    </RequireAuth>
   );
 }

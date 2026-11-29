@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeftRight, CheckCircle2, Image as ImageIcon, RefreshCw, Search, Truck, XCircle } from "lucide-react";
 import { Badge, Button, Card, Dialog, Input } from "@/components/ui";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
 import { publicApiUrl } from "@/lib/api";
 import { listRmaRequests, updateRmaRequest, type RmaRequestRow, type RmaStatus } from "../rma-api";
@@ -33,7 +34,7 @@ function resolveMediaUrl(url: string): string {
   return `${publicApiUrl()}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
-export default function RmaRequestsApp() {
+function RmaRequestsContent() {
   const t = useT("orders");
   const [rows, setRows] = useState<RmaRequestRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -322,5 +323,13 @@ export default function RmaRequestsApp() {
         </div>
       </Dialog>
     </div>
+  );
+}
+
+export default function RmaRequestsApp() {
+  return (
+    <RequireAuth>
+      <RmaRequestsContent />
+    </RequireAuth>
   );
 }

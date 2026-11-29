@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Calculator, BarChart3, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui";
+import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
 import { listProducts } from "@/features/products/api";
 import { getProfitAnalytics, listAdSpend } from "../api";
@@ -31,7 +32,7 @@ function computeDates(preset: DatePreset): { from: string; to: string } {
   return { from: d.toISOString().slice(0, 10), to };
 }
 
-export default function ProfitDashboardApp() {
+function ProfitDashboardContent() {
   const t = useT("analytics");
 
   const [preset, setPreset] = useState<DatePreset>("30_days");
@@ -194,5 +195,13 @@ export default function ProfitDashboardApp() {
         <ProfitSimulatorTab />
       )}
     </div>
+  );
+}
+
+export default function ProfitDashboardApp() {
+  return (
+    <RequireAuth>
+      <ProfitDashboardContent />
+    </RequireAuth>
   );
 }
