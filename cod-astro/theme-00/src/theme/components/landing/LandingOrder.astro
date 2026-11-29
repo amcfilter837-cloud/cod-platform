@@ -66,6 +66,15 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
         <Icon name="heroicons:chevron-down" class="w-4 h-4 shrink-0" aria-hidden="true" />
       </a>
     )}
+    <script>
+      document.getElementById("lp-sticky-cta")?.addEventListener("click", (e) => {
+        const target = document.getElementById("order-section");
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => document.getElementById("f-name")?.focus(), 400);
+      });
+    </script>
   </Section>
 )}
 

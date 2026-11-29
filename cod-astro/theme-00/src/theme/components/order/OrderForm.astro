@@ -190,7 +190,7 @@ const comparePrice = getProductView(product).comparePrice;
       <div class:list={["order-actions", buttonOrder === "cart-first" && "is-cart-first"]}>
         <button
           type="submit"
-          class="btn-primary btn-lg order-submit"
+          class="btn-primary btn-lg order-submit lp-pill-submit"
           id="submit-btn"
           disabled={isOutOfStock || undefined}
         >
@@ -236,6 +236,7 @@ const comparePrice = getProductView(product).comparePrice;
   .waybill:not(.wc-scheme) { background: var(--clr-plate); }
   @media (min-width: 640px) { .waybill { padding: 1.75rem; } }
   .order-title { font-size: var(--text-xl); font-weight: 600; }
+  .lp-pill-submit { min-height: 3.35rem; border-radius: var(--radius-pill); font-weight: 800; box-shadow: var(--shadow-primary); }
   .cod-chip {
     display: inline-flex;
     align-items: center;
