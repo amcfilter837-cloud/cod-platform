@@ -103,6 +103,8 @@ export function ProductForm({ productId }: { productId?: string }) {
   const [savedImages, setSavedImages] = useState<ProductImage[]>([]);
   /** The images as the editor shows them; Save makes the server match. */
   const [images, setImages] = useState<FormImage[]>([]);
+  const [auraColorHex, setAuraColorHex] = useState("#D97706");
+  const [cutoutImageUrl, setCutoutImageUrl] = useState<string | null>(null);
   const shownSavedImages = images.flatMap((img) => (img.kind === "saved" ? [img.image] : []));
 
   const [hasVariantsSwitch, setHasVariantsSwitch] = useState(false);
@@ -206,6 +208,8 @@ export function ProductForm({ productId }: { productId?: string }) {
         setCollectionIds(product.collectionIds ?? []);
         setInventory(String(product.inventory));
         setLowStockThreshold(String(product.lowStockThreshold ?? 5));
+        if (product.auraColorHex) setAuraColorHex(product.auraColorHex);
+        setCutoutImageUrl(product.cutoutImageUrl ?? null);
         if (product.hasVariants) {
           setHasVariantsSwitch(true);
           if (product.variantOptions) {
@@ -389,6 +393,8 @@ export function ProductForm({ productId }: { productId?: string }) {
           : Number(lowStockThreshold) || 5,
         hasVariants,
         variantOptions: hasVariants ? apiOptions : null,
+        auraColorHex: /^#[0-9a-fA-F]{6}$/.test(auraColorHex) ? auraColorHex : null,
+        cutoutImageUrl: cutoutImageUrl || null,
       };
 
       // Track how far the multi-step save got so the failure message can say
@@ -548,7 +554,55 @@ export function ProductForm({ productId }: { productId?: string }) {
               );
             }}
             onReorder={setImages}
+            onImageAnalyzed={({ auraColorHex: detectedHex, cutoutImageUrl: detectedCutout }) => {
+              setAuraColorHex(detectedHex);
+              if (detectedCutout) setCutoutImageUrl(detectedCutout);
+            }}
           />
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-muted/30 px-3.5 py-2.5">
+            <div className="flex items-center gap-3">
+              <label className="relative flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-border shadow-sm" style={{ backgroundColor: auraColorHex }}>
+                <input
+                  type="color"
+                  value={auraColorHex}
+                  onChange={(e) => setAuraColorHex(e.currentTarget.value.toUpperCase())}
+                  className="absolute inset-0 cursor-pointer opacity-0"
+                  aria-label={t("form.aura_color_label")}
+                />
+              </label>
+              <div>
+                <p className="text-xs font-semibold text-foreground">
+                  {t("form.aura_color_label")} <span className="ms-1 font-mono text-[11px] text-muted-foreground">{auraColorHex}</span>
+                </p>
+                <p className="text-[11px] text-muted-foreground">{t("form.aura_color_hint")}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {["#D97706", "#BE123C", "#059669", "#1D4ED8", "#7C3AED"].map((swatch) => (
+                <button
+                  key={swatch}
+                  type="button"
+                  onClick={() => setAuraColorHex(swatch)}
+                  className={`size-5 rounded-full border transition-transform hover:scale-110 ${auraColorHex.toUpperCase() === swatch ? "ring-2 ring-primary ring-offset-1" : "border-white/60"}`}
+                  style={{ backgroundColor: swatch }}
+                  aria-label={swatch}
+                />
+              ))}
+              {cutoutImageUrl && (
+                <div className="ms-2 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1">
+                  <img src={cutoutImageUrl} alt="" className="size-6 rounded object-contain" />
+                  <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300">{t("form.cutout_ready")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setCutoutImageUrl(null)}
+                    className="text-[11px] font-semibold text-muted-foreground underline hover:text-foreground"
+                  >
+                    {t("form.cutout_clear")}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </Card>
 
         <ProductPricingCard

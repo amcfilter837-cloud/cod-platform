@@ -73,4 +73,13 @@ export const frOrderForm: OrderFormStrings = {
   railEyebrow: "NOUVELLE SAISON • ESSAYEZ SUR LE PORTANT",
   railHeadline: "Un portant interactif que vous pouvez feuilleter sur la page.",
   railPreviewCta: "Commander",
+  auraStageEyebrow: "SCÈNE STUDIO CINÉMATIQUE • AURA AUTOMATIQUE",
+  auraStageHeadline: "Produits en lévitation enveloppés d'auras lumineuses et balayage de lumière",
+  auraModeLineup: "Tout voir",
+  auraModeSolo: "Vue solo",
+  auraAutoPlayOn: "Lecture auto",
+  auraAutoPlayOff: "Pause",
+  auraOrderCta: "Commander",
+  auraPrevAria: "Produit précédent",
+  auraNextAria: "Produit suivant",
 };

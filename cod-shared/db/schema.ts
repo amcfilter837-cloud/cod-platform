@@ -655,6 +655,8 @@ export const products = sqliteTable("products", {
   packagingCostDzd: integer("packaging_cost_dzd").notNull().default(0),
   estimatedAdCostDzd: integer("estimated_ad_cost_dzd").notNull().default(0),
   reservedQuantity: integer("reserved_quantity").notNull().default(0),
+  auraColorHex: text("aura_color_hex"),
+  cutoutImageUrl: text("cutout_image_url"),
 });
 
 export const productVariants = sqliteTable("product_variants", {
@@ -2825,6 +2827,7 @@ export const storeSettings = sqliteTable("store_settings", {
   agencyWhatsapp: text("agency_whatsapp").notNull().default(""),
   lastDemoCleanupAt: text("last_demo_cleanup_at"),
   whatsappConfirmTemplate: text("whatsapp_confirm_template"),
+  productShowcaseStyle: text("product_showcase_style", { enum: ["grid", "clothing_rail", "cinematic_aura"] }).notNull().default("grid"),
 });
 
 export const demoEphemeralMedia = sqliteTable("demo_ephemeral_media", {

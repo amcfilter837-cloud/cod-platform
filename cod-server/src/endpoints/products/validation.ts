@@ -48,6 +48,8 @@ export const createProductSchema = z.object({
   shippingProfileId: z.string().optional().nullable(),
   metaTitle: seoText(SEO_TEXT.titleMax),
   metaDescription: seoText(SEO_TEXT.descriptionMax),
+  auraColorHex: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
+  cutoutImageUrl: z.string().trim().max(2000).nullable().optional(),
 }).superRefine((data, ctx) => {
   if (!data.hasVariants && !data.sku) {
     ctx.addIssue({
@@ -86,6 +88,8 @@ export const updateProductSchema = z.object({
   shippingProfileId: z.string().optional().nullable(),
   metaTitle: seoText(SEO_TEXT.titleMax),
   metaDescription: seoText(SEO_TEXT.descriptionMax),
+  auraColorHex: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
+  cutoutImageUrl: z.string().trim().max(2000).nullable().optional(),
 });
 
 export const updateStatusSchema = z.object({

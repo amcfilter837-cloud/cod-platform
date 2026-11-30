@@ -251,6 +251,13 @@
     "cart_add_label": "Quick-Add to Cart Behavior",
     "cart_add_open_drawer": "Open Cart Drawer immediately",
     "cart_add_toast_only": "Show bottom toast & update header badge",
+    "showcase_style_label": "Storefront Product Showcase Style",
+    "showcase_grid": "Classic Grid",
+    "showcase_grid_desc": "Clean multi-column cards for any catalog",
+    "showcase_clothing_rail": "Interactive Clothing Rail",
+    "showcase_clothing_rail_desc": "Accordion rack with hover & touch scrub",
+    "showcase_cinematic_aura": "Cinematic Aura Stage",
+    "showcase_cinematic_aura_desc": "Floating cutout with auto color aura & light sweep",
     "save_btn": "Save Showcase Settings",
     "saved": "Brand showcase settings saved",
     "error_save": "Could not save brand showcase settings"

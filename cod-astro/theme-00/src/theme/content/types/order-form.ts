@@ -84,4 +84,13 @@ export type OrderFormStrings = {
   railEyebrow: string;
   railHeadline: string;
   railPreviewCta: string;
+  auraStageEyebrow: string;
+  auraStageHeadline: string;
+  auraModeLineup: string;
+  auraModeSolo: string;
+  auraAutoPlayOn: string;
+  auraAutoPlayOff: string;
+  auraOrderCta: string;
+  auraPrevAria: string;
+  auraNextAria: string;
 };

@@ -73,4 +73,13 @@ export const enOrderForm: OrderFormStrings = {
   railEyebrow: "NEW SEASON • TRY PIECES ON THE RACK",
   railHeadline: "A clothing rail you can handle, right on the page.",
   railPreviewCta: "Order Now",
+  auraStageEyebrow: "CINEMATIC STUDIO STAGE • AUTO DOMINANT AURA",
+  auraStageHeadline: "Floating products wrapped in glowing color wisps and light-sweep transitions",
+  auraModeLineup: "Lineup",
+  auraModeSolo: "Solo Stage",
+  auraAutoPlayOn: "Auto-Play",
+  auraAutoPlayOff: "Pause",
+  auraOrderCta: "Order Now",
+  auraPrevAria: "Previous product",
+  auraNextAria: "Next product",
 };

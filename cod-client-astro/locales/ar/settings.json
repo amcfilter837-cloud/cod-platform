@@ -263,6 +263,13 @@
     "cart_add_label": "سلوك الإضافة السريعة للسلة",
     "cart_add_open_drawer": "فتح درج السلة مباشرة",
     "cart_add_toast_only": "إشعار سريع مع تحديث عداد السلة",
+    "showcase_style_label": "نمط عرض المنتجات في المتجر",
+    "showcase_grid": "الشبكة الكلاسيكية",
+    "showcase_grid_desc": "بطاقات منظمة تناسب جميع المتاجر",
+    "showcase_clothing_rail": "علاّقة الملابس التفاعلية",
+    "showcase_clothing_rail_desc": "شماعات قابلة للتوسيع باللمس والماوس",
+    "showcase_cinematic_aura": "العرض السينمائي المتوهج (Cinematic Aura)",
+    "showcase_cinematic_aura_desc": "طفو ثلاثي الأبعاد مع هالة لونية ووميض تلقائي",
     "save_btn": "حفظ إعدادات الواجهة",
     "saved": "تم حفظ إعدادات واجهة المتجر",
     "error_save": "تعذّر حفظ إعدادات واجهة المتجر"

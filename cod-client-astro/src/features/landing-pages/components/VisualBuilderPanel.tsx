@@ -824,7 +824,7 @@ export function VisualBuilderPanel({
                 <div className="space-y-1.5 border-t border-border pt-2">
                   <p className="text-[11px] font-bold text-foreground">{t("builder.showcase_style_title")}</p>
                   <div className="grid grid-cols-1 gap-1.5">
-                    {(["grid", "clothing_rail"] as const).map((styleKey) => {
+                    {(["grid", "clothing_rail", "cinematic_aura"] as const).map((styleKey) => {
                       const active = (doc.conversionOptions?.productShowcaseStyle ?? "grid") === styleKey;
                       return (
                         <button
@@ -845,10 +845,23 @@ export function VisualBuilderPanel({
                               : "border-border bg-card text-foreground hover:border-primary/40"
                           }`}
                         >
-                          <span>{t(styleKey === "grid" ? "builder.showcase_grid" : "builder.showcase_rail")}</span>
+                          <span>
+                            {t(
+                              styleKey === "grid"
+                                ? "builder.showcase_grid"
+                                : styleKey === "clothing_rail"
+                                  ? "builder.showcase_rail"
+                                  : "builder.showcase_aura",
+                            )}
+                          </span>
                           {styleKey === "clothing_rail" && (
                             <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold">
                               {t("builder.showcase_rail_badge")}
+                            </span>
+                          )}
+                          {styleKey === "cinematic_aura" && (
+                            <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold">
+                              {t("builder.showcase_aura_badge")}
                             </span>
                           )}
                         </button>

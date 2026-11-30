@@ -1,0 +1,898 @@
+---
+import { storefrontPath, type Product, type ProductList } from "@wocart/storefront";
+import { formatCurrency } from "@/theme/utils/money";
+import { resolveAuraColor } from "@/theme/utils/aura-palette";
+
+interface Props {
+  products: Array<ProductList | Product>;
+  title?: string;
+}
+
+type StageProduct = (ProductList | Product) & {
+  auraColorHex?: string | null;
+  cutoutImageUrl?: string | null;
+  coverImage?: { url: string } | null;
+  images?: Array<{ url: string }>;
+};
+
+const { products, title } = Astro.props;
+const store = Astro.locals.store;
+const { config, content } = store;
+
+function resolveImageUrl(p: StageProduct): string {
+  if (typeof p.cutoutImageUrl === "string" && p.cutoutImageUrl.trim().length > 0) {
+    return p.cutoutImageUrl;
+  }
+  return p.coverImage?.url || p.images?.[0]?.url || "";
+}
+
+function extractColorSwatches(p: StageProduct): Array<{ label: string; hex: string }> {
+  const opts = Array.isArray(p.variantOptions) ? p.variantOptions : [];
+  const colorOpt = opts.find((o) => /color|colour|لون|couleur/i.test(o.name));
+  if (!colorOpt || !Array.isArray(colorOpt.values)) return [];
+  return colorOpt.values.slice(0, 6).map((v) => ({
+    label: v.value,
+    hex: v.hexColor || "var(--clr-muted)",
+  }));
+}
+
+const stageItems = (products as StageProduct[])
+  .filter((p) => Boolean(resolveImageUrl(p)))
+  .slice(0, 8)
+  .map((p, idx) => {
+    const aura = resolveAuraColor(p.auraColorHex, idx);
+    const imgUrl = resolveImageUrl(p);
+    const isCutout = Boolean(p.cutoutImageUrl);
+    const href = store.href(storefrontPath("product", { handle: p.handle }));
+    const priceText = formatCurrency(p.price, config.currencySymbol);
+    const compareText =
+      p.compareAtPrice && p.compareAtPrice > p.price
+        ? formatCurrency(p.compareAtPrice, config.currencySymbol)
+        : "";
+    return {
+      id: p.id,
+      name: p.name,
+      href,
+      imgUrl,
+      isCutout,
+      aura,
+      priceText,
+      compareText,
+      swatches: extractColorSwatches(p),
+    };
+  });
+
+const first = stageItems[0];
+---
+
+{stageItems.length > 0 && first && (
+  <section
+    class="cinematic-stage-wrap"
+    data-cinematic-stage
+    data-mode="solo"
+    data-autoplay="false"
+    style={`--stage-aura: ${first.aura};`}
+    aria-label={title || content.auraStageHeadline}
+  >
+    <div class="cinematic-stage-inner">
+      <header class="cinematic-head">
+        <div class="cinematic-head-copy">
+          <span class="cinematic-eyebrow">{content.auraStageEyebrow}</span>
+          <h2 class="cinematic-title">{title || content.auraStageHeadline}</h2>
+        </div>
+        <div class="cinematic-controls">
+          <div class="cinematic-mode-switch" role="tablist">
+            <button type="button" class="cinematic-mode-btn is-active" data-mode-btn="solo" role="tab" aria-selected="true">
+              {content.auraModeSolo}
+            </button>
+            <button type="button" class="cinematic-mode-btn" data-mode-btn="lineup" role="tab" aria-selected="false">
+              {content.auraModeLineup}
+            </button>
+          </div>
+          {stageItems.length > 1 && (
+            <button
+              type="button"
+              class="cinematic-autoplay-btn"
+              data-autoplay-btn
+              data-label-on={content.auraAutoPlayOn}
+              data-label-off={content.auraAutoPlayOff}
+              aria-pressed="false"
+            >
+              <span class="autoplay-dot" aria-hidden="true"></span>
+              <span data-autoplay-text>{content.auraAutoPlayOn}</span>
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div class="cinematic-canvas" data-stage-canvas>
+        <div class="aura-backdrop-glow" aria-hidden="true"></div>
+        <div class="aura-floor-reflection" aria-hidden="true"></div>
+        <div class="light-sweep-beam" aria-hidden="true"></div>
+
+        <div class="solo-stage" data-solo-stage>
+          <svg class="aura-swirl-svg" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+            <path
+              class="aura-ribbon ribbon-1"
+              d="M90 310 C170 210, 230 340, 310 200 C380 85, 450 230, 520 120"
+              stroke="var(--stage-aura)"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+            <path
+              class="aura-ribbon ribbon-2"
+              d="M110 150 C190 250, 270 95, 340 235 C410 350, 470 190, 535 260"
+              stroke="var(--stage-aura)"
+              stroke-width="18"
+              stroke-linecap="round"
+            />
+            <circle class="aura-spark spark-1" cx="185" cy="140" r="4" fill="var(--stage-aura)" />
+            <circle class="aura-spark spark-2" cx="425" cy="130" r="5" fill="var(--stage-aura)" />
+            <circle class="aura-spark spark-3" cx="465" cy="270" r="3.5" fill="var(--stage-aura)" />
+            <circle class="aura-spark spark-4" cx="150" cy="275" r="3" fill="var(--stage-aura)" />
+          </svg>
+
+          {stageItems.length > 1 && (
+            <button type="button" class="stage-arrow stage-prev" data-stage-prev aria-label={content.auraPrevAria}>
+              ‹
+            </button>
+          )}
+
+          <div class="solo-product-float" data-solo-float>
+            <img
+              src={first.imgUrl}
+              alt={first.name}
+              class:list={["solo-product-img", !first.isCutout && "is-vignette"]}
+              data-solo-img
+              loading="eager"
+              decoding="async"
+            />
+            <div class="solo-shadow" aria-hidden="true"></div>
+          </div>
+
+          {stageItems.length > 1 && (
+            <button type="button" class="stage-arrow stage-next" data-stage-next aria-label={content.auraNextAria}>
+              ›
+            </button>
+          )}
+        </div>
+
+        <div class="lineup-stage" data-lineup-stage>
+          {stageItems.map((item, idx) => (
+            <button
+              type="button"
+              class:list={["lineup-item", idx === 0 && "is-selected"]}
+              style={`--item-aura: ${item.aura};`}
+              data-lineup-idx={idx}
+              data-id={item.id}
+              data-name={item.name}
+              data-href={item.href}
+              data-img={item.imgUrl}
+              data-cutout={item.isCutout ? "1" : "0"}
+              data-aura={item.aura}
+              data-price={item.priceText}
+              data-compare={item.compareText}
+              data-swatches={JSON.stringify(item.swatches)}
+            >
+              <svg class="lineup-wisp" viewBox="0 0 80 120" fill="none" aria-hidden="true">
+                <path
+                  d="M40 116 C22 86, 58 64, 36 38 C24 22, 48 10, 40 2"
+                  stroke="var(--item-aura)"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <img
+                src={item.imgUrl}
+                alt={item.name}
+                class:list={["lineup-img", !item.isCutout && "is-vignette"]}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="lineup-pedestal" aria-hidden="true"></span>
+              <span class="lineup-label">{item.name}</span>
+              <span class="lineup-price num">{item.priceText}</span>
+            </button>
+          ))}
+        </div>
+
+        {stageItems.length > 1 && (
+          <div class="stage-dots" data-stage-dots>
+            {stageItems.map((item, idx) => (
+              <button
+                type="button"
+                class:list={["stage-dot", idx === 0 && "is-active"]}
+                style={`--dot-aura: ${item.aura};`}
+                data-dot-idx={idx}
+                aria-label={item.name}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="cinematic-buy-bar" data-buy-bar>
+        <div class="buy-bar-meta">
+          <h3 class="buy-bar-title" data-buy-title>{first.name}</h3>
+          <div class="buy-bar-swatches" data-buy-swatches>
+            {first.swatches.map((sw) => (
+              <span class="buy-swatch-pill">
+                <span class="buy-swatch-dot" style={`background-color: ${sw.hex};`}></span>
+                <span>{sw.label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="buy-bar-actions">
+          <div class="buy-bar-pricing">
+            <span class="buy-price-current num" data-buy-price>{first.priceText}</span>
+            <span
+              class="buy-price-compare num"
+              data-buy-compare
+              style={first.compareText ? "" : "display: none;"}
+            >
+              {first.compareText}
+            </span>
+          </div>
+          <a href={`${first.href}#order-form`} class="buy-cta-pill" data-buy-cta>
+            <span>{content.auraOrderCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  function initCinematicStages() {
+    document.querySelectorAll<HTMLElement>("[data-cinematic-stage]").forEach((root) => {
+      if (root.dataset.initialized === "1") return;
+      root.dataset.initialized = "1";
+
+      const items = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-lineup-idx]")).map((btn) => ({
+        name: btn.dataset.name || "",
+        href: btn.dataset.href || "#",
+        img: btn.dataset.img || "",
+        isCutout: btn.dataset.cutout === "1",
+        aura: btn.dataset.aura || "var(--clr-accent)",
+        price: btn.dataset.price || "",
+        compare: btn.dataset.compare || "",
+        swatches: (() => {
+          try {
+            return JSON.parse(btn.dataset.swatches || "[]") as Array<{ label: string; hex: string }>;
+          } catch {
+            return [];
+          }
+        })(),
+      }));
+      if (items.length === 0) return;
+
+      let activeIndex = 0;
+      let autoTimer: number | null = null;
+      let sweepTimer: number | null = null;
+      let touchStartX = 0;
+
+      const canvas = root.querySelector<HTMLElement>("[data-stage-canvas]");
+      const soloImg = root.querySelector<HTMLImageElement>("[data-solo-img]");
+      const buyTitle = root.querySelector<HTMLElement>("[data-buy-title]");
+      const buyPrice = root.querySelector<HTMLElement>("[data-buy-price]");
+      const buyCompare = root.querySelector<HTMLElement>("[data-buy-compare]");
+      const buyCta = root.querySelector<HTMLAnchorElement>("[data-buy-cta]");
+      const buySwatches = root.querySelector<HTMLElement>("[data-buy-swatches]");
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dot-idx]"));
+      const lineupBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-lineup-idx]"));
+      const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-mode-btn]"));
+      const autoBtn = root.querySelector<HTMLButtonElement>("[data-autoplay-btn]");
+      const autoText = root.querySelector<HTMLElement>("[data-autoplay-text]");
+
+      function setMode(mode: "solo" | "lineup") {
+        root.dataset.mode = mode;
+        modeBtns.forEach((b) => {
+          const on = b.dataset.modeBtn === mode;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+
+      function selectIndex(nextIdx: number, triggerSweep = true) {
+        const idx = ((nextIdx % items.length) + items.length) % items.length;
+        const item = items[idx];
+        if (!item) return;
+        activeIndex = idx;
+
+        if (triggerSweep && canvas) {
+          canvas.classList.remove("is-sweeping");
+          void canvas.offsetWidth;
+          canvas.classList.add("is-sweeping");
+          if (sweepTimer) window.clearTimeout(sweepTimer);
+          sweepTimer = window.setTimeout(() => canvas.classList.remove("is-sweeping"), 480);
+        }
+
+        root.style.setProperty("--stage-aura", item.aura);
+
+        if (soloImg) {
+          soloImg.src = item.img;
+          soloImg.alt = item.name;
+          soloImg.classList.toggle("is-vignette", !item.isCutout);
+        }
+        if (buyTitle) buyTitle.textContent = item.name;
+        if (buyPrice) buyPrice.textContent = item.price;
+        if (buyCompare) {
+          buyCompare.textContent = item.compare;
+          buyCompare.style.display = item.compare ? "" : "none";
+        }
+        if (buyCta) buyCta.href = `${item.href}#order-form`;
+        if (buySwatches) {
+          buySwatches.innerHTML = item.swatches
+            .map(
+              (sw) =>
+                `<span class="buy-swatch-pill"><span class="buy-swatch-dot" style="background-color:${sw.hex}"></span><span>${sw.label.replace(/</g, "&lt;")}</span></span>`,
+            )
+            .join("");
+        }
+
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+        lineupBtns.forEach((b, i) => b.classList.toggle("is-selected", i === idx));
+      }
+
+      function toggleAutoPlay(force?: boolean) {
+        const next = typeof force === "boolean" ? force : root.dataset.autoplay !== "true";
+        root.dataset.autoplay = next ? "true" : "false";
+        if (autoBtn) autoBtn.setAttribute("aria-pressed", next ? "true" : "false");
+        if (autoText && autoBtn) {
+          autoText.textContent = next ? autoBtn.dataset.labelOff || "" : autoBtn.dataset.labelOn || "";
+        }
+        if (autoTimer) {
+          window.clearInterval(autoTimer);
+          autoTimer = null;
+        }
+        if (next && items.length > 1) {
+          setMode("solo");
+          autoTimer = window.setInterval(() => selectIndex(activeIndex + 1, true), 3600);
+        }
+      }
+
+      modeBtns.forEach((b) =>
+        b.addEventListener("click", () => setMode(b.dataset.modeBtn === "lineup" ? "lineup" : "solo")),
+      );
+      lineupBtns.forEach((b, idx) =>
+        b.addEventListener("click", () => {
+          selectIndex(idx, true);
+          setMode("solo");
+        }),
+      );
+      dots.forEach((d, idx) =>
+        d.addEventListener("click", () => {
+          selectIndex(idx, true);
+          setMode("solo");
+        }),
+      );
+      root.querySelector("[data-stage-prev]")?.addEventListener("click", () => selectIndex(activeIndex - 1, true));
+      root.querySelector("[data-stage-next]")?.addEventListener("click", () => selectIndex(activeIndex + 1, true));
+      autoBtn?.addEventListener("click", () => toggleAutoPlay());
+
+      if (canvas) {
+        canvas.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.touches[0]?.clientX ?? 0;
+          },
+          { passive: true },
+        );
+        canvas.addEventListener(
+          "touchend",
+          (e) => {
+            const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+            const dx = endX - touchStartX;
+            if (Math.abs(dx) > 42 && items.length > 1) {
+              selectIndex(dx < 0 ? activeIndex + 1 : activeIndex - 1, true);
+            }
+          },
+          { passive: true },
+        );
+      }
+    });
+  }
+
+  initCinematicStages();
+  document.addEventListener("astro:after-swap", initCinematicStages);
+</script>
+
+<style>
+  .cinematic-stage-wrap {
+    width: min(72rem, 100%);
+    margin-inline: auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .cinematic-stage-inner {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--clr-surface);
+    background-image: radial-gradient(
+      circle at 50% 42%,
+      var(--clr-surface) 0%,
+      color-mix(in srgb, var(--stage-aura) 6%, var(--clr-plate)) 65%,
+      color-mix(in srgb, var(--stage-aura) 12%, var(--clr-plate)) 100%
+    );
+    border: 1px solid var(--clr-border);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .cinematic-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .cinematic-eyebrow {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--stage-aura);
+    transition: color 360ms ease;
+  }
+
+  .cinematic-title {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    font-weight: 800;
+    color: var(--clr-ink);
+  }
+
+  .cinematic-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cinematic-mode-switch {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in srgb, var(--clr-surface) 80%, transparent);
+    border: 1px solid var(--clr-border);
+  }
+
+  .cinematic-mode-btn {
+    border: 0;
+    background-color: transparent;
+    color: var(--clr-muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 220ms ease;
+  }
+
+  .cinematic-mode-btn.is-active {
+    background-color: var(--clr-ink);
+    color: var(--clr-surface);
+  }
+
+  .cinematic-autoplay-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--clr-border);
+    background-color: color-mix(in srgb, var(--clr-surface) 85%, transparent);
+    color: var(--clr-ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+
+  .autoplay-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--clr-muted);
+  }
+
+  .cinematic-stage-wrap[data-autoplay="true"] .autoplay-dot {
+    background-color: var(--stage-aura);
+    box-shadow: 0 0 8px var(--stage-aura);
+  }
+
+  .cinematic-canvas {
+    position: relative;
+    min-height: 22rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .aura-backdrop-glow {
+    position: absolute;
+    inset: 10% 18%;
+    border-radius: var(--radius-pill);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--stage-aura) 34%, transparent) 0%, transparent 68%);
+    filter: blur(34px);
+    opacity: 0.9;
+    pointer-events: none;
+    transition: background-image 480ms ease;
+    animation: auraPulse 4.5s ease-in-out infinite;
+  }
+
+  .aura-floor-reflection {
+    position: absolute;
+    bottom: 1.5rem;
+    width: 60%;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--stage-aura) 26%, transparent) 0%, transparent 72%);
+    filter: blur(12px);
+    pointer-events: none;
+  }
+
+  .light-sweep-beam {
+    position: absolute;
+    inset: -20% -60%;
+    background-image: linear-gradient(
+      110deg,
+      transparent 35%,
+      color-mix(in srgb, var(--stage-aura) 35%, var(--clr-surface)) 50%,
+      transparent 65%
+    );
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .cinematic-canvas.is-sweeping .light-sweep-beam {
+    animation: lightSweep 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .solo-stage {
+    position: relative;
+    width: 100%;
+    min-height: 20rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .cinematic-stage-wrap[data-mode="lineup"] .solo-stage {
+    display: none;
+  }
+
+  .aura-swirl-svg {
+    position: absolute;
+    width: min(36rem, 96%);
+    height: auto;
+    opacity: 0.45;
+    filter: blur(8px);
+    pointer-events: none;
+  }
+
+  .aura-ribbon {
+    transition: stroke 480ms ease;
+    stroke-dasharray: 520;
+    animation: ribbonDrift 7s ease-in-out infinite alternate;
+  }
+
+  .aura-ribbon.ribbon-2 {
+    animation-duration: 9s;
+    animation-direction: alternate-reverse;
+  }
+
+  .aura-spark {
+    opacity: 0.75;
+    animation: sparkFloat 4s ease-in-out infinite;
+  }
+
+  .solo-product-float {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+    animation: auraLevitate 4.4s ease-in-out infinite;
+  }
+
+  .solo-product-img {
+    width: clamp(11rem, 26vw, 17.5rem);
+    height: clamp(13rem, 30vw, 20rem);
+    object-fit: contain;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 22px 28px color-mix(in srgb, var(--clr-ink) 22%, transparent));
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    will-change: transform;
+  }
+
+  .solo-product-img.is-vignette {
+    border-radius: var(--radius-card);
+    -webkit-mask-image: radial-gradient(ellipse at center, var(--clr-ink) 64%, transparent 98%);
+    mask-image: radial-gradient(ellipse at center, var(--clr-ink) 64%, transparent 98%);
+  }
+
+  .cinematic-canvas.is-sweeping .solo-product-img {
+    transform: rotate(-3deg) scale(1.04);
+  }
+
+  .solo-shadow {
+    width: 9rem;
+    height: 1.15rem;
+    margin-top: 0.4rem;
+    border-radius: var(--radius-pill);
+    background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--clr-ink) 28%, transparent) 0%, transparent 72%);
+    filter: blur(6px);
+  }
+
+  .stage-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-border);
+    background-color: color-mix(in srgb, var(--clr-surface) 88%, transparent);
+    color: var(--clr-ink);
+    font-size: var(--text-xl);
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stage-prev { inset-inline-start: 0.75rem; }
+  .stage-next { inset-inline-end: 0.75rem; }
+
+  .lineup-stage {
+    display: none;
+    width: 100%;
+    gap: 0.9rem;
+    padding: 1.5rem 0.5rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    justify-content: safe center;
+    z-index: 3;
+  }
+
+  .cinematic-stage-wrap[data-mode="lineup"] .lineup-stage {
+    display: flex;
+  }
+
+  .lineup-item {
+    position: relative;
+    flex: 0 0 8.5rem;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lineup-item:hover,
+  .lineup-item.is-selected {
+    transform: translateY(-0.55rem);
+  }
+
+  .lineup-wisp {
+    width: 3rem;
+    height: 3.4rem;
+    margin-bottom: -0.65rem;
+    opacity: 0.65;
+    filter: blur(3px);
+    animation: wispRise 3.4s ease-in-out infinite;
+  }
+
+  .lineup-img {
+    width: 6.5rem;
+    height: 8.5rem;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--clr-ink) 18%, transparent));
+  }
+
+  .lineup-img.is-vignette {
+    border-radius: var(--radius-card);
+    -webkit-mask-image: radial-gradient(ellipse at center, var(--clr-ink) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, var(--clr-ink) 68%, transparent 100%);
+  }
+
+  .lineup-pedestal {
+    width: 5rem;
+    height: 0.65rem;
+    margin-top: 0.25rem;
+    border-radius: var(--radius-pill);
+    background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--item-aura) 35%, color-mix(in srgb, var(--clr-ink) 20%, transparent)) 0%, transparent 72%);
+  }
+
+  .lineup-label {
+    margin-top: 0.4rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--clr-ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .lineup-price {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--item-aura);
+  }
+
+  .stage-dots {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+    z-index: 4;
+  }
+
+  .stage-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background-color: color-mix(in srgb, var(--clr-ink) 20%, transparent);
+    cursor: pointer;
+    transition: all 240ms ease;
+  }
+
+  .stage-dot.is-active {
+    width: 1.65rem;
+    background-color: var(--dot-aura);
+  }
+
+  .cinematic-buy-bar {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--radius-card);
+    background-color: color-mix(in srgb, var(--clr-surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .buy-bar-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .buy-bar-title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--clr-ink);
+  }
+
+  .buy-bar-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  :global(.buy-swatch-pill) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background-color: var(--clr-plate);
+    color: var(--clr-ink);
+  }
+
+  :global(.buy-swatch-dot) {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-border);
+  }
+
+  .buy-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .buy-bar-pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .buy-price-current {
+    font-size: var(--text-lg);
+    font-weight: 900;
+    color: var(--clr-ink);
+  }
+
+  .buy-price-compare {
+    font-size: var(--text-xs);
+    color: var(--clr-muted);
+    text-decoration: line-through;
+  }
+
+  .buy-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.3rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--clr-ink);
+    color: var(--clr-surface);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--stage-aura) 55%, var(--clr-ink));
+    transition: transform 180ms ease;
+  }
+
+  .buy-cta-pill:hover {
+    transform: translateY(-1px);
+  }
+
+  @keyframes auraLevitate {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes auraPulse {
+    0%, 100% { opacity: 0.75; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  @keyframes ribbonDrift {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 72; }
+  }
+
+  @keyframes sparkFloat {
+    0%, 100% { transform: translateY(0); opacity: 0.45; }
+    50% { transform: translateY(-8px); opacity: 0.95; }
+  }
+
+  @keyframes wispRise {
+    0%, 100% { transform: translateY(0) scaleX(1); opacity: 0.55; }
+    50% { transform: translateY(-6px) scaleX(1.08); opacity: 0.9; }
+  }
+
+  @keyframes lightSweep {
+    0% { transform: translateX(-90%); opacity: 0; }
+    35% { opacity: 0.95; }
+    100% { transform: translateX(95%); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .solo-product-float,
+    .aura-backdrop-glow,
+    .aura-ribbon,
+    .aura-spark,
+    .lineup-wisp {
+      animation: none;
+    }
+  }
+</style>

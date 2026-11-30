@@ -40,6 +40,7 @@ import {
   productVariants,
   productImages,
   stores,
+  storeSettings,
   storeOtpConfig,
   storeTurnstileConfig,
   customers,
@@ -205,7 +206,7 @@ export async function getStoreConfig(
   if (!store) return null;
   const languages = storeLanguages(store.lang, localeRows);
   const served = servedLocale(request.locale, languages);
-  const [tracking, otpRow, turnstileRow, pages, contact, overrideRows, themeSettings, storeTranslations, widgetTranslations] = await Promise.all([
+  const [tracking, otpRow, turnstileRow, pages, contact, overrideRows, themeSettings, storeTranslations, widgetTranslations, settingsRow] = await Promise.all([
     // Which pixel this storefront loads is resolved in one place for every
     // sender — see queries/tracking-config.ts. The public accessor cannot
     // return the Conversions API token, which is what keeps it out of the
@@ -231,6 +232,11 @@ export async function getStoreConfig(
     request.theme === undefined ? {} : getThemeSettings(db, storeId, request.theme),
     served.translate === null ? [] : listTranslations(db, "store", [storeId], served.translate),
     served.translate === null ? [] : listTranslations(db, "whatsappWidget", [storeId], served.translate),
+    db
+      .select({ productShowcaseStyle: storeSettings.productShowcaseStyle })
+      .from(storeSettings)
+      .where(eq(storeSettings.storeId, storeId))
+      .get(),
   ]);
   // What a theme reads, field by field: a column becomes public only by being
   // named here. The raw policy and widget columns, the API key and the
@@ -262,6 +268,7 @@ export async function getStoreConfig(
     // The merchant's values for the requesting theme's settings, as saved:
     // the theme resolves them against its declaration and its defaults.
     themeSettings,
+    productShowcaseStyle: (settingsRow?.productShowcaseStyle ?? "grid") as "grid" | "clothing_rail" | "cinematic_aura",
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a
     // number that no longer normalises. The theme holds one rule about this
@@ -397,6 +404,8 @@ const STOREFRONT_PRODUCT_COLUMNS = {
   tags: products.tags,
   metaTitle: products.metaTitle,
   metaDescription: products.metaDescription,
+  auraColorHex: products.auraColorHex,
+  cutoutImageUrl: products.cutoutImageUrl,
 };
 
 /** The served product's own fields: its JSON columns parsed, its description in both renderings. */

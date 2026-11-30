@@ -1,11 +1,11 @@
 ---
-import { storefrontPath, type ProductList } from "@wocart/storefront";
+import { storefrontPath, type Product, type ProductList } from "@wocart/storefront";
 import { Icon } from "astro-icon/components";
 import { imageSource } from "@/theme/utils/images";
 import { formatCurrency } from "@/theme/utils/money";
 
 interface Props {
-  products: ProductList[];
+  products: Array<ProductList | Product>;
   title?: string;
 }
 
@@ -27,8 +27,8 @@ const railItems = products.slice(0, 12);
 
       <div class="rail-track" role="list" data-rail-track>
         {railItems.map((product, idx) => {
-          const ext = product as ProductList & { rackSliceImageUrl?: string | null; imageUrl?: string | null };
-          const rawImg = product.coverImage?.url ?? ext.imageUrl ?? "";
+          const ext = product as (ProductList | Product) & { rackSliceImageUrl?: string | null; imageUrl?: string | null; coverImage?: { url: string } | null; images?: Array<{ url: string }> };
+          const rawImg = ext.coverImage?.url ?? ext.images?.[0]?.url ?? ext.imageUrl ?? "";
           const sliceImg = ext.rackSliceImageUrl || rawImg;
           const fullSrc = rawImg ? imageSource(rawImg, config.media, 720) : "";
           const sliceSrc = sliceImg ? imageSource(sliceImg, config.media, 480) : "";

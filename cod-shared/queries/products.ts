@@ -52,6 +52,8 @@ export interface CreateProductData {
   purchasePriceDzd?: number;
   packagingCostDzd?: number;
   estimatedAdCostDzd?: number;
+  auraColorHex?: string | null;
+  cutoutImageUrl?: string | null;
 }
 
 export interface UpdateProductData {
@@ -65,6 +67,8 @@ export interface UpdateProductData {
   purchasePriceDzd?: number;
   packagingCostDzd?: number;
   estimatedAdCostDzd?: number;
+  auraColorHex?: string | null;
+  cutoutImageUrl?: string | null;
   type?: "PHYSICAL" | "DIGITAL";
   hasVariants?: boolean;
   variantOptions?: VariantOption[] | null;
@@ -283,6 +287,8 @@ export async function createProduct(db: AppDb, data: CreateProductData, delivery
     purchasePriceDzd: data.purchasePriceDzd ?? 0,
     packagingCostDzd: data.packagingCostDzd ?? 0,
     estimatedAdCostDzd: data.estimatedAdCostDzd ?? 0,
+    auraColorHex: data.auraColorHex ?? null,
+    cutoutImageUrl: data.cutoutImageUrl ?? null,
     publishedAt: data.status === "ACTIVE" ? now : null,
     createdAt: now,
     updatedAt: now,
@@ -341,6 +347,8 @@ export async function updateProduct(db: AppDb, productId: string, data: UpdatePr
   if (data.purchasePriceDzd !== undefined) updates.purchasePriceDzd = data.purchasePriceDzd;
   if (data.packagingCostDzd !== undefined) updates.packagingCostDzd = data.packagingCostDzd;
   if (data.estimatedAdCostDzd !== undefined) updates.estimatedAdCostDzd = data.estimatedAdCostDzd;
+  if (data.auraColorHex !== undefined) updates.auraColorHex = data.auraColorHex ?? null;
+  if (data.cutoutImageUrl !== undefined) updates.cutoutImageUrl = data.cutoutImageUrl ?? null;
 
   const statements: BatchStatement[] = [
     db.update(products).set(updates).where(eq(products.id, productId)),

@@ -202,6 +202,7 @@ export interface BrandShowcaseSettingsData {
   marqueeItems: string[];
   cardQuickOrderMode: "instant_modal" | "open_landing_page";
   cartAddBehavior?: "open_drawer" | "toast_only";
+  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura";
   updatedAt?: string | null;
 }
 
@@ -217,6 +218,7 @@ export async function updateBrandShowcaseSettings(payload: {
   marqueeItems?: string[];
   cardQuickOrderMode?: "instant_modal" | "open_landing_page";
   cartAddBehavior?: "open_drawer" | "toast_only";
+  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura";
 }) {
   return (
     await apiFetch<DataEnvelope<BrandShowcaseSettingsData>>(

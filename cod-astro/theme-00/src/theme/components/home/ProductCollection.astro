@@ -6,6 +6,8 @@
 // to all of them: under a centered list, beside a title at the start. No
 // products, no section; an editor's preview shows where they will go.
 import ProductCard from "@/theme/components/product/ProductCard.astro";
+import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
+import CinematicProductStage from "@/theme/components/product/CinematicProductStage.astro";
 import SectionHead from "@/theme/components/ui/SectionHead.astro";
 import Section from "@/theme/components/ui/Section.astro";
 import { isPreview, type BlocksHandle } from "@wocart/theme/astro";
@@ -37,26 +39,45 @@ const across = Math.min(5, Math.max(2, Math.round(columns)));
 const center = headingAlign === "center";
 const more = viewAll && products.length > 0 ? Astro.locals.store.href(viewAll) : undefined;
 const sizes = `(min-width: 1280px) ${Math.round(1280 / across)}px, (min-width: 1024px) ${Math.round(94 / across)}vw, (min-width: 640px) 31vw, ${layout === "carousel" ? "66vw" : "46vw"}`;
+const { config } = Astro.locals.store;
+const urlShowcase = Astro.url.searchParams.get("showcase");
+const savedShowcase =
+  (config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle ||
+  (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle;
+const resolvedShowcase =
+  urlShowcase === "aura"
+    ? "cinematic_aura"
+    : urlShowcase === "rail"
+      ? "clothing_rail"
+      : typeof savedShowcase === "string"
+        ? savedShowcase
+        : "grid";
 ---
 
 {(products.length > 0 || placeholder) && (
-  <Section id={anchor} scheme={scheme} style={style} inner={layout === "carousel" ? "is-carousel" : undefined}>
+  <Section id={anchor} scheme={scheme} style={style} inner={layout === "carousel" && resolvedShowcase === "grid" ? "is-carousel" : undefined}>
     <SectionHead title={title} sub={sub} center={center} href={center ? undefined : more} linkLabel={content.viewAllCta} />
-    <ul class="product-row" style={`--across: ${across}`}>
-      {placeholder
-        ? Array.from({ length: across }, () => (
-            <li class="ghost-card" aria-hidden="true">
-              <span class="plate ghost-photo" />
-              <span class="ghost-line" />
-              <span class="ghost-line is-short" />
-            </li>
-          ))
-        : products.map((product, index) => (
-            <li>
-              <ProductCard product={product} currencySymbol={currencySymbol} copy={content} eager={index < 2} sizes={sizes} />
-            </li>
-          ))}
-    </ul>
+    {!placeholder && resolvedShowcase === "cinematic_aura" ? (
+      <CinematicProductStage products={products} title={title} />
+    ) : !placeholder && resolvedShowcase === "clothing_rail" ? (
+      <InteractiveClothingRail products={products} title={title} />
+    ) : (
+      <ul class="product-row" style={`--across: ${across}`}>
+        {placeholder
+          ? Array.from({ length: across }, () => (
+              <li class="ghost-card" aria-hidden="true">
+                <span class="plate ghost-photo" />
+                <span class="ghost-line" />
+                <span class="ghost-line is-short" />
+              </li>
+            ))
+          : products.map((product, index) => (
+              <li>
+                <ProductCard product={product} currencySymbol={currencySymbol} copy={content} eager={index < 2} sizes={sizes} />
+              </li>
+            ))}
+      </ul>
+    )}
     {center && more && (
       <div class="row-more"><a href={more} class="btn-secondary btn-auto">{content.viewAllCta}</a></div>
     )}

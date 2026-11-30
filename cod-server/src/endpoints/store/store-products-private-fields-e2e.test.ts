@@ -13,9 +13,11 @@ let harness: TestD1;
 const NOW = "2026-10-01T10:00:00.000Z";
 
 const PRODUCT_FIELDS = [
+  "auraColorHex",
   "categoryId",
   "compareAtPrice",
   "currency",
+  "cutoutImageUrl",
   "description",
   "descriptionFormat",
   "descriptionPlain",

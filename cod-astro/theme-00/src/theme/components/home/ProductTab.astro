@@ -2,6 +2,8 @@
 // One tab of a tabbed product section: its name, its products, a link to all
 // of them. Without a script the tabs stack, each under its own name.
 import ProductCard from "@/theme/components/product/ProductCard.astro";
+import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
+import CinematicProductStage from "@/theme/components/product/CinematicProductStage.astro";
 import type { Product, ProductList } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
 
@@ -16,16 +18,35 @@ interface Props {
 }
 
 const { name = "", products = [], viewAll = "", currencySymbol = "", content = Astro.locals.store.content } = Astro.props;
+const { config } = Astro.locals.store;
+const urlShowcase = Astro.url.searchParams.get("showcase");
+const savedShowcase =
+  (config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle ||
+  (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle;
+const resolvedShowcase =
+  urlShowcase === "aura"
+    ? "cinematic_aura"
+    : urlShowcase === "rail"
+      ? "clothing_rail"
+      : typeof savedShowcase === "string"
+        ? savedShowcase
+        : "grid";
 ---
 
 {products.length > 0 && (
   <div class="tab-panel" data-tab-label={name}>
     <h3 class="tab-panel-name">{name}</h3>
-    <ul class="product-row">
-      {products.map((product, index) => (
-        <li><ProductCard product={product} currencySymbol={currencySymbol} copy={content} eager={index < 2} /></li>
-      ))}
-    </ul>
+    {resolvedShowcase === "cinematic_aura" ? (
+      <CinematicProductStage products={products} title={name} />
+    ) : resolvedShowcase === "clothing_rail" ? (
+      <InteractiveClothingRail products={products} title={name} />
+    ) : (
+      <ul class="product-row">
+        {products.map((product, index) => (
+          <li><ProductCard product={product} currencySymbol={currencySymbol} copy={content} eager={index < 2} /></li>
+        ))}
+      </ul>
+    )}
     <div class="row-more tab-view-all">
       <a href={Astro.locals.store.href(viewAll)} class="btn-secondary btn-auto">{content.viewAllCta}</a>
     </div>

@@ -154,6 +154,8 @@ export const ProductSchema = z
     purchasePriceDzd: z.number().int().min(0).openapi({ description: "Purchase price in DZD (COGS)", example: 2500 }),
     packagingCostDzd: z.number().int().min(0).openapi({ description: "Packaging cost in DZD", example: 150 }),
     estimatedAdCostDzd: z.number().int().min(0).openapi({ description: "Estimated ad cost in DZD", example: 800 }),
+    auraColorHex: z.string().nullable().openapi({ description: "Dominant product aura color hex", example: "#D97706" }),
+    cutoutImageUrl: z.string().nullable().openapi({ description: "Auto-extracted transparent studio cutout URL", example: null }),
     type: z.enum(["PHYSICAL", "DIGITAL"]).openapi({ example: "PHYSICAL" }),
     hasVariants: z.boolean().openapi({ example: true }),
     variantOptions: z.array(ProductVariantOptionSchema).nullable().openapi({

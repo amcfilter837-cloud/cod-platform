@@ -191,6 +191,14 @@ const storeBaseFields = {
     description: "Parsed tag list",
     example: ["sale", "new"],
   }),
+  auraColorHex: z.string().nullable().openapi({
+    description: "Dominant product aura color hex for cinematic showcase",
+    example: "#D97706",
+  }),
+  cutoutImageUrl: z.string().nullable().openapi({
+    description: "Optional auto-isolated studio cutout image URL",
+    example: null,
+  }),
 };
 
 export const StoreProductListSchema = z
@@ -477,6 +485,10 @@ export const StoreConfigSchema = z
       description:
         "The merchant's values for the requesting theme's settings, as saved, by setting key; empty without `theme`. The theme reads them against its declaration (`resolveThemeSettings` in `@wocart/theme`), which falls back to its defaults.",
       example: { font: "Tajawal", headerMenu: "main-menu" },
+    }),
+    productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura"]).default("grid").openapi({
+      description: "Storefront product showcase layout style",
+      example: "cinematic_aura",
     }),
     currency: z.string().openapi({ example: "DZD" }),
     currencySymbol: z.string().openapi({ example: "دج" }),

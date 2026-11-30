@@ -10,6 +10,7 @@ import { storefrontPath } from "@wocart/storefront";
 import { Icon } from "astro-icon/components";
 import ProductCard from "@/theme/components/product/ProductCard.astro";
 import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
+import CinematicProductStage from "@/theme/components/product/CinematicProductStage.astro";
 import ListingPager from "@/theme/components/listing/ListingPager.astro";
 import ListingSort from "@/theme/components/listing/ListingSort.astro";
 import { message } from "@/theme/content/messages";
@@ -78,7 +79,13 @@ const count = !view
         {showSort && (view.products.length > 0 || view.sort) && <ListingSort action={store.href(view.path)} sort={view.sort} content={content} />}
 
         {view.products.length > 0 ? (
-          Astro.url.searchParams.get("showcase") === "rail" ||
+          Astro.url.searchParams.get("showcase") === "aura" ||
+          (Astro.url.searchParams.get("showcase") !== "rail" &&
+            ((config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle === "cinematic_aura" ||
+              (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle === "cinematic_aura")) ? (
+            <CinematicProductStage products={view.products} title={view.title} />
+          ) : Astro.url.searchParams.get("showcase") === "rail" ||
+          (config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle === "clothing_rail" ||
           (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle === "clothing_rail" ? (
             <InteractiveClothingRail products={view.products} title={view.title} />
           ) : (

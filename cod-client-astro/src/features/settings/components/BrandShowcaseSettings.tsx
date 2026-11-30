@@ -13,6 +13,7 @@ export function BrandShowcaseSettings() {
   const [marqueeText, setMarqueeText] = useState("");
   const [cardMode, setCardMode] = useState<"instant_modal" | "open_landing_page">("instant_modal");
   const [cartAddBehavior, setCartAddBehavior] = useState<"open_drawer" | "toast_only">("open_drawer");
+  const [showcaseStyle, setShowcaseStyle] = useState<"grid" | "clothing_rail" | "cinematic_aura">("grid");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -24,6 +25,11 @@ export function BrandShowcaseSettings() {
         setMarqueeText(data.marqueeItems.join("\n"));
         setCardMode(data.cardQuickOrderMode);
         setCartAddBehavior(data.cartAddBehavior === "toast_only" ? "toast_only" : "open_drawer");
+        setShowcaseStyle(
+          data.productShowcaseStyle === "clothing_rail" || data.productShowcaseStyle === "cinematic_aura"
+            ? data.productShowcaseStyle
+            : "grid",
+        );
       })
       .catch(() => {})
       .finally(() => {
@@ -47,6 +53,7 @@ export function BrandShowcaseSettings() {
         marqueeItems,
         cardQuickOrderMode: cardMode,
         cartAddBehavior,
+        productShowcaseStyle: showcaseStyle,
       });
       notify.success(t("brand_showcase.saved"));
     } catch {
@@ -111,6 +118,34 @@ export function BrandShowcaseSettings() {
           <option value="open_drawer">{t("brand_showcase.cart_add_open_drawer")}</option>
           <option value="toast_only">{t("brand_showcase.cart_add_toast_only")}</option>
         </Select>
+      </Field>
+
+      <Field label={t("brand_showcase.showcase_style_label")}>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {(["grid", "clothing_rail", "cinematic_aura"] as const).map((styleKey) => {
+            const active = showcaseStyle === styleKey;
+            return (
+              <button
+                key={styleKey}
+                type="button"
+                disabled={loading}
+                onClick={() => setShowcaseStyle(styleKey)}
+                className={`flex flex-col items-start gap-1 rounded-xl border p-3 text-start transition-all ${
+                  active
+                    ? "border-primary bg-primary/5 ring-1 ring-primary"
+                    : "border-border bg-card hover:border-primary/40"
+                }`}
+              >
+                <span className="text-xs font-bold text-foreground">
+                  {t(`brand_showcase.showcase_${styleKey}`)}
+                </span>
+                <span className="text-[11px] text-muted-foreground">
+                  {t(`brand_showcase.showcase_${styleKey}_desc`)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </Field>
 
       <div className="flex justify-end">

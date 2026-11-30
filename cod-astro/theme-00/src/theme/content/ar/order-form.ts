@@ -73,4 +73,13 @@ export const arOrderForm: OrderFormStrings = {
   railEyebrow: "موسم جديد • جرّب القطع على العلاّقة",
   railHeadline: "علاّقة ملابس تفاعلية يمكنك تصفحها مباشرة في الصفحة",
   railPreviewCta: "اطلب الآن",
+  auraStageEyebrow: "عرض الاستوديو السينمائي • هالة مضيئة تلقائية",
+  auraStageHeadline: "تشكيلة مميزة تطفو بهالة لونية مستخرجة من كل منتج",
+  auraModeLineup: "عرض الكل",
+  auraModeSolo: "استعراض فردي",
+  auraAutoPlayOn: "تشغيل تلقائي",
+  auraAutoPlayOff: "إيقاف التلقائي",
+  auraOrderCta: "اطلب الآن",
+  auraPrevAria: "المنتج السابق",
+  auraNextAria: "المنتج التالي",
 };

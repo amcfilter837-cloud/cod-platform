@@ -254,6 +254,13 @@
     "cart_add_label": "Comportement d'ajout rapide au panier",
     "cart_add_open_drawer": "Ouvrir le tiroir panier immédiatement",
     "cart_add_toast_only": "Afficher une notification rapide",
+    "showcase_style_label": "Style d'affichage des produits",
+    "showcase_grid": "Grille classique",
+    "showcase_grid_desc": "Cartes structurées pour tout catalogue",
+    "showcase_clothing_rail": "Portant interactif",
+    "showcase_clothing_rail_desc": "Portant accordéon tactile et survol",
+    "showcase_cinematic_aura": "Scène Aura Cinématique",
+    "showcase_cinematic_aura_desc": "Détourage flottant avec aura et balayage lumineux",
     "save_btn": "Enregistrer la vitrine",
     "saved": "Paramètres de vitrine enregistrés",
     "error_save": "Impossible d'enregistrer les paramètres"

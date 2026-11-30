@@ -7,18 +7,21 @@ import {
   landingPages,
   products,
   storeBrandShowcaseSettings,
+  storeSettings,
 } from "../../../../cod-shared/db/schema";
 import { defineRoute } from "@/lib/route-builder";
 import { SCOPES } from "../../../../cod-shared/rbac/scopes";
 
 export type CardQuickOrderMode = "instant_modal" | "open_landing_page";
 export type CartAddBehavior = "open_drawer" | "toast_only";
+export type ProductShowcaseStyle = "grid" | "clothing_rail" | "cinematic_aura";
 
 export interface BrandShowcaseSettingsRecord {
   storeId: string;
   marqueeItems: string[];
   cardQuickOrderMode: CardQuickOrderMode;
   cartAddBehavior: CartAddBehavior;
+  productShowcaseStyle: ProductShowcaseStyle;
   updatedAt: string;
 }
 
@@ -26,11 +29,22 @@ export async function getBrandShowcaseSettings(
   db: AppDb,
   storeId: string,
 ): Promise<BrandShowcaseSettingsRecord> {
-  const row = await db
-    .select()
-    .from(storeBrandShowcaseSettings)
-    .where(eq(storeBrandShowcaseSettings.storeId, storeId))
-    .get();
+  const [row, settingsRow] = await Promise.all([
+    db
+      .select()
+      .from(storeBrandShowcaseSettings)
+      .where(eq(storeBrandShowcaseSettings.storeId, storeId))
+      .get(),
+    db
+      .select({ productShowcaseStyle: storeSettings.productShowcaseStyle })
+      .from(storeSettings)
+      .where(eq(storeSettings.storeId, storeId))
+      .get(),
+  ]);
+  const productShowcaseStyle: ProductShowcaseStyle =
+    settingsRow?.productShowcaseStyle === "clothing_rail" || settingsRow?.productShowcaseStyle === "cinematic_aura"
+      ? settingsRow.productShowcaseStyle
+      : "grid";
 
   if (!row) {
     return {
@@ -38,6 +52,7 @@ export async function getBrandShowcaseSettings(
       marqueeItems: [],
       cardQuickOrderMode: "instant_modal",
       cartAddBehavior: "open_drawer",
+      productShowcaseStyle,
       updatedAt: new Date().toISOString(),
     };
   }
@@ -57,6 +72,7 @@ export async function getBrandShowcaseSettings(
     marqueeItems,
     cardQuickOrderMode: row.cardQuickOrderMode === "open_landing_page" ? "open_landing_page" : "instant_modal",
     cartAddBehavior: row.cartAddBehavior === "toast_only" ? "toast_only" : "open_drawer",
+    productShowcaseStyle,
     updatedAt: row.updatedAt,
   };
 }
@@ -104,6 +120,7 @@ const updateBrandShowcaseSchema = z.object({
   marqueeItems: z.array(z.string().trim().min(1).max(120)).max(12).optional(),
   cardQuickOrderMode: z.enum(["instant_modal", "open_landing_page"]).optional(),
   cartAddBehavior: z.enum(["open_drawer", "toast_only"]).optional(),
+  productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura"]).optional(),
 });
 
 export async function getBrandShowcaseSettingsHandler(c: Context<AppContext>) {
@@ -123,6 +140,7 @@ export async function updateBrandShowcaseSettingsHandler(c: Context<AppContext>)
   const nextMarqueeItems = body.marqueeItems ?? current.marqueeItems;
   const nextMode = body.cardQuickOrderMode ?? current.cardQuickOrderMode;
   const nextCartAdd = body.cartAddBehavior ?? current.cartAddBehavior;
+  const nextShowcaseStyle = body.productShowcaseStyle ?? current.productShowcaseStyle;
   const updatedAt = new Date().toISOString();
 
   await db
@@ -145,6 +163,24 @@ export async function updateBrandShowcaseSettingsHandler(c: Context<AppContext>)
     })
     .run();
 
+  if (body.productShowcaseStyle !== undefined) {
+    await db
+      .insert(storeSettings)
+      .values({
+        storeId,
+        productShowcaseStyle: nextShowcaseStyle,
+        updatedAt,
+      })
+      .onConflictDoUpdate({
+        target: storeSettings.storeId,
+        set: {
+          productShowcaseStyle: nextShowcaseStyle,
+          updatedAt,
+        },
+      })
+      .run();
+  }
+
   return c.json(
     {
       success: true,
@@ -153,6 +189,7 @@ export async function updateBrandShowcaseSettingsHandler(c: Context<AppContext>)
         marqueeItems: nextMarqueeItems,
         cardQuickOrderMode: nextMode,
         cartAddBehavior: nextCartAdd,
+        productShowcaseStyle: nextShowcaseStyle,
         updatedAt,
       },
     },

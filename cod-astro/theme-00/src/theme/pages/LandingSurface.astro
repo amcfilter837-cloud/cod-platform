@@ -82,7 +82,7 @@ const lpStyleVars = [
   designColors?.fontFamilyAr ? `--lp-font: '${designColors.fontFamilyAr}', sans-serif` : "",
   designColors?.shape?.borderRadius ? `--lp-radius: ${designColors.shape.borderRadius}` : "",
 ].filter(Boolean).join("; ");
-const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyle?: "grid" | "clothing_rail"; clothingRailTitle?: string } } | null)?.conversionOptions;
+const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura"; clothingRailTitle?: string } } | null)?.conversionOptions;
 ---
 
 <StoreLayout

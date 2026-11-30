@@ -93,6 +93,8 @@ export interface Product {
   variantsCount?: number;
   totalInventory?: number;
   primaryImage?: MediaImage | null;
+  auraColorHex?: string | null;
+  cutoutImageUrl?: string | null;
   reviewCount?: number;
   avgRating?: number | null;
   createdAt: string;

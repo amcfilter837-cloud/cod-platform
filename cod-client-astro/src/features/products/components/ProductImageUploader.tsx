@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Loader2, UploadCloud, X } from "lucide-react";
 import { ACCEPTED_IMAGE_TYPES, MAX_UPLOAD_MB, partitionUploadFiles, uploadFailure } from "@/features/uploads/api";
 import { useImageUpload } from "@/features/uploads/useImageUpload";
+import { processStudioProductImage } from "@/features/products/lib/studioImageProcessor";
 import type { ProductImage } from "@/features/products/types";
 import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
@@ -25,12 +26,13 @@ function swapAt<T>(arr: T[], i: number, j: number): T[] {
   return next;
 }
 
-export function ProductImageUploader({ images, disabled, onAdd, onRemove, onReorder }: {
+export function ProductImageUploader({ images, disabled, onAdd, onRemove, onReorder, onImageAnalyzed }: {
   images: FormImage[];
   disabled?: boolean;
   onAdd: (img: FormImage) => void;
   onRemove: (id: string) => void;
   onReorder: (reordered: FormImage[]) => void;
+  onImageAnalyzed?: (result: { auraColorHex: string; cutoutImageUrl?: string }) => void;
 }) {
   const common = useT("common");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -45,9 +47,23 @@ export function ProductImageUploader({ images, disabled, onAdd, onRemove, onReor
     if (tooLargeCount > 0) notify.error(common("feedback.file_too_large"));
     if (!accepted.length) return;
     try {
+      let analyzedPrimary = false;
       for (const file of accepted) {
         const { key, url } = await upload(file);
         onAdd({ kind: "new", clientId: crypto.randomUUID(), key, url });
+        if (!analyzedPrimary && onImageAnalyzed) {
+          analyzedPrimary = true;
+          try {
+            const { auraColorHex, cutoutFile } = await processStudioProductImage(file);
+            onImageAnalyzed({ auraColorHex });
+            if (cutoutFile) {
+              const cutoutUpload = await upload(cutoutFile);
+              onImageAnalyzed({ auraColorHex, cutoutImageUrl: cutoutUpload.url });
+            }
+          } catch {
+            // Canvas processing is best-effort; never block normal product image upload
+          }
+        }
       }
       notify.success(common("feedback.uploaded"));
     } catch (cause) {
