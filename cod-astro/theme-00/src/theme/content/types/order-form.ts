@@ -83,7 +83,17 @@ export type OrderFormStrings = {
   lpStickyOrderNow: string;
   railEyebrow: string;
   railHeadline: string;
-  railPreviewCta: string;
+  railHelperCaption: string;
+  railFabricDefault: string;
+  railQuickViewClose: string;
+  railQuickViewRankLabel: string;
+  railQuickViewOrderCta: string;
+  railQuickViewAddCart: string;
+  railQuickViewFrontLabel: string;
+  railQuickViewBackLabel: string;
+  railQuickViewPrevAngle: string;
+  railQuickViewNextAngle: string;
+  railQuickViewOutOfStock: string;
   auraStageEyebrow: string;
   auraStageHeadline: string;
   auraModeLineup: string;
