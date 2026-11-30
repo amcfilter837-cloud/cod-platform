@@ -821,6 +821,41 @@ export function VisualBuilderPanel({
                     />
                   </label>
                 </div>
+                <div className="space-y-1.5 border-t border-border pt-2">
+                  <p className="text-[11px] font-bold text-foreground">{t("builder.showcase_style_title")}</p>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {(["grid", "clothing_rail"] as const).map((styleKey) => {
+                      const active = (doc.conversionOptions?.productShowcaseStyle ?? "grid") === styleKey;
+                      return (
+                        <button
+                          key={styleKey}
+                          type="button"
+                          onClick={() =>
+                            commit({
+                              ...doc,
+                              conversionOptions: {
+                                ...doc.conversionOptions,
+                                productShowcaseStyle: styleKey,
+                              },
+                            })
+                          }
+                          className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                            active
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-card text-foreground hover:border-primary/40"
+                          }`}
+                        >
+                          <span>{t(styleKey === "grid" ? "builder.showcase_grid" : "builder.showcase_rail")}</span>
+                          {styleKey === "clothing_rail" && (
+                            <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold">
+                              {t("builder.showcase_rail_badge")}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               <Field label={t("builder.font_ar")}>

@@ -70,4 +70,7 @@ export const frOrderForm: OrderFormStrings = {
   lpVerifiedBuyer: "Acheteur vérifié ✓",
   lpShareLabel: "Partager l'offre",
   lpStickyOrderNow: "Commander · Paiement à la livraison",
+  railEyebrow: "NOUVELLE SAISON • ESSAYEZ SUR LE PORTANT",
+  railHeadline: "Un portant interactif que vous pouvez feuilleter sur la page.",
+  railPreviewCta: "Commander",
 };

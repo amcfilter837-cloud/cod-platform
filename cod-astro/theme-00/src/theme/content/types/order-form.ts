@@ -81,4 +81,7 @@ export type OrderFormStrings = {
   lpVerifiedBuyer: string;
   lpShareLabel: string;
   lpStickyOrderNow: string;
+  railEyebrow: string;
+  railHeadline: string;
+  railPreviewCta: string;
 };

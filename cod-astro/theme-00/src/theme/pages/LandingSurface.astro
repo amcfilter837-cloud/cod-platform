@@ -82,6 +82,7 @@ const lpStyleVars = [
   designColors?.fontFamilyAr ? `--lp-font: '${designColors.fontFamilyAr}', sans-serif` : "",
   designColors?.shape?.borderRadius ? `--lp-radius: ${designColors.shape.borderRadius}` : "",
 ].filter(Boolean).join("; ");
+const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyle?: "grid" | "clothing_rail"; clothingRailTitle?: string } } | null)?.conversionOptions;
 ---
 
 <StoreLayout
@@ -121,7 +122,13 @@ const lpStyleVars = [
   ) : (
     <Sections theme={landingCatalog} surface={surface} document={page} preview={preview} params={{ slug: landing.slug, surface: "landing", preview: preview ? "true" : undefined }} reads={reads} />
   )}
-  {showMoreProducts && navMode !== "focused_funnel" && <StoreProductsGrid excludeProductId={landing.product?.id} />}
+  {showMoreProducts && navMode !== "focused_funnel" && (
+    <StoreProductsGrid
+      excludeProductId={landing.product?.id}
+      showcaseStyle={lpConvOpts?.productShowcaseStyle}
+      railTitle={lpConvOpts?.clothingRailTitle}
+    />
+  )}
   <slot />
 </StoreLayout>
 

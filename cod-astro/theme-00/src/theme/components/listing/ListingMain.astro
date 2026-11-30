@@ -9,6 +9,7 @@ import { schemeClass, styleClasses } from "@wocart/theme";
 import { storefrontPath } from "@wocart/storefront";
 import { Icon } from "astro-icon/components";
 import ProductCard from "@/theme/components/product/ProductCard.astro";
+import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
 import ListingPager from "@/theme/components/listing/ListingPager.astro";
 import ListingSort from "@/theme/components/listing/ListingSort.astro";
 import { message } from "@/theme/content/messages";
@@ -77,11 +78,16 @@ const count = !view
         {showSort && (view.products.length > 0 || view.sort) && <ListingSort action={store.href(view.path)} sort={view.sort} content={content} />}
 
         {view.products.length > 0 ? (
-          <ul class="product-row listing-grid" style={`--across: ${across}`}>
-            {view.products.map((product, i) => (
-              <li><ProductCard product={product} currencySymbol={config.currencySymbol} eager={i < across} copy={content} /></li>
-            ))}
-          </ul>
+          Astro.url.searchParams.get("showcase") === "rail" ||
+          (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle === "clothing_rail" ? (
+            <InteractiveClothingRail products={view.products} title={view.title} />
+          ) : (
+            <ul class="product-row listing-grid" style={`--across: ${across}`}>
+              {view.products.map((product, i) => (
+                <li><ProductCard product={product} currencySymbol={config.currencySymbol} eager={i < across} copy={content} /></li>
+              ))}
+            </ul>
+          )
         ) : (
           <div class="listing-empty">
             <span class="listing-empty-icon" aria-hidden="true"><Icon name="heroicons:shopping-bag" /></span>

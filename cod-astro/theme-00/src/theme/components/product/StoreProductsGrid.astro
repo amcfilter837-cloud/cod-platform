@@ -1,6 +1,7 @@
 ---
 import { storefrontPath, type ProductList } from "@wocart/storefront";
 import ProductCard from "@/theme/components/product/ProductCard.astro";
+import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
 import { productCardCopy } from "@/theme/bridges/island-props";
 
 interface Props {
@@ -8,11 +9,18 @@ interface Props {
   excludeProductId?: string;
   categoryHandle?: string;
   limit?: number;
+  showcaseStyle?: "grid" | "clothing_rail";
+  railTitle?: string;
 }
 
-const { title, excludeProductId, categoryHandle, limit = 8 } = Astro.props;
+const { title, excludeProductId, categoryHandle, limit = 8, showcaseStyle, railTitle } = Astro.props;
 const store = Astro.locals.store;
 const { config, content } = store;
+const themeShowcase = (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle;
+const useRail =
+  Astro.url.searchParams.get("showcase") === "rail" ||
+  showcaseStyle === "clothing_rail" ||
+  (!showcaseStyle && themeShowcase === "clothing_rail");
 const client = store.client;
 
 const allProducts: ProductList[] = await client.products
@@ -27,7 +35,9 @@ const filtered = allProducts
 const cardCopy = productCardCopy(content);
 ---
 
-{filtered.length > 0 && (
+{filtered.length > 0 && useRail ? (
+  <InteractiveClothingRail products={filtered} title={railTitle || title} />
+) : filtered.length > 0 && (
   <section class="lp-more-products">
     <div class="lp-more-head">
       <h2 class="lp-more-title">{title || content.navProducts}</h2>

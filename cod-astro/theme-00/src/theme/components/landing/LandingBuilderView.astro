@@ -67,6 +67,8 @@ export interface BuilderDocument {
     showComparisonTable?: boolean;
     showBoxSpecs?: boolean;
     showRatingHistogram?: boolean;
+    productShowcaseStyle?: "grid" | "clothing_rail";
+    clothingRailTitle?: string;
   };
   blocks: BuilderBlock[];
 }
@@ -191,6 +193,8 @@ const convOpts = builder.conversionOptions ?? {};
           excludeProductId={landing.product?.id}
           categoryHandle={asStr(c.categoryFilter) || undefined}
           limit={typeof c.limit === "number" ? c.limit : 8}
+          showcaseStyle={convOpts.productShowcaseStyle}
+          railTitle={convOpts.clothingRailTitle}
         />
       );
     }

@@ -70,4 +70,7 @@ export const enOrderForm: OrderFormStrings = {
   lpVerifiedBuyer: "Verified Buyer ✓",
   lpShareLabel: "Share offer",
   lpStickyOrderNow: "Order Now · Cash on Delivery",
+  railEyebrow: "NEW SEASON • TRY PIECES ON THE RACK",
+  railHeadline: "A clothing rail you can handle, right on the page.",
+  railPreviewCta: "Order Now",
 };

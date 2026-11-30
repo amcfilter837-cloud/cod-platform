@@ -70,4 +70,7 @@ export const arOrderForm: OrderFormStrings = {
   lpVerifiedBuyer: "مشتري موثق ✓",
   lpShareLabel: "مشاركة العرض",
   lpStickyOrderNow: "اطلب الآن · الدفع عند الاستلام",
+  railEyebrow: "موسم جديد • جرّب القطع على العلاّقة",
+  railHeadline: "علاّقة ملابس تفاعلية يمكنك تصفحها مباشرة في الصفحة",
+  railPreviewCta: "اطلب الآن",
 };

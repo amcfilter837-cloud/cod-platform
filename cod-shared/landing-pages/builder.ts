@@ -118,6 +118,8 @@ export interface ConversionOptions {
   showComparisonTable?: boolean;
   showBoxSpecs?: boolean;
   showRatingHistogram?: boolean;
+  productShowcaseStyle?: "grid" | "clothing_rail";
+  clothingRailTitle?: string;
 }
 
 export interface LandingBuilderDocument {
