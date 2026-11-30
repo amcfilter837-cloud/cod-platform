@@ -8,6 +8,9 @@
 import ProductCard from "@/theme/components/product/ProductCard.astro";
 import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
 import CinematicProductStage from "@/theme/components/product/CinematicProductStage.astro";
+import TryTheLookShowcase from "@/theme/components/product/TryTheLookShowcase.astro";
+import DiagonalProductStaircase from "@/theme/components/product/DiagonalProductStaircase.astro";
+import { resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
 import SectionHead from "@/theme/components/ui/SectionHead.astro";
 import Section from "@/theme/components/ui/Section.astro";
 import { isPreview, type BlocksHandle } from "@wocart/theme/astro";
@@ -40,18 +43,7 @@ const center = headingAlign === "center";
 const more = viewAll && products.length > 0 ? Astro.locals.store.href(viewAll) : undefined;
 const sizes = `(min-width: 1280px) ${Math.round(1280 / across)}px, (min-width: 1024px) ${Math.round(94 / across)}vw, (min-width: 640px) 31vw, ${layout === "carousel" ? "66vw" : "46vw"}`;
 const { config } = Astro.locals.store;
-const urlShowcase = Astro.url.searchParams.get("showcase");
-const savedShowcase =
-  (config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle ||
-  (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle;
-const resolvedShowcase =
-  urlShowcase === "aura"
-    ? "cinematic_aura"
-    : urlShowcase === "rail"
-      ? "clothing_rail"
-      : typeof savedShowcase === "string"
-        ? savedShowcase
-        : "grid";
+const resolvedShowcase = resolveShowcaseStyle(Astro.url, config as unknown as { productShowcaseStyle?: unknown; themeSettings?: Record<string, unknown> });
 ---
 
 {(products.length > 0 || placeholder) && (
@@ -59,6 +51,10 @@ const resolvedShowcase =
     <SectionHead title={title} sub={sub} center={center} href={center ? undefined : more} linkLabel={content.viewAllCta} />
     {!placeholder && resolvedShowcase === "cinematic_aura" ? (
       <CinematicProductStage products={products} title={title} />
+    ) : !placeholder && resolvedShowcase === "lookbook_hotspots" ? (
+      <TryTheLookShowcase products={products} title={title} />
+    ) : !placeholder && resolvedShowcase === "diagonal_staircase" ? (
+      <DiagonalProductStaircase products={products} title={title} />
     ) : !placeholder && resolvedShowcase === "clothing_rail" ? (
       <InteractiveClothingRail products={products} title={title} />
     ) : (

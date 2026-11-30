@@ -103,4 +103,18 @@ export type OrderFormStrings = {
   auraOrderCta: string;
   auraPrevAria: string;
   auraNextAria: string;
+  lookbookTitle: string;
+  lookbookSubtitle: string;
+  lookbookPrefix: string;
+  lookbookInThisLook: string;
+  lookbookOrderBundleCta: string;
+  lookbookPrevAria: string;
+  lookbookNextAria: string;
+  staircaseViewDetails: string;
+  staircasePrevAria: string;
+  staircaseNextAria: string;
+  staircaseCloseQuickShop: string;
+  staircaseSizeLabel: string;
+  staircaseSpecsToggle: string;
+  staircaseOrderCta: string;
 };

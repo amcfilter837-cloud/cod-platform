@@ -197,12 +197,19 @@ export async function deleteLandingTemplate(templateId: string) {
   );
 }
 
+export type ProductShowcaseStyleOption =
+  | "grid"
+  | "clothing_rail"
+  | "cinematic_aura"
+  | "lookbook_hotspots"
+  | "diagonal_staircase";
+
 export interface BrandShowcaseSettingsData {
   storeId?: string;
   marqueeItems: string[];
   cardQuickOrderMode: "instant_modal" | "open_landing_page";
   cartAddBehavior?: "open_drawer" | "toast_only";
-  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura";
+  productShowcaseStyle?: ProductShowcaseStyleOption;
   updatedAt?: string | null;
 }
 
@@ -218,7 +225,7 @@ export async function updateBrandShowcaseSettings(payload: {
   marqueeItems?: string[];
   cardQuickOrderMode?: "instant_modal" | "open_landing_page";
   cartAddBehavior?: "open_drawer" | "toast_only";
-  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura";
+  productShowcaseStyle?: ProductShowcaseStyleOption;
 }) {
   return (
     await apiFetch<DataEnvelope<BrandShowcaseSettingsData>>(

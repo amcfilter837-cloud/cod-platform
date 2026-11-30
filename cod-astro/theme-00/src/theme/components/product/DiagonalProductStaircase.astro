@@ -1,0 +1,697 @@
+---
+import { storefrontPath, type Product, type ProductList } from "@wocart/storefront";
+import { imageSource } from "@/theme/utils/images";
+import { formatCurrency } from "@/theme/utils/money";
+
+interface Props {
+  products: Array<ProductList | Product>;
+  title?: string;
+}
+
+type StairItem = {
+  id: string;
+  name: string;
+  href: string;
+  priceLabel: string;
+  compareLabel: string;
+  imgSrc: string;
+  thumbSrc: string;
+  description: string;
+  sizes: string[];
+};
+
+const { products, title } = Astro.props;
+const store = Astro.locals.store;
+const { config, content, locale } = store;
+
+const items: StairItem[] = products
+  .slice(0, 7)
+  .map((p) => {
+    const ext = p as (ProductList | Product) & {
+      cutoutImageUrl?: string | null;
+      coverImage?: { url: string } | null;
+      images?: Array<{ url: string }>;
+    };
+    const raw = ext.cutoutImageUrl || ext.coverImage?.url || ext.images?.[0]?.url || "";
+    const imgSrc = raw ? imageSource(raw, config.media, 800) : "";
+    const thumbSrc = raw ? imageSource(raw, config.media, 180) : "";
+    const opts = Array.isArray(p.variantOptions) ? p.variantOptions : [];
+    const sizeOpt = opts.find((o) => /size|taille|مقاس|قياس/i.test(o.name)) || opts[0];
+    const sizes =
+      sizeOpt && Array.isArray(sizeOpt.values) && sizeOpt.values.length > 0
+        ? sizeOpt.values.slice(0, 8).map((v) => v.value)
+        : ["40", "41", "42", "43", "44", "45"];
+    const priceLabel = formatCurrency(p.price, config.currencySymbol, locale);
+    const compareLabel =
+      p.compareAtPrice && p.compareAtPrice > p.price
+        ? formatCurrency(p.compareAtPrice, config.currencySymbol, locale)
+        : "";
+    return {
+      id: p.id,
+      name: p.name,
+      href: store.href(storefrontPath("product", { handle: p.handle })),
+      priceLabel,
+      compareLabel,
+      imgSrc,
+      thumbSrc,
+      description: (p.descriptionPlain || "").trim() || content.railFabricDefault,
+      sizes,
+    };
+  })
+  .filter((x) => Boolean(x.imgSrc));
+
+const first = items[0];
+const totalLabel = String(items.length).padStart(2, "0");
+---
+
+{items.length > 0 && first && (
+  <section class="staircase-wrap" data-diagonal-staircase>
+    <div class="staircase-grid">
+      <!-- Start Editorial Info Column -->
+      <div class="staircase-info">
+        {title && <p class="staircase-eyebrow">{title}</p>}
+        <h2 class="staircase-title" data-stair-title>{first.name}</h2>
+        <div class="staircase-pricing">
+          <span class="staircase-price num" data-stair-price>{first.priceLabel}</span>
+          <span
+            class="staircase-compare num"
+            data-stair-compare
+            style={first.compareLabel ? "" : "display: none;"}
+          >
+            {first.compareLabel}
+          </span>
+        </div>
+        <button type="button" class="staircase-details-btn" data-stair-open>
+          <span>{content.staircaseViewDetails}</span>
+          <span aria-hidden="true">←</span>
+        </button>
+      </div>
+
+      <!-- Center/End Ascending Diagonal 3D Stage -->
+      <div class="staircase-stage" data-stair-stage>
+        {items.map((item, idx) => (
+          <button
+            type="button"
+            class:list={["stair-step", idx === 0 && "is-front"]}
+            data-stair-idx={idx}
+            data-stair-json={JSON.stringify(item)}
+            aria-label={item.name}
+          >
+            <img src={item.imgSrc} alt={item.name} class="stair-step-img" loading={idx < 3 ? "eager" : "lazy"} />
+            <span class="stair-step-shadow" aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Scrubber Bar -->
+    <div class="staircase-scrubber">
+      <div class="scrubber-preview">
+        <img src={first.thumbSrc} alt={first.name} class="scrubber-thumb" data-scrub-thumb />
+        <span class="scrubber-counter num" data-scrub-counter>01 / {totalLabel}</span>
+      </div>
+
+      <input
+        type="range"
+        min="0"
+        max={Math.max(0, items.length - 1)}
+        value="0"
+        class="scrubber-range"
+        data-scrub-range
+        aria-label={content.staircaseViewDetails}
+      />
+
+      <div class="scrubber-arrows">
+        <button type="button" class="scrubber-arrow" data-stair-prev aria-label={content.staircasePrevAria}>←</button>
+        <button type="button" class="scrubber-arrow" data-stair-next aria-label={content.staircaseNextAria}>→</button>
+      </div>
+    </div>
+
+    <!-- Split-Screen Studio Quick-Shop Overlay -->
+    <div class="stair-qs-overlay" data-qs-overlay hidden role="dialog" aria-modal="true" aria-labelledby="qs-title">
+      <div class="stair-qs-shell">
+        <button type="button" class="stair-qs-close" data-qs-close>
+          {content.staircaseCloseQuickShop}
+        </button>
+
+        <div class="stair-qs-grid">
+          <div class="stair-qs-media">
+            <div class="stair-qs-img-box">
+              <img src={first.imgSrc} alt={first.name} class="stair-qs-img" data-qs-img />
+            </div>
+            <div class="stair-qs-thumbs" data-qs-thumbs>
+              {items.map((item, idx) => (
+                <button
+                  type="button"
+                  class:list={["stair-qs-thumb-btn", idx === 0 && "is-active"]}
+                  data-qs-thumb-idx={idx}
+                  aria-label={item.name}
+                >
+                  <img src={item.thumbSrc} alt={item.name} />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="stair-qs-buy">
+            <span class="stair-qs-counter num" data-qs-counter>01 / {totalLabel}</span>
+            <h3 id="qs-title" class="stair-qs-title" data-qs-title>{first.name}</h3>
+            <div class="stair-qs-pricing">
+              <span class="stair-qs-price num" data-qs-price>{first.priceLabel}</span>
+              <span class="stair-qs-compare num" data-qs-compare></span>
+            </div>
+
+            <div class="stair-qs-sizes-wrap">
+              <p class="stair-qs-size-label">{content.staircaseSizeLabel}</p>
+              <div class="stair-qs-sizes" data-qs-sizes></div>
+            </div>
+
+            <details class="stair-qs-specs">
+              <summary>{content.staircaseSpecsToggle}</summary>
+              <p data-qs-desc>{first.description}</p>
+            </details>
+
+            <a href={`${first.href}#order-form`} class="stair-qs-cta" data-qs-cta>
+              {content.staircaseOrderCta}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  function initDiagonalStaircases() {
+    document.querySelectorAll<HTMLElement>("[data-diagonal-staircase]").forEach((root) => {
+      if (root.dataset.stairInit === "1") return;
+      root.dataset.stairInit = "1";
+
+      type ClientStair = {
+        id: string;
+        name: string;
+        href: string;
+        priceLabel: string;
+        compareLabel: string;
+        imgSrc: string;
+        thumbSrc: string;
+        description: string;
+        sizes: string[];
+      };
+
+      const stepBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-stair-idx]"));
+      const items: ClientStair[] = stepBtns.map((btn) => {
+        try {
+          return JSON.parse(btn.dataset.stairJson || "{}") as ClientStair;
+        } catch {
+          return {} as ClientStair;
+        }
+      });
+      if (items.length === 0) return;
+
+      let activeIdx = 0;
+      const totalStr = String(items.length).padStart(2, "0");
+
+      const titleEl = root.querySelector<HTMLElement>("[data-stair-title]");
+      const priceEl = root.querySelector<HTMLElement>("[data-stair-price]");
+      const compareEl = root.querySelector<HTMLElement>("[data-stair-compare]");
+      const scrubThumb = root.querySelector<HTMLImageElement>("[data-scrub-thumb]");
+      const scrubCounter = root.querySelector<HTMLElement>("[data-scrub-counter]");
+      const scrubRange = root.querySelector<HTMLInputElement>("[data-scrub-range]");
+
+      const qsOverlay = root.querySelector<HTMLElement>("[data-qs-overlay]");
+      const qsImg = root.querySelector<HTMLImageElement>("[data-qs-img]");
+      const qsCounter = root.querySelector<HTMLElement>("[data-qs-counter]");
+      const qsTitle = root.querySelector<HTMLElement>("[data-qs-title]");
+      const qsPrice = root.querySelector<HTMLElement>("[data-qs-price]");
+      const qsCompare = root.querySelector<HTMLElement>("[data-qs-compare]");
+      const qsSizes = root.querySelector<HTMLElement>("[data-qs-sizes]");
+      const qsDesc = root.querySelector<HTMLElement>("[data-qs-desc]");
+      const qsCta = root.querySelector<HTMLAnchorElement>("[data-qs-cta]");
+      const qsThumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-qs-thumb-idx]"));
+
+      function applyStairTransforms() {
+        stepBtns.forEach((btn, idx) => {
+          const offset = (idx - activeIdx + items.length) % items.length;
+          btn.classList.toggle("is-front", offset === 0);
+          if (offset === 0) {
+            btn.style.setProperty("--stair-x", "0px");
+            btn.style.setProperty("--stair-y", "0px");
+            btn.style.setProperty("--stair-s", "1");
+            btn.style.opacity = "1";
+            btn.style.zIndex = "10";
+          } else if (offset <= 3) {
+            const tx = offset * 68;
+            const ty = -offset * 46;
+            const sc = Math.max(0.42, 1 - offset * 0.22);
+            btn.style.setProperty("--stair-x", `${tx}px`);
+            btn.style.setProperty("--stair-y", `${ty}px`);
+            btn.style.setProperty("--stair-s", String(sc));
+            btn.style.opacity = String(Math.max(0.35, 1 - offset * 0.22));
+            btn.style.zIndex = String(10 - offset);
+          } else {
+            btn.style.setProperty("--stair-x", "220px");
+            btn.style.setProperty("--stair-y", "-150px");
+            btn.style.setProperty("--stair-s", "0.35");
+            btn.style.opacity = "0";
+            btn.style.zIndex = "1";
+          }
+        });
+      }
+
+      function syncQuickShop(item: ClientStair) {
+        const counterText = `${String(activeIdx + 1).padStart(2, "0")} / ${totalStr}`;
+        if (qsImg) {
+          qsImg.src = item.imgSrc;
+          qsImg.alt = item.name;
+        }
+        if (qsCounter) qsCounter.textContent = counterText;
+        if (qsTitle) qsTitle.textContent = item.name;
+        if (qsPrice) qsPrice.textContent = item.priceLabel;
+        if (qsCompare) {
+          qsCompare.textContent = item.compareLabel;
+          qsCompare.style.display = item.compareLabel ? "" : "none";
+        }
+        if (qsDesc) qsDesc.textContent = item.description;
+        if (qsCta) qsCta.href = `${item.href}#order-form`;
+        qsThumbs.forEach((t, i) => t.classList.toggle("is-active", i === activeIdx));
+
+        if (qsSizes) {
+          qsSizes.innerHTML = item.sizes
+            .map(
+              (sz, i) =>
+                `<button type="button" class="qs-size-btn${i === 0 ? " is-selected" : ""}" data-qs-size="${sz.replace(/"/g, "&quot;")}">${sz.replace(/</g, "&lt;")}</button>`,
+            )
+            .join("");
+          qsSizes.querySelectorAll<HTMLButtonElement>("[data-qs-size]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              qsSizes.querySelectorAll(".qs-size-btn").forEach((b) => b.classList.remove("is-selected"));
+              btn.classList.add("is-selected");
+            });
+          });
+        }
+      }
+
+      function selectIndex(nextIdx: number) {
+        const idx = ((nextIdx % items.length) + items.length) % items.length;
+        const item = items[idx];
+        if (!item) return;
+        activeIdx = idx;
+
+        const counterText = `${String(idx + 1).padStart(2, "0")} / ${totalStr}`;
+        if (titleEl) titleEl.textContent = item.name;
+        if (priceEl) priceEl.textContent = item.priceLabel;
+        if (compareEl) {
+          compareEl.textContent = item.compareLabel;
+          compareEl.style.display = item.compareLabel ? "" : "none";
+        }
+        if (scrubThumb) scrubThumb.src = item.thumbSrc;
+        if (scrubCounter) scrubCounter.textContent = counterText;
+        if (scrubRange) scrubRange.value = String(idx);
+
+        applyStairTransforms();
+        if (qsOverlay && !qsOverlay.hidden) syncQuickShop(item);
+      }
+
+      function openQuickShop() {
+        const item = items[activeIdx];
+        if (!qsOverlay || !item) return;
+        syncQuickShop(item);
+        qsOverlay.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeQuickShop() {
+        if (!qsOverlay) return;
+        qsOverlay.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      stepBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          if (idx === activeIdx) openQuickShop();
+          else selectIndex(idx);
+        });
+      });
+
+      root.querySelector("[data-stair-open]")?.addEventListener("click", openQuickShop);
+      root.querySelector("[data-qs-close]")?.addEventListener("click", closeQuickShop);
+      qsOverlay?.addEventListener("click", (e) => {
+        if (e.target === qsOverlay) closeQuickShop();
+      });
+      root.querySelector("[data-stair-prev]")?.addEventListener("click", () => selectIndex(activeIdx - 1));
+      root.querySelector("[data-stair-next]")?.addEventListener("click", () => selectIndex(activeIdx + 1));
+      scrubRange?.addEventListener("input", (e) => {
+        const val = Number((e.currentTarget as HTMLInputElement).value);
+        if (!Number.isNaN(val)) selectIndex(val);
+      });
+      qsThumbs.forEach((t, i) => t.addEventListener("click", () => selectIndex(i)));
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && qsOverlay && !qsOverlay.hidden) closeQuickShop();
+      });
+
+      applyStairTransforms();
+    });
+  }
+
+  initDiagonalStaircases();
+  document.addEventListener("astro:after-swap", initDiagonalStaircases);
+</script>
+
+<style>
+  .staircase-wrap {
+    width: min(76rem, 100%);
+    margin-inline: auto;
+    padding: 2.25rem max(1rem, env(safe-area-inset-left)) 2.5rem max(1rem, env(safe-area-inset-right));
+    background-color: var(--clr-surface);
+    overflow: hidden;
+  }
+  .staircase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .staircase-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+    }
+  }
+  .staircase-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .staircase-eyebrow {
+    margin: 0;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+  }
+  .staircase-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--clr-ink);
+  }
+  .staircase-pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+  .staircase-price {
+    font-size: var(--text-xl);
+    font-weight: 900;
+    color: var(--clr-primary);
+  }
+  .staircase-compare {
+    font-size: var(--text-sm);
+    color: var(--clr-muted);
+    text-decoration: line-through;
+  }
+  .staircase-details-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-ink);
+    background-color: var(--clr-ink);
+    color: var(--clr-surface);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 0.25rem;
+  }
+  .staircase-stage {
+    position: relative;
+    height: 21rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    .staircase-stage {
+      height: 25rem;
+    }
+  }
+  .stair-step {
+    position: absolute;
+    width: clamp(11rem, 26vw, 17rem);
+    height: clamp(12rem, 28vw, 18rem);
+    border: 0;
+    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+    transform: translate3d(var(--stair-x, 0px), var(--stair-y, 0px), 0) scale(var(--stair-s, 1));
+    transition:
+      transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 360ms ease;
+    will-change: transform, opacity;
+  }
+  .stair-step-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--clr-ink) 18%, transparent));
+  }
+  .stair-step-shadow {
+    display: block;
+    width: 65%;
+    height: 0.85rem;
+    margin: -0.4rem auto 0;
+    border-radius: var(--radius-pill);
+    background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--clr-ink) 22%, transparent) 0%, transparent 72%);
+  }
+  .staircase-scrubber {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--clr-border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .scrubber-preview {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 0 0 auto;
+  }
+  .scrubber-thumb {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-tag);
+    object-fit: cover;
+    border: 1px solid var(--clr-border);
+  }
+  .scrubber-counter {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--clr-ink);
+  }
+  .scrubber-range {
+    flex: 1;
+    accent-color: var(--clr-ink);
+    cursor: pointer;
+  }
+  .scrubber-arrows {
+    display: flex;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+  }
+  .scrubber-arrow {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    color: var(--clr-ink);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Split-Screen Studio Quick-Shop Overlay */
+  .stair-qs-overlay[hidden] {
+    display: none;
+  }
+  .stair-qs-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--clr-surface) 97%, transparent);
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+  }
+  .stair-qs-shell {
+    position: relative;
+    width: min(64rem, 100%);
+    background-color: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .stair-qs-close {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    color: var(--clr-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    z-index: 4;
+  }
+  .stair-qs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .stair-qs-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.25rem;
+    }
+  }
+  .stair-qs-media {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .stair-qs-img-box {
+    height: 22rem;
+    border-radius: var(--radius-card);
+    background-color: var(--clr-plate);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .stair-qs-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .stair-qs-thumbs {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+  }
+  .stair-qs-thumb-btn {
+    flex: 0 0 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border-radius: var(--radius-tag);
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--clr-surface);
+    overflow: hidden;
+    background-color: var(--clr-plate);
+    cursor: pointer;
+  }
+  .stair-qs-thumb-btn.is-active {
+    border-color: var(--clr-ink);
+  }
+  .stair-qs-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stair-qs-buy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-top: 1rem;
+  }
+  .stair-qs-counter {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--clr-muted);
+  }
+  .stair-qs-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 900;
+    color: var(--clr-ink);
+  }
+  .stair-qs-pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+  .stair-qs-price {
+    font-size: var(--text-xl);
+    font-weight: 900;
+    color: var(--clr-primary);
+  }
+  .stair-qs-compare {
+    font-size: var(--text-sm);
+    color: var(--clr-muted);
+    text-decoration: line-through;
+  }
+  .stair-qs-size-label {
+    margin: 0 0 0.45rem;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--clr-ink);
+  }
+  .stair-qs-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  :global(.qs-size-btn) {
+    padding: 0.55rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    color: var(--clr-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  :global(.qs-size-btn.is-selected) {
+    background-color: var(--clr-ink);
+    border-color: var(--clr-ink);
+    color: var(--clr-surface);
+  }
+  .stair-qs-specs {
+    border-top: 1px solid var(--clr-border);
+    border-bottom: 1px solid var(--clr-border);
+    padding: 0.65rem 0;
+    font-size: var(--text-xs);
+    color: var(--clr-muted);
+  }
+  .stair-qs-specs summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--clr-ink);
+  }
+  .stair-qs-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--clr-primary);
+    color: var(--clr-surface);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+  }
+</style>

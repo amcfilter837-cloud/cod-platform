@@ -1,0 +1,639 @@
+---
+import { storefrontPath, type Product, type ProductList } from "@wocart/storefront";
+import { imageSource } from "@/theme/utils/images";
+import { formatCurrency } from "@/theme/utils/money";
+
+interface Props {
+  products: Array<ProductList | Product>;
+  title?: string;
+}
+
+type LookItem = {
+  id: string;
+  name: string;
+  href: string;
+  price: number;
+  priceLabel: string;
+  imgSrc: string;
+  sizes: string[];
+  pinX: number;
+  pinY: number;
+};
+
+type LookGroup = {
+  code: string;
+  heroImg: string;
+  heroAlt: string;
+  items: LookItem[];
+};
+
+const { products, title } = Astro.props;
+const store = Astro.locals.store;
+const { config, content, locale } = store;
+
+const PIN_POSITIONS: Array<[number, number]> = [
+  [48, 28],
+  [54, 56],
+  [44, 82],
+];
+
+const usable = products
+  .map((p) => {
+    const ext = p as (ProductList | Product) & {
+      cutoutImageUrl?: string | null;
+      coverImage?: { url: string } | null;
+      images?: Array<{ url: string }>;
+    };
+    const raw = ext.cutoutImageUrl || ext.coverImage?.url || ext.images?.[0]?.url || "";
+    const imgSrc = raw ? imageSource(raw, config.media, 720) : "";
+    const opts = Array.isArray(p.variantOptions) ? p.variantOptions : [];
+    const sizeOpt = opts.find((o) => /size|taille|مقاس|قياس/i.test(o.name)) || opts[0];
+    const sizes =
+      sizeOpt && Array.isArray(sizeOpt.values) && sizeOpt.values.length > 0
+        ? sizeOpt.values.slice(0, 5).map((v) => v.value)
+        : ["S", "M", "L", "XL"];
+    return {
+      id: p.id,
+      name: p.name,
+      href: store.href(storefrontPath("product", { handle: p.handle })),
+      price: p.price,
+      priceLabel: formatCurrency(p.price, config.currencySymbol, locale),
+      imgSrc,
+      sizes,
+    };
+  })
+  .filter((p) => Boolean(p.imgSrc));
+
+const looks: LookGroup[] = [];
+if (usable.length > 0) {
+  const maxLooks = Math.min(6, Math.max(1, Math.ceil(usable.length / 2)));
+  for (let i = 0; i < maxLooks; i++) {
+    const start = (i * 2) % usable.length;
+    const bundle: LookItem[] = [];
+    const count = Math.min(3, usable.length);
+    for (let j = 0; j < count; j++) {
+      const prod = usable[(start + j) % usable.length];
+      const [pinX, pinY] = PIN_POSITIONS[j % PIN_POSITIONS.length];
+      bundle.push({ ...prod, pinX, pinY });
+    }
+    const code = String(i + 1).padStart(2, "0");
+    looks.push({
+      code,
+      heroImg: bundle[0].imgSrc,
+      heroAlt: bundle[0].name,
+      items: bundle,
+    });
+  }
+}
+
+const firstLook = looks[0];
+---
+
+{looks.length > 0 && firstLook && (
+  <section
+    class="lookbook-wrap"
+    data-lookbook-showcase
+    data-cart-enabled={config.cartEnabled ? "1" : "0"}
+    data-checkout-href={store.href(storefrontPath("checkout"))}
+  >
+    <header class="lookbook-head">
+      <h2 class="lookbook-title">{title || content.lookbookTitle}</h2>
+      <p class="lookbook-sub">{content.lookbookSubtitle}</p>
+    </header>
+
+    <!-- Numbered Runway Strip -->
+    <div class="lookbook-runway" role="tablist" data-lookbook-runway>
+      {looks.map((look, idx) => (
+        <button
+          type="button"
+          class:list={["runway-card", idx === 0 && "is-active"]}
+          data-look-idx={idx}
+          data-look-json={JSON.stringify(look)}
+          role="tab"
+          aria-selected={idx === 0 ? "true" : "false"}
+        >
+          <img src={look.heroImg} alt={look.heroAlt} class="runway-card-img" loading={idx < 3 ? "eager" : "lazy"} />
+          <span class="runway-card-badge num">{content.lookbookPrefix} {look.code}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Centered Active Look + Interactive + Hotspots + In This Look Bundle Sidebar -->
+    <div class="lookbook-stage">
+      <div class="lookbook-hero-panel" data-look-hero>
+        <img src={firstLook.heroImg} alt={firstLook.heroAlt} class="lookbook-hero-img" data-look-hero-img />
+        <div class="lookbook-pins" data-look-pins>
+          {firstLook.items.map((item, idx) => (
+            <button
+              type="button"
+              class:list={["lookbook-pin", idx === 0 && "is-active"]}
+              style={`left: ${item.pinX}%; top: ${item.pinY}%;`}
+              data-pin-idx={idx}
+              aria-label={item.name}
+            >
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-plus" aria-hidden="true">+</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <aside class="lookbook-bundle" aria-label={content.lookbookInThisLook}>
+        <div class="bundle-head">
+          <span class="bundle-eyebrow num" data-bundle-code>{content.lookbookPrefix} {firstLook.code}</span>
+          <h3 class="bundle-title">{content.lookbookInThisLook}</h3>
+        </div>
+
+        <ul class="bundle-list" data-bundle-list>
+          {firstLook.items.map((item, idx) => (
+            <li class:list={["bundle-item", idx === 0 && "is-highlighted"]} data-bundle-idx={idx}>
+              <a href={item.href} class="bundle-thumb-link">
+                <img src={item.imgSrc} alt={item.name} class="bundle-thumb" />
+              </a>
+              <div class="bundle-info">
+                <a href={item.href} class="bundle-item-name">{item.name}</a>
+                <span class="bundle-item-price num">{item.priceLabel}</span>
+                <div class="bundle-sizes">
+                  {item.sizes.map((sz, sIdx) => (
+                    <button
+                      type="button"
+                      class:list={["bundle-size-pill", sIdx === 0 && "is-selected"]}
+                      data-bundle-size={sz}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <button type="button" class="bundle-order-btn" data-bundle-order>
+          {content.lookbookOrderBundleCta}
+        </button>
+      </aside>
+    </div>
+
+    <!-- Bottom Numbered Pagination -->
+    {looks.length > 1 && (
+      <nav class="lookbook-pager" aria-label={content.lookbookTitle}>
+        <button type="button" class="pager-arrow" data-look-prev aria-label={content.lookbookPrevAria}>←</button>
+        <div class="pager-numbers">
+          {looks.map((look, idx) => (
+            <button
+              type="button"
+              class:list={["pager-num num", idx === 0 && "is-active"]}
+              data-pager-idx={idx}
+            >
+              {look.code}
+            </button>
+          ))}
+        </div>
+        <button type="button" class="pager-arrow" data-look-next aria-label={content.lookbookNextAria}>→</button>
+      </nav>
+    )}
+  </section>
+)}
+
+<script>
+  function initLookbookShowcases() {
+    document.querySelectorAll<HTMLElement>("[data-lookbook-showcase]").forEach((root) => {
+      if (root.dataset.lookInit === "1") return;
+      root.dataset.lookInit = "1";
+
+      type ClientLook = {
+        code: string;
+        heroImg: string;
+        heroAlt: string;
+        items: Array<{
+          id: string;
+          name: string;
+          href: string;
+          price: number;
+          priceLabel: string;
+          imgSrc: string;
+          sizes: string[];
+          pinX: number;
+          pinY: number;
+        }>;
+      };
+
+      const runwayBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-look-idx]"));
+      const pagerBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-pager-idx]"));
+      const looks: ClientLook[] = runwayBtns.map((btn) => {
+        try {
+          return JSON.parse(btn.dataset.lookJson || "{}") as ClientLook;
+        } catch {
+          return { code: "01", heroImg: "", heroAlt: "", items: [] };
+        }
+      });
+      if (looks.length === 0) return;
+
+      let activeLookIdx = 0;
+      const heroImg = root.querySelector<HTMLImageElement>("[data-look-hero-img]");
+      const pinsWrap = root.querySelector<HTMLElement>("[data-look-pins]");
+      const bundleCode = root.querySelector<HTMLElement>("[data-bundle-code]");
+      const bundleList = root.querySelector<HTMLElement>("[data-bundle-list]");
+      const bundleOrderBtn = root.querySelector<HTMLButtonElement>("[data-bundle-order]");
+
+      function highlightPiece(pieceIdx: number) {
+        pinsWrap?.querySelectorAll<HTMLElement>("[data-pin-idx]").forEach((p, i) => {
+          p.classList.toggle("is-active", i === pieceIdx);
+        });
+        bundleList?.querySelectorAll<HTMLElement>("[data-bundle-idx]").forEach((li, i) => {
+          li.classList.toggle("is-highlighted", i === pieceIdx);
+        });
+      }
+
+      function bindBundleInteractions() {
+        pinsWrap?.querySelectorAll<HTMLButtonElement>("[data-pin-idx]").forEach((pin, idx) => {
+          pin.addEventListener("click", () => highlightPiece(idx));
+        });
+        bundleList?.querySelectorAll<HTMLElement>("[data-bundle-idx]").forEach((li, idx) => {
+          li.addEventListener("mouseenter", () => highlightPiece(idx));
+          li.querySelectorAll<HTMLButtonElement>("[data-bundle-size]").forEach((szBtn) => {
+            szBtn.addEventListener("click", () => {
+              li.querySelectorAll(".bundle-size-pill").forEach((b) => b.classList.remove("is-selected"));
+              szBtn.classList.add("is-selected");
+            });
+          });
+        });
+      }
+
+      function selectLook(nextIdx: number) {
+        const idx = ((nextIdx % looks.length) + looks.length) % looks.length;
+        const look = looks[idx];
+        if (!look) return;
+        activeLookIdx = idx;
+
+        runwayBtns.forEach((b, i) => {
+          b.classList.toggle("is-active", i === idx);
+          b.setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+        pagerBtns.forEach((p, i) => p.classList.toggle("is-active", i === idx));
+
+        if (heroImg) {
+          heroImg.src = look.heroImg;
+          heroImg.alt = look.heroAlt;
+        }
+        if (bundleCode) {
+          const prefix = bundleCode.textContent?.split(" ")[0] || "";
+          bundleCode.textContent = [prefix, look.code].filter(Boolean).join(" ");
+        }
+        if (pinsWrap) {
+          pinsWrap.innerHTML = look.items
+            .map(
+              (item, pIdx) =>
+                `<button type="button" class="lookbook-pin${pIdx === 0 ? " is-active" : ""}" style="left:${item.pinX}%;top:${item.pinY}%;" data-pin-idx="${pIdx}" aria-label="${item.name.replace(/"/g, "&quot;")}"><span class="pin-pulse" aria-hidden="true"></span><span class="pin-plus" aria-hidden="true">+</span></button>`,
+            )
+            .join("");
+        }
+        if (bundleList) {
+          bundleList.innerHTML = look.items
+            .map(
+              (item, bIdx) =>
+                `<li class="bundle-item${bIdx === 0 ? " is-highlighted" : ""}" data-bundle-idx="${bIdx}">` +
+                `<a href="${item.href}" class="bundle-thumb-link"><img src="${item.imgSrc}" alt="${item.name.replace(/"/g, "&quot;")}" class="bundle-thumb" /></a>` +
+                `<div class="bundle-info"><a href="${item.href}" class="bundle-item-name">${item.name.replace(/</g, "&lt;")}</a>` +
+                `<span class="bundle-item-price num">${item.priceLabel}</span>` +
+                `<div class="bundle-sizes">${item.sizes
+                  .map(
+                    (sz, sIdx) =>
+                      `<button type="button" class="bundle-size-pill${sIdx === 0 ? " is-selected" : ""}" data-bundle-size="${sz.replace(/"/g, "&quot;")}">${sz.replace(/</g, "&lt;")}</button>`,
+                  )
+                  .join("")}</div></div></li>`,
+            )
+            .join("");
+        }
+
+        bindBundleInteractions();
+      }
+
+      runwayBtns.forEach((b, i) => b.addEventListener("click", () => selectLook(i)));
+      pagerBtns.forEach((p, i) => p.addEventListener("click", () => selectLook(i)));
+      root.querySelector("[data-look-prev]")?.addEventListener("click", () => selectLook(activeLookIdx - 1));
+      root.querySelector("[data-look-next]")?.addEventListener("click", () => selectLook(activeLookIdx + 1));
+
+      bundleOrderBtn?.addEventListener("click", () => {
+        const look = looks[activeLookIdx];
+        if (!look || look.items.length === 0) return;
+        const rows = Array.from(bundleList?.querySelectorAll<HTMLElement>("[data-bundle-idx]") ?? []);
+
+        if (root.dataset.cartEnabled === "1") {
+          look.items.forEach((item, idx) => {
+            const selectedSize =
+              rows[idx]?.querySelector<HTMLElement>(".bundle-size-pill.is-selected")?.dataset.bundleSize ||
+              item.sizes[0] ||
+              "";
+            window.dispatchEvent(
+              new CustomEvent("wocart:quick-add-cart", {
+                detail: {
+                  productId: item.id,
+                  productName: item.name,
+                  price: item.price,
+                  image: item.imgSrc,
+                  variantLabel: selectedSize || undefined,
+                  quantity: 1,
+                },
+              }),
+            );
+          });
+        } else {
+          window.location.href = `${look.items[0].href}#order-form`;
+        }
+      });
+
+      bindBundleInteractions();
+    });
+  }
+
+  initLookbookShowcases();
+  document.addEventListener("astro:after-swap", initLookbookShowcases);
+</script>
+
+<style>
+  .lookbook-wrap {
+    width: min(76rem, 100%);
+    margin-inline: auto;
+    padding: 2.25rem max(1rem, env(safe-area-inset-left)) 2.5rem max(1rem, env(safe-area-inset-right));
+    background-color: var(--clr-surface);
+  }
+  .lookbook-head {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .lookbook-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    font-weight: 900;
+    color: var(--clr-ink);
+  }
+  .lookbook-sub {
+    margin: 0.35rem 0 0;
+    font-size: var(--text-sm);
+    color: var(--clr-muted);
+  }
+  .lookbook-runway {
+    display: flex;
+    gap: 0.65rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    scrollbar-width: none;
+    justify-content: safe center;
+  }
+  .lookbook-runway::-webkit-scrollbar {
+    display: none;
+  }
+  .runway-card {
+    position: relative;
+    flex: 0 0 5.5rem;
+    height: 7.25rem;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--clr-surface);
+    padding: 0;
+    background-color: var(--clr-plate);
+    cursor: pointer;
+    opacity: 0.68;
+    transition: all 240ms ease;
+  }
+  .runway-card.is-active {
+    opacity: 1;
+    border-color: var(--clr-ink);
+    transform: translateY(-2px);
+  }
+  .runway-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .runway-card-badge {
+    position: absolute;
+    inset-inline: 0.25rem;
+    bottom: 0.25rem;
+    padding: 0.12rem 0.35rem;
+    border-radius: var(--radius-tag);
+    background-color: color-mix(in srgb, var(--clr-surface) 90%, transparent);
+    color: var(--clr-ink);
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  .lookbook-stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .lookbook-stage {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+    }
+  }
+  .lookbook-hero-panel {
+    position: relative;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--clr-plate);
+    aspect-ratio: 4 / 5;
+    max-height: 36rem;
+    width: 100%;
+  }
+  .lookbook-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :global(.lookbook-pin) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--clr-surface);
+    background-color: var(--clr-ink);
+    color: var(--clr-surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: transform 200ms ease, background-color 200ms ease;
+  }
+  :global(.lookbook-pin.is-active) {
+    background-color: var(--clr-primary);
+    transform: translate(-50%, -50%) scale(1.16);
+  }
+  :global(.pin-pulse) {
+    position: absolute;
+    inset: -5px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--clr-surface);
+    opacity: 0.7;
+    animation: pinPulse 2.2s ease-out infinite;
+  }
+  :global(.pin-plus) {
+    font-size: var(--text-base);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .lookbook-bundle {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    background-color: var(--clr-surface);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .bundle-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .bundle-eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--clr-primary);
+    letter-spacing: 0.08em;
+  }
+  .bundle-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 900;
+    color: var(--clr-ink);
+  }
+  .bundle-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  :global(.bundle-item) {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--clr-border);
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+  :global(.bundle-item.is-highlighted) {
+    border-color: var(--clr-primary);
+    background-color: color-mix(in srgb, var(--clr-primary) 5%, var(--clr-surface));
+  }
+  :global(.bundle-thumb-link) {
+    flex: 0 0 4.25rem;
+    height: 5.25rem;
+    border-radius: var(--radius-tag);
+    overflow: hidden;
+    background-color: var(--clr-plate);
+  }
+  :global(.bundle-thumb) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :global(.bundle-info) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  :global(.bundle-item-name) {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--clr-ink);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :global(.bundle-item-price) {
+    font-size: var(--text-sm);
+    font-weight: 900;
+    color: var(--clr-primary);
+  }
+  :global(.bundle-sizes) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.15rem;
+  }
+  :global(.bundle-size-pill) {
+    min-width: 1.75rem;
+    height: 1.65rem;
+    padding-inline: 0.4rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    color: var(--clr-ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  :global(.bundle-size-pill.is-selected) {
+    background-color: var(--clr-ink);
+    border-color: var(--clr-ink);
+    color: var(--clr-surface);
+  }
+  .bundle-order-btn {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background-color: var(--clr-ink);
+    color: var(--clr-surface);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .lookbook-pager {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .pager-arrow {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    color: var(--clr-ink);
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .pager-numbers {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .pager-num {
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-tag);
+    border: 0;
+    background-color: transparent;
+    color: var(--clr-muted);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pager-num.is-active {
+    background-color: var(--clr-ink);
+    color: var(--clr-surface);
+  }
+  @keyframes pinPulse {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+</style>

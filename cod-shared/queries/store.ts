@@ -268,7 +268,12 @@ export async function getStoreConfig(
     // The merchant's values for the requesting theme's settings, as saved:
     // the theme resolves them against its declaration and its defaults.
     themeSettings,
-    productShowcaseStyle: (settingsRow?.productShowcaseStyle ?? "grid") as "grid" | "clothing_rail" | "cinematic_aura",
+    productShowcaseStyle: (settingsRow?.productShowcaseStyle ?? "grid") as
+      | "grid"
+      | "clothing_rail"
+      | "cinematic_aura"
+      | "lookbook_hotspots"
+      | "diagonal_staircase",
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a
     // number that no longer normalises. The theme holds one rule about this

@@ -824,7 +824,7 @@ export function VisualBuilderPanel({
                 <div className="space-y-1.5 border-t border-border pt-2">
                   <p className="text-[11px] font-bold text-foreground">{t("builder.showcase_style_title")}</p>
                   <div className="grid grid-cols-1 gap-1.5">
-                    {(["grid", "clothing_rail", "cinematic_aura"] as const).map((styleKey) => {
+                    {(["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"] as const).map((styleKey) => {
                       const active = (doc.conversionOptions?.productShowcaseStyle ?? "grid") === styleKey;
                       return (
                         <button
@@ -851,7 +851,11 @@ export function VisualBuilderPanel({
                                 ? "builder.showcase_grid"
                                 : styleKey === "clothing_rail"
                                   ? "builder.showcase_rail"
-                                  : "builder.showcase_aura",
+                                  : styleKey === "cinematic_aura"
+                                    ? "builder.showcase_aura"
+                                    : styleKey === "lookbook_hotspots"
+                                      ? "builder.showcase_lookbook"
+                                      : "builder.showcase_diagonal",
                             )}
                           </span>
                           {styleKey === "clothing_rail" && (

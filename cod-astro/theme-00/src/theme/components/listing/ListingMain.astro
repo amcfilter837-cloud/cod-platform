@@ -11,6 +11,9 @@ import { Icon } from "astro-icon/components";
 import ProductCard from "@/theme/components/product/ProductCard.astro";
 import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
 import CinematicProductStage from "@/theme/components/product/CinematicProductStage.astro";
+import TryTheLookShowcase from "@/theme/components/product/TryTheLookShowcase.astro";
+import DiagonalProductStaircase from "@/theme/components/product/DiagonalProductStaircase.astro";
+import { resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
 import ListingPager from "@/theme/components/listing/ListingPager.astro";
 import ListingSort from "@/theme/components/listing/ListingSort.astro";
 import { message } from "@/theme/content/messages";
@@ -29,6 +32,7 @@ const count = !view
   : view.page === 1 && !view.hasNext
     ? message(content, "listingCount", { count: view.total }, locale)
     : message(content, "listingRangeTotal", { first: view.first, last: view.last, count: view.total }, locale);
+const resolvedShowcase = resolveShowcaseStyle(Astro.url, config as unknown as { productShowcaseStyle?: unknown; themeSettings?: Record<string, unknown> });
 ---
 
 {view && (
@@ -79,14 +83,13 @@ const count = !view
         {showSort && (view.products.length > 0 || view.sort) && <ListingSort action={store.href(view.path)} sort={view.sort} content={content} />}
 
         {view.products.length > 0 ? (
-          Astro.url.searchParams.get("showcase") === "aura" ||
-          (Astro.url.searchParams.get("showcase") !== "rail" &&
-            ((config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle === "cinematic_aura" ||
-              (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle === "cinematic_aura")) ? (
+          resolvedShowcase === "cinematic_aura" ? (
             <CinematicProductStage products={view.products} title={view.title} />
-          ) : Astro.url.searchParams.get("showcase") === "rail" ||
-          (config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle === "clothing_rail" ||
-          (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle === "clothing_rail" ? (
+          ) : resolvedShowcase === "lookbook_hotspots" ? (
+            <TryTheLookShowcase products={view.products} title={view.title} />
+          ) : resolvedShowcase === "diagonal_staircase" ? (
+            <DiagonalProductStaircase products={view.products} title={view.title} />
+          ) : resolvedShowcase === "clothing_rail" ? (
             <InteractiveClothingRail products={view.products} title={view.title} />
           ) : (
             <ul class="product-row listing-grid" style={`--across: ${across}`}>

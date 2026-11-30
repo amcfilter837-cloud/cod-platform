@@ -486,7 +486,7 @@ export const StoreConfigSchema = z
         "The merchant's values for the requesting theme's settings, as saved, by setting key; empty without `theme`. The theme reads them against its declaration (`resolveThemeSettings` in `@wocart/theme`), which falls back to its defaults.",
       example: { font: "Tajawal", headerMenu: "main-menu" },
     }),
-    productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura"]).default("grid").openapi({
+    productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"]).default("grid").openapi({
       description: "Storefront product showcase layout style",
       example: "cinematic_aura",
     }),

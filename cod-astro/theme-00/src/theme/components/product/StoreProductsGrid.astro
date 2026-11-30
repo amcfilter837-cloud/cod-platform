@@ -3,6 +3,9 @@ import { storefrontPath, type ProductList } from "@wocart/storefront";
 import ProductCard from "@/theme/components/product/ProductCard.astro";
 import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
 import CinematicProductStage from "@/theme/components/product/CinematicProductStage.astro";
+import TryTheLookShowcase from "@/theme/components/product/TryTheLookShowcase.astro";
+import DiagonalProductStaircase from "@/theme/components/product/DiagonalProductStaircase.astro";
+import { resolveShowcaseStyle, type ShowcaseStyle } from "@/theme/utils/showcase-mode";
 import { productCardCopy } from "@/theme/bridges/island-props";
 
 interface Props {
@@ -10,25 +13,18 @@ interface Props {
   excludeProductId?: string;
   categoryHandle?: string;
   limit?: number;
-  showcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura";
+  showcaseStyle?: ShowcaseStyle;
   railTitle?: string;
 }
 
 const { title, excludeProductId, categoryHandle, limit = 8, showcaseStyle, railTitle } = Astro.props;
 const store = Astro.locals.store;
 const { config, content } = store;
-const urlShowcase = Astro.url.searchParams.get("showcase");
-const savedShowcase =
-  (config as unknown as { productShowcaseStyle?: string }).productShowcaseStyle ||
-  (config.themeSettings as Record<string, unknown> | undefined)?.productShowcaseStyle;
-const resolvedShowcase =
-  urlShowcase === "aura"
-    ? "cinematic_aura"
-    : urlShowcase === "rail"
-      ? "clothing_rail"
-      : showcaseStyle || (typeof savedShowcase === "string" ? savedShowcase : "grid");
+const resolvedShowcase = resolveShowcaseStyle(Astro.url, config as unknown as { productShowcaseStyle?: unknown; themeSettings?: Record<string, unknown> }, showcaseStyle);
 const useAura = resolvedShowcase === "cinematic_aura";
 const useRail = resolvedShowcase === "clothing_rail";
+const useLookbook = resolvedShowcase === "lookbook_hotspots";
+const useDiagonal = resolvedShowcase === "diagonal_staircase";
 const client = store.client;
 
 const allProducts: ProductList[] = await client.products
@@ -45,6 +41,10 @@ const cardCopy = productCardCopy(content);
 
 {filtered.length > 0 && useAura ? (
   <CinematicProductStage products={filtered} title={railTitle || title} />
+) : filtered.length > 0 && useLookbook ? (
+  <TryTheLookShowcase products={filtered} title={railTitle || title} />
+) : filtered.length > 0 && useDiagonal ? (
+  <DiagonalProductStaircase products={filtered} title={railTitle || title} />
 ) : filtered.length > 0 && useRail ? (
   <InteractiveClothingRail products={filtered} title={railTitle || title} />
 ) : filtered.length > 0 && (

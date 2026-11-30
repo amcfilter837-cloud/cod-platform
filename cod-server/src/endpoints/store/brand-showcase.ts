@@ -14,7 +14,12 @@ import { SCOPES } from "../../../../cod-shared/rbac/scopes";
 
 export type CardQuickOrderMode = "instant_modal" | "open_landing_page";
 export type CartAddBehavior = "open_drawer" | "toast_only";
-export type ProductShowcaseStyle = "grid" | "clothing_rail" | "cinematic_aura";
+export type ProductShowcaseStyle =
+  | "grid"
+  | "clothing_rail"
+  | "cinematic_aura"
+  | "lookbook_hotspots"
+  | "diagonal_staircase";
 
 export interface BrandShowcaseSettingsRecord {
   storeId: string;
@@ -42,7 +47,10 @@ export async function getBrandShowcaseSettings(
       .get(),
   ]);
   const productShowcaseStyle: ProductShowcaseStyle =
-    settingsRow?.productShowcaseStyle === "clothing_rail" || settingsRow?.productShowcaseStyle === "cinematic_aura"
+    settingsRow?.productShowcaseStyle === "clothing_rail" ||
+    settingsRow?.productShowcaseStyle === "cinematic_aura" ||
+    settingsRow?.productShowcaseStyle === "lookbook_hotspots" ||
+    settingsRow?.productShowcaseStyle === "diagonal_staircase"
       ? settingsRow.productShowcaseStyle
       : "grid";
 
@@ -120,7 +128,7 @@ const updateBrandShowcaseSchema = z.object({
   marqueeItems: z.array(z.string().trim().min(1).max(120)).max(12).optional(),
   cardQuickOrderMode: z.enum(["instant_modal", "open_landing_page"]).optional(),
   cartAddBehavior: z.enum(["open_drawer", "toast_only"]).optional(),
-  productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura"]).optional(),
+  productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"]).optional(),
 });
 
 export async function getBrandShowcaseSettingsHandler(c: Context<AppContext>) {

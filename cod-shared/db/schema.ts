@@ -2827,7 +2827,9 @@ export const storeSettings = sqliteTable("store_settings", {
   agencyWhatsapp: text("agency_whatsapp").notNull().default(""),
   lastDemoCleanupAt: text("last_demo_cleanup_at"),
   whatsappConfirmTemplate: text("whatsapp_confirm_template"),
-  productShowcaseStyle: text("product_showcase_style", { enum: ["grid", "clothing_rail", "cinematic_aura"] }).notNull().default("grid"),
+  productShowcaseStyle: text("product_showcase_style", {
+    enum: ["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"],
+  }).notNull().default("grid"),
 });
 
 export const demoEphemeralMedia = sqliteTable("demo_ephemeral_media", {

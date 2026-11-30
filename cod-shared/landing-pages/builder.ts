@@ -118,7 +118,7 @@ export interface ConversionOptions {
   showComparisonTable?: boolean;
   showBoxSpecs?: boolean;
   showRatingHistogram?: boolean;
-  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura";
+  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase";
   clothingRailTitle?: string;
 }
 

@@ -13,7 +13,9 @@ export function BrandShowcaseSettings() {
   const [marqueeText, setMarqueeText] = useState("");
   const [cardMode, setCardMode] = useState<"instant_modal" | "open_landing_page">("instant_modal");
   const [cartAddBehavior, setCartAddBehavior] = useState<"open_drawer" | "toast_only">("open_drawer");
-  const [showcaseStyle, setShowcaseStyle] = useState<"grid" | "clothing_rail" | "cinematic_aura">("grid");
+  const [showcaseStyle, setShowcaseStyle] = useState<
+    "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase"
+  >("grid");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -26,7 +28,10 @@ export function BrandShowcaseSettings() {
         setCardMode(data.cardQuickOrderMode);
         setCartAddBehavior(data.cartAddBehavior === "toast_only" ? "toast_only" : "open_drawer");
         setShowcaseStyle(
-          data.productShowcaseStyle === "clothing_rail" || data.productShowcaseStyle === "cinematic_aura"
+          data.productShowcaseStyle === "clothing_rail" ||
+            data.productShowcaseStyle === "cinematic_aura" ||
+            data.productShowcaseStyle === "lookbook_hotspots" ||
+            data.productShowcaseStyle === "diagonal_staircase"
             ? data.productShowcaseStyle
             : "grid",
         );
@@ -122,7 +127,7 @@ export function BrandShowcaseSettings() {
 
       <Field label={t("brand_showcase.showcase_style_label")}>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {(["grid", "clothing_rail", "cinematic_aura"] as const).map((styleKey) => {
+          {(["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"] as const).map((styleKey) => {
             const active = showcaseStyle === styleKey;
             return (
               <button
