@@ -3,11 +3,38 @@ import { storefrontPath, type Product, type ProductList } from "@wocart/storefro
 import { Icon } from "astro-icon/components";
 import { imageSource } from "@/theme/utils/images";
 import { formatCurrency } from "@/theme/utils/money";
+import { resolveColorHex } from "@/theme/utils/showcase-mode";
 
 interface Props {
   products: Array<ProductList | Product>;
   title?: string;
 }
+
+type ColorOption = {
+  key: string;
+  label: string;
+  hex: string;
+  imageSrc: string;
+  hasOwnPhoto: boolean;
+};
+
+type SizeOption = {
+  label: string;
+  variantId: string;
+  inStock: boolean;
+};
+
+type VariantEntry = {
+  id: string;
+  label: string;
+  colorKey: string;
+  sizeLabel: string;
+  price: number;
+  priceLabel: string;
+  compareLabel: string;
+  inStock: boolean;
+  imageSrc: string;
+};
 
 type EnrichedRailItem = {
   id: string;
@@ -18,28 +45,18 @@ type EnrichedRailItem = {
   priceLabel: string;
   compareLabel: string;
   frontSrc: string;
-  backSrc: string;
   sliceSrc: string;
-  hasSecondAngle: boolean;
+  hasCutout: boolean;
+  auraHex: string;
   description: string;
-  fabricNote: string;
-  rankLabel: string;
-  variants: Array<{
-    id: string;
-    label: string;
-    shortLabel: string;
-    price: number;
-    priceLabel: string;
-    compareLabel: string;
-    inStock: boolean;
-  }>;
-  sizes: Array<{
-    label: string;
-    variantId: string;
-    inStock: boolean;
-  }>;
-  catenaryY: number;
+  variants: VariantEntry[];
+  colors: ColorOption[];
+  sizes: SizeOption[];
 };
+
+function isColorKey(key: string): boolean {
+  return /color|colour|couleur|لون|اللون/i.test(key);
+}
 
 const { products, title } = Astro.props;
 const store = Astro.locals.store;
@@ -59,11 +76,13 @@ const railItems: EnrichedRailItem[] = rawItems.map((base, idx) => {
   const ext = base as (ProductList | Product) & {
     rackSliceImageUrl?: string | null;
     cutoutImageUrl?: string | null;
+    auraColorHex?: string | null;
     imageUrl?: string | null;
     coverImage?: { url: string } | null;
-    images?: Array<{ url: string }>;
+    images?: Array<{ id?: string; url: string }>;
   };
 
+  const hasCutout = Boolean(ext.cutoutImageUrl && ext.cutoutImageUrl.trim().length > 0);
   const primaryRaw =
     ext.cutoutImageUrl ||
     full?.images?.[0]?.url ||
@@ -71,12 +90,18 @@ const railItems: EnrichedRailItem[] = rawItems.map((base, idx) => {
     ext.images?.[0]?.url ||
     ext.imageUrl ||
     "";
-  const secondaryRaw = full?.images?.[1]?.url || "";
 
   const frontSrc = primaryRaw ? imageSource(primaryRaw, config.media, 800) : "";
-  const backSrc = secondaryRaw ? imageSource(secondaryRaw, config.media, 800) : frontSrc;
   const sliceRaw = ext.rackSliceImageUrl || primaryRaw;
   const sliceSrc = sliceRaw ? imageSource(sliceRaw, config.media, 480) : "";
+  const auraHex = (typeof ext.auraColorHex === "string" && /^#[0-9A-Fa-f]{6}$/.test(ext.auraColorHex))
+    ? ext.auraColorHex
+    : "var(--clr-primary)";
+
+  const imageMap = new Map<string, string>();
+  for (const im of full?.images ?? []) {
+    if (im.id && im.url) imageMap.set(im.id, imageSource(im.url, config.media, 800));
+  }
 
   const price = full?.price ?? base.price;
   const compareAt = full?.compareAtPrice ?? base.compareAtPrice;
@@ -85,10 +110,23 @@ const railItems: EnrichedRailItem[] = rawItems.map((base, idx) => {
     compareAt && compareAt > price ? formatCurrency(compareAt, config.currencySymbol, locale) : "";
 
   const rawVariants = full?.variants ?? [];
-  const variants = rawVariants.map((v) => {
-    const vals = Object.values(v.variations ?? {});
+  const variants: VariantEntry[] = rawVariants.map((v) => {
+    const entries = Object.entries(v.variations ?? {});
+    let colorVal = "";
+    let sizeVal = "";
+    for (const [k, val] of entries) {
+      if (isColorKey(k)) {
+        colorVal = val;
+      } else if (!sizeVal) {
+        sizeVal = val;
+      }
+    }
+    if (!sizeVal && entries.length > 0 && !isColorKey(entries[0][0])) {
+      sizeVal = entries[0][1];
+    }
+    const vals = entries.map(([, val]) => val);
     const label = vals.join(" / ") || base.name;
-    const shortLabel = vals[vals.length - 1] || label;
+    const vImg = v.imageId ? imageMap.get(v.imageId) || frontSrc : frontSrc;
     const vCompare =
       v.compareAtPrice && v.compareAtPrice > v.price
         ? formatCurrency(v.compareAtPrice, config.currencySymbol, locale)
@@ -96,33 +134,45 @@ const railItems: EnrichedRailItem[] = rawItems.map((base, idx) => {
     return {
       id: v.id,
       label,
-      shortLabel,
+      colorKey: colorVal,
+      sizeLabel: sizeVal || (colorVal ? "" : label),
       price: v.price,
       priceLabel: formatCurrency(v.price, config.currencySymbol, locale),
       compareLabel: vCompare,
       inStock: !base.trackInventory || v.inventory > 0,
+      imageSrc: vImg,
     };
   });
 
-  // Extract circular size/option pills (deduplicated by shortLabel)
-  const seenPills = new Set<string>();
-  const sizes: EnrichedRailItem["sizes"] = [];
+  const colorMap = new Map<string, ColorOption>();
   for (const v of variants) {
-    if (seenPills.has(v.shortLabel)) continue;
-    seenPills.add(v.shortLabel);
+    if (!v.colorKey) continue;
+    const norm = v.colorKey.trim().toLowerCase();
+    if (colorMap.has(norm)) continue;
+    colorMap.set(norm, {
+      key: v.colorKey,
+      label: v.colorKey,
+      hex: resolveColorHex(v.colorKey, auraHex),
+      imageSrc: v.imageSrc || frontSrc,
+      hasOwnPhoto: Boolean(v.imageSrc && v.imageSrc !== frontSrc),
+    });
+  }
+  const colors = Array.from(colorMap.values());
+
+  const seenSizes = new Set<string>();
+  const sizes: SizeOption[] = [];
+  for (const v of variants) {
+    const sLabel = v.sizeLabel.trim();
+    if (!sLabel || seenSizes.has(sLabel)) continue;
+    seenSizes.add(sLabel);
     sizes.push({
-      label: v.shortLabel,
+      label: sLabel,
       variantId: v.id,
       inStock: v.inStock,
     });
   }
 
   const desc = (full?.descriptionPlain || base.descriptionPlain || "").trim();
-  const fabricNote = desc.length > 0 ? desc.slice(0, 110) + (desc.length > 110 ? "…" : "") : content.railFabricDefault;
-
-  // Quadratic Bezier catenary sag: M 0,10 Q 600,34 1200,10 -> deltaY = 48 * t * (1 - t)
-  const t = rawItems.length > 1 ? idx / (rawItems.length - 1) : 0.5;
-  const catenaryY = Math.round(22 * 4 * t * (1 - t));
 
   return {
     id: base.id,
@@ -133,15 +183,13 @@ const railItems: EnrichedRailItem[] = rawItems.map((base, idx) => {
     priceLabel,
     compareLabel,
     frontSrc,
-    backSrc,
     sliceSrc,
-    hasSecondAngle: Boolean(secondaryRaw && secondaryRaw !== primaryRaw),
+    hasCutout,
+    auraHex,
     description: desc || content.railFabricDefault,
-    fabricNote,
-    rankLabel: `#${idx + 1} · ${content.railQuickViewRankLabel}`,
     variants,
+    colors,
     sizes,
-    catenaryY,
   };
 });
 
@@ -153,170 +201,162 @@ const first = railItems[0];
     class="rail-showcase"
     data-clothing-rail
     data-cart-enabled={config.cartEnabled ? "1" : "0"}
-    data-front-label={content.railQuickViewFrontLabel}
-    data-back-label={content.railQuickViewBackLabel}
     data-oos-label={content.railQuickViewOutOfStock}
+    data-back-label={content.railBackToRail}
   >
     <div class="rail-head">
       <p class="rail-eyebrow">{content.railEyebrow}</p>
       <h2 class="rail-title">{title || content.railHeadline}</h2>
     </div>
 
-    <div class="rail-stage" data-rail-stage>
-      <!-- Responsive Curved Braided Rope / Cable -->
-      <svg class="rail-rope-svg" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          d="M 0,10 Q 600,34 1200,10"
-          fill="none"
-          stroke="var(--clr-border)"
-          stroke-width="6"
-          stroke-linecap="round"
-        />
-        <path
-          d="M 0,10 Q 600,34 1200,10"
-          fill="none"
-          stroke="var(--clr-ink)"
-          stroke-width="2.5"
-          stroke-dasharray="6 4"
-          stroke-linecap="round"
-        />
-      </svg>
+    <!-- Stage 1: Horizontal Metallic Clothing Rail (Overview Mode) -->
+    <div class="rail-overview" data-rail-overview>
+      <div class="rail-stage" data-rail-stage>
+        <div class="rail-steel-bar" aria-hidden="true">
+          <span class="rail-steel-cap is-start"></span>
+          <span class="rail-steel-cap is-end"></span>
+        </div>
 
-      <div class="rail-track" role="list" data-rail-track>
-        {railItems.map((item, idx) => (
-          <article
-            class:list={["rail-garment", idx === 0 && "is-active"]}
-            style={`--catenary-y: ${item.catenaryY}px;`}
-            role="listitem"
-            data-rail-item
-            data-rail-index={idx}
-            data-item-json={JSON.stringify(item)}
-            tabindex="0"
-          >
-            <div class="rail-hanger-assembly" aria-hidden="true">
-              <svg class="rail-hanger-svg" viewBox="0 0 120 58" fill="none">
-                <path
-                  d="M60 4C60 1.8 62.5 0 65 2.5C67.5 5 64 11 60 13V19"
-                  stroke="var(--clr-ink)"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M60 19L11 41C7.5 42.6 8.5 47 12.5 47H107.5C111.5 47 112.5 42.6 109 41L60 19Z"
-                  class="rail-wooden-bar"
-                  stroke="var(--clr-ink)"
-                  stroke-width="1.3"
-                />
-              </svg>
-              <span class="rail-hang-tag num">{item.priceLabel}</span>
-            </div>
+        <div class="rail-track" role="list" data-rail-track>
+          {railItems.map((item, idx) => (
+            <article
+              class:list={["rail-garment", idx === 0 && "is-active"]}
+              role="listitem"
+              data-rail-item
+              data-rail-index={idx}
+              data-has-cutout={item.hasCutout ? "1" : "0"}
+              data-item-json={JSON.stringify(item)}
+              tabindex="0"
+            >
+              <div class="rail-hanger-assembly" aria-hidden="true">
+                <svg class="rail-hanger-svg" viewBox="0 0 120 56" fill="none">
+                  <path
+                    d="M60 3C60 1 62.6 0 65 2.4C67.4 4.8 64.2 10.5 60 12.5V18"
+                    stroke="var(--clr-ink)"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M60 18L12 39C8.5 40.6 9.5 45 13.5 45H106.5C110.5 45 111.5 40.6 108 39L60 18Z"
+                    class="rail-wooden-bar"
+                    stroke="var(--clr-ink)"
+                    stroke-width="1.2"
+                  />
+                </svg>
+                <span class="rail-hang-tag num">{item.priceLabel}</span>
+              </div>
 
-            <div class="rail-garment-frame">
-              {item.frontSrc ? (
-                <>
-                  <img
-                    src={item.sliceSrc || item.frontSrc}
-                    alt={item.name}
-                    loading={idx < 4 ? "eager" : "lazy"}
-                    class="rail-img-slice"
-                  />
-                  <img
-                    src={item.frontSrc}
-                    alt={item.name}
-                    loading={idx < 4 ? "eager" : "lazy"}
-                    class="rail-img-full"
-                  />
-                </>
-              ) : (
-                <div class="rail-img-placeholder">
-                  <Icon name="heroicons:photo" class="w-7 h-7" aria-hidden="true" />
-                </div>
-              )}
-            </div>
-          </article>
-        ))}
+              <div class="rail-garment-frame" data-has-cutout={item.hasCutout ? "1" : "0"}>
+                {item.frontSrc ? (
+                  <>
+                    <img
+                      src={item.sliceSrc || item.frontSrc}
+                      alt={item.name}
+                      loading={idx < 4 ? "eager" : "lazy"}
+                      class="rail-img-slice"
+                    />
+                    <img
+                      src={item.frontSrc}
+                      alt={item.name}
+                      loading={idx < 4 ? "eager" : "lazy"}
+                      class="rail-img-full"
+                    />
+                  </>
+                ) : (
+                  <div class="rail-img-placeholder">
+                    <Icon name="heroicons:photo" class="w-7 h-7" aria-hidden="true" />
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
+
+      <!-- Centered Active Product Caption Below Rail -->
+      <footer class="rail-caption-bar" data-rail-footer>
+        <h3 class="rail-caption-name" data-footer-name>{first.name}</h3>
+        <div class="rail-caption-meta">
+          <span class="rail-caption-price num" data-footer-price>{first.priceLabel}</span>
+          <span class="rail-caption-sep" aria-hidden="true">·</span>
+          <span class="rail-caption-helper">{content.railHelperCaption}</span>
+        </div>
+      </footer>
     </div>
 
-    <!-- 3-Column Bottom Rail Footer -->
-    <footer class="rail-footer" data-rail-footer>
-      <div class="rail-footer-start">
-        <h3 class="rail-footer-name" data-footer-name>{first.name}</h3>
-        <span class="rail-footer-price num" data-footer-price>{first.priceLabel}</span>
+    <!-- Stage 2: Focused Solo Garment Stage + Top-Right Color Hang-Tags + Vertical Curtain Sweep -->
+    <div class="rail-solo" data-rail-solo hidden>
+      <!-- Circular Back Button (Start Side, Mid-Height) -->
+      <button
+        type="button"
+        class="rail-solo-back"
+        data-solo-back
+        aria-label={content.railBackToRail}
+        title={content.railBackToRail}
+      >
+        <svg viewBox="0 0 20 20" fill="none" class="w-5 h-5 rtl:rotate-180" aria-hidden="true">
+          <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <!-- Floating Top-Right Color-Variant Hang-Tags -->
+      <div class="rail-solo-tags" data-solo-colors-wrap aria-label={content.railColorVariantsLabel}>
+        <span class="rail-solo-tags-label">{content.railColorVariantsLabel}</span>
+        <div class="rail-solo-tags-list" data-solo-colors></div>
       </div>
 
-      <div class="rail-footer-center">
-        <div class="rail-trackbar" aria-hidden="true">
-          <span class="rail-trackbar-thumb" data-trackbar-thumb style={`width: ${Math.max(12, Math.round(100 / railItems.length))}%;`}></span>
+      <!-- Centered Hanging Garment Stage -->
+      <div class="rail-solo-center">
+        <div class="rail-solo-hanger" aria-hidden="true">
+          <svg viewBox="0 0 140 52" fill="none">
+            <path
+              d="M70 3C70 1 73 0 75.5 2.4C78 4.8 74.5 11 70 13V19"
+              stroke="var(--clr-ink)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M70 19L12 42C8.5 43.5 9.5 48 13.5 48H126.5C130.5 48 131.5 43.5 128 42L70 19Z"
+              class="rail-wooden-bar"
+              stroke="var(--clr-ink)"
+              stroke-width="1.3"
+            />
+          </svg>
         </div>
-        <p class="rail-helper-caption">{content.railHelperCaption}</p>
+
+        <div class="rail-solo-garment-box" data-solo-garment-box data-has-cutout="1">
+          <img src={first.frontSrc} alt={first.name} class="rail-solo-img rail-solo-base" data-solo-base-img />
+          <div class="rail-solo-curtain" data-solo-curtain aria-hidden="true">
+            <img src={first.frontSrc} alt="" class="rail-solo-img" data-solo-curtain-img />
+            <span class="rail-solo-curtain-tint" data-solo-curtain-tint></span>
+          </div>
+        </div>
+
+        <div class="rail-solo-floor-shadow" aria-hidden="true"></div>
       </div>
 
-      <div class="rail-footer-end">
-        <p class="rail-fabric-note" data-footer-fabric>{first.fabricNote}</p>
-      </div>
-    </footer>
+      <!-- Bold Centered Product Info, Size Pills & 69-Wilaya COD CTA -->
+      <div class="rail-solo-buy">
+        <h3 class="rail-solo-title" data-solo-title>{first.name}</h3>
+        <div class="rail-solo-pricing">
+          <span class="rail-solo-price num" data-solo-price>{first.priceLabel}</span>
+          <span class="rail-solo-compare num" data-solo-compare></span>
+        </div>
 
-    <!-- Instant Front/Back Quick-View Overlay -->
-    <div class="rail-qv-overlay" data-qv-overlay hidden aria-modal="true" role="dialog" aria-labelledby="qv-title">
-      <div class="rail-qv-shell">
-        <button type="button" class="rail-qv-close" data-qv-close>
-          {content.railQuickViewClose}
-        </button>
+        <div class="rail-solo-sizes-wrap" data-solo-sizes-wrap>
+          <span class="rail-solo-sizes-label">{content.railSizeLabel}</span>
+          <div class="rail-solo-sizes" data-solo-sizes></div>
+        </div>
 
-        <div class="rail-qv-grid">
-          <!-- Media Side -->
-          <div class="rail-qv-media">
-            <div class="rail-qv-hanger" aria-hidden="true">
-              <svg viewBox="0 0 120 44" fill="none">
-                <path d="M60 3C60 1.2 62.5 0 64.5 2C66.5 4 63.5 9 60 11V17" stroke="var(--clr-ink)" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M60 17L12 37C8.5 38.5 9.5 42 13 42H107C110.5 42 111.5 38.5 108 37L60 17Z" class="rail-wooden-bar" stroke="var(--clr-ink)" stroke-width="1.2" />
-              </svg>
-            </div>
-
-            <div class="rail-qv-stage">
-              <button type="button" class="rail-qv-arrow prev" data-qv-prev aria-label={content.railQuickViewPrevAngle}>
-                ‹
-              </button>
-              <img src="" alt="" class="rail-qv-img" data-qv-img />
-              <button type="button" class="rail-qv-arrow next" data-qv-next aria-label={content.railQuickViewNextAngle}>
-                ›
-              </button>
-            </div>
-
-            <div class="rail-qv-angle-bar">
-              <div class="rail-qv-dots">
-                <button type="button" class="rail-qv-dot is-active" data-qv-angle="0" aria-label={content.railQuickViewFrontLabel}></button>
-                <button type="button" class="rail-qv-dot" data-qv-angle="1" aria-label={content.railQuickViewBackLabel}></button>
-              </div>
-              <span class="rail-qv-angle-label" data-qv-angle-label>{content.railQuickViewFrontLabel}</span>
-            </div>
-          </div>
-
-          <!-- Buy Box Side -->
-          <div class="rail-qv-buybox">
-            <p class="rail-qv-rank" data-qv-rank>{first.rankLabel}</p>
-            <h3 id="qv-title" class="rail-qv-title" data-qv-title>{first.name}</h3>
-            <div class="rail-qv-pricing">
-              <span class="rail-qv-price num" data-qv-price>{first.priceLabel}</span>
-              <span class="rail-qv-compare num" data-qv-compare></span>
-            </div>
-
-            <div class="rail-qv-sizes" data-qv-sizes></div>
-
-            <div class="rail-qv-actions">
-              <a href={first.href} class="rail-qv-order-btn" data-qv-order>
-                {content.railQuickViewOrderCta}
-              </a>
-              {config.cartEnabled && (
-                <button type="button" class="rail-qv-cart-btn" data-qv-cart>
-                  {content.railQuickViewAddCart}
-                </button>
-              )}
-            </div>
-
-            <p class="rail-qv-desc" data-qv-desc>{first.description}</p>
-          </div>
+        <div class="rail-solo-actions">
+          <button type="button" class="rail-solo-order-btn" data-solo-order>
+            {content.railQuickViewOrderCta}
+          </button>
+          {config.cartEnabled && (
+            <button type="button" class="rail-solo-cart-btn" data-solo-cart>
+              {content.railQuickViewAddCart}
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -324,231 +364,326 @@ const first = railItems[0];
 )}
 
 <script>
-  function initClothingRails() {
+  import { onEachPage } from "@wocart/theme/lifecycle";
+
+  type RailColor = {
+    key: string;
+    label: string;
+    hex: string;
+    imageSrc: string;
+    hasOwnPhoto: boolean;
+  };
+  type RailSize = { label: string; variantId: string; inStock: boolean };
+  type RailVariant = {
+    id: string;
+    label: string;
+    colorKey: string;
+    sizeLabel: string;
+    price: number;
+    priceLabel: string;
+    compareLabel: string;
+    inStock: boolean;
+    imageSrc: string;
+  };
+  type RailItem = {
+    id: string;
+    name: string;
+    handle: string;
+    href: string;
+    price: number;
+    priceLabel: string;
+    compareLabel: string;
+    frontSrc: string;
+    sliceSrc: string;
+    hasCutout: boolean;
+    auraHex: string;
+    description: string;
+    variants: RailVariant[];
+    colors: RailColor[];
+    sizes: RailSize[];
+  };
+
+  onEachPage(() => {
     document.querySelectorAll<HTMLElement>("[data-clothing-rail]").forEach((section) => {
       if (section.dataset.railInit === "1") return;
       section.dataset.railInit = "1";
 
+      const overviewEl = section.querySelector<HTMLElement>("[data-rail-overview]");
       const track = section.querySelector<HTMLElement>("[data-rail-track]");
       const items = Array.from(section.querySelectorAll<HTMLElement>("[data-rail-item]"));
-      if (!track || items.length === 0) return;
+      const soloEl = section.querySelector<HTMLElement>("[data-rail-solo]");
+      if (!overviewEl || !track || !soloEl || items.length === 0) return;
 
       const footerName = section.querySelector<HTMLElement>("[data-footer-name]");
       const footerPrice = section.querySelector<HTMLElement>("[data-footer-price]");
-      const footerFabric = section.querySelector<HTMLElement>("[data-footer-fabric]");
-      const trackbarThumb = section.querySelector<HTMLElement>("[data-trackbar-thumb]");
+      const soloBack = section.querySelector<HTMLButtonElement>("[data-solo-back]");
+      const soloBox = section.querySelector<HTMLElement>("[data-solo-garment-box]");
+      const soloBaseImg = section.querySelector<HTMLImageElement>("[data-solo-base-img]");
+      const soloCurtain = section.querySelector<HTMLElement>("[data-solo-curtain]");
+      const soloCurtainImg = section.querySelector<HTMLImageElement>("[data-solo-curtain-img]");
+      const soloCurtainTint = section.querySelector<HTMLElement>("[data-solo-curtain-tint]");
+      const soloColorsWrap = section.querySelector<HTMLElement>("[data-solo-colors-wrap]");
+      const soloColors = section.querySelector<HTMLElement>("[data-solo-colors]");
+      const soloTitle = section.querySelector<HTMLElement>("[data-solo-title]");
+      const soloPrice = section.querySelector<HTMLElement>("[data-solo-price]");
+      const soloCompare = section.querySelector<HTMLElement>("[data-solo-compare]");
+      const soloSizesWrap = section.querySelector<HTMLElement>("[data-solo-sizes-wrap]");
+      const soloSizes = section.querySelector<HTMLElement>("[data-solo-sizes]");
+      const soloOrderBtn = section.querySelector<HTMLButtonElement>("[data-solo-order]");
+      const soloCartBtn = section.querySelector<HTMLButtonElement>("[data-solo-cart]");
 
-      const qvOverlay = section.querySelector<HTMLElement>("[data-qv-overlay]");
-      const qvClose = section.querySelector<HTMLButtonElement>("[data-qv-close]");
-      const qvImg = section.querySelector<HTMLImageElement>("[data-qv-img]");
-      const qvRank = section.querySelector<HTMLElement>("[data-qv-rank]");
-      const qvTitle = section.querySelector<HTMLElement>("[data-qv-title]");
-      const qvPrice = section.querySelector<HTMLElement>("[data-qv-price]");
-      const qvCompare = section.querySelector<HTMLElement>("[data-qv-compare]");
-      const qvSizes = section.querySelector<HTMLElement>("[data-qv-sizes]");
-      const qvOrder = section.querySelector<HTMLAnchorElement>("[data-qv-order]");
-      const qvCart = section.querySelector<HTMLButtonElement>("[data-qv-cart]");
-      const qvDesc = section.querySelector<HTMLElement>("[data-qv-desc]");
-      const qvAngleLabel = section.querySelector<HTMLElement>("[data-qv-angle-label]");
-      const qvDots = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-qv-angle]"));
+      const parsedItems: RailItem[] = items.map((el) => JSON.parse(el.dataset.itemJson || "{}") as RailItem);
 
-      type ParsedItem = {
-        id: string;
-        name: string;
-        href: string;
-        price: number;
-        priceLabel: string;
-        compareLabel: string;
-        frontSrc: string;
-        backSrc: string;
-        hasSecondAngle: boolean;
-        description: string;
-        fabricNote: string;
-        rankLabel: string;
-        variants: Array<{
-          id: string;
-          label: string;
-          shortLabel: string;
-          price: number;
-          priceLabel: string;
-          compareLabel: string;
-          inStock: boolean;
-        }>;
-        sizes: Array<{
-          label: string;
-          variantId: string;
-          inStock: boolean;
-        }>;
-      };
-
-      const parsedItems: ParsedItem[] = items.map((el) => {
-        try {
-          return JSON.parse(el.dataset.itemJson || "{}") as ParsedItem;
-        } catch {
-          return {} as ParsedItem;
-        }
-      });
-
-      let currentItem: ParsedItem | null = parsedItems[0] ?? null;
-      let currentAngle = 0;
+      let currentItem: RailItem | null = null;
+      let selectedColorKey = "";
+      let selectedSizeLabel = "";
       let selectedVariantId = "";
       let selectedVariantLabel = "";
+      let selectedPrice = 0;
+      let selectedImg = "";
+      let curtainTimer: number | null = null;
 
-      const updateCatenaryOffsets = () => {
-        const trackRect = track.getBoundingClientRect();
-        const width = trackRect.width || 1;
-        items.forEach((el) => {
-          const r = el.getBoundingClientRect();
-          const center = r.left - trackRect.left + r.width / 2;
-          const t = Math.max(0, Math.min(1, center / width));
-          const sag = Math.round(22 * 4 * t * (1 - t));
-          el.style.setProperty("--catenary-y", `${sag}px`);
-        });
-      };
+      function setActiveRailItem(target: HTMLElement) {
+        const idx = Number(target.dataset.railIndex || 0);
+        items.forEach((el) => el.classList.toggle("is-active", el === target));
+        const item = parsedItems[idx];
+        if (!item) return;
+        if (footerName) footerName.textContent = item.name;
+        if (footerPrice) footerPrice.textContent = item.priceLabel;
+      }
 
-      const setActive = (target: HTMLElement) => {
-        const idx = items.indexOf(target);
-        if (idx < 0) return;
-        items.forEach((el) => el.classList.remove("is-active"));
-        target.classList.add("is-active");
-        const data = parsedItems[idx];
-        currentItem = data;
-        if (footerName) footerName.textContent = data.name;
-        if (footerPrice) footerPrice.textContent = data.priceLabel;
-        if (footerFabric) footerFabric.textContent = data.fabricNote;
-        if (trackbarThumb) {
-          const pct = items.length > 1 ? (idx / (items.length - 1)) * (100 - 100 / items.length) : 0;
-          trackbarThumb.style.marginInlineStart = `${pct}%`;
+      function syncSelectedVariant() {
+        if (!currentItem) return;
+        const matched =
+          currentItem.variants.find(
+            (v) =>
+              (!selectedColorKey || v.colorKey.toLowerCase() === selectedColorKey.toLowerCase()) &&
+              (!selectedSizeLabel || v.sizeLabel === selectedSizeLabel),
+          ) ||
+          currentItem.variants.find((v) =>
+            selectedColorKey ? v.colorKey.toLowerCase() === selectedColorKey.toLowerCase() : true,
+          ) ||
+          currentItem.variants[0];
+
+        if (matched) {
+          selectedVariantId = matched.id;
+          selectedVariantLabel = matched.label;
+          selectedPrice = matched.price;
+          if (soloPrice) soloPrice.textContent = matched.priceLabel;
+          if (soloCompare) {
+            soloCompare.textContent = matched.compareLabel || "";
+            soloCompare.hidden = !matched.compareLabel;
+          }
+        } else {
+          selectedVariantId = "";
+          selectedVariantLabel = "";
+          selectedPrice = currentItem.price;
+          if (soloPrice) soloPrice.textContent = currentItem.priceLabel;
+          if (soloCompare) {
+            soloCompare.textContent = currentItem.compareLabel || "";
+            soloCompare.hidden = !currentItem.compareLabel;
+          }
         }
-        window.setTimeout(updateCatenaryOffsets, 220);
-      };
+      }
 
-      const renderAngle = (angleIdx: number) => {
-        if (!currentItem || !qvImg) return;
-        currentAngle = angleIdx % 2;
-        const isBack = currentAngle === 1;
-        qvImg.src = isBack ? currentItem.backSrc : currentItem.frontSrc;
-        qvImg.alt = currentItem.name;
-        qvImg.classList.toggle("is-detail-zoom", isBack && !currentItem.hasSecondAngle);
-        if (qvAngleLabel) {
-          qvAngleLabel.textContent = isBack
-            ? section.dataset.backLabel || ""
-            : section.dataset.frontLabel || "";
-        }
-        qvDots.forEach((d, i) => d.classList.toggle("is-active", i === currentAngle));
-      };
+      function triggerCurtainSweep(nextImgSrc: string, swatchHex: string, useTint: boolean) {
+        if (!soloBaseImg || !soloCurtain || !soloCurtainImg) return;
+        if (curtainTimer) window.clearTimeout(curtainTimer);
 
-      const openQuickView = (item: ParsedItem) => {
-        if (!qvOverlay) return;
-        currentItem = item;
-        currentAngle = 0;
-        if (qvRank) qvRank.textContent = item.rankLabel;
-        if (qvTitle) qvTitle.textContent = item.name;
-        if (qvPrice) qvPrice.textContent = item.priceLabel;
-        if (qvCompare) {
-          qvCompare.textContent = item.compareLabel;
-          qvCompare.style.display = item.compareLabel ? "" : "none";
-        }
-        if (qvDesc) qvDesc.textContent = item.description;
-
-        const firstAvailable = item.variants.find((v) => v.inStock) || item.variants[0];
-        selectedVariantId = firstAvailable?.id || "";
-        selectedVariantLabel = firstAvailable?.label || "";
-
-        if (qvOrder) {
-          qvOrder.href = selectedVariantId
-            ? `${item.href}?variant=${encodeURIComponent(selectedVariantId)}#order-form`
-            : `${item.href}#order-form`;
+        soloCurtainImg.src = nextImgSrc;
+        if (soloCurtainTint) {
+          soloCurtainTint.style.setProperty("--curtain-tint", swatchHex);
+          soloCurtainTint.classList.toggle("is-tinted", useTint);
         }
 
-        if (qvSizes) {
-          qvSizes.innerHTML = item.sizes
-            .map((sz, i) => {
-              const active = sz.variantId === selectedVariantId || (!selectedVariantId && i === 0);
-              return `<button type="button" class="rail-qv-size-pill${active ? " is-selected" : ""}${!sz.inStock ? " is-oos" : ""}" data-size-vid="${sz.variantId}" data-size-label="${sz.label.replace(/"/g, "&quot;")}" ${!sz.inStock ? "disabled" : ""}>${sz.label.replace(/</g, "&lt;")}</button>`;
-            })
-            .join("");
+        soloCurtain.classList.remove("is-sweeping");
+        void soloCurtain.offsetWidth;
+        soloCurtain.classList.add("is-sweeping");
 
-          qvSizes.querySelectorAll<HTMLButtonElement>("[data-size-vid]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              qvSizes.querySelectorAll(".rail-qv-size-pill").forEach((b) => b.classList.remove("is-selected"));
-              btn.classList.add("is-selected");
-              selectedVariantId = btn.dataset.sizeVid || "";
-              selectedVariantLabel = btn.dataset.sizeLabel || "";
-              const matched = item.variants.find((v) => v.id === selectedVariantId);
-              if (matched) {
-                if (qvPrice) qvPrice.textContent = matched.priceLabel;
-                if (qvCompare) {
-                  qvCompare.textContent = matched.compareLabel;
-                  qvCompare.style.display = matched.compareLabel ? "" : "none";
-                }
-              }
-              if (qvOrder) {
-                qvOrder.href = selectedVariantId
-                  ? `${item.href}?variant=${encodeURIComponent(selectedVariantId)}#order-form`
-                  : `${item.href}#order-form`;
-              }
-            });
+        curtainTimer = window.setTimeout(() => {
+          soloBaseImg.src = nextImgSrc;
+          if (soloBox) {
+            soloBox.style.setProperty("--solo-tint", swatchHex);
+            soloBox.classList.toggle("is-tinted", useTint);
+          }
+          soloCurtain.classList.remove("is-sweeping");
+        }, 390);
+      }
+
+      function renderColorHangTags(item: RailItem) {
+        if (!soloColors || !soloColorsWrap) return;
+        soloColors.innerHTML = "";
+        if (item.colors.length === 0) {
+          soloColorsWrap.hidden = true;
+          return;
+        }
+        soloColorsWrap.hidden = false;
+
+        item.colors.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rail-color-tag" + (idx === 0 ? " is-selected" : "");
+          btn.setAttribute("aria-label", c.label);
+          btn.setAttribute("title", c.label);
+          btn.style.setProperty("--swatch-clr", c.hex);
+
+          const hook = document.createElement("span");
+          hook.className = "rail-color-tag-hook";
+          const body = document.createElement("span");
+          body.className = "rail-color-tag-body";
+          if (c.imageSrc) {
+            const thumb = document.createElement("img");
+            thumb.src = c.imageSrc;
+            thumb.alt = c.label;
+            thumb.className = "rail-color-tag-thumb";
+            body.appendChild(thumb);
+          }
+          const dot = document.createElement("span");
+          dot.className = "rail-color-tag-dot";
+          body.appendChild(dot);
+
+          const name = document.createElement("span");
+          name.className = "rail-color-tag-name";
+          name.textContent = c.label;
+
+          btn.appendChild(hook);
+          btn.appendChild(body);
+          btn.appendChild(name);
+
+          btn.addEventListener("click", () => {
+            soloColors.querySelectorAll(".rail-color-tag").forEach((el) => el.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            selectedColorKey = c.key;
+            selectedImg = c.imageSrc || item.frontSrc;
+            syncSelectedVariant();
+            triggerCurtainSweep(selectedImg, c.hex, !c.hasOwnPhoto);
           });
-        }
 
-        renderAngle(0);
-        qvOverlay.hidden = false;
-        document.body.style.overflow = "hidden";
-      };
-
-      const closeQuickView = () => {
-        if (!qvOverlay) return;
-        qvOverlay.hidden = true;
-        document.body.style.overflow = "";
-      };
-
-      items.forEach((item, idx) => {
-        item.addEventListener("pointerenter", (e) => {
-          if (e.pointerType === "mouse") setActive(item);
+          soloColors.appendChild(btn);
         });
-        item.addEventListener("click", () => {
-          if (!item.classList.contains("is-active")) {
-            setActive(item);
+      }
+
+      function renderSizes(item: RailItem) {
+        if (!soloSizes || !soloSizesWrap) return;
+        soloSizes.innerHTML = "";
+        if (item.sizes.length === 0) {
+          soloSizesWrap.hidden = true;
+          return;
+        }
+        soloSizesWrap.hidden = false;
+
+        let pickedDefault = false;
+        item.sizes.forEach((sz) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rail-solo-size-pill" + (!sz.inStock ? " is-oos" : "");
+          btn.disabled = !sz.inStock;
+          btn.textContent = sz.label;
+          if (!pickedDefault && sz.inStock) {
+            pickedDefault = true;
+            selectedSizeLabel = sz.label;
+            btn.classList.add("is-selected");
+          }
+          btn.addEventListener("click", () => {
+            if (!sz.inStock) return;
+            soloSizes.querySelectorAll(".rail-solo-size-pill").forEach((el) => el.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            selectedSizeLabel = sz.label;
+            syncSelectedVariant();
+          });
+          soloSizes.appendChild(btn);
+        });
+      }
+
+      function enterSoloStage(item: RailItem) {
+        currentItem = item;
+        selectedColorKey = item.colors[0]?.key || "";
+        selectedSizeLabel = "";
+        selectedImg = item.colors[0]?.imageSrc || item.frontSrc;
+
+        if (soloBox) {
+          soloBox.dataset.hasCutout = item.hasCutout ? "1" : "0";
+          soloBox.classList.remove("is-tinted");
+        }
+        if (soloBaseImg) {
+          soloBaseImg.src = selectedImg;
+          soloBaseImg.alt = item.name;
+        }
+        if (soloCurtain) soloCurtain.classList.remove("is-sweeping");
+        if (soloTitle) soloTitle.textContent = item.name;
+
+        renderColorHangTags(item);
+        renderSizes(item);
+        syncSelectedVariant();
+
+        section.classList.add("is-focused");
+        if (overviewEl) overviewEl.hidden = true;
+        if (soloEl) soloEl.hidden = false;
+      }
+
+      function exitSoloStage() {
+        section.classList.remove("is-focused");
+        if (soloEl) soloEl.hidden = true;
+        if (overviewEl) overviewEl.hidden = false;
+      }
+
+      items.forEach((itemEl, idx) => {
+        itemEl.addEventListener("mouseenter", () => setActiveRailItem(itemEl));
+        itemEl.addEventListener("focusin", () => setActiveRailItem(itemEl));
+        itemEl.addEventListener("click", () => {
+          if (!itemEl.classList.contains("is-active")) {
+            setActiveRailItem(itemEl);
           } else {
-            openQuickView(parsedItems[idx]);
+            const data = parsedItems[idx];
+            if (data) enterSoloStage(data);
           }
         });
-        item.addEventListener("focusin", () => setActive(item));
       });
 
-      qvClose?.addEventListener("click", closeQuickView);
-      qvOverlay?.addEventListener("click", (e) => {
-        if (e.target === qvOverlay) closeQuickView();
-      });
-      section.querySelector("[data-qv-prev]")?.addEventListener("click", () => renderAngle(currentAngle === 0 ? 1 : 0));
-      section.querySelector("[data-qv-next]")?.addEventListener("click", () => renderAngle(currentAngle === 0 ? 1 : 0));
-      qvDots.forEach((dot, i) => dot.addEventListener("click", () => renderAngle(i)));
+      soloBack?.addEventListener("click", exitSoloStage);
 
-      qvCart?.addEventListener("click", () => {
+      soloOrderBtn?.addEventListener("click", () => {
         if (!currentItem) return;
-        const matched = currentItem.variants.find((v) => v.id === selectedVariantId);
+        const quickModal = document.getElementById("quick-cod-modal");
+        if (quickModal) {
+          window.dispatchEvent(
+            new CustomEvent("wocart:quick-cod", {
+              detail: {
+                productId: currentItem.id,
+                productName: currentItem.name,
+                price: selectedPrice || currentItem.price,
+                handle: currentItem.handle,
+                image: selectedImg || currentItem.frontSrc,
+                variantId: selectedVariantId,
+                variantLabel: selectedVariantLabel,
+              },
+            }),
+          );
+        } else {
+          const targetUrl = selectedVariantId
+            ? `${currentItem.href}?variant=${encodeURIComponent(selectedVariantId)}#order-section`
+            : `${currentItem.href}#order-section`;
+          window.location.href = targetUrl;
+        }
+      });
+
+      soloCartBtn?.addEventListener("click", () => {
+        if (!currentItem) return;
         window.dispatchEvent(
           new CustomEvent("wocart:quick-add-cart", {
             detail: {
               productId: currentItem.id,
               productName: currentItem.name,
-              price: matched?.price ?? currentItem.price,
-              image: currentItem.frontSrc,
+              price: selectedPrice || currentItem.price,
+              image: selectedImg || currentItem.frontSrc,
               variantId: selectedVariantId || undefined,
               variantLabel: selectedVariantLabel || undefined,
               quantity: 1,
             },
           }),
         );
-        closeQuickView();
       });
 
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && qvOverlay && !qvOverlay.hidden) closeQuickView();
-      });
-
-      // Touch-scrubbing across hangers on mobile
       let scrubbing = false;
       track.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "touch") scrubbing = true;
@@ -556,69 +691,88 @@ const first = railItems[0];
       track.addEventListener("pointermove", (e) => {
         if (!scrubbing || e.pointerType !== "touch") return;
         const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-rail-item]");
-        if (el && items.includes(el)) setActive(el);
+        if (el && items.includes(el)) setActiveRailItem(el);
       });
       window.addEventListener("pointerup", () => {
         scrubbing = false;
       });
-      window.addEventListener("resize", updateCatenaryOffsets);
-      updateCatenaryOffsets();
     });
-  }
-
-  initClothingRails();
-  document.addEventListener("astro:after-swap", initClothingRails);
+  });
 </script>
 
 <style>
   .rail-showcase {
     width: min(76rem, 100%);
     margin-inline: auto;
-    padding: 2.25rem max(1rem, env(safe-area-inset-left)) 2.5rem max(1rem, env(safe-area-inset-right));
+    padding: 2rem max(1rem, env(safe-area-inset-left)) 2.5rem max(1rem, env(safe-area-inset-right));
     background-color: var(--clr-surface);
+    background-image: linear-gradient(180deg, var(--clr-surface) 0%, var(--clr-plate) 100%);
+    border-radius: var(--radius-card);
     overflow-x: clip;
   }
   .rail-head {
     text-align: center;
     margin-bottom: 1.5rem;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
   .rail-eyebrow {
     font-size: var(--text-xs);
     font-weight: 800;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--clr-muted);
     margin: 0;
   }
   .rail-title {
     font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    font-size: clamp(1.3rem, 2.6vw, 1.85rem);
     font-weight: 900;
     color: var(--clr-ink);
     margin: 0;
   }
+
+  /* Stage 1: Horizontal Brushed-Steel Rail */
+  .rail-overview[hidden] {
+    display: none;
+  }
   .rail-stage {
     position: relative;
-    padding-top: 0.5rem;
+    padding-top: 0.4rem;
   }
-  .rail-rope-svg {
-    position: absolute;
-    top: 0;
-    inset-inline: 0;
+  .rail-steel-bar {
+    position: relative;
     width: 100%;
-    height: 2.75rem;
-    pointer-events: none;
+    height: 3px;
+    margin-bottom: -10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--clr-muted);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--clr-muted) 55%, var(--clr-surface)) 0%,
+      color-mix(in srgb, var(--clr-ink) 75%, var(--clr-muted)) 100%
+    );
+    box-shadow: var(--shadow-sm);
     z-index: 1;
   }
+  .rail-steel-cap {
+    position: absolute;
+    top: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-pill);
+    background-color: var(--clr-ink);
+  }
+  .rail-steel-cap.is-start { inset-inline-start: 0; }
+  .rail-steel-cap.is-end { inset-inline-end: 0; }
+
   .rail-track {
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 0.5rem;
+    gap: 0.4rem;
     overflow-x: auto;
-    padding: 0.5rem 0.25rem 1.75rem;
+    padding: 0.25rem 0.25rem 1.25rem;
     scrollbar-width: none;
     touch-action: pan-x pan-y;
   }
@@ -634,73 +788,78 @@ const first = railItems[0];
     position: relative;
     flex: 0 0 auto;
     width: 3rem;
-    transform: translateY(var(--catenary-y, 0px));
-    transition:
-      width 420ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
     outline: none;
     z-index: 2;
   }
   @media (min-width: 768px) {
     .rail-garment {
-      width: 3.75rem;
+      width: 3.5rem;
     }
   }
   .rail-garment.is-active {
-    width: 13.75rem;
+    width: 14.5rem;
   }
   @media (min-width: 768px) {
     .rail-garment.is-active {
-      width: 17.5rem;
+      width: 18rem;
     }
   }
+
   .rail-hanger-assembly {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 3.35rem;
+    height: 3.1rem;
   }
   .rail-hanger-svg {
     width: 100%;
-    max-width: 6.5rem;
-    height: 3.15rem;
+    max-width: 6.25rem;
+    height: 2.95rem;
   }
   .rail-wooden-bar {
-    fill: color-mix(in srgb, var(--clr-accent) 32%, var(--clr-plate));
+    fill: color-mix(in srgb, var(--clr-accent) 28%, var(--clr-plate));
   }
   .rail-hang-tag {
     position: absolute;
-    top: 1.05rem;
-    padding: 0.1rem 0.42rem;
+    top: 1rem;
+    padding: 0.08rem 0.4rem;
     border-radius: var(--radius-tag);
     background-color: var(--clr-surface);
     border: 1px solid var(--clr-border);
-    font-size: 0.65rem;
+    font-size: var(--text-xs);
     font-weight: 800;
     color: var(--clr-ink);
     white-space: nowrap;
     box-shadow: var(--shadow-sm);
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
   }
+  .rail-garment.is-active .rail-hang-tag {
+    opacity: 1;
+  }
+
   .rail-garment-frame {
     position: relative;
     width: 100%;
     height: 17.5rem;
     overflow: hidden;
     border-radius: var(--radius-card);
-    background-color: var(--clr-plate);
-    box-shadow: inset 0 0 18px color-mix(in srgb, var(--clr-ink) 8%, transparent);
-    transition: box-shadow 360ms ease;
+    background-color: transparent;
+    box-shadow: inset 6px 0 14px -8px color-mix(in srgb, var(--clr-ink) 16%, transparent),
+                inset -6px 0 14px -8px color-mix(in srgb, var(--clr-ink) 16%, transparent);
+    transition: box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   @media (min-width: 768px) {
     .rail-garment-frame {
-      height: 22rem;
+      height: 21.5rem;
     }
   }
   .rail-garment.is-active .rail-garment-frame {
-    box-shadow: var(--shadow-md);
+    box-shadow: none;
   }
   .rail-img-slice,
   .rail-img-full {
@@ -708,17 +867,21 @@ const first = railItems[0];
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center top;
-    transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rail-garment-frame[data-has-cutout="0"] .rail-img-slice,
+  .rail-garment-frame[data-has-cutout="0"] .rail-img-full {
+    mix-blend-mode: multiply;
   }
   .rail-img-slice {
+    object-fit: cover;
     opacity: 0.92;
-    transform: scale(1.06);
   }
   .rail-img-full {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
   .rail-garment.is-active .rail-img-slice {
     opacity: 0;
@@ -735,260 +898,296 @@ const first = railItems[0];
     color: var(--clr-muted);
   }
 
-  /* 3-Column Bottom Rail Footer */
-  .rail-footer {
-    margin-top: 1.5rem;
-    padding-top: 1.1rem;
+  .rail-caption-bar {
+    margin-top: 0.75rem;
+    padding-top: 0.9rem;
     border-top: 1px solid var(--clr-border);
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    align-items: center;
-  }
-  @media (min-width: 768px) {
-    .rail-footer {
-      grid-template-columns: 1fr auto 1fr;
-      gap: 1.5rem;
-    }
-  }
-  .rail-footer-start {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-  .rail-footer-name {
-    margin: 0;
-    font-size: var(--text-base);
-    font-weight: 800;
-    color: var(--clr-ink);
-  }
-  .rail-footer-price {
-    font-size: var(--text-lg);
-    font-weight: 900;
-    color: var(--clr-primary);
-  }
-  .rail-footer-center {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.45rem;
-  }
-  .rail-trackbar {
-    width: 9rem;
-    height: 0.3rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--clr-plate);
-    overflow: hidden;
-  }
-  .rail-trackbar-thumb {
-    display: block;
-    height: 100%;
-    border-radius: var(--radius-pill);
-    background-color: var(--clr-ink);
-    transition: margin-inline-start 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .rail-helper-caption {
-    margin: 0;
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--clr-muted);
     text-align: center;
+    gap: 0.25rem;
   }
-  .rail-footer-end {
-    text-align: start;
-  }
-  @media (min-width: 768px) {
-    .rail-footer-end {
-      text-align: end;
-    }
-  }
-  .rail-fabric-note {
+  .rail-caption-name {
     margin: 0;
-    font-size: var(--text-xs);
-    line-height: 1.55;
-    color: var(--clr-muted);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* Instant Front/Back Quick-View Overlay */
-  .rail-qv-overlay[hidden] {
-    display: none;
-  }
-  .rail-qv-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background-color: color-mix(in srgb, var(--clr-surface) 97%, transparent);
-    backdrop-filter: blur(8px);
-    display: grid;
-    place-items: center;
-    padding: 1.25rem;
-    overflow-y: auto;
-    animation: qvFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .rail-qv-shell {
-    position: relative;
-    width: min(62rem, 100%);
-    background-color: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    border-radius: var(--radius-card);
-    padding: 1.5rem;
-    box-shadow: var(--shadow-lg);
-  }
-  .rail-qv-close {
-    position: absolute;
-    top: 1rem;
-    inset-inline-end: 1rem;
-    border: 1px solid var(--clr-border);
-    background-color: var(--clr-surface);
-    color: var(--clr-ink);
-    font-size: var(--text-xs);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
     font-weight: 800;
-    padding: 0.45rem 0.9rem;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    z-index: 4;
+    color: var(--clr-ink);
   }
-  .rail-qv-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    align-items: center;
-  }
-  @media (min-width: 768px) {
-    .rail-qv-grid {
-      grid-template-columns: 1.05fr 1fr;
-      gap: 2.25rem;
-    }
-  }
-  .rail-qv-media {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .rail-qv-hanger {
-    width: 8.5rem;
-    margin-bottom: -0.4rem;
-  }
-  .rail-qv-stage {
-    position: relative;
-    width: 100%;
-    height: 21rem;
+  .rail-caption-meta {
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    border-radius: var(--radius-card);
-    background-color: var(--clr-plate);
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
-  @media (min-width: 768px) {
-    .rail-qv-stage {
-      height: 26rem;
-    }
+  .rail-caption-price {
+    font-size: var(--text-base);
+    font-weight: 900;
+    color: var(--clr-primary);
   }
-  .rail-qv-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  .rail-caption-sep,
+  .rail-caption-helper {
+    font-size: var(--text-xs);
+    color: var(--clr-muted);
+    font-weight: 600;
   }
-  .rail-qv-img.is-detail-zoom {
-    transform: scale(1.18);
+
+  /* Stage 2: Focused Solo Garment Stage + Top-Right Color Hang-Tags + Curtain Sweep */
+  .rail-solo[hidden] {
+    display: none;
   }
-  .rail-qv-arrow {
+  .rail-solo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem 0.5rem;
+    animation: soloFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rail-solo-back {
     position: absolute;
-    top: 50%;
+    top: 42%;
+    inset-inline-start: 0.5rem;
     transform: translateY(-50%);
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--clr-border);
-    background-color: color-mix(in srgb, var(--clr-surface) 90%, transparent);
+    background-color: var(--clr-surface);
     color: var(--clr-ink);
-    font-size: var(--text-xl);
-    line-height: 1;
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    z-index: 3;
+    box-shadow: var(--shadow-md);
+    z-index: 6;
+    transition: transform 200ms ease, background-color 200ms ease;
   }
-  .rail-qv-arrow.prev { inset-inline-start: 0.75rem; }
-  .rail-qv-arrow.next { inset-inline-end: 0.75rem; }
-  .rail-qv-angle-bar {
-    margin-top: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  .rail-solo-back:hover {
+    transform: translateY(-50%) scale(1.06);
+    background-color: var(--clr-plate);
   }
-  .rail-qv-dots {
+
+  .rail-solo-tags[hidden] {
+    display: none;
+  }
+  .rail-solo-tags {
+    position: relative;
+    align-self: flex-end;
     display: flex;
+    flex-direction: column;
+    align-items: flex-end;
     gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    z-index: 6;
   }
-  .rail-qv-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: var(--radius-pill);
-    border: 0;
-    background-color: var(--clr-border);
-    cursor: pointer;
-    transition: all 200ms ease;
+  @media (min-width: 768px) {
+    .rail-solo-tags {
+      position: absolute;
+      top: 0.25rem;
+      inset-inline-end: 0.75rem;
+      margin-bottom: 0;
+    }
   }
-  .rail-qv-dot.is-active {
-    width: 1.5rem;
-    background-color: var(--clr-ink);
-  }
-  .rail-qv-angle-label {
+  .rail-solo-tags-label {
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--clr-muted);
   }
-
-  .rail-qv-buybox {
+  .rail-solo-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  :global(.rail-color-tag) {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding-top: 1rem;
+    align-items: center;
+    padding: 0.25rem 0.35rem 0.35rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
   }
-  .rail-qv-rank {
-    margin: 0;
+  :global(.rail-color-tag:hover) {
+    transform: translateY(-2px);
+  }
+  :global(.rail-color-tag.is-selected) {
+    border-color: var(--clr-primary);
+    box-shadow: var(--shadow-md);
+  }
+  :global(.rail-color-tag-hook) {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--clr-ink);
+    margin-bottom: 0.2rem;
+  }
+  :global(.rail-color-tag-body) {
+    position: relative;
+    width: 2.1rem;
+    height: 2.35rem;
+    border-radius: var(--radius-tag);
+    background-color: var(--clr-plate);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  :global(.rail-color-tag-thumb) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  :global(.rail-color-tag-dot) {
+    position: absolute;
+    bottom: 2px;
+    inset-inline-end: 2px;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--swatch-clr, var(--clr-primary));
+    border: 1px solid var(--clr-surface);
+  }
+  :global(.rail-color-tag-name) {
+    margin-top: 0.2rem;
     font-size: var(--text-xs);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--clr-primary);
+    font-weight: 700;
+    color: var(--clr-ink);
+    max-width: 4.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .rail-qv-title {
+
+  .rail-solo-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(22rem, 100%);
+  }
+  .rail-solo-hanger {
+    width: 8.5rem;
+    margin-bottom: -0.45rem;
+    z-index: 2;
+  }
+  .rail-solo-garment-box {
+    position: relative;
+    width: 100%;
+    height: 21rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    .rail-solo-garment-box {
+      height: 25rem;
+    }
+  }
+  .rail-solo-garment-box[data-has-cutout="0"] .rail-solo-img {
+    mix-blend-mode: multiply;
+  }
+  .rail-solo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .rail-solo-curtain {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .rail-solo-curtain.is-sweeping {
+    animation: curtainWipe 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .rail-solo-curtain-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-color: var(--curtain-tint, transparent);
+    mix-blend-mode: color;
+  }
+  .rail-solo-curtain-tint.is-tinted {
+    opacity: 0.42;
+  }
+  .rail-solo-floor-shadow {
+    width: 12rem;
+    height: 1rem;
+    margin-top: 0.25rem;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    background-image: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--clr-ink) 16%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .rail-solo-buy {
+    margin-top: 1rem;
+    width: min(26rem, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .rail-solo-title {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
     font-weight: 900;
     color: var(--clr-ink);
   }
-  .rail-qv-pricing {
+  .rail-solo-pricing {
     display: flex;
     align-items: baseline;
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
-  .rail-qv-price {
+  .rail-solo-price {
     font-size: var(--text-xl);
     font-weight: 900;
-    color: var(--clr-ink);
+    color: var(--clr-primary);
   }
-  .rail-qv-compare {
+  .rail-solo-compare {
     font-size: var(--text-sm);
     color: var(--clr-muted);
     text-decoration: line-through;
   }
-  .rail-qv-sizes {
+  .rail-solo-sizes-wrap[hidden] {
+    display: none;
+  }
+  .rail-solo-sizes-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .rail-solo-sizes-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--clr-muted);
+  }
+  .rail-solo-sizes {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.45rem;
   }
-  :global(.rail-qv-size-pill) {
-    min-width: 2.625rem;
-    height: 2.625rem;
-    padding-inline: 0.65rem;
+  :global(.rail-solo-size-pill) {
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding-inline: 0.7rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--clr-border);
     background-color: var(--clr-surface);
@@ -998,38 +1197,43 @@ const first = railItems[0];
     cursor: pointer;
     transition: all 180ms ease;
   }
-  :global(.rail-qv-size-pill.is-selected) {
+  :global(.rail-solo-size-pill.is-selected) {
     background-color: var(--clr-ink);
     border-color: var(--clr-ink);
     color: var(--clr-surface);
   }
-  :global(.rail-qv-size-pill.is-oos) {
+  :global(.rail-solo-size-pill.is-oos) {
     opacity: 0.4;
     text-decoration: line-through;
     cursor: not-allowed;
   }
-  .rail-qv-actions {
+
+  .rail-solo-actions {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
   }
-  .rail-qv-order-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .rail-solo-order-btn {
     width: 100%;
-    padding: 0.85rem 1.25rem;
+    padding: 0.9rem 1.4rem;
+    border: 0;
     border-radius: var(--radius-pill);
     background-color: var(--clr-primary);
     color: var(--clr-surface);
     font-size: var(--text-sm);
     font-weight: 800;
-    text-decoration: none;
-    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: transform 180ms ease;
   }
-  .rail-qv-cart-btn {
+  .rail-solo-order-btn:hover {
+    transform: translateY(-1px);
+  }
+  .rail-solo-cart-btn {
     width: 100%;
-    padding: 0.65rem 1.25rem;
+    padding: 0.65rem 1.2rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--clr-border);
     background-color: transparent;
@@ -1038,14 +1242,23 @@ const first = railItems[0];
     font-weight: 700;
     cursor: pointer;
   }
-  .rail-qv-desc {
-    margin: 0;
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--clr-muted);
+
+  @keyframes curtainWipe {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0% 0);
+    }
   }
-  @keyframes qvFadeIn {
-    from { opacity: 0; transform: scale(0.98); }
-    to { opacity: 1; transform: scale(1); }
+  @keyframes soloFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 </style>

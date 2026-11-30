@@ -214,8 +214,11 @@ export async function createStudioCutoutBlob(
     }
 
     ctx.putImageData(imageData, 0, 0);
+
+    // Trim excess transparent margins so the garment top aligns accurately with the hanger hook
+    const trimmedCanvas = trimTransparentBounds(canvas, width, height, data);
     const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob((b) => resolve(b), "image/webp", 0.9),
+      trimmedCanvas.toBlob((b) => resolve(b), "image/webp", 0.9),
     );
     if (!blob) return null;
 
@@ -227,6 +230,53 @@ export async function createStudioCutoutBlob(
   } catch {
     return null;
   }
+}
+
+function trimTransparentBounds(
+  sourceCanvas: HTMLCanvasElement,
+  width: number,
+  height: number,
+  data: Uint8ClampedArray,
+): HTMLCanvasElement {
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  const alphaThreshold = 18;
+
+  for (let y = 0; y < height; y++) {
+    const rowOffset = y * width * 4;
+    for (let x = 0; x < width; x++) {
+      if (data[rowOffset + x * 4 + 3] > alphaThreshold) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  if (maxX < minX || maxY < minY) return sourceCanvas;
+
+  // Keep 2px horizontal breathing room and 0px top gap so collar/shoulders meet the hanger
+  const padX = 2;
+  const padBottom = 4;
+  const cropX = Math.max(0, minX - padX);
+  const cropY = Math.max(0, minY);
+  const cropW = Math.min(width - cropX, maxX - minX + 1 + padX * 2);
+  const cropH = Math.min(height - cropY, maxY - minY + 1 + padBottom);
+
+  if (cropW <= 0 || cropH <= 0 || (cropW >= width - 4 && cropH >= height - 4)) {
+    return sourceCanvas;
+  }
+
+  const out = document.createElement("canvas");
+  out.width = cropW;
+  out.height = cropH;
+  const outCtx = out.getContext("2d");
+  if (!outCtx) return sourceCanvas;
+  outCtx.drawImage(sourceCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+  return out;
 }
 
 export async function processStudioProductImage(

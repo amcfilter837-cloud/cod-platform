@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { Button, Card, Field, Select } from "@/components/ui";
 import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
+import { listAllProducts, updateProduct } from "@/features/products/api";
+import { uploadImageFile } from "@/features/uploads/api";
+import { processRemoteImageToCutout } from "@/lib/auto-cutout";
 import {
   getBrandShowcaseSettings,
   updateBrandShowcaseSettings,
@@ -18,6 +21,8 @@ export function BrandShowcaseSettings() {
   >("grid");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [converting, setConverting] = useState(false);
+  const [convertProgress, setConvertProgress] = useState<{ done: number; total: number } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -65,6 +70,53 @@ export function BrandShowcaseSettings() {
       notify.error(t("brand_showcase.error_save"));
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleBulkCutoutConvert() {
+    if (converting) return;
+    setConverting(true);
+    try {
+      const products = await listAllProducts();
+      const targets = products.filter(
+        (p) => !p.cutoutImageUrl && p.images && p.images.length > 0 && p.images[0]?.url,
+      );
+      if (targets.length === 0) {
+        notify.success(t("brand_showcase.bulk_cutout_none"));
+        return;
+      }
+      setConvertProgress({ done: 0, total: targets.length });
+      let convertedCount = 0;
+      for (let i = 0; i < targets.length; i++) {
+        const prod = targets[i];
+        const primaryUrl = prod.images?.[0]?.url;
+        if (primaryUrl) {
+          try {
+            const { auraColorHex, cutoutFile } = await processRemoteImageToCutout(primaryUrl, prod.handle || prod.id);
+            if (cutoutFile) {
+              const uploaded = await uploadImageFile(cutoutFile, "products");
+              await updateProduct(prod.id, {
+                cutoutImageUrl: uploaded.url,
+                auraColorHex,
+              });
+              convertedCount += 1;
+            }
+          } catch {
+            // Skip failed item and continue batch
+          }
+        }
+        setConvertProgress({ done: i + 1, total: targets.length });
+      }
+      if (convertedCount > 0) {
+        notify.success(t("brand_showcase.bulk_cutout_done", { count: convertedCount }));
+      } else {
+        notify.error(t("brand_showcase.bulk_cutout_error"));
+      }
+    } catch {
+      notify.error(t("brand_showcase.bulk_cutout_error"));
+    } finally {
+      setConverting(false);
+      setConvertProgress(null);
     }
   }
 
@@ -152,6 +204,41 @@ export function BrandShowcaseSettings() {
           })}
         </div>
       </Field>
+
+      <div className="rounded-xl border border-border/80 bg-muted/30 p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-xs font-bold text-foreground">
+              {t("brand_showcase.bulk_cutout_title")}
+            </p>
+            <p className="text-[11px] text-muted-foreground">
+              {t("brand_showcase.bulk_cutout_desc")}
+            </p>
+            {convertProgress && (
+              <p className="text-[11px] font-semibold text-primary">
+                {t("brand_showcase.bulk_cutout_progress", {
+                  done: convertProgress.done,
+                  total: convertProgress.total,
+                })}
+              </p>
+            )}
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading || converting}
+            onClick={() => void handleBulkCutoutConvert()}
+          >
+            {converting ? (
+              <Loader2 size={14} className="me-1.5 animate-spin" />
+            ) : (
+              <Wand2 size={14} className="me-1.5" />
+            )}
+            {converting ? t("brand_showcase.bulk_cutout_running") : t("brand_showcase.bulk_cutout_btn")}
+          </Button>
+        </div>
+      </div>
 
       <div className="flex justify-end">
         <Button type="button" size="sm" disabled={loading || saving} onClick={() => void handleSave()}>
