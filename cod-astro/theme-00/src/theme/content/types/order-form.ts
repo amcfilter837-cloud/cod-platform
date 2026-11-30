@@ -83,14 +83,12 @@ export type OrderFormStrings = {
   lpStickyOrderNow: string;
   railEyebrow: string;
   railHeadline: string;
-  railHelperCaption: string;
   railFabricDefault: string;
   railQuickViewOrderCta: string;
   railQuickViewAddCart: string;
   railQuickViewOutOfStock: string;
   railBackToRail: string;
   railColorVariantsLabel: string;
-  railSizeLabel: string;
   railShopCollectionCta: string;
   railPiecesUnit: string;
   railSwipeFrontHint: string;
