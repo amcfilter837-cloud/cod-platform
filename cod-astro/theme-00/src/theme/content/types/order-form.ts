@@ -91,6 +91,15 @@ export type OrderFormStrings = {
   railBackToRail: string;
   railColorVariantsLabel: string;
   railSizeLabel: string;
+  railShopCollectionCta: string;
+  railPiecesUnit: string;
+  railSwipeFrontHint: string;
+  railSwipeBackHint: string;
+  railAddingLabel: string;
+  railAddedLabel: string;
+  railChestLabel: string;
+  railLengthLabel: string;
+  railUnitCm: string;
   auraStageEyebrow: string;
   auraStageHeadline: string;
   auraModeLineup: string;

@@ -103,7 +103,9 @@
     "pick_images": "Cliquez ou glissez les images ici",
     "drop_image": "Déposez l'image ici",
     "pick_image": "Cliquez ou glissez une image ici",
-    "formats": "JPG, PNG, WebP, GIF · max {mb} Mo"
+    "formats": "JPG, PNG, WebP, GIF · max {mb} Mo",
+    "front_view": "Vue de face",
+    "back_view": "Vue de dos"
   },
   "confirm_type": "Saisissez {text} pour confirmer",
   "confirm_copy": "Copier",
