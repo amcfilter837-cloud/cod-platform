@@ -34,6 +34,7 @@ import arThemes from "../../locales/ar/themes.json";
 import arAnalytics from "../../locales/ar/analytics.json";
 import arMarketing from "../../locales/ar/marketing.json";
 import arInventory from "../../locales/ar/inventory.json";
+import arShareLinks from "../../locales/ar/share-links.json";
 
 import enOrders from "../../locales/en/orders.json";
 import enAuth from "../../locales/en/auth.json";
@@ -67,6 +68,7 @@ import enThemes from "../../locales/en/themes.json";
 import enAnalytics from "../../locales/en/analytics.json";
 import enMarketing from "../../locales/en/marketing.json";
 import enInventory from "../../locales/en/inventory.json";
+import enShareLinks from "../../locales/en/share-links.json";
 
 import frOrders from "../../locales/fr/orders.json";
 import frAuth from "../../locales/fr/auth.json";
@@ -100,21 +102,22 @@ import frThemes from "../../locales/fr/themes.json";
 import frAnalytics from "../../locales/fr/analytics.json";
 import frMarketing from "../../locales/fr/marketing.json";
 import frInventory from "../../locales/fr/inventory.json";
+import frShareLinks from "../../locales/fr/share-links.json";
 
 import type { Locale } from "./config";
 
-export const NAMESPACES = ["orders", "auth", "common", "navigation", "dashboard", "customers", "customer-groups", "customer-tags", "reviews", "products", "product-groups", "offers", "coupons", "landing-pages", "delivery", "delivery_companies", "settings", "team", "mcp", "profile", "store-pages", "menus", "collections", "checkout-form", "whatsapp", "translations", "events", "apps", "themes", "analytics", "marketing", "inventory"] as const;
+export const NAMESPACES = ["orders", "auth", "common", "navigation", "dashboard", "customers", "customer-groups", "customer-tags", "reviews", "products", "product-groups", "offers", "coupons", "landing-pages", "delivery", "delivery_companies", "settings", "team", "mcp", "profile", "store-pages", "menus", "collections", "checkout-form", "whatsapp", "translations", "events", "apps", "themes", "analytics", "marketing", "inventory", "share-links"] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 export type Dict = Record<string, unknown>;
 
 const DICTS: Record<Locale, Partial<Record<Namespace, Dict>>> = {
-  ar: { orders: arOrders, auth: arAuth, common: arCommon, navigation: arNavigation, dashboard: arDashboard, customers: arCustomers, "customer-groups": arCustomerGroups, "customer-tags": arCustomerTags, reviews: arReviews, products: arProducts, "product-groups": arProductGroups, offers: arOffers, coupons: arCoupons, "landing-pages": arLandingPages, delivery: arDelivery, delivery_companies: arDeliveryCompanies, settings: arSettings, team: arTeam, mcp: arMcp, profile: arProfile, "store-pages": arStorePages, menus: arMenus, collections: arCollections, "checkout-form": arCheckoutForm, whatsapp: arWhatsapp, translations: arTranslations, events: arEvents, apps: arApps, themes: arThemes, analytics: arAnalytics, marketing: arMarketing, inventory: arInventory },
-  en: { orders: enOrders, auth: enAuth, common: enCommon, navigation: enNavigation, dashboard: enDashboard, customers: enCustomers, "customer-groups": enCustomerGroups, "customer-tags": enCustomerTags, reviews: enReviews, products: enProducts, "product-groups": enProductGroups, offers: enOffers, coupons: enCoupons, "landing-pages": enLandingPages, delivery: enDelivery, delivery_companies: enDeliveryCompanies, settings: enSettings, team: enTeam, mcp: enMcp, profile: enProfile, "store-pages": enStorePages, menus: enMenus, collections: enCollections, "checkout-form": enCheckoutForm, whatsapp: enWhatsapp, translations: enTranslations, events: enEvents, apps: enApps, themes: enThemes, analytics: enAnalytics, marketing: enMarketing, inventory: enInventory },
-  fr: { orders: frOrders, auth: frAuth, common: frCommon, navigation: frNavigation, dashboard: frDashboard, customers: frCustomers, "customer-groups": frCustomerGroups, "customer-tags": frCustomerTags, reviews: frReviews, products: frProducts, "product-groups": frProductGroups, offers: frOffers, coupons: frCoupons, "landing-pages": frLandingPages, delivery: frDelivery, delivery_companies: frDeliveryCompanies, settings: frSettings, team: frTeam, mcp: frMcp, profile: frProfile, "store-pages": enStorePages, menus: frMenus, collections: frCollections, "checkout-form": frCheckoutForm, whatsapp: frWhatsapp, translations: frTranslations, events: frEvents, apps: frApps, themes: frThemes, analytics: frAnalytics, marketing: frMarketing, inventory: frInventory },
+  ar: { orders: arOrders, auth: arAuth, common: arCommon, navigation: arNavigation, dashboard: arDashboard, customers: arCustomers, "customer-groups": arCustomerGroups, "customer-tags": arCustomerTags, reviews: arReviews, products: arProducts, "product-groups": arProductGroups, offers: arOffers, coupons: arCoupons, "landing-pages": arLandingPages, delivery: arDelivery, delivery_companies: arDeliveryCompanies, settings: arSettings, team: arTeam, mcp: arMcp, profile: arProfile, "store-pages": arStorePages, menus: arMenus, collections: arCollections, "checkout-form": arCheckoutForm, whatsapp: arWhatsapp, translations: arTranslations, events: arEvents, apps: arApps, themes: arThemes, analytics: arAnalytics, marketing: arMarketing, inventory: arInventory, "share-links": arShareLinks },
+  en: { orders: enOrders, auth: enAuth, common: enCommon, navigation: enNavigation, dashboard: enDashboard, customers: enCustomers, "customer-groups": enCustomerGroups, "customer-tags": enCustomerTags, reviews: enReviews, products: enProducts, "product-groups": enProductGroups, offers: enOffers, coupons: enCoupons, "landing-pages": enLandingPages, delivery: enDelivery, delivery_companies: enDeliveryCompanies, settings: enSettings, team: enTeam, mcp: enMcp, profile: enProfile, "store-pages": enStorePages, menus: enMenus, collections: enCollections, "checkout-form": enCheckoutForm, whatsapp: enWhatsapp, translations: enTranslations, events: enEvents, apps: enApps, themes: enThemes, analytics: enAnalytics, marketing: enMarketing, inventory: enInventory, "share-links": enShareLinks },
+  fr: { orders: frOrders, auth: frAuth, common: frCommon, navigation: frNavigation, dashboard: frDashboard, customers: frCustomers, "customer-groups": frCustomerGroups, "customer-tags": frCustomerTags, reviews: frReviews, products: frProducts, "product-groups": frProductGroups, offers: frOffers, coupons: frCoupons, "landing-pages": frLandingPages, delivery: frDelivery, delivery_companies: frDeliveryCompanies, settings: frSettings, team: frTeam, mcp: frMcp, profile: frProfile, "store-pages": enStorePages, menus: frMenus, collections: frCollections, "checkout-form": frCheckoutForm, whatsapp: frWhatsapp, translations: frTranslations, events: frEvents, apps: frApps, themes: frThemes, analytics: frAnalytics, marketing: frMarketing, inventory: frInventory, "share-links": frShareLinks },
 };
+
+import { DEFAULT_LOCALE } from "./config";
 
 export function getDict(locale: Locale, ns: Namespace): Dict {
   return DICTS[locale][ns] ?? DICTS[DEFAULT_LOCALE][ns] ?? {};
 }
-
-import { DEFAULT_LOCALE } from "./config";

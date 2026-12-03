@@ -34,7 +34,7 @@ export function GeneralSettings({
           themeId,
           logoKey: logo?.key ?? null,
           currencySymbol: currencySymbol.trim() || storeConfig.currencySymbol,
-          // Empty input clears the domain (links fall back to the deployment's
+          // Empty input clears the domain (links fall back to deployment's
           // storefront URL); otherwise send the trimmed hostname.
           domain: domain.trim() === "" ? null : domain.trim(),
         });

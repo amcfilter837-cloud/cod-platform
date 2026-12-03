@@ -16,6 +16,11 @@ export interface StoreLegalSettingsData {
   customDomain: string | null;
   domainStatus: string;
   updatedAt: string;
+  whatsappNumber: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
+  supportPhone: string;
 }
 
 export function generateAlgerianCodPolicies(input: {
@@ -107,6 +112,11 @@ export async function getStoreLegalSettings(db: AppDb): Promise<StoreLegalSettin
       returnWindowDays: 7,
       customDomain: store.domain ?? null,
       domainStatus: "pending_dns",
+      whatsappNumber: "",
+      facebookUrl: "",
+      instagramUrl: "",
+      tiktokUrl: "",
+      supportPhone: "",
       updatedAt: store.updatedAt,
     };
   }
@@ -124,6 +134,11 @@ export async function getStoreLegalSettings(db: AppDb): Promise<StoreLegalSettin
     returnWindowDays: settings.returnWindowDays,
     customDomain: settings.customDomain ?? store.domain ?? null,
     domainStatus: settings.domainStatus,
+    whatsappNumber: settings.whatsappNumber ?? "",
+    facebookUrl: settings.facebookUrl ?? "",
+    instagramUrl: settings.instagramUrl ?? "",
+    tiktokUrl: settings.tiktokUrl ?? "",
+    supportPhone: settings.supportPhone ?? "",
     updatedAt: settings.updatedAt,
   };
 }
@@ -141,6 +156,11 @@ export async function upsertStoreLegalSettings(
     returnWindowDays: number;
     customDomain: string | null;
     domainStatus: string;
+    whatsappNumber: string;
+    facebookUrl: string;
+    instagramUrl: string;
+    tiktokUrl: string;
+    supportPhone: string;
   }>
 ): Promise<StoreLegalSettingsData | null> {
   const [store] = await db.select().from(stores).limit(1);
@@ -166,6 +186,11 @@ export async function upsertStoreLegalSettings(
       returnWindowDays: input.returnWindowDays ?? 7,
       customDomain: input.customDomain ?? store.domain ?? null,
       domainStatus: input.domainStatus ?? "pending_dns",
+      whatsappNumber: input.whatsappNumber ?? "",
+      facebookUrl: input.facebookUrl ?? "",
+      instagramUrl: input.instagramUrl ?? "",
+      tiktokUrl: input.tiktokUrl ?? "",
+      supportPhone: input.supportPhone ?? "",
       updatedAt: now,
     });
   } else {
@@ -182,6 +207,11 @@ export async function upsertStoreLegalSettings(
         ...(input.returnWindowDays !== undefined ? { returnWindowDays: input.returnWindowDays } : {}),
         ...(input.customDomain !== undefined ? { customDomain: input.customDomain } : {}),
         ...(input.domainStatus !== undefined ? { domainStatus: input.domainStatus } : {}),
+        ...(input.whatsappNumber !== undefined ? { whatsappNumber: input.whatsappNumber } : {}),
+        ...(input.facebookUrl !== undefined ? { facebookUrl: input.facebookUrl } : {}),
+        ...(input.instagramUrl !== undefined ? { instagramUrl: input.instagramUrl } : {}),
+        ...(input.tiktokUrl !== undefined ? { tiktokUrl: input.tiktokUrl } : {}),
+        ...(input.supportPhone !== undefined ? { supportPhone: input.supportPhone } : {}),
         updatedAt: now,
       })
       .where(eq(storeSettings.storeId, store.id));

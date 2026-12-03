@@ -68,6 +68,17 @@ export const updateStoreSchema = z.object({
     .optional(),
   /** Which rate a basket spanning several shipping profiles pays. */
   cartShippingMode: z.enum(["highest", "default_profile"]).optional(),
+
+  /** WhatsApp number for direct chat links. */
+  whatsappNumber: z.string().max(30).optional(),
+  /** Facebook page URL. */
+  facebookUrl: z.string().url().max(500).optional(),
+  /** Instagram profile URL. */
+  instagramUrl: z.string().url().max(500).optional(),
+  /** TikTok URL. */
+  tiktokUrl: z.string().url().max(500).optional(),
+  /** Support phone for storefront support pages. */
+  supportPhone: z.string().max(30).optional(),
 });
 
 export type UpdateStoreInput = z.infer<typeof updateStoreSchema>;

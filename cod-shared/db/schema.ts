@@ -1091,6 +1091,18 @@ export const stores = sqliteTable("stores", {
    */
   shippingLabelJson: text("shipping_label_json"),
 
+  // ── Boutique social contact links (appended by migration 0124 + 0125) ───────
+  /** WhatsApp number for direct chat links. */
+  whatsappNumber: text("whatsapp_number").notNull().default(''),
+  /** Facebook page URL. */
+  facebookUrl: text("facebook_url").notNull().default(''),
+  /** Instagram profile URL. */
+  instagramUrl: text("instagram_url").notNull().default(''),
+  /** TikTok URL. */
+  tiktokUrl: text("tiktok_url").notNull().default(''),
+  /** Support phone for storefront support pages. */
+  supportPhone: text("support_phone").notNull().default(''),
+
   // ── Media keys (appended by migration 0068, ADR 0021) ─────────────────────
   /** The logo's Media Key. */
   logoKey: text("logo_key"),
@@ -2830,6 +2842,11 @@ export const storeSettings = sqliteTable("store_settings", {
   productShowcaseStyle: text("product_showcase_style", {
     enum: ["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"],
   }).notNull().default("grid"),
+  whatsappNumber: text("whatsapp_number").notNull().default(""),
+  facebookUrl: text("facebook_url").notNull().default(""),
+  instagramUrl: text("instagram_url").notNull().default(""),
+  tiktokUrl: text("tiktok_url").notNull().default(""),
+  supportPhone: text("support_phone").notNull().default(""),
 });
 
 export const demoEphemeralMedia = sqliteTable("demo_ephemeral_media", {

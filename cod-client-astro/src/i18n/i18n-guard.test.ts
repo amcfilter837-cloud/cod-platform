@@ -14,7 +14,7 @@ const NAMESPACES = [
   "customer-groups", "customer-tags", "reviews", "products", "product-groups",
   "offers", "coupons", "landing-pages", "delivery", "delivery_companies", "settings",
   "team", "mcp", "profile", "store-pages", "menus", "collections", "checkout-form", "whatsapp",
-  "translations", "events", "apps", "themes", "analytics", "marketing", "inventory",
+  "translations", "events", "apps", "themes", "analytics", "marketing", "inventory", "share-links",
 ] as const;
 const EXTENSIONS = new Set([".astro", ".js", ".jsx", ".ts", ".tsx"]);
 

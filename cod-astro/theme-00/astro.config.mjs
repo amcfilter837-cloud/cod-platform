@@ -4,6 +4,8 @@ import icon from "astro-icon";
 import { PAGES_CACHE_TAG } from "@wocart/storefront/server";
 import themeFonts from "./src/theme/fonts.json" with { type: "json" };
 
+import react from "@astrojs/react";
+
 const isVercel = process.env.DEPLOY_TARGET === "vercel";
 // Images: both builds use the theme's own image service
 // (src/theme/utils/image-service.ts) — every media-domain <Image> is resized
@@ -89,67 +91,65 @@ export default defineConfig({
     // linked, so the page's CSS is cached and shared across every page.
     inlineStylesheets: "auto",
   },
-  integrations: [
-    icon({
-      include: {
-        heroicons: [
-          "check-badge",       // features: Authentic Products, verified buyer
-          "truck",             // features: Fast Delivery, announcement bar
-          "banknotes",         // features: COD, HowItWorks step 3
-          "clock",             // features: 24/7 Support
-          "arrow-right",       // CTA arrows
-          "magnifying-glass",  // search
-          "bars-3",            // phone menu toggle
-          "shopping-bag",      // HowItWorks, product card order btn
-          "shopping-cart",     // express funnel cart link
-          "chat-bubble-left-right", // HowItWorks step 2
-          "chat-bubble-oval-left-ellipsis", // floating WhatsApp CTA
-          "globe-alt",         // store language / region
-          "check",             // selected state checkmarks
-          "chevron-down",      // dropdown toggle
-          "chevron-left",      // announcement bar: previous message
-          "chevron-right",     // announcement bar: next message
-          "sparkles-solid",    // scrolling text: between messages
-          "arrow-up-left",     // category tiles: "discover all" (RTL flips it)
-          "shield-check",      // order form: no prepayment
-          "arrow-path",        // order form: exchange policy
-          "map-pin",           // order form: address
-          "user",              // order form: name
-          "fire",              // product page: stock running low
-          "photo",             // image placeholder
-          "home",              // mobile nav
-          "share",             // hero floating share button
-          "heart",             // hero floating wishlist toggle
-          "squares-2x2",       // mobile nav products
-          "check-circle",      // review success, verified buyer
-          "credit-card",       // trust: COD payment
-          "envelope",          // contact: the store's email
-          "bolt",              // trust: fast / low stock
-          "phone",             // thank-you step 1
-          "cube",              // thank-you step 2 (package)
-          "gift",              // offer free label
-          "tag",               // coupon code box
-          "exclamation-triangle", // warning/error
-          "chat-bubble-left",  // WhatsApp CTA
-          "chat-bubble-left-ellipsis", // OTP step
-          "star",              // reviews header
-          "star-solid",        // filled rating stars
-          "home-modern",       // delivery: home
-          "x-mark",            // cart drawer close button
-          "minus",             // cart line quantity decrease
-          "plus",              // cart line quantity increase
-          "trash",             // cart line remove button
-          "language",          // header language switcher
-          "microphone",        // review form: record a voice note
-          "stop",              // review form: stop recording
-          "play-solid",        // review voice note: play
-          "pause-solid",       // review voice note: pause
-          "paper-clip",        // review form: send an audio file
-          "camera",            // review form: add photos
-        ],
-      },
-    }),
-  ],
+  integrations: [icon({
+    include: {
+      heroicons: [
+        "check-badge",       // features: Authentic Products, verified buyer
+        "truck",             // features: Fast Delivery, announcement bar
+        "banknotes",         // features: COD, HowItWorks step 3
+        "clock",             // features: 24/7 Support
+        "arrow-right",       // CTA arrows
+        "magnifying-glass",  // search
+        "bars-3",            // phone menu toggle
+        "shopping-bag",      // HowItWorks, product card order btn
+        "shopping-cart",     // express funnel cart link
+        "chat-bubble-left-right", // HowItWorks step 2
+        "chat-bubble-oval-left-ellipsis", // floating WhatsApp CTA
+        "globe-alt",         // store language / region
+        "check",             // selected state checkmarks
+        "chevron-down",      // dropdown toggle
+        "chevron-left",      // announcement bar: previous message
+        "chevron-right",     // announcement bar: next message
+        "sparkles-solid",    // scrolling text: between messages
+        "arrow-up-left",     // category tiles: "discover all" (RTL flips it)
+        "shield-check",      // order form: no prepayment
+        "arrow-path",        // order form: exchange policy
+        "map-pin",           // order form: address
+        "user",              // order form: name
+        "fire",              // product page: stock running low
+        "photo",             // image placeholder
+        "home",              // mobile nav
+        "share",             // hero floating share button
+        "heart",             // hero floating wishlist toggle
+        "squares-2x2",       // mobile nav products
+        "check-circle",      // review success, verified buyer
+        "credit-card",       // trust: COD payment
+        "envelope",          // contact: the store's email
+        "bolt",              // trust: fast / low stock
+        "phone",             // thank-you step 1
+        "cube",              // thank-you step 2 (package)
+        "gift",              // offer free label
+        "tag",               // coupon code box
+        "exclamation-triangle", // warning/error
+        "chat-bubble-left",  // WhatsApp CTA
+        "chat-bubble-left-ellipsis", // OTP step
+        "star",              // reviews header
+        "star-solid",        // filled rating stars
+        "home-modern",       // delivery: home
+        "x-mark",            // cart drawer close button
+        "minus",             // cart line quantity decrease
+        "plus",              // cart line quantity increase
+        "trash",             // cart line remove button
+        "language",          // header language switcher
+        "microphone",        // review form: record a voice note
+        "stop",              // review form: stop recording
+        "play-solid",        // review voice note: play
+        "pause-solid",       // review voice note: pause
+        "paper-clip",        // review form: send an audio file
+        "camera",            // review form: add photos
+      ],
+    },
+  }), react()],
   vite: {
     cacheDir: devServer ? "node_modules/.vite-dev" : undefined,
     plugins: [tailwindcss()],

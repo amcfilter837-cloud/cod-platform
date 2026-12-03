@@ -64,7 +64,18 @@
     "cart_enabled_hint": "Désactivé par défaut. Votre boutique conserve son formulaire de commande en un clic dans tous les cas.",
     "cart_enabled_note": "« Ajouter au panier » apparaît à côté de votre formulaire de commande, sans le remplacer. Les clients qui achètent un seul produit conservent la même commande en une étape. Un client avec plusieurs produits les confirme ensemble sur une page de commande.",
     "languages_title": "Langues",
-    "languages_subtitle": "Les langues dans lesquelles votre boutique est proposée. Ajoutez une langue, traduisez, puis publiez-la."
+    "languages_subtitle": "Les langues dans lesquelles votre boutique est proposée. Ajoutez une langue, traduisez, puis publiez-la.",
+    "boutique_social_title": "Liens Sociaux & Contact de la Boutique",
+    "whatsapp_number_label": "Numéro WhatsApp",
+    "whatsapp_number_placeholder": "ex: 213555123456",
+    "facebook_url_label": "URL de la page Facebook",
+    "facebook_url_placeholder": "https://facebook.com/votrepage",
+    "instagram_url_label": "URL du profil Instagram",
+    "instagram_url_placeholder": "https://instagram.com/votreprofil",
+    "tiktok_url_label": "URL TikTok",
+    "tiktok_url_placeholder": "https://tiktok.com/@votresaisont",
+    "support_phone_label": "Téléphone de support",
+    "support_phone_placeholder": "ex: 021 23 45 67"
   },
   "shipping": {
     "title": "Tarifs de livraison",
@@ -287,5 +298,20 @@
     "status_active": "Actif",
     "status_expiring_soon": "Expire bientôt",
     "status_suspended": "Suspendu"
+  },
+  "social_contact": {
+    "title": "Liens Sociaux & Contact de la Boutique",
+    "subtitle": "Chat WhatsApp direct et vos pages officielles Facebook, Instagram et TikTok. Affichés sur la barre flottante de chaque page d'atterrissage.",
+    "whatsapp_label": "Numéro WhatsApp",
+    "whatsapp_hint": "Format international complet, ex: 213555123456. Ouvre une discussion WhatsApp avec votre boutique.",
+    "support_phone_label": "Téléphone de support",
+    "support_phone_hint": "Numéro de service client affiché sur la fenêtre de contact.",
+    "instagram_label": "URL du profil Instagram",
+    "facebook_label": "URL de la page Facebook",
+    "tiktok_label": "URL TikTok",
+    "save_btn": "Enregistrer",
+    "error_load": "Impossible de charger les liens sociaux",
+    "error_save": "Impossible d'enregistrer les liens sociaux",
+    "saved": "Liens sociaux enregistrés avec succès"
   }
 }

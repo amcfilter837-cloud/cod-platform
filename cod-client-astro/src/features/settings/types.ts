@@ -30,6 +30,11 @@ export interface StoreConfig {
   /** Which rate a basket spanning several shipping profiles pays. */
   cartShippingMode: "highest" | "default_profile";
   storeApiKey: string | null;
+  whatsappNumber: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
+  supportPhone: string;
 }
 
 export type UpdateStoreData = Partial<
@@ -45,6 +50,11 @@ export type UpdateStoreData = Partial<
     | "cartEnabled"
     | "freeShippingThreshold"
     | "cartShippingMode"
+    | "whatsappNumber"
+    | "facebookUrl"
+    | "instagramUrl"
+    | "tiktokUrl"
+    | "supportPhone"
   >
 > & {
   /** The logo's Media Key, from a completed upload; null removes it. */

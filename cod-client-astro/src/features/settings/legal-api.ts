@@ -14,6 +14,11 @@ export interface StoreLegalSettings {
   customDomain: string | null;
   domainStatus: string;
   updatedAt: string;
+  whatsappNumber: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
+  supportPhone: string;
 }
 
 export interface DomainCheckResult {
@@ -41,6 +46,12 @@ export async function saveStoreLegalSettings(
     businessAddress: string;
     returnWindowDays: number;
     customDomain: string | null;
+    domainStatus: string;
+    whatsappNumber: string;
+    facebookUrl: string;
+    instagramUrl: string;
+    tiktokUrl: string;
+    supportPhone: string;
   }>
 ) {
   const res = await apiFetch<{ success: boolean; data: StoreLegalSettings }>("/api/settings/legal", {

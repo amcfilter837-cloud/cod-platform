@@ -64,7 +64,18 @@
     "cart_enabled_hint": "Off by default. Your storefront keeps its one-click order form either way.",
     "cart_enabled_note": "\"Add to cart\" appears next to your order form — it does not replace it. Customers buying a single product keep the same one-step checkout. A customer with several products confirms them together on a checkout page.",
     "languages_title": "Languages",
-    "languages_subtitle": "The languages your storefront is offered in. Add a language, translate, then publish it."
+    "languages_subtitle": "The languages your storefront is offered in. Add a language, translate, then publish it.",
+    "boutique_social_title": "Boutique Social & Contact Links",
+    "whatsapp_number_label": "WhatsApp Number",
+    "whatsapp_number_placeholder": "e.g. 213555123456",
+    "facebook_url_label": "Facebook Page URL",
+    "facebook_url_placeholder": "https://facebook.com/yourpage",
+    "instagram_url_label": "Instagram Profile URL",
+    "instagram_url_placeholder": "https://instagram.com/yourprofile",
+    "tiktok_url_label": "TikTok URL",
+    "tiktok_url_placeholder": "https://tiktok.com/@youraccount",
+    "support_phone_label": "Support Phone",
+    "support_phone_placeholder": "e.g. 021 23 45 67"
   },
   "shipping": {
     "title": "Shipping rates",
@@ -284,5 +295,20 @@
     "status_active": "Active",
     "status_expiring_soon": "Expiring Soon",
     "status_suspended": "Suspended"
+  },
+  "social_contact": {
+    "title": "Boutique Social & Contact Links",
+    "subtitle": "WhatsApp chat plus your official Facebook, Instagram and TikTok pages. Shown on the floating bar of every landing page.",
+    "whatsapp_label": "WhatsApp Number",
+    "whatsapp_hint": "Full international format, e.g. 213555123456. Opens a pre-filled WhatsApp chat with your store.",
+    "support_phone_label": "Support Phone",
+    "support_phone_hint": "Customer support number shown on the Contact popover.",
+    "instagram_label": "Instagram Profile URL",
+    "facebook_label": "Facebook Page URL",
+    "tiktok_label": "TikTok URL",
+    "save_btn": "Save",
+    "error_load": "Could not load social links",
+    "error_save": "Could not save social links",
+    "saved": "Social links saved"
   }
 }

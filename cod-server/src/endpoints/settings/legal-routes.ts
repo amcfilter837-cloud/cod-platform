@@ -24,6 +24,11 @@ const updateLegalBodySchema = z.object({
   businessAddress: z.string().max(300).optional(),
   returnWindowDays: z.number().int().min(1).max(30).optional(),
   customDomain: z.string().max(255).nullable().optional(),
+  whatsappNumber: z.string().max(30).optional(),
+  facebookUrl: z.string().url().max(500).optional(),
+  instagramUrl: z.string().url().max(500).optional(),
+  tiktokUrl: z.string().url().max(500).optional(),
+  supportPhone: z.string().max(30).optional(),
 });
 
 const generateLegalBodySchema = z.object({

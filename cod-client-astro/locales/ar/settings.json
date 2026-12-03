@@ -64,7 +64,18 @@
     "cart_enabled_hint": "معطّلة افتراضياً. متجرك يحتفظ بنموذج الطلب بنقرة واحدة في الحالتين.",
     "cart_enabled_note": "يظهر زر «أضف إلى السلة» بجانب نموذج الطلب ولا يحلّ محلّه. الزبون الذي يشتري منتجاً واحداً يبقى لديه نفس الطلب بخطوة واحدة. أما الزبون الذي اختار عدة منتجات فيؤكّدها معاً في صفحة إتمام الطلب.",
     "languages_title": "اللغات",
-    "languages_subtitle": "اللغات التي يُعرض بها متجرك. أضف لغة، ترجم المحتوى، ثم انشرها."
+    "languages_subtitle": "اللغات التي يُعرض بها متجرك. أضف لغة، ترجم المحتوى، ثم انشرها.",
+    "boutique_social_title": "روابط التواصل وصفحات البوتيك",
+    "whatsapp_number_label": "رقم الواتساب",
+    "whatsapp_number_placeholder": "مثال: 213555123456",
+    "facebook_url_label": "رابط صفحة فيسبوك",
+    "facebook_url_placeholder": "https://facebook.com/صفحتك",
+    "instagram_url_label": "رابط إنستغرام",
+    "instagram_url_placeholder": "https://instagram.com/ملفك",
+    "tiktok_url_label": "رابط تيك توك",
+    "tiktok_url_placeholder": "https://tiktok.com/@حسابك",
+    "support_phone_label": "هاتف الدعم",
+    "support_phone_placeholder": "مثال: 021 23 45 67"
   },
   "shipping": {
     "title": "أسعار التوصيل",
@@ -294,7 +305,22 @@
     "expires_at": "تاريخ انتهاء الاشتراك",
     "remaining_days": "متبقي {days} يوم",
     "status_active": "نشط",
-    "status_expiring_soon": "قارب على الانتهاء",
-    "status_suspended": "موقوف"
+    "status_expiring_soon": "ينتهي قريباً",
+    "status_suspended": "معلّق"
+  },
+  "social_contact": {
+    "title": "روابط التواصل وصفحات البوتيك",
+    "subtitle": "محادثة الواتساب المباشرة وصفحاتك الرسمية على فيسبوك وإنستغرام وتيك توك. تظهر في الشريط العائم بصفحات الهبوط.",
+    "whatsapp_label": "رقم الواتساب",
+    "whatsapp_hint": "بالصيغة الدولية الكاملة، مثال: 213555123456. يفتح محادثة واتساب مباشرة مع متجرك.",
+    "support_phone_label": "هاتف الدعم",
+    "support_phone_hint": "رقم خدمة الزبائن الظاهر في نافذة التواصل.",
+    "instagram_label": "رابط حساب إنستغرام",
+    "facebook_label": "رابط صفحة فيسبوك",
+    "tiktok_label": "رابط حساب تيك توك",
+    "save_btn": "حفظ",
+    "error_load": "تعذر تحميل روابط التواصل",
+    "error_save": "تعذر حفظ روابط التواصل",
+    "saved": "تم حفظ روابط التواصل بنجاح"
   }
 }
