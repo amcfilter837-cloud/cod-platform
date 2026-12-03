@@ -215,3 +215,27 @@ router.openapi(listRoute.route, listRoute.handler);
 
 Always take scopes from `SCOPES`, and reuse the shared response schemas in
 `cod-server/src/openapi/schemas.ts`.
+
+## Multi-Worker Phase Orchestration System
+
+For every multi-step task, the Main Chat operates strictly as a lightweight
+**Orchestrator** so context stays clean and focused:
+
+- **Rule 1 (Pure Orchestrator Mode):** Never read huge files, dump full build
+  logs, or edit multiple modules directly inside the Main Chat. Keep Main Chat
+  replies ultra-concise (maximum 5 lines per phase).
+- **Rule 2 (1 Phase = 1 Fresh Worker):** Break every multi-step task into
+  numbered Phases (`Phase 1`, `Phase 2`, ...). For each Phase, spawn/delegate
+  to a brand-new, isolated Sub-Agent / Worker (`invoke_subagent`) with a
+  self-contained prompt containing only the exact files and goal for that Phase.
+  Never reuse a finished Phase's worker for the next Phase.
+- **Rule 3 (PowerShell Isolation):** All shell commands, builds, tests, and
+  visible browser runs inside a Worker must execute via:
+  `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-worker-phase.ps1 -PhaseName <phase-name> -Command "<command>"`
+  (which logs verbose output to `test-results/workers/<phase-name>.log` and
+  prints only `[PASS]` / `[FAIL]`, the exit code, and the last 15 lines).
+- **Rule 4 (Mandatory Verification Gate):** After each Worker completes its
+  Phase, run a fast verification gate (`npm run typecheck` or targeted test via
+  `scripts/run-worker-phase.ps1`) before closing that Worker and spawning the
+  next fresh Worker for the following Phase. If a Phase fails, spawn a dedicated
+  fix-up Worker for that Phase only.
