@@ -16,7 +16,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { Badge, Button, Field, Input, Select } from "@/components/ui";
-import { useT } from "@/i18n/react";
+import { useLocale, useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import {
   ARABIC_FONTS,
@@ -66,6 +66,7 @@ export function VisualBuilderPanel({
   images: Array<{ url: string; altText?: string | null }>;
 }) {
   const t = useT("landing-pages");
+  const locale = useLocale();
   const doc = value ?? cloneTemplateDocument("direct-cod");
 
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(doc.blocks[0]?.id ?? null);
@@ -180,6 +181,17 @@ export function VisualBuilderPanel({
   };
 
   const { colors, shape, fontFamilyAr, fontFamilyLatin, baseFontSize } = doc.pageDesign;
+  const localizedCopy = (content: Record<string, unknown>) => {
+    const copy = content.copy;
+    if (!copy || typeof copy !== "object") return "";
+    const values = copy as Record<string, unknown>;
+    return String(values[locale] ?? values.en ?? values.fr ?? values.ar ?? "");
+  };
+  const selectedImage = (content: Record<string, unknown>) => {
+    const overlay = String(content.overlayImageUrl ?? "");
+    const product = String(content.productImageUrl ?? "");
+    return overlay || product || images[0]?.url || "";
+  };
 
   return (
     <div className="space-y-4">
@@ -478,14 +490,29 @@ export function VisualBuilderPanel({
                         </div>
                       )}
 
-                      {blk.type !== "HeroBanner" && blk.type !== "ImageStack" && blk.type !== "CodOrderForm" && (
-                        <div className="space-y-1">
+                      {blk.type !== "HeroBanner" && blk.type !== "ImageStack" && blk.type !== "CodOrderForm" &&
+                        blk.type !== "masked_wordmark" && (
+                        <div className="space-y-2">
+                          {selectedImage(blk.content) && (
+                            <img src={selectedImage(blk.content)} alt="" className="h-28 w-full object-cover" />
+                          )}
                           <div className="text-xs font-bold uppercase opacity-70">{t(`builder.block_${blk.type}`)}</div>
                           <div className="text-sm font-semibold">
-                            {String(blk.content.title ?? blk.content.problemTitle ?? "")}
+                            {String(blk.content.title ?? blk.content.eyebrow ?? "")}
                           </div>
+                          {localizedCopy(blk.content) && (
+                            <p className="text-xs" style={{ color: colors.textSecondary }}>{localizedCopy(blk.content)}</p>
+                          )}
                         </div>
                       )}
+
+                      {blk.type === "masked_wordmark" && (
+                        <div className="space-y-2 text-center">
+                          <div className="text-2xl font-black tracking-[0.18em]">{String(blk.content.wordmark ?? "")}</div>
+                          <p className="text-xs" style={{ color: colors.textSecondary }}>{localizedCopy(blk.content)}</p>
+                        </div>
+                      )}
+
                     </div>
                   );
                 })}
@@ -590,6 +617,40 @@ export function VisualBuilderPanel({
                       }
                       dir="ltr"
                     />
+                  </Field>
+                )}
+                {"productImageUrl" in selectedBlock.content && (
+                  <Field label={t("builder.field_product_photo")}>
+                    <Select
+                      value={String(selectedBlock.content.productImageUrl ?? "")}
+                      onChange={(e) =>
+                        updateBlock(selectedBlock.id, {
+                          content: { ...selectedBlock.content, productImageUrl: e.currentTarget.value },
+                        })
+                      }
+                    >
+                      <option value="">{t("builder.field_photo_auto")}</option>
+                      {images.map((image) => (
+                        <option key={image.url} value={image.url}>{image.altText || image.url}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                )}
+                {"overlayImageUrl" in selectedBlock.content && (
+                  <Field label={t("builder.field_overlay_photo")}>
+                    <Select
+                      value={String(selectedBlock.content.overlayImageUrl ?? "")}
+                      onChange={(e) =>
+                        updateBlock(selectedBlock.id, {
+                          content: { ...selectedBlock.content, overlayImageUrl: e.currentTarget.value },
+                        })
+                      }
+                    >
+                      <option value="">{t("builder.field_overlay_auto")}</option>
+                      {images.map((image) => (
+                        <option key={image.url} value={image.url}>{image.altText || image.url}</option>
+                      ))}
+                    </Select>
                   </Field>
                 )}
 

@@ -70,6 +70,13 @@ export const BUILDER_BLOCK_TYPES = [
   "StoryShowcase",
   "CodOrderForm",
   "StoreProductsGrid",
+  "angled_rail",
+  "virtual_tryon",
+  "mosaic_hero",
+  "lookbook_story",
+  "masked_wordmark",
+  "editorial_carousel",
+  "numbered_guarantees",
 ] as const;
 export type BuilderBlockType = (typeof BUILDER_BLOCK_TYPES)[number];
 
@@ -109,7 +116,8 @@ export type LandingTemplateId =
   | "gifts_boxes_curated"
   | "gifts_boxes_diy"
   | "cosmetics_makeup_swatches"
-  | "cosmetics_makeup_bundles";
+  | "cosmetics_makeup_bundles"
+  | "hale-editorial-tryon";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -363,6 +371,80 @@ export function createDefaultBlock(type: BuilderBlockType): BuilderBlock {
         title: "تصفح باقي منتجات المتجر",
         categoryFilter: "",
         limit: 8,
+      });
+    case "angled_rail":
+      return makeBlock(type, {
+        title: "خطوط واضحة، حضور يومي",
+        copy: {
+          ar: "اكتشف القطعة من كل زاوية بتفاصيل مصممة للحركة.",
+          fr: "Découvrez la pièce sous chaque angle, pensée pour le mouvement.",
+          en: "See the piece from every angle, designed for movement.",
+        },
+        productImageUrl: "",
+        overlayImageUrl: "",
+      });
+    case "virtual_tryon":
+      return makeBlock(type, {
+        title: "جرّب الإطلالة قبل الطلب",
+        copy: {
+          ar: "صورة المنتج القياسية تبقى متاحة عندما لا توجد صورة إطلالة.",
+          fr: "La photo produit reste disponible lorsqu'aucun look n'est assigné.",
+          en: "The standard product cutout remains available when no look is assigned.",
+        },
+        productImageUrl: "",
+        overlayImageUrl: "",
+      });
+    case "mosaic_hero":
+      return makeBlock(type, {
+        eyebrow: "THE NEW EVERYDAY",
+        title: "مصمم ليُرى ويُعاش",
+        copy: {
+          ar: "قصة بصرية هادئة تبدأ من أول نظرة.",
+          fr: "Une histoire visuelle calme, dès le premier regard.",
+          en: "A quiet visual story from the first glance.",
+        },
+        productImageUrl: "",
+        overlayImageUrl: "",
+      });
+    case "lookbook_story":
+      return makeBlock(type, {
+        title: "من الاستوديو إلى يومك",
+        copy: {
+          ar: "تفاصيل صادقة، خامات مريحة، وإطلالة تتكرر بثقة.",
+          fr: "Des détails sincères, des matières confortables, un look qui dure.",
+          en: "Honest details, comfortable materials, a look you return to.",
+        },
+        productImageUrl: "",
+        overlayImageUrl: "",
+      });
+    case "masked_wordmark":
+      return makeBlock(type, {
+        wordmark: "YOUR EVERYDAY ICON",
+        copy: {
+          ar: "قطعة واحدة. طرق لا نهائية لارتدائها.",
+          fr: "Une pièce. Une infinité de façons de la porter.",
+          en: "One piece. Infinite ways to wear it.",
+        },
+      });
+    case "editorial_carousel":
+      return makeBlock(type, {
+        title: "اختيارات المحرر",
+        copy: {
+          ar: "نسّقها بطريقتك.",
+          fr: "Composez votre silhouette.",
+          en: "Make it your own.",
+        },
+        productImageUrl: "",
+        overlayImageUrl: "",
+      });
+    case "numbered_guarantees":
+      return makeBlock(type, {
+        title: "الاختيار الواضح",
+        items: [
+          { number: "01", ar: "معاينة قبل الدفع", fr: "Vérification avant paiement", en: "Inspect before payment" },
+          { number: "02", ar: "توصيل إلى بابك", fr: "Livraison à votre porte", en: "Delivered to your door" },
+          { number: "03", ar: "استبدال سهل", fr: "Échange simple", en: "Easy exchange" },
+        ],
       });
   }
 }
@@ -973,6 +1055,50 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("OfferTiers"),
         createDefaultBlock("CodOrderForm"),
         createDefaultBlock("TrustBadges"),
+      ],
+    },
+  },
+  {
+    id: "hale-editorial-tryon",
+    sector: "apparel_men_women_kids",
+    subSector: "women",
+    nameAr: "هيل — تجربة الإطلالة التحريرية",
+    nameFr: "Hale — Essayage éditorial",
+    nameEn: "Hale — Editorial Try-On",
+    descAr: "قالب أزياء هادئ مع تجربة إطلالة، صور موزاييك، وضمانات COD واضحة.",
+    descFr: "Un modèle mode chaleureux avec essayage, mosaïque visuelle et garanties COD.",
+    descEn: "A warm fashion layout with virtual try-on, visual mosaic, and clear COD guarantees.",
+    document: {
+      templateId: "hale-editorial-tryon",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "lookbook_hotspots", showBundleTiers: false },
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: "#EFECE6",
+          surface: "#F8F6F1",
+          textPrimary: "#171614",
+          textSecondary: "#5F5A52",
+          primaryButton: "#171614",
+          primaryButtonText: "#EFECE6",
+          accentBadge: "#171614",
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("masked_wordmark"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
       ],
     },
   },

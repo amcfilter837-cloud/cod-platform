@@ -29,6 +29,8 @@ const SHARED_UI_LABELS = new Set([
   "searchLabel",
   "footerRights",
   "trust1Title",
+  "trust2Title",
+  "trust3Title",
   "ariaBrowseCategoryProducts",
   "ariaStarRating",
   "reviewsVerifiedBuyer",

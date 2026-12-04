@@ -409,7 +409,7 @@ describe("Templates", () => {
 
   it("acts by default only on proven customers: the Block List needs no rule", () => {
     const active = TEMPLATES.recommended.filter((rule) => rule.mode === "active").map((rule) => rule.key);
-    expect(active).toEqual(["good_customer"]);
+    expect(active).toEqual(["good_customer", "high_return_rate"]);
     for (const key of TEMPLATE_KEYS) expect(templateRules(key, "en").some((draft) => readsOnlyBlockList(draft.conditions))).toBe(false);
   });
 
@@ -436,7 +436,7 @@ describe("Templates", () => {
   });
 
   it("knows exactly its own rule keys", () => {
-    expect(TEMPLATE_RULE_KEYS).toEqual(["good_customer", "same_phone", "same_ip", "burst", "same_device", "many_numbers", "fast_fill", "returner"]);
+    expect(TEMPLATE_RULE_KEYS).toEqual(["good_customer", "same_phone", "same_ip", "burst", "same_device", "many_numbers", "fast_fill", "returner", "high_return_rate"]);
     expect(isTemplateRuleKey("same_phone")).toBe(true);
     expect(isTemplateRuleKey("blocked_phone")).toBe(false);
     expect(isTemplateRuleKey(7)).toBe(false);

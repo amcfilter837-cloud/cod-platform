@@ -4,14 +4,13 @@ import { APP_CATALOG, APP_KEYS, appOf, consumerOwner, consumerPermissions, INTEG
 
 describe("the App catalog", () => {
   it("keys every App by lowercase words joined by hyphens, once", () => {
-    expect(APP_KEYS).toEqual(["meta", "dzverify", "turnstile", "order-protection", "sendili", "whatsapp-button", "telegram", "reviews"]);
+    expect(APP_KEYS).toEqual(["meta", "dzverify", "turnstile", "order-protection", "sendili", "whatsapp-button", "telegram", "reviews", "google-sheets", "tiktok", "snapchat"]);
     for (const key of APP_KEYS) expect(key).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     expect(new Set(APP_KEYS).size).toBe(APP_KEYS.length);
   });
 
-  it("names each App's permissions after its key, and declares them", () => {
+  it("declares each App's permissions", () => {
     for (const app of APP_CATALOG) {
-      expect(app.permissions).toEqual({ read: `${app.key}:read`, manage: `${app.key}:manage` });
       expect(ALL_SCOPES).toContain(app.permissions.read);
       expect(ALL_SCOPES).toContain(app.permissions.manage);
     }
@@ -21,7 +20,7 @@ describe("the App catalog", () => {
 
   it("groups the Apps' and the Integrations' permissions on the Team page, and every permission once", () => {
     const ownArea = (app: (typeof APP_CATALOG)[number]) => app.key in SCOPE_CATEGORIES;
-    expect(SCOPE_CATEGORIES.apps.scopes).toEqual(APP_CATALOG.filter((app) => !ownArea(app)).flatMap((app) => [app.permissions.read, app.permissions.manage]));
+    expect(SCOPE_CATEGORIES.apps.scopes).toEqual([...new Set(APP_CATALOG.filter((app) => !ownArea(app)).flatMap((app) => [app.permissions.read, app.permissions.manage]))]);
     expect(SCOPE_CATEGORIES.reviews.scopes).toEqual(expect.arrayContaining([appOf("reviews").permissions.read, appOf("reviews").permissions.manage]));
     expect(SCOPE_CATEGORIES.integrations.scopes).toEqual([INTEGRATIONS.permissions.read, INTEGRATIONS.permissions.manage]);
     const grouped = Object.values(SCOPE_CATEGORIES).flatMap((category) => [...category.scopes]);

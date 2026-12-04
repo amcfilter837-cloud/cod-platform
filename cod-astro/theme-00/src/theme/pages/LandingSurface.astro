@@ -26,6 +26,9 @@ import { theme00 } from "@/theme/theme";
 import { landingRead } from "@/theme/catalog/product/shared";
 import { imageSource } from "@/theme/utils/images";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
+import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
+import { getProductView } from "@wocart/storefront";
+import { formatCurrency } from "@/theme/utils/money";
 
 interface Props {
   landing: LandingPage;
@@ -85,6 +88,15 @@ const lpStyleVars = [
   designColors?.shape?.borderRadius ? `--lp-radius: ${designColors.shape.borderRadius}` : "",
 ].filter(Boolean).join("; ");
 const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase"; clothingRailTitle?: string } } | null)?.conversionOptions;
+const isHaleTemplate = builderConfig?.templateId === "hale-editorial-tryon";
+const isHalePreview = preview && Astro.url.searchParams.get("template") === "hale";
+const showHale = isHaleTemplate || isHalePreview;
+const haleProduct = landing.product;
+const haleView = haleProduct ? getProductView(haleProduct) : null;
+const haleImages = haleProduct ? [
+  ...landing.images.sort((a, b) => a.position - b.position).map((image) => imageSource(image.url, config.media, 900)),
+  ...haleProduct.images.map((image) => imageSource(image.url, config.media, 900)),
+].filter((image, index, all) => Boolean(image) && all.indexOf(image) === index).slice(0, 8) : [];
 ---
 
 <StoreLayout
@@ -103,6 +115,20 @@ const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyl
   preloadImages={images.slice(0, 2).map((image) => imageSource(image.url, config.media, 1080))}
 >
   {showStoreHeader && navMode !== "focused_funnel" && !isExpressMobile && <StoreLandingHeader />}
+  {showHale && haleProduct && haleView && (
+    <HaleEditorialTryOnMotion
+      client:visible
+      isRTL={Astro.locals.store.isRTL}
+      content={content}
+      product={{
+        id: haleProduct.id,
+        name: haleProduct.name,
+        price: formatCurrency(haleView.basePrice, config.currencySymbol, locale),
+        currency: config.currencySymbol,
+        images: haleImages,
+      }}
+    />
+  )}
   {navMode !== "focused_funnel" && (
     <nav class="lp-breadcrumb" aria-label={content.ariaBreadcrumb ?? config.name}>
       <a href={Astro.locals.store.href("/")}>{content.navHome}</a>
