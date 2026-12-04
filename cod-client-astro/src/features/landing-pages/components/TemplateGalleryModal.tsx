@@ -36,7 +36,7 @@ export function TemplateGalleryModal({
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploaded, setUploaded] = useState<LandingTemplateRecord[]>([]);
   const [uploading, setUploading] = useState(false);
-  const [subSectorFilter, setSubSectorFilter] = useState<"all" | "men" | "women" | "kids" | "footwear">("all");
+  const [subSectorFilter, setSubSectorFilter] = useState<"all" | "men" | "women" | "kids" | "footwear" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup">("all");
   const [policyFilter, setPolicyFilter] = useState<"all" | StockSyncPolicy>("all");
 
   const visibleSectors = policyFilter === "all"
@@ -192,7 +192,7 @@ export function TemplateGalleryModal({
 
           <p className="text-xs text-muted-foreground">{t("builder.templates_subtitle")}</p>
           <div className="flex flex-wrap gap-1.5">
-            {(["all", "men", "women", "kids", "footwear"] as const).map((key) => (
+            {(["all", "men", "women", "kids", "footwear", "kids_baby", "robe_blanche", "gifts_boxes", "cosmetics_makeup"] as const).map((key) => (
               <button
                 key={key}
                 type="button"

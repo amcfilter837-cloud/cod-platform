@@ -14,4 +14,10 @@ export const enContact: ContactStrings = {
   contactHours: "Opening hours",
   contactPagesTitle: "Good to know",
   contactNone: "The store has not shared a way to reach it yet.",
+  lpFloatingContact: "Contact us",
+  lpFloatingHome: "Home",
+  lpFloatingAriaLabel: "Contact options",
+  lpFloatingCall: "Call",
+  lpFloatingFollowUs: "Follow us",
+  lpFloatingWhatsapp: "WhatsApp",
 };

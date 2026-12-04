@@ -14,4 +14,10 @@ export const arContact: ContactStrings = {
   contactHours: "أوقات العمل",
   contactPagesTitle: "معلومات تهمك",
   contactNone: "لم يضف المتجر بعد طريقة للتواصل معه.",
+  lpFloatingContact: "تواصل معنا",
+  lpFloatingHome: "الرئيسية",
+  lpFloatingAriaLabel: "خيارات التواصل",
+  lpFloatingCall: "اتصال",
+  lpFloatingFollowUs: "تابعنا",
+  lpFloatingWhatsapp: "واتساب",
 };

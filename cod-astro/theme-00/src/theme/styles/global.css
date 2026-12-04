@@ -145,10 +145,108 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
+  /* Motion component shadows */
+  --shadow-motion-kids: 0 4px 14px color-mix(in oklab, var(--clr-motion-kids) 40%, transparent);
+  --shadow-motion-bridal: 0 4px 14px color-mix(in oklab, var(--clr-motion-bridal) 40%, transparent);
+  --shadow-motion-gifts: 0 4px 14px color-mix(in oklab, var(--clr-motion-gifts) 40%, transparent);
+  --shadow-motion-cosmetics: 0 8px 24px color-mix(in oklab, var(--clr-motion-cosmetics) 40%, transparent);
+  
+  /* Motion component overlay */
+  --clr-motion-modal-backdrop: rgba(41, 37, 36, 0.85);
+  
   --clr-whatsapp: #25d366;
   --clr-whatsapp-deep: #128c7e;
   --clr-on-whatsapp: #0b2a17;
   --wa-gap: 0.75rem;
+  
+  /* Motion component brand colors */
+  --clr-motion-kids: #0284C7;
+  --clr-motion-kids-accent: #F97316;
+  --clr-motion-bridal: #C5A059;
+  --clr-motion-bridal-deep: #9F1239;
+  --clr-motion-gifts: #BE185D;
+  --clr-motion-gifts-accent: #F59E0B;
+  --clr-motion-cosmetics: #DB2777;
+  --clr-motion-cosmetics-accent: #F472B6;
+
+  /* Motion component surface & text tokens */
+  --clr-motion-bridal-bg: linear-gradient(180deg, #FDFBF7 0%, #F7F1E5 100%);
+  --clr-motion-bridal-surface: #FDFBF7;
+  --clr-motion-bridal-ink: #292524;
+  --clr-motion-bridal-muted: #78716C;
+  --clr-motion-bridal-border: #E7E5E4;
+  --clr-motion-bridal-btn: linear-gradient(135deg, #9F1239, #7F1D1D);
+  --clr-motion-bridal-spotlight: radial-gradient(ellipse at center, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+
+  --clr-motion-cosmetics-bg: linear-gradient(180deg, #FFFDFC 0%, #FBF5F3 100%);
+  --clr-motion-cosmetics-ink: #1F1F1F;
+  --clr-motion-cosmetics-text: #374151;
+  --clr-motion-cosmetics-subtext: #4B5563;
+  --clr-motion-cosmetics-muted: #6B7280;
+  --clr-motion-cosmetics-faint: #9CA3AF;
+  --clr-motion-cosmetics-bundle-title: #831843;
+  --clr-motion-cosmetics-bundle-sub: #9D174D;
+  --clr-motion-cosmetics-btn: linear-gradient(135deg, #DB2777, #BE185D);
+  --clr-motion-tone-light: #F7D6C8;
+  --clr-motion-tone-light-bg: #FFF4EF;
+  --clr-motion-tone-medium: #D49B7E;
+  --clr-motion-tone-medium-bg: #FDF0EA;
+  --clr-motion-tone-dark: #8D533C;
+  --clr-motion-tone-dark-bg: #F8EAE4;
+  --clr-motion-finish-mat-bg: #F3F4F6;
+  --clr-motion-finish-glossy-bg: #FCE7F3;
+  --clr-motion-finish-satin: #9333EA;
+  --clr-motion-finish-satin-bg: #F3E8FF;
+  --clr-motion-finish-velvet: #BE185D;
+  --clr-motion-finish-velvet-bg: #FDF2F8;
+  --clr-motion-finish-shimmer: #D97706;
+  --clr-motion-finish-shimmer-bg: #FEF3C7;
+
+  --clr-motion-editorial-bg: #ffffff;
+  --clr-motion-editorial-surface: #f9f9f9;
+  --clr-motion-editorial-ink: #111111;
+  --clr-motion-editorial-text: #555555;
+  --clr-motion-editorial-muted: #666666;
+  --clr-motion-editorial-compare: #999999;
+  --clr-motion-editorial-counter-bg: rgba(0, 0, 0, 0.5);
+  --clr-motion-editorial-stock-bg: #ecfdf5;
+  --clr-motion-editorial-stock-ink: #059669;
+  --clr-motion-editorial-guarantee-bg: #f0f9ff;
+  --clr-motion-editorial-guarantee-ink: #0284c7;
+
+  --clr-motion-gifts-bg: linear-gradient(180deg, #FFF9F8 0%, #FDF2F4 100%);
+  --clr-motion-gifts-surface: #FFF9F8;
+  --clr-motion-gifts-surface-alt: #FFFDFC;
+  --clr-motion-gifts-ink: #450A0A;
+  --clr-motion-gifts-deep: #9F1239;
+  --clr-motion-gifts-border: #FECACA;
+  --clr-motion-gifts-muted: #78716C;
+  --clr-motion-gifts-tap-bg: rgba(190, 24, 93, 0.1);
+  --clr-motion-gifts-btn: linear-gradient(135deg, #BE185D, #9F1239);
+  --clr-motion-ribbon-gold: #F59E0B;
+  --clr-motion-ribbon-gold-grad: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --clr-motion-ribbon-red: #BE185D;
+  --clr-motion-ribbon-red-grad: linear-gradient(135deg, #BE185D 0%, #9F1239 100%);
+  --clr-motion-ribbon-rose: #F472B6;
+  --clr-motion-ribbon-rose-grad: linear-gradient(135deg, #F472B6 0%, #DB2777 100%);
+  --clr-motion-ribbon-pearl: #F5F5F4;
+  --clr-motion-ribbon-pearl-grad: linear-gradient(135deg, #F5F5F4 0%, #E7E5E4 100%);
+  --clr-motion-ribbon-blue: #2563EB;
+  --clr-motion-ribbon-blue-grad: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  --clr-motion-ribbon-emerald: #059669;
+  --clr-motion-ribbon-emerald-grad: linear-gradient(135deg, #059669 0%, #047857 100%);
+
+  --clr-motion-kids-bg: linear-gradient(180deg, #FFFDF7 0%, #F0F9FF 100%);
+  --clr-motion-kids-ink: #0F172A;
+  --clr-motion-kids-muted: #64748B;
+  --clr-motion-kids-faint: #9CA3AF;
+  --clr-motion-kids-price: #059669;
+  --clr-motion-kids-danger: #EF4444;
+  --clr-motion-kids-btn: linear-gradient(135deg, #0284C7, #0369A1);
+  --clr-motion-kids-age-0: #F97316;
+  --clr-motion-kids-age-1: #0284C7;
+  --clr-motion-kids-age-4: #16A34A;
+  --clr-motion-kids-age-8: #9333EA;
 }
 @media (min-width: 1024px) { :root { --header-h: 4.75rem; } }
 

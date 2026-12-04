@@ -99,6 +99,11 @@ export function ProductImageUploader({ images, disabled, onAdd, onRemove, onReor
         </div>
       </div>)}
     </div>}
+    {images.length > 0 && (
+      <div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-2 text-xs font-semibold text-primary">
+        <span>✨ جاهز للعرض التفاعلي (Framer Motion) تلقائياً</span>
+      </div>
+    )}
     <div
       onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
       onDragLeave={() => setDragging(false)}

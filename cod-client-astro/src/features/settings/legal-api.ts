@@ -18,6 +18,7 @@ export interface StoreLegalSettings {
   facebookUrl: string;
   instagramUrl: string;
   tiktokUrl: string;
+  snapchatUrl: string;
   supportPhone: string;
 }
 

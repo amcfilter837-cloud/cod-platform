@@ -14,4 +14,10 @@ export const frContact: ContactStrings = {
   contactHours: "Horaires",
   contactPagesTitle: "Bon à savoir",
   contactNone: "La boutique n'a pas encore indiqué comment la joindre.",
+  lpFloatingContact: "Nous contacter",
+  lpFloatingHome: "Accueil",
+  lpFloatingAriaLabel: "Options de contact",
+  lpFloatingCall: "Appel",
+  lpFloatingFollowUs: "Suivez-nous",
+  lpFloatingWhatsapp: "WhatsApp",
 };

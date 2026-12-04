@@ -38,13 +38,13 @@ export function BoutiqueSocialContactCard() {
     if (!data) return;
     setSaving(true);
     try {
-      const saved = await saveStoreLegalSettings({
-        whatsappNumber: data.whatsappNumber.trim() || null,
-        supportPhone: data.supportPhone.trim() || null,
-        facebookUrl: data.facebookUrl.trim() || null,
-        instagramUrl: data.instagramUrl.trim() || null,
-        tiktokUrl: data.tiktokUrl.trim() || null,
-      });
+       const saved = await saveStoreLegalSettings({
+         whatsappNumber: data.whatsappNumber.trim() || undefined,
+         supportPhone: data.supportPhone.trim() || undefined,
+         facebookUrl: data.facebookUrl.trim() || undefined,
+         instagramUrl: data.instagramUrl.trim() || undefined,
+         tiktokUrl: data.tiktokUrl.trim() || undefined,
+       });
       setData(saved);
       notify.success(t("social_contact.saved"));
     } catch {

@@ -2840,12 +2840,13 @@ export const storeSettings = sqliteTable("store_settings", {
   lastDemoCleanupAt: text("last_demo_cleanup_at"),
   whatsappConfirmTemplate: text("whatsapp_confirm_template"),
   productShowcaseStyle: text("product_showcase_style", {
-    enum: ["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"],
-  }).notNull().default("grid"),
+    enum: ["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase", "auto_motion"],
+  }).notNull().default("auto_motion"),
   whatsappNumber: text("whatsapp_number").notNull().default(""),
   facebookUrl: text("facebook_url").notNull().default(""),
   instagramUrl: text("instagram_url").notNull().default(""),
   tiktokUrl: text("tiktok_url").notNull().default(""),
+  snapchatUrl: text("snapchat_url").notNull().default(""),
   supportPhone: text("support_phone").notNull().default(""),
 });
 

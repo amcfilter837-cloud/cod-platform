@@ -101,7 +101,15 @@ export type LandingTemplateId =
   | "men_apparel"
   | "women_apparel"
   | "kids_baby_apparel"
-  | "footwear_accessories";
+  | "footwear_accessories"
+  | "kids_baby_playful"
+  | "kids_baby_essentials"
+  | "robe_blanche_princesse"
+  | "robe_blanche_sirene"
+  | "gifts_boxes_curated"
+  | "gifts_boxes_diy"
+  | "cosmetics_makeup_swatches"
+  | "cosmetics_makeup_bundles";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -242,7 +250,7 @@ export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
 
 export interface LandingTemplateMeta {
   id: LandingTemplateId;
-  sector?: "apparel_men_women_kids" | "general";
+  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup";
   subSector?: "men" | "women" | "kids" | "footwear";
   nameAr: string;
   nameFr: string;
@@ -695,6 +703,276 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("CodOrderForm"),
         createDefaultBlock("FeaturesGrid"),
         createDefaultBlock("FaqAccordion"),
+      ],
+    },
+  },
+  // Kids & Baby — 2 templates
+  {
+    id: "kids_baby_playful",
+    sector: "kids_baby",
+    nameAr: "ملابس الأطفال المرحة",
+    nameFr: "Mode Enfant Ludique",
+    nameEn: "Playful Kids Fashion",
+    descAr: "تصميم بألوان باستيل هادئة مع فلترة حسب العمر (0-12م، 1-3س، 4-7س، 8-12س) ودليل مقاسات الطول/العمر.",
+    descFr: "Design pastel doux avec filtre par âge (0-12M, 1-3A, 4-7A, 8-12A) et guide taille taille/âge.",
+    descEn: "Soft pastel design with age-range filter (0-12M, 1-3Y, 4-7Y, 8-12Y) and height/age size guide.",
+    document: {
+      templateId: "kids_baby_playful",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#F0F9FF",
+          surface: "#FFFFFF",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#0284C7",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F97316",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("TrustBadges"),
+      ],
+    },
+  },
+  {
+    id: "kids_baby_essentials",
+    sector: "kids_baby",
+    nameAr: "أساسيات الأطفال والرضع",
+    nameFr: "Essentiels Bébé & Enfant",
+    nameEn: "Kids & Baby Essentials",
+    descAr: "باقات توفير (قطعتين/ثلاث قطع)، منتجات عناية، وألعاب مع عرض سريع للمقاسات.",
+    descFr: "Packs économie (2/3 pièces), soins & jouets avec aperçu rapide des tailles.",
+    descEn: "Value bundles (2/3 pcs), care products & toys with quick size preview.",
+    document: {
+      templateId: "kids_baby_essentials",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        colors: {
+          background: "#FEFCE8",
+          surface: "#FFFFFF",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#16A34A",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#FACC15",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("FeaturesGrid"),
+      ],
+    },
+  },
+  // Robe Blanche — 2 templates
+  {
+    id: "robe_blanche_princesse",
+    sector: "robe_blanche",
+    nameAr: "فستان عروس قصة أميرة",
+    nameFr: "Robe Mariée Princesse",
+    nameEn: "Princesse Bridal Gown",
+    descAr: "فستان بتنانير واسعة، عرض تفصيلي للدانتيل، اختيار القصة (أميرة، حورية، تفصيل)، وحقل موعد القياس.",
+    descFr: "Robe à jupe ample, zoom dentelle, choix silhouette (Princesse, Sirène, Sur-Mesure), champ date essayage.",
+    descEn: "Full-skirted gown, lace detail zoom, silhouette selector (Princesse, Sirène, Sur-Mesure), fitting date field.",
+    document: {
+      templateId: "robe_blanche_princesse",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Readex Pro",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FDFBF7",
+          surface: "#F7F1E5",
+          textPrimary: "#292524",
+          textSecondary: "#78716C",
+          primaryButton: "#C5A059",
+          primaryButtonText: "#292524",
+          accentBadge: "#9F1239",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "none" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("ReviewsVoiceNotes"),
+      ],
+    },
+  },
+  {
+    id: "robe_blanche_sirene",
+    sector: "robe_blanche",
+    nameAr: "فستان عروس قصة حورية",
+    nameFr: "Robe Mariée Sirène",
+    nameEn: "Sirène Bridal Gown",
+    descAr: "فستان بقصة حورية ضيقة، عرض الظهر والذيل، تفاصيل التطريز، وحقل ملاحظات المقاسات الخاصة.",
+    descFr: "Robe sirène ajustée, vue dos/traîne, détails broderie, champ notes mesures personnalisées.",
+    descEn: "Fitted mermaid silhouette, back/train view, embroidery details, custom measurements notes field.",
+    document: {
+      templateId: "robe_blanche_sirene",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FAF9F6",
+          surface: "#FFFFFF",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#BE185D",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#C5A059",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "gradient", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("FaqAccordion"),
+      ],
+    },
+  },
+  // Gifts & Boxes — 2 templates
+  {
+    id: "gifts_boxes_curated",
+    sector: "gifts_boxes",
+    nameAr: "صناديق هدايا جاهزة",
+    nameFr: "Coffrets Cadeaux Prêts",
+    nameEn: "Curated Gift Boxes",
+    descAr: "صناديق هدايا تفاعلية تفتح لتكشف محتوياتها، اختيار لون الشريط (ذهبي/أحمر/أبيض)، وبطاقة إهداء.",
+    descFr: "Coffrets interactifs dévoilant contenu, choix ruban (Or/Rouge/Perle), carte vœux intégrée.",
+    descEn: "Interactive boxes revealing contents, ribbon color picker (Gold/Red/Pearl), gift message card.",
+    document: {
+      templateId: "gifts_boxes_curated",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#FFF9F8",
+          surface: "#FDF2F4",
+          textPrimary: "#450A0A",
+          textSecondary: "#9F1239",
+          primaryButton: "#BE185D",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F59E0B",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("TrustBadges"),
+      ],
+    },
+  },
+  {
+    id: "gifts_boxes_diy",
+    sector: "gifts_boxes",
+    nameAr: "صندوق هدايا خاص (اصنعه بنفسك)",
+    nameFr: "Coffret Cadeau Sur-Mesure",
+    nameEn: "Build-Your-Own Gift Box",
+    descAr: "اختر المنتجات، لون التغليف، وأضف رسالة إهداء شخصية — يُجمّع ويرسل كهدية جاهزة.",
+    descFr: "Sélectionnez produits, couleur emballage, message personnel — assemblé et expédié prêt à offrir.",
+    descEn: "Pick products, wrap color, personal message — assembled & shipped gift-ready.",
+    document: {
+      templateId: "gifts_boxes_diy",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        colors: {
+          background: "#FDFBF7",
+          surface: "#FFFFFF",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#9F1239",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D97706",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ProblemSolution"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("FeaturesGrid"),
+      ],
+    },
+  },
+  // Cosmetics & Makeup — 2 templates
+  {
+    id: "cosmetics_makeup_swatches",
+    sector: "cosmetics_makeup",
+    nameAr: "مستحضرات تجميل — معاينة الدرجات",
+    nameFr: "Cosmétiques — Essai Teintes",
+    nameEn: "Cosmetics — Live Swatch Studio",
+    descAr: "عرض درجات الألوان (Shades) مع معاينة على 3 درجات بشرة، نوع اللمسة (مطفي/لامع/مخمل)، وزر طلب الطقم بخصم.",
+    descFr: "Nuanciers avec aperçu sur 3 carnations, finis (Matte/Glossy/Satin), bouton pack complet -15%.",
+    descEn: "Shade swatches with 3 skin-tone preview, finishes (Matte/Glossy/Satin), full-set bundle button.",
+    document: {
+      templateId: "cosmetics_makeup_swatches",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        colors: {
+          background: "#FFFDFC",
+          surface: "#FBF5F3",
+          textPrimary: "#1F1F1F",
+          textSecondary: "#6B7280",
+          primaryButton: "#DB2777",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F472B6",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("ComparisonTable"),
+      ],
+    },
+  },
+  {
+    id: "cosmetics_makeup_bundles",
+    sector: "cosmetics_makeup",
+    nameAr: "طقم مكياج كامل بخصم",
+    nameFr: "Pack Maquillage Complet -15%",
+    nameEn: "Full Makeup Kit Bundle -15%",
+    descAr: "باقة (فاونديشن + أحمر شفاه + ماسكارا + برايمر) مع معاينة موحدة للدرجات، طلب فوري بالدفع عند الاستلام.",
+    descFr: "Pack (fond de teint + rouge à lèvres + mascara + primer) avec aperçu unifié, COD immédiat.",
+    descEn: "Kit (foundation + lipstick + mascara + primer) with unified shade preview, instant COD checkout.",
+    document: {
+      templateId: "cosmetics_makeup_bundles",
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#FAF5FF",
+          surface: "#FFFFFF",
+          textPrimary: "#2D1B2E",
+          textSecondary: "#7E6584",
+          primaryButton: "#C026D3",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F0ABFC",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, buttonStyle: "gradient", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("TrustBadges"),
       ],
     },
   },
