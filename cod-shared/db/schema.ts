@@ -2848,6 +2848,8 @@ export const storeSettings = sqliteTable("store_settings", {
   tiktokUrl: text("tiktok_url").notNull().default(""),
   snapchatUrl: text("snapchat_url").notNull().default(""),
   supportPhone: text("support_phone").notNull().default(""),
+  storefrontTemplate: text("storefront_template").notNull().default("cosmos_boutique"),
+  storeSector: text("store_sector").notNull().default("apparel"),
 });
 
 export const demoEphemeralMedia = sqliteTable("demo_ephemeral_media", {

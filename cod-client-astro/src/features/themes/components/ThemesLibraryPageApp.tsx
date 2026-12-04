@@ -234,7 +234,7 @@ function ThemesLibraryContent() {
               </Button>
             </a>
             <a
-              href={`http://localhost:${activeMeta.defaultPort}`}
+              href={`http://localhost:${activeMeta.defaultPort}/?template=hale`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"

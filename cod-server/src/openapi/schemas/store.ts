@@ -47,10 +47,12 @@ export const StoreSchema = z
     name: z.string().openapi({ example: "My Shop" }),
     domain: z.string().nullable().openapi({ description: "Custom storefront domain", example: null }),
     logo: MediaImageSchema.nullable().openapi({ description: "The store's logo" }),
-    themeId: z.string().openapi({
+     themeId: z.string().openapi({
       description: 'The storefront theme\'s slug, e.g. "theme-00"',
       example: "theme-00",
-    }),
+     }),
+     storefrontTemplate: z.enum(["cosmos_boutique", "hale"]).openapi({ description: "The storefront presentation mode", example: "cosmos_boutique" }),
+     storeSector: z.enum(["apparel", "general"]).openapi({ description: "The store sector used for presentation recommendations", example: "apparel" }),
     lang: StoreLocaleEnum.openapi({
       description: "The store's primary language: its storefront language and first fallback",
       example: "ar",

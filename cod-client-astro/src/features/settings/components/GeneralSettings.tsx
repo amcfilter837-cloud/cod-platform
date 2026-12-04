@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Palette, Store } from "lucide-react";
-import { Input } from "@/components/ui";
+import { Badge, Input } from "@/components/ui";
 import { useT } from "@/i18n/react";
 import { STOREFRONT_THEME_OPTIONS } from "@/theme/config";
 import { ImageUploader } from "@/features/uploads/components/ImageUploader";
@@ -14,11 +14,13 @@ export function GeneralSettings({
   onSave,
 }: {
   storeConfig: StoreConfig;
-  onSave: (payload: Pick<UpdateStoreData, "name" | "themeId" | "logoKey" | "currencySymbol" | "domain">) => Promise<void>;
+  onSave: (payload: Pick<UpdateStoreData, "name" | "themeId" | "storefrontTemplate" | "storeSector" | "logoKey" | "currencySymbol" | "domain">) => Promise<void>;
 }) {
   const t = useT("settings");
   const [name, setName] = useState(storeConfig.name);
   const [themeId, setThemeId] = useState(storeConfig.themeId || "theme-00");
+  const [storefrontTemplate, setStorefrontTemplate] = useState(storeConfig.storefrontTemplate || "cosmos_boutique");
+  const [storeSector, setStoreSector] = useState(storeConfig.storeSector || "general");
   const [logo, setLogo] = useState<MediaImage | null>(storeConfig.logo);
   const [currencySymbol, setCurrencySymbol] = useState(storeConfig.currencySymbol);
   const [domain, setDomain] = useState(storeConfig.domain ?? "");
@@ -32,6 +34,8 @@ export function GeneralSettings({
         await onSave({
           name: name.trim() || storeConfig.name,
           themeId,
+          storefrontTemplate,
+          storeSector,
           logoKey: logo?.key ?? null,
           currencySymbol: currencySymbol.trim() || storeConfig.currencySymbol,
           // Empty input clears the domain (links fall back to deployment's
@@ -46,6 +50,34 @@ export function GeneralSettings({
           onChange={(event) => setName(event.currentTarget.value)}
           placeholder={t("store.name_placeholder")}
         />
+      </FieldRow>
+      <FieldRow label={t("store.appearance_label")} help={t("store.appearance_hint")}>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {(["cosmos_boutique", "hale"] as const).map((template) => {
+            const selected = storefrontTemplate === template;
+            return (
+              <button
+                key={template}
+                type="button"
+                onClick={() => setStorefrontTemplate(template)}
+                className={`relative rounded-xl border p-3.5 text-start transition-all ${selected ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border bg-card hover:border-foreground/30"}`}
+              >
+                <span className="font-semibold text-sm">{t(`store.appearance_${template}_name`)}</span>
+                {template === "hale" && storeSector === "apparel" && <Badge tone="success" className="ms-2">{t("store.appearance_recommended")}</Badge>}
+                <span className="mt-1 block text-xs text-muted-foreground">{t(`store.appearance_${template}_desc`)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </FieldRow>
+      <FieldRow label={t("store.sector_label")} help={t("store.sector_hint")}>
+        <div className="flex gap-2">
+          {(["general", "apparel"] as const).map((sector) => (
+            <button key={sector} type="button" onClick={() => setStoreSector(sector)} className={`rounded-lg border px-3 py-2 text-sm ${storeSector === sector ? "border-primary bg-primary/5" : "border-border"}`}>
+              {t(`store.sector_${sector}`)}
+            </button>
+          ))}
+        </div>
       </FieldRow>
       <FieldRow label={t("store.theme_label")} help={t("store.theme_hint")}>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

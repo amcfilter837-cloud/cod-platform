@@ -14,6 +14,8 @@ export interface StoreConfig {
   domain: string | null;
   logo: MediaImage | null;
   themeId: string;
+  storefrontTemplate: "cosmos_boutique" | "hale";
+  storeSector: "apparel" | "general";
   /** The primary language: the storefront's language and first fallback. */
   lang: StoreLang;
   /** Every language the store has added, primary first, published or not. */
@@ -42,7 +44,9 @@ export type UpdateStoreData = Partial<
     StoreConfig,
     | "name"
     | "domain"
-    | "themeId"
+     | "themeId"
+     | "storefrontTemplate"
+     | "storeSector"
     | "lang"
     | "currencySymbol"
     | "metaTitle"

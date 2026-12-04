@@ -241,6 +241,8 @@ export async function getStoreConfig(
          tiktokUrl: storeSettings.tiktokUrl,
          snapchatUrl: storeSettings.snapchatUrl,
          supportPhone: storeSettings.supportPhone,
+          storefrontTemplate: storeSettings.storefrontTemplate,
+          storeSector: storeSettings.storeSector,
        })
       .from(storeSettings)
       .where(eq(storeSettings.storeId, storeId))
@@ -287,7 +289,9 @@ export async function getStoreConfig(
     instagramUrl: settingsRow?.instagramUrl ?? "",
     tiktokUrl: settingsRow?.tiktokUrl ?? "",
     snapchatUrl: settingsRow?.snapchatUrl ?? "",
-    supportPhone: settingsRow?.supportPhone ?? "",
+     supportPhone: settingsRow?.supportPhone ?? "",
+     storefrontTemplate: settingsRow?.storefrontTemplate ?? "cosmos_boutique",
+     storeSector: settingsRow?.storeSector ?? "apparel",
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a
     // number that no longer normalises. The theme holds one rule about this

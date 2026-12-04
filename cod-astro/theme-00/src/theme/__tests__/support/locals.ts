@@ -27,7 +27,7 @@ export const TEST_CONFIG: StoreConfig = {
   cartEnabled: false,
   freeShippingThreshold: null,
   contentOverrides: {},
-  themeSettings: {},
+  themeSettings: { productShowcaseStyle: "grid" },
   checkoutForm: { address: "optional", notes: "optional", email: "hidden", deliveryOptions: { home: true, stopDesk: true }, customFields: [] },
   whatsapp: null,
   pixelId: null,

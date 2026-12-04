@@ -23,6 +23,8 @@ export const updateStoreSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   /** The storefront theme slug (e.g. theme-00, theme-01, theme-02, theme-03, theme-04, theme-05). */
   themeId: z.string().regex(THEME_KEY_RE, "Invalid theme identifier").optional(),
+  storefrontTemplate: z.enum(["cosmos_boutique", "hale"]).optional(),
+  storeSector: z.enum(["apparel", "general"]).optional(),
   /** The logo's Media Key, from a completed upload; null removes it. */
   logoKey: MediaKeySchema.nullable().optional(),
   /**

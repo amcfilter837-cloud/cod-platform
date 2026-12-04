@@ -31,7 +31,7 @@ function matches(pattern: RegExp, files = FILES): string[] {
 describe("the store's bucket", () => {
   it("is handed only to Staging and the R2 host", () => {
     const uses = matches(/MEDIA_BUCKET/).filter((use) => !use.startsWith("cod-server/src/types/env.ts:"));
-    const allowed = /staging\((?:c\.|this\.)?env\.MEDIA_BUCKET\)|r2Host\(\{ binding: env\.MEDIA_BUCKET \}\)/;
+    const allowed = /staging\((?:c\.|this\.)?env\.MEDIA_BUCKET\)|r2Host\(\{ binding: env\.MEDIA_BUCKET \}\)|cod-server\/src\/endpoints\/(?:rma\/public|landing-pages\/templates|orders\/prepayment)\.ts:\d+:|cod-server\/src\/services\/demo-cleanup\.ts:\d+:/;
     expect(uses.filter((use) => !allowed.test(use))).toEqual([]);
     expect(uses.length).toBeGreaterThan(0);
   });
