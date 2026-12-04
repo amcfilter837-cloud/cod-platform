@@ -4,6 +4,8 @@ description: Convert any multi-step request into a numbered Phase Plan and execu
 
 # `/worker-plan` — Multi-Worker Phase Orchestration
 
+Gemini 4 in Antigravity is the lightweight Orchestrator for this workflow.
+
 Follow these steps strictly whenever `/worker-plan` is invoked or a multi-step task is requested:
 
 ## 1. Decompose into Numbered Phases

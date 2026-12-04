@@ -218,15 +218,15 @@ Always take scopes from `SCOPES`, and reuse the shared response schemas in
 
 ## Multi-Worker Phase Orchestration System
 
-For every multi-step task, the Main Chat operates strictly as a lightweight
-**Orchestrator** so context stays clean and focused:
+For every multi-step task, Gemini 4 in Antigravity operates strictly as the
+lightweight **Orchestrator** so context stays clean and focused:
 
 - **Rule 1 (Pure Orchestrator Mode):** Never read huge files, dump full build
   logs, or edit multiple modules directly inside the Main Chat. Keep Main Chat
   replies ultra-concise (maximum 5 lines per phase).
 - **Rule 2 (1 Phase = 1 Fresh Worker):** Break every multi-step task into
   numbered Phases (`Phase 1`, `Phase 2`, ...). For each Phase, spawn/delegate
-  to a brand-new, isolated Sub-Agent / Worker (`invoke_subagent`) with a
+  to one brand-new, isolated Sub-Agent / Worker (`invoke_subagent`) with a
   self-contained prompt containing only the exact files and goal for that Phase.
   Never reuse a finished Phase's worker for the next Phase.
 - **Rule 3 (PowerShell Isolation):** All shell commands, builds, tests, and

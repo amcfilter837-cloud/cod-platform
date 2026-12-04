@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = "Continue"
 
-$RepoRoot = "C:\Users\dell\Desktop\project\Wocart-main"
+$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $LogDir = Join-Path $RepoRoot "test-results\workers"
 
 if (-not (Test-Path $LogDir)) {
@@ -20,21 +20,18 @@ $LogFile = Join-Path $LogDir "$SafePhase.log"
 
 Push-Location $RepoRoot
 try {
-    $output = & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command $Command 2>&1
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command $Command *> $LogFile
     $exitCode = $LASTEXITCODE
     if ($null -eq $exitCode) { $exitCode = 0 }
 
-    $output | Out-File -FilePath $LogFile -Encoding utf8
-
     if ($exitCode -eq 0) {
-        Write-Output "[PASS] Phase: $SafePhase | ExitCode: $exitCode | Log: test-results/workers/$SafePhase.log"
+        Write-Output "[PASS] ExitCode: $exitCode | Log: test-results/workers/$SafePhase.log"
     } else {
-        Write-Output "[FAIL] Phase: $SafePhase | ExitCode: $exitCode | Log: test-results/workers/$SafePhase.log"
+        Write-Output "[FAIL] ExitCode: $exitCode | Log: test-results/workers/$SafePhase.log"
     }
 
     $tailLines = Get-Content -Path $LogFile -Tail 15 -ErrorAction SilentlyContinue
     if ($tailLines) {
-        Write-Output "--- Last 15 lines ---"
         $tailLines | ForEach-Object { Write-Output $_ }
     }
 
