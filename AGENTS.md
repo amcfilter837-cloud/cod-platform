@@ -222,8 +222,8 @@ For every multi-step task, Gemini 4 in Antigravity operates strictly as the
 lightweight **Orchestrator** so context stays clean and focused:
 
 - **Rule 1 (Pure Orchestrator Mode):** Never read huge files, dump full build
-  logs, or edit multiple modules directly inside the Main Chat. Keep Main Chat
-  replies ultra-concise (maximum 5 lines per phase).
+  logs, or edit multiple modules directly inside the Main Chat. Main Chat
+  replies must be ultra-concise: maximum 5 lines per phase.
 - **Rule 2 (1 Phase = 1 Fresh Worker):** Break every multi-step task into
   numbered Phases (`Phase 1`, `Phase 2`, ...). For each Phase, spawn/delegate
   to one brand-new, isolated Sub-Agent / Worker (`invoke_subagent`) with a
@@ -235,7 +235,8 @@ lightweight **Orchestrator** so context stays clean and focused:
   (which logs verbose output to `test-results/workers/<phase-name>.log` and
   prints only `[PASS]` / `[FAIL]`, the exit code, and the last 15 lines).
 - **Rule 4 (Mandatory Verification Gate):** After each Worker completes its
-  Phase, run a fast verification gate (`npm run typecheck` or targeted test via
-  `scripts/run-worker-phase.ps1`) before closing that Worker and spawning the
-  next fresh Worker for the following Phase. If a Phase fails, spawn a dedicated
-  fix-up Worker for that Phase only.
+  Phase, run a fast verification gate through
+  `scripts/run-worker-phase.ps1` before closing that Worker. Progression to the
+  next Phase is blocked until the verification command exits `0`. If a Phase
+  fails, spawn a dedicated fresh fix-up Worker for that Phase only, then
+  re-run its verification gate before progressing.

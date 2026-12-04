@@ -28,11 +28,10 @@ try {
         Write-Output "[PASS] ExitCode: $exitCode | Log: test-results/workers/$SafePhase.log"
     } else {
         Write-Output "[FAIL] ExitCode: $exitCode | Log: test-results/workers/$SafePhase.log"
-    }
-
-    $tailLines = Get-Content -Path $LogFile -Tail 15 -ErrorAction SilentlyContinue
-    if ($tailLines) {
-        $tailLines | ForEach-Object { Write-Output $_ }
+        $tailLines = Get-Content -Path $LogFile -Tail 15 -ErrorAction SilentlyContinue
+        if ($tailLines) {
+            $tailLines | ForEach-Object { Write-Output $_ }
+        }
     }
 
     exit $exitCode
