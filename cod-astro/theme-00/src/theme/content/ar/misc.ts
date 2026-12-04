@@ -53,4 +53,10 @@ export const arMisc: MiscStrings = {
   productPageTitle: "{product} - {storeName}",
   collectionPageTitle: "{collection} - {storeName}",
   documentTitle: "{title} - {storeName}",
+  lpFloatingContact: "تواصل معنا",
+  lpFloatingWhatsapp: "محادثة عبر واتساب",
+  lpFloatingFollowUs: "تابعنا",
+  lpFloatingCall: "اتصل",
+  lpFloatingAriaLabel: "روابط المتجر السريعة",
+  lpFloatingHome: "الرئيسية",
 };

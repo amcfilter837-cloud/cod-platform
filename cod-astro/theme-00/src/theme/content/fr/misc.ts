@@ -44,4 +44,10 @@ export const frMisc: MiscStrings = {
   productPageTitle: "{product} - {storeName}",
   collectionPageTitle: "{collection} - {storeName}",
   documentTitle: "{title} - {storeName}",
+  lpFloatingContact: "Nous contacter",
+  lpFloatingWhatsapp: "Discuter sur WhatsApp",
+  lpFloatingFollowUs: "Nous suivre",
+  lpFloatingCall: "Appeler",
+  lpFloatingAriaLabel: "Liens rapides de la boutique",
+  lpFloatingHome: "Accueil",
 };

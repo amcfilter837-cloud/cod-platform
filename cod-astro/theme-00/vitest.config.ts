@@ -12,11 +12,35 @@
  * resolves `.astro` imports to the browser stub, which throws.
  */
 /// <reference types="vitest/config" />
-import { getViteConfig } from "astro/config";
+import vercel from "@astrojs/vercel";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import icon from "astro-icon";
+import { fontProviders, getViteConfig } from "astro/config";
+import themeFonts from "./src/theme/fonts.json" with { type: "json" };
 
-export default getViteConfig({
-  test: {
-    environment: "happy-dom",
-    globals: true,
+export default getViteConfig(
+  {
+    vite: { plugins: [tailwindcss()] },
+    test: {
+      environment: "happy-dom",
+      globals: true,
+      testTimeout: 30_000,
+    },
+  } as any,
+  {
+    configFile: false,
+    output: "server",
+    adapter: vercel(),
+    integrations: [icon(), react()],
+    fonts: themeFonts.map((font) => ({
+      name: font.family,
+      cssVariable: font.cssVariable,
+      provider: fontProviders.google(),
+      weights: font.weights,
+      styles: ["normal"],
+      subsets: ["arabic", "latin"],
+      fallbacks: ["system-ui", "sans-serif"],
+    })) as any,
   },
-});
+);

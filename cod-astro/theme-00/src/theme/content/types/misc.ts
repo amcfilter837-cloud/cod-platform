@@ -45,4 +45,10 @@ export type MiscStrings = Plural<"lowStock"> &
   collectionPageTitle: string;
   /** A page's title in the browser: a category's, a text page's, all products'. */
   documentTitle: string;
+  lpFloatingContact: string;
+  lpFloatingWhatsapp: string;
+  lpFloatingFollowUs: string;
+  lpFloatingCall: string;
+  lpFloatingAriaLabel: string;
+  lpFloatingHome: string;
 };

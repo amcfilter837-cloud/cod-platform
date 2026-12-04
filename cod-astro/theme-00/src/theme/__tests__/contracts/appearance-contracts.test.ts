@@ -88,7 +88,7 @@ describe("the style classes the theme bundles", () => {
   it("are the theme's sizes, and the stylesheet is the SDK's for them (run scripts/generate-style-classes.mjs)", () => {
     expect(theme00.style).toEqual(styleSizes);
     const bundled = readFileSync(path.resolve(process.cwd(), "src/theme/styles/style-classes.css"), "utf8");
-    expect(bundled.replace(/^\/\*.*\*\/\n/, "").replaceAll("\n", "")).toBe(themeStyleSheet(styleSizes));
+    expect(bundled.replace(/^\/\*.*\*\/\r?\n/, "").replaceAll("\r\n", "").replaceAll("\n", "")).toBe(themeStyleSheet(styleSizes));
   });
 
   it("ship inside the theme's own stylesheet", () => {
