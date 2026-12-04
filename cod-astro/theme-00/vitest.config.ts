@@ -12,11 +12,19 @@
  * resolves `.astro` imports to the browser stub, which throws.
  */
 /// <reference types="vitest/config" />
-import { getViteConfig } from "astro/config";
+
+process.env.DEPLOY_TARGET = "vercel";
+const { getViteConfig } = await import("astro/config");
+const workersStub = new URL("./vitest.cloudflare-workers.ts", import.meta.url).pathname;
 
 export default getViteConfig({
   test: {
     environment: "happy-dom",
     globals: true,
+  },
+  resolve: {
+    alias: {
+      "cloudflare:workers": workersStub,
+    },
   },
 });

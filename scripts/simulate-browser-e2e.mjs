@@ -13,6 +13,7 @@
  * Usage:
  *   node scripts/simulate-browser-e2e.mjs
  *   node scripts/simulate-browser-e2e.mjs --headless --keep-data
+ *   node scripts/simulate-browser-e2e.mjs --dry-run
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
@@ -34,6 +35,7 @@ function parseArgs(argv) {
       "https://partix-storefront.amcfilter837.workers.dev",
     email: process.env.ADMIN_EMAIL || "",
     password: process.env.ADMIN_PASSWORD || "",
+    dryRun: argv.includes("--dry-run"),
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -110,18 +112,7 @@ async function launchBrowser(headed) {
       ? ["--start-maximized", "--new-window", "--disable-backgrounding-occluded-windows"]
       : [],
   };
-  for (const channel of ["chrome", "msedge", undefined]) {
-    try {
-      return await chromium.launch(
-        channel ? { ...commonOpts, channel } : commonOpts,
-      );
-    } catch {
-      // Try next browser channel
-    }
-  }
-  throw new Error(
-    "No Chromium/Chrome/Edge browser executable found for Playwright.",
-  );
+  return chromium.launch({ ...commonOpts, channel: "chrome" });
 }
 
 const BANNER_INIT_SCRIPT = () => {
@@ -209,6 +200,10 @@ async function gotoWithRetry(page, targetUrl) {
 async function main() {
   mkdirSync(SCREENSHOT_DIR, { recursive: true });
   const flags = parseArgs(process.argv.slice(2));
+  if (flags.dryRun) {
+    console.log("Browser E2E dry-run: configuration and safety flags parsed successfully.");
+    return;
+  }
   const creds = loadFallbackCredentials(flags);
   const dashboardUrl = flags.url.replace(/\/$/, "");
   const suffix = Date.now().toString().slice(-4);
@@ -257,6 +252,16 @@ async function main() {
   const buyerPage = await buyerContext.newPage();
   buyerPage.setDefaultTimeout(60000);
 
+  const desktopStoreContext = await browser.newContext({
+    viewport: flags.headed ? null : { width: 1366, height: 850 },
+    locale: "ar-DZ",
+  });
+  await desktopStoreContext.addInitScript(BANNER_INIT_SCRIPT);
+  const desktopStorePage = await desktopStoreContext.newPage();
+  desktopStorePage.setDefaultTimeout(60000);
+
+  const totalSteps = 16;
+
   sellerPage.on("request", (req) => {
     const auth = req.headers()["authorization"];
     if (auth && req.url().includes("/api/")) state.authHeader = auth;
@@ -289,7 +294,7 @@ async function main() {
     const t0 = Date.now();
     await setStatus(
       page,
-      `${num <= 6 || num >= 12 ? "🤖 محاكاة البائع" : "🛒 محاكاة المشتري"} [${num}/14]: ${arTitle}`,
+      `${num <= 7 || num >= 15 ? "🤖 محاكاة البائع" : "🛒 محاكاة المشتري"} [${num}/${totalSteps}]: ${arTitle}`,
     );
     try {
       const detail = await fn();
@@ -309,7 +314,7 @@ async function main() {
         screenshot: screenshotName,
       });
       console.log(
-        `✅ [PASS] [${num}/14] ${enTitle} (${ms}ms)${detail ? ` — ${detail}` : ""}`,
+        `✅ [${num}/${totalSteps}] ${enTitle} (${ms}ms)${detail ? ` — ${detail}` : ""}`,
       );
     } catch (err) {
       const ms = Date.now() - t0;
@@ -334,7 +339,7 @@ async function main() {
         screenshot: errShot,
       });
       console.error(
-        `❌ [FAIL] [${num}/14] ${enTitle} (${ms}ms) [${page.url()}]: ${msg}`,
+        `❌ [FAIL] [${num}/${totalSteps}] ${enTitle} (${ms}ms) [${page.url()}]: ${msg}`,
       );
     }
   }
@@ -941,6 +946,11 @@ async function main() {
         await buyerPage.type("#f-phone", buyerPhone, { delay: 30 });
 
         await buyerPage.click("#f-wilaya-trigger");
+        const wilayaCount = await buyerPage
+          .locator("#f-wilaya-dropdown button.select-option-item")
+          .count();
+        if (wilayaCount < 69)
+          throw new Error(`COD wilaya selector exposes ${wilayaCount} options; expected 69`);
         const wilaya16 = buyerPage
           .locator(
             '#f-wilaya-dropdown button.select-option-item[data-value="16"]',
@@ -1198,6 +1208,83 @@ async function main() {
         return `Retour status API=${statusUpdated.status} & stock verified`;
       },
     );
+
+    // 15. Apps and merchant-owned integrations. Never submit third-party secrets.
+    await runStep(
+      15,
+      "فحص التطبيقات والتكاملات دون أسرار",
+      "Apps and Integrations: Sheets, Pixels & Courier API",
+      sellerPage,
+      "15-seller-apps-integrations.png",
+      async () => {
+        const dashboardPages = [
+          { path: "/apps/google-sheets", markers: ["input[type=\"url\"]", "button"] },
+          { path: "/apps/meta", markers: ["input", "form"] },
+          { path: "/apps/tiktok", markers: ["input", "form"] },
+          { path: "/integrations", markers: ["button", "main"] },
+          { path: "/delivery/companies", markers: ["main", "button"] },
+        ];
+        const checked = [];
+        for (const target of dashboardPages) {
+          await gotoWithRetry(sellerPage, `${dashboardUrl}${target.path}`);
+          await sellerPage.locator("body").waitFor({ state: "visible" });
+          const markerCount = await sellerPage.locator(target.markers.join(",")).count();
+          if (!markerCount) throw new Error(`No controls rendered at ${target.path}`);
+          checked.push(target.path);
+        }
+        const sheetsUrl = sellerPage.locator('input[type="url"]').first();
+        if (await sheetsUrl.count()) {
+          if (!(await sheetsUrl.inputValue()).trim()) {
+            const testButton = sellerPage.locator('button').filter({ hasText: /test|اختبار|tester/i }).first();
+            if (await testButton.count()) {
+              if (!(await testButton.isDisabled())) throw new Error("Sheets test enabled without a webhook URL");
+            }
+          }
+        }
+        return `Verified ${checked.join(", ")} without writing credentials`;
+      },
+    );
+
+    // 16. Exercise every Framer Motion category showcase on desktop and mobile.
+    await runStep(
+      16,
+      "فحص عروض الفئات الحركية السبعة على الحاسوب والهاتف",
+      "Seven Framer Motion Category Showcases: Desktop + Mobile",
+      desktopStorePage,
+      "16-showcases-desktop-mobile.png",
+      async () => {
+        const baseStoreUrl = flags.storeUrl.replace(/\/$/, "");
+        await gotoWithRetry(desktopStorePage, `${baseStoreUrl}/`);
+        const categoryLinks = await desktopStorePage.locator('a[href*="/category/"]').evaluateAll((links) =>
+          links.map((link) => ({ href: link.href, text: link.textContent || "" })),
+        );
+        const showcases = [
+          ["apparel_rail_motion", /apparel|clothing|robe|ملابس|فستان|قميص/i, "apparel"],
+          ["perfume_atelier_motion", /perfume|parfum|beauty|عطر|عطور/i, "perfume"],
+          ["diagonal_staircase_motion", /footwear|shoe|sneaker|حذاء|أحذية/i, "sneakers"],
+          ["kids_playful_stage_motion", /kids|baby|enfant|أطفال|رضيع/i, "kids"],
+          ["bridal_runway_motion", /bridal|wedding|mari|زفاف|عروس/i, "bridal"],
+          ["gift_box_unveil_motion", /gift|box|cadeau|هدية|هدايا/i, "gift"],
+          ["cosmetics_swatch_studio_motion", /cosmetic|makeup|maquill|مكياج|تجميل/i, "cosmetics"],
+        ];
+        const visited = [];
+        for (const [mode, pattern, fallbackSlug] of showcases) {
+          const match = categoryLinks.find((link) => pattern.test(`${link.href} ${link.text}`));
+          const target = match?.href || `${baseStoreUrl}/category/${fallbackSlug}`;
+          for (const [page, viewport] of [
+            [desktopStorePage, "desktop"],
+            [buyerPage, "mobile"],
+          ]) {
+            await gotoWithRetry(page, target);
+            if (new URL(page.url()).pathname.includes("404")) throw new Error(`${mode} returned 404 on ${viewport}`);
+            const bodyText = await page.locator("body").innerText();
+            if (!bodyText.trim()) throw new Error(`${mode} rendered an empty ${viewport} page`);
+            visited.push(`${mode}:${viewport}`);
+          }
+        }
+        return `Rendered ${visited.length} viewport checks for ${showcases.length} motion modes`;
+      },
+    );
   } finally {
     // Cleanup unless --keep-data
     if (!flags.keepData && state.apiOrigin) {
@@ -1255,6 +1342,7 @@ async function main() {
 
     await buyerContext.close().catch(() => {});
     await sellerContext.close().catch(() => {});
+    await desktopStoreContext.close().catch(() => {});
     await browser.close().catch(() => {});
   }
 

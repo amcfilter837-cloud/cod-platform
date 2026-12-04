@@ -3,12 +3,20 @@ export type ShowcaseStyle =
   | "clothing_rail"
   | "cinematic_aura"
   | "lookbook_hotspots"
-  | "diagonal_staircase";
+  | "diagonal_staircase"
+  | "apparel_rail_motion"
+  | "perfume_atelier_motion"
+  | "diagonal_staircase_motion"
+  | "kids_playful_stage_motion"
+  | "bridal_runway_motion"
+  | "gift_box_unveil_motion"
+  | "cosmetics_swatch_studio_motion";
 
 export function resolveShowcaseStyle(
   url: URL,
   config: { productShowcaseStyle?: unknown; themeSettings?: Record<string, unknown> },
   explicitStyle?: string,
+  categoryOrTitle?: string,
 ): ShowcaseStyle {
   const param = url.searchParams.get("showcase");
   if (param === "aura") return "cinematic_aura";
@@ -23,11 +31,29 @@ export function resolveShowcaseStyle(
       ? config.themeSettings.productShowcaseStyle
       : undefined);
 
+  if (!candidate && categoryOrTitle) {
+    const category = categoryOrTitle.toLowerCase();
+    if (/apparel|clothing|t-shirt|hoodie|veste|pantalon|robe|قميص|سروال|ملابس|فستان/.test(category)) return "apparel_rail_motion";
+    if (/perfume|parfum|beauty|عطر|عطور|برفان/.test(category)) return "perfume_atelier_motion";
+    if (/staircase|footwear|chaussure|sneaker|boots|حذاء|أحذية|باسكات|سبادري/.test(category)) return "diagonal_staircase_motion";
+    if (/kids|baby|enfant|bébé|أطفال|رضيع|بيبي/.test(category)) return "kids_playful_stage_motion";
+    if (/bridal|wedding|mari|robe_blanche|زفاف|عروس/.test(category)) return "bridal_runway_motion";
+    if (/gift|box|cadeau|coffret|هدية|هدايا|بوكس/.test(category)) return "gift_box_unveil_motion";
+    if (/cosmetic|makeup|maquill|مكياج|روج|سيروم|كريم|تجميل/.test(category)) return "cosmetics_swatch_studio_motion";
+  }
+
   if (
     candidate === "clothing_rail" ||
     candidate === "cinematic_aura" ||
     candidate === "lookbook_hotspots" ||
-    candidate === "diagonal_staircase"
+    candidate === "diagonal_staircase" ||
+    candidate === "apparel_rail_motion" ||
+    candidate === "perfume_atelier_motion" ||
+    candidate === "diagonal_staircase_motion" ||
+    candidate === "kids_playful_stage_motion" ||
+    candidate === "bridal_runway_motion" ||
+    candidate === "gift_box_unveil_motion" ||
+    candidate === "cosmetics_swatch_studio_motion"
   ) {
     return candidate;
   }
