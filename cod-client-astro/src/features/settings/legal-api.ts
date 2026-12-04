@@ -51,8 +51,9 @@ export async function saveStoreLegalSettings(
     whatsappNumber: string;
     facebookUrl: string;
     instagramUrl: string;
-    tiktokUrl: string;
-    supportPhone: string;
+     tiktokUrl: string;
+     snapchatUrl: string;
+     supportPhone: string;
   }>
 ) {
   const res = await apiFetch<{ success: boolean; data: StoreLegalSettings }>("/api/settings/legal", {

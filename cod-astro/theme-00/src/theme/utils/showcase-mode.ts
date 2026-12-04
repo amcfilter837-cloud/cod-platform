@@ -12,6 +12,12 @@ export type ShowcaseStyle =
   | "gift_box_unveil_motion"
   | "cosmetics_swatch_studio_motion";
 
+export type MotionShowcaseStyle = Exclude<ShowcaseStyle, "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase">;
+
+export function isMotionShowcaseStyle(style: ShowcaseStyle): style is MotionShowcaseStyle {
+  return style.endsWith("_motion");
+}
+
 export function resolveShowcaseStyle(
   url: URL,
   config: { productShowcaseStyle?: unknown; themeSettings?: Record<string, unknown> },

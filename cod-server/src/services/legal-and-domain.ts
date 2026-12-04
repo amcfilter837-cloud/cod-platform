@@ -20,6 +20,7 @@ export interface StoreLegalSettingsData {
   facebookUrl: string;
   instagramUrl: string;
   tiktokUrl: string;
+  snapchatUrl: string;
   supportPhone: string;
 }
 
@@ -116,6 +117,7 @@ export async function getStoreLegalSettings(db: AppDb): Promise<StoreLegalSettin
       facebookUrl: "",
       instagramUrl: "",
       tiktokUrl: "",
+      snapchatUrl: "",
       supportPhone: "",
       updatedAt: store.updatedAt,
     };
@@ -138,6 +140,7 @@ export async function getStoreLegalSettings(db: AppDb): Promise<StoreLegalSettin
     facebookUrl: settings.facebookUrl ?? "",
     instagramUrl: settings.instagramUrl ?? "",
     tiktokUrl: settings.tiktokUrl ?? "",
+    snapchatUrl: settings.snapchatUrl ?? "",
     supportPhone: settings.supportPhone ?? "",
     updatedAt: settings.updatedAt,
   };
@@ -160,6 +163,7 @@ export async function upsertStoreLegalSettings(
     facebookUrl: string;
     instagramUrl: string;
     tiktokUrl: string;
+    snapchatUrl: string;
     supportPhone: string;
   }>
 ): Promise<StoreLegalSettingsData | null> {
@@ -190,6 +194,7 @@ export async function upsertStoreLegalSettings(
       facebookUrl: input.facebookUrl ?? "",
       instagramUrl: input.instagramUrl ?? "",
       tiktokUrl: input.tiktokUrl ?? "",
+      snapchatUrl: input.snapchatUrl ?? "",
       supportPhone: input.supportPhone ?? "",
       updatedAt: now,
     });
@@ -211,6 +216,7 @@ export async function upsertStoreLegalSettings(
         ...(input.facebookUrl !== undefined ? { facebookUrl: input.facebookUrl } : {}),
         ...(input.instagramUrl !== undefined ? { instagramUrl: input.instagramUrl } : {}),
         ...(input.tiktokUrl !== undefined ? { tiktokUrl: input.tiktokUrl } : {}),
+        ...(input.snapchatUrl !== undefined ? { snapchatUrl: input.snapchatUrl } : {}),
         ...(input.supportPhone !== undefined ? { supportPhone: input.supportPhone } : {}),
         updatedAt: now,
       })

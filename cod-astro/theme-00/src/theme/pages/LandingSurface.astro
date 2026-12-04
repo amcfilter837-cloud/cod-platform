@@ -5,8 +5,9 @@
 // The route reads the page first (a draft, archived or unknown slug goes to
 // the store home) and primes the read cache, so every section takes the same
 // page. Its head loads the pixel the page reports to, resolved by the server,
-// and leaves out the header and footer when the page's document does. No
-// phone tab bar: the page leads to its order form, not around the store.
+// and leaves out the header and footer when the page's document does. The
+// floating bar provides localized home and contact access without becoming a
+// mobile tab bar.
 import { createReadCache } from "@wocart/theme/astro";
 import { isAreaShown, landingSurface, resolveSurfaceDocument } from "@wocart/theme";
 import type { LandingPage } from "@wocart/storefront";
@@ -159,6 +160,29 @@ const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyl
     color: inherit;
     text-decoration: none;
     font-weight: 600;
+  }
+  :global(.lp-floating-popover:not(.hidden)) {
+    animation: landing-floating-popover-in 180ms var(--animate-spring);
+  }
+  @keyframes landing-floating-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @media (max-width: 47.999rem) {
+    :global(body[data-sticky-cta="visible"] .lp-floating-bar-root) {
+      bottom: calc(var(--safe-bottom) + 8.25rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.lp-floating-popover:not(.hidden)) {
+      animation: none;
+    }
   }
 </style>
 

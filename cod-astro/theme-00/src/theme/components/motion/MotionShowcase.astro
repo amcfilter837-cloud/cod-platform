@@ -2,10 +2,10 @@
 import MotionShowcase from "./MotionShowcase.tsx";
 import { imageSource } from "@/theme/utils/images";
 import type { Product, ProductList } from "@wocart/storefront";
-import type { ShowcaseStyle } from "@/theme/utils/showcase-mode";
+import type { MotionShowcaseStyle } from "@/theme/utils/showcase-mode";
 
 interface Props {
-  mode: Exclude<ShowcaseStyle, "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase">;
+  mode: MotionShowcaseStyle;
   products: Array<ProductList | Product>;
   title?: string;
 }

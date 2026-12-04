@@ -11,7 +11,7 @@ import CinematicProductStage from "@/theme/components/product/CinematicProductSt
 import TryTheLookShowcase from "@/theme/components/product/TryTheLookShowcase.astro";
 import DiagonalProductStaircase from "@/theme/components/product/DiagonalProductStaircase.astro";
 import MotionShowcase from "@/theme/components/motion/MotionShowcase.astro";
-import { resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
+import { isMotionShowcaseStyle, resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
 import SectionHead from "@/theme/components/ui/SectionHead.astro";
 import Section from "@/theme/components/ui/Section.astro";
 import { isPreview, type BlocksHandle } from "@wocart/theme/astro";
@@ -55,7 +55,7 @@ const resolvedShowcase = resolveShowcaseStyle(
 {(products.length > 0 || placeholder) && (
   <Section id={anchor} scheme={scheme} style={style} inner={layout === "carousel" && resolvedShowcase === "grid" ? "is-carousel" : undefined}>
     <SectionHead title={title} sub={sub} center={center} href={center ? undefined : more} linkLabel={content.viewAllCta} />
-    {!placeholder && resolvedShowcase.endsWith("_motion") ? (
+    {!placeholder && isMotionShowcaseStyle(resolvedShowcase) ? (
       <MotionShowcase mode={resolvedShowcase} products={products} title={title} />
     ) : !placeholder && resolvedShowcase === "cinematic_aura" ? (
       <CinematicProductStage products={products} title={title} />

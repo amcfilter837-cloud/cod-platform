@@ -306,6 +306,8 @@
     "instagram_label": "Instagram Profile URL",
     "facebook_label": "Facebook Page URL",
     "tiktok_label": "TikTok URL",
+    "snapchat_label": "Snapchat URL",
+    "test_link": "Open page ↗",
     "save_btn": "Save",
     "error_load": "Could not load social links",
     "error_save": "Could not save social links",

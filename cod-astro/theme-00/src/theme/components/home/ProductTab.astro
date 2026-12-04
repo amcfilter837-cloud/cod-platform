@@ -7,7 +7,7 @@ import CinematicProductStage from "@/theme/components/product/CinematicProductSt
 import TryTheLookShowcase from "@/theme/components/product/TryTheLookShowcase.astro";
 import DiagonalProductStaircase from "@/theme/components/product/DiagonalProductStaircase.astro";
 import MotionShowcase from "@/theme/components/motion/MotionShowcase.astro";
-import { resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
+import { isMotionShowcaseStyle, resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
 import type { Product, ProductList } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
 
@@ -34,7 +34,7 @@ const resolvedShowcase = resolveShowcaseStyle(
 {products.length > 0 && (
   <div class="tab-panel" data-tab-label={name}>
     <h3 class="tab-panel-name">{name}</h3>
-    {resolvedShowcase.endsWith("_motion") ? (
+    {isMotionShowcaseStyle(resolvedShowcase) ? (
       <MotionShowcase mode={resolvedShowcase} products={products} title={name} />
     ) : resolvedShowcase === "cinematic_aura" ? (
       <CinematicProductStage products={products} title={name} />

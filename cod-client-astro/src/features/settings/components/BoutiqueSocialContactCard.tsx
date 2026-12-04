@@ -42,8 +42,9 @@ export function BoutiqueSocialContactCard() {
          whatsappNumber: data.whatsappNumber.trim() || undefined,
          supportPhone: data.supportPhone.trim() || undefined,
          facebookUrl: data.facebookUrl.trim() || undefined,
-         instagramUrl: data.instagramUrl.trim() || undefined,
-         tiktokUrl: data.tiktokUrl.trim() || undefined,
+          instagramUrl: data.instagramUrl.trim() || undefined,
+          tiktokUrl: data.tiktokUrl.trim() || undefined,
+          snapchatUrl: data.snapchatUrl.trim() || undefined,
        });
       setData(saved);
       notify.success(t("social_contact.saved"));
@@ -78,13 +79,10 @@ export function BoutiqueSocialContactCard() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field label={t("social_contact.whatsapp_label")} hint={t("social_contact.whatsapp_hint")}>
-            <Input
-              dir="ltr"
-              placeholder="213555123456"
-              value={data.whatsappNumber}
-              onChange={(e) => setData({ ...data, whatsappNumber: e.currentTarget.value })}
-              disabled={saving}
-            />
+            <div className="space-y-2">
+              <Input dir="ltr" placeholder="213555123456" value={data.whatsappNumber} onChange={(e) => setData({ ...data, whatsappNumber: e.currentTarget.value })} disabled={saving} />
+              {data.whatsappNumber.trim() && <a className="text-xs text-primary underline" href={`https://wa.me/${data.whatsappNumber.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{t("social_contact.test_link")}</a>}
+            </div>
           </Field>
           <Field label={t("social_contact.support_phone_label")} hint={t("social_contact.support_phone_hint")}>
             <Input
@@ -96,34 +94,16 @@ export function BoutiqueSocialContactCard() {
             />
           </Field>
           <Field label={t("social_contact.instagram_label")}>
-            <Input
-              dir="ltr"
-              type="url"
-              placeholder="https://instagram.com/yourstore"
-              value={data.instagramUrl}
-              onChange={(e) => setData({ ...data, instagramUrl: e.currentTarget.value })}
-              disabled={saving}
-            />
+            <div className="space-y-2"><Input dir="ltr" type="url" placeholder="https://instagram.com/yourstore" value={data.instagramUrl} onChange={(e) => setData({ ...data, instagramUrl: e.currentTarget.value })} disabled={saving} />{data.instagramUrl.trim() && <a className="text-xs text-primary underline" href={data.instagramUrl} target="_blank" rel="noreferrer">{t("social_contact.test_link")}</a>}</div>
           </Field>
           <Field label={t("social_contact.facebook_label")}>
-            <Input
-              dir="ltr"
-              type="url"
-              placeholder="https://facebook.com/yourstore"
-              value={data.facebookUrl}
-              onChange={(e) => setData({ ...data, facebookUrl: e.currentTarget.value })}
-              disabled={saving}
-            />
+            <div className="space-y-2"><Input dir="ltr" type="url" placeholder="https://facebook.com/yourstore" value={data.facebookUrl} onChange={(e) => setData({ ...data, facebookUrl: e.currentTarget.value })} disabled={saving} />{data.facebookUrl.trim() && <a className="text-xs text-primary underline" href={data.facebookUrl} target="_blank" rel="noreferrer">{t("social_contact.test_link")}</a>}</div>
           </Field>
           <Field label={t("social_contact.tiktok_label")}>
-            <Input
-              dir="ltr"
-              type="url"
-              placeholder="https://tiktok.com/@yourstore"
-              value={data.tiktokUrl}
-              onChange={(e) => setData({ ...data, tiktokUrl: e.currentTarget.value })}
-              disabled={saving}
-            />
+            <div className="space-y-2"><Input dir="ltr" type="url" placeholder="https://tiktok.com/@yourstore" value={data.tiktokUrl} onChange={(e) => setData({ ...data, tiktokUrl: e.currentTarget.value })} disabled={saving} />{data.tiktokUrl.trim() && <a className="text-xs text-primary underline" href={data.tiktokUrl} target="_blank" rel="noreferrer">{t("social_contact.test_link")}</a>}</div>
+          </Field>
+          <Field label={t("social_contact.snapchat_label")}>
+            <div className="space-y-2"><Input dir="ltr" type="url" placeholder="https://snapchat.com/add/yourstore" value={data.snapchatUrl} onChange={(e) => setData({ ...data, snapchatUrl: e.currentTarget.value })} disabled={saving} />{data.snapchatUrl.trim() && <a className="text-xs text-primary underline" href={data.snapchatUrl} target="_blank" rel="noreferrer">{t("social_contact.test_link")}</a>}</div>
           </Field>
         </div>
 

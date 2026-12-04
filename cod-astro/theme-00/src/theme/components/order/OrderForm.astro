@@ -187,7 +187,7 @@ const comparePrice = getProductView(product).comparePrice;
         </div>
       </details>
 
-      <div class:list={["order-actions", buttonOrder === "cart-first" && "is-cart-first"]}>
+       <div class:list={["order-actions", "studio-cta", buttonOrder === "cart-first" && "is-cart-first"]}>
         <button
           type="submit"
           class="btn-primary btn-lg order-submit lp-pill-submit"
@@ -264,6 +264,9 @@ const comparePrice = getProductView(product).comparePrice;
   }
   .order-error :global(svg) { width: 1.25rem; height: 1.25rem; flex: none; }
   .order-actions { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 0.25rem; }
+  .studio-cta :global(.order-submit),
+  .studio-cta :global(.order-secondary),
+  .studio-cta :global([data-add-to-cart]) { width: 100%; }
   .order-submit { box-shadow: var(--shadow-primary); }
   .order-submit:disabled { box-shadow: none; }
   .is-cart-first .order-secondary { order: -1; }

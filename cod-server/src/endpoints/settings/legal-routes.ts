@@ -28,6 +28,7 @@ const updateLegalBodySchema = z.object({
   facebookUrl: z.string().url().max(500).optional(),
   instagramUrl: z.string().url().max(500).optional(),
   tiktokUrl: z.string().url().max(500).optional(),
+  snapchatUrl: z.string().url().max(500).optional(),
   supportPhone: z.string().max(30).optional(),
 });
 

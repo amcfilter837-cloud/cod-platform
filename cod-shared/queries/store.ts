@@ -233,7 +233,15 @@ export async function getStoreConfig(
     served.translate === null ? [] : listTranslations(db, "store", [storeId], served.translate),
     served.translate === null ? [] : listTranslations(db, "whatsappWidget", [storeId], served.translate),
     db
-      .select({ productShowcaseStyle: storeSettings.productShowcaseStyle })
+       .select({
+         productShowcaseStyle: storeSettings.productShowcaseStyle,
+         whatsappNumber: storeSettings.whatsappNumber,
+         facebookUrl: storeSettings.facebookUrl,
+         instagramUrl: storeSettings.instagramUrl,
+         tiktokUrl: storeSettings.tiktokUrl,
+         snapchatUrl: storeSettings.snapchatUrl,
+         supportPhone: storeSettings.supportPhone,
+       })
       .from(storeSettings)
       .where(eq(storeSettings.storeId, storeId))
       .get(),
@@ -272,8 +280,14 @@ export async function getStoreConfig(
       | "grid"
       | "clothing_rail"
       | "cinematic_aura"
-      | "lookbook_hotspots"
-      | "diagonal_staircase",
+       | "lookbook_hotspots"
+       | "diagonal_staircase",
+    whatsappNumber: settingsRow?.whatsappNumber ?? "",
+    facebookUrl: settingsRow?.facebookUrl ?? "",
+    instagramUrl: settingsRow?.instagramUrl ?? "",
+    tiktokUrl: settingsRow?.tiktokUrl ?? "",
+    snapchatUrl: settingsRow?.snapchatUrl ?? "",
+    supportPhone: settingsRow?.supportPhone ?? "",
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a
     // number that no longer normalises. The theme holds one rule about this

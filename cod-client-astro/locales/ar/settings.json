@@ -318,6 +318,8 @@
     "instagram_label": "رابط حساب إنستغرام",
     "facebook_label": "رابط صفحة فيسبوك",
     "tiktok_label": "رابط حساب تيك توك",
+    "snapchat_label": "رابط حساب سناب شات",
+    "test_link": "فتح الصفحة ↗",
     "save_btn": "حفظ",
     "error_load": "تعذر تحميل روابط التواصل",
     "error_save": "تعذر حفظ روابط التواصل",

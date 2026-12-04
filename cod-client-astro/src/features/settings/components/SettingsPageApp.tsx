@@ -22,6 +22,7 @@ import { WhatsappArrivalSettingsCard } from "@/features/settings/components/What
 import { LegalPoliciesSettings } from "@/features/settings/components/LegalPoliciesSettings";
 import { CustomDomainSettings } from "@/features/settings/components/CustomDomainSettings";
 import { SubscriptionDomainCard } from "@/features/settings/components/SubscriptionDomainCard";
+import { BoutiqueSocialContactCard } from "@/features/settings/components/BoutiqueSocialContactCard";
 
 function SettingsContent() {
   const t = useT("settings");
@@ -96,6 +97,7 @@ function SettingsContent() {
           <div className="space-y-6">
             <GeneralSettings storeConfig={storeConfig} onSave={handleSave} />
             <BrandShowcaseSettings />
+            <BoutiqueSocialContactCard />
             <TranslationsCard
               key={`${languagesKey}:${storeConfig.currencySymbol}`}
               resource="store"

@@ -134,7 +134,8 @@ const defaultVariant = "defaultVariant" in view ? view.defaultVariant : (variant
               data-variant-img={vImg ?? ""}
               disabled={vOos || undefined}
             >
-              {vLabel}
+              {vImg && <span class="card-var-swatch" style={`background-image: url(${JSON.stringify(vImg)})`} aria-hidden="true"></span>}
+              <span>{vLabel}</span>
             </button>
           );
         })}
@@ -311,6 +312,15 @@ const defaultVariant = "defaultVariant" in view ? view.defaultVariant : (variant
     opacity: 0.4;
     text-decoration: line-through;
     cursor: not-allowed;
+  }
+  .card-var-swatch {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    border-radius: var(--radius-round);
+    background-position: center;
+    background-size: cover;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--clr-ink) 14%, transparent);
   }
   .card-price {
     display: flex;

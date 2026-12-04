@@ -6,7 +6,7 @@ import CinematicProductStage from "@/theme/components/product/CinematicProductSt
 import TryTheLookShowcase from "@/theme/components/product/TryTheLookShowcase.astro";
 import DiagonalProductStaircase from "@/theme/components/product/DiagonalProductStaircase.astro";
 import MotionShowcase from "@/theme/components/motion/MotionShowcase.astro";
-import { resolveShowcaseStyle, type ShowcaseStyle } from "@/theme/utils/showcase-mode";
+import { isMotionShowcaseStyle, resolveShowcaseStyle, type ShowcaseStyle } from "@/theme/utils/showcase-mode";
 import { productCardCopy } from "@/theme/bridges/island-props";
 
 interface Props {
@@ -45,7 +45,7 @@ const filtered = allProducts
 const cardCopy = productCardCopy(content);
 ---
 
-{filtered.length > 0 && resolvedShowcase.endsWith("_motion") ? (
+{filtered.length > 0 && isMotionShowcaseStyle(resolvedShowcase) ? (
   <MotionShowcase mode={resolvedShowcase} products={filtered} title={railTitle || title} />
 ) : filtered.length > 0 && useAura ? (
   <CinematicProductStage products={filtered} title={railTitle || title} />
