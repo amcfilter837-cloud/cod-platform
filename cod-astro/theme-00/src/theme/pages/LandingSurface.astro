@@ -10,7 +10,7 @@
 // mobile tab bar.
 import { createReadCache } from "@wocart/theme/astro";
 import { isAreaShown, landingSurface, resolveSurfaceDocument } from "@wocart/theme";
-import type { LandingPage } from "@wocart/storefront";
+import type { LandingPage, ProductList } from "@wocart/storefront";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import LandingBuilderView, { type BuilderDocument } from "@/theme/components/landing/LandingBuilderView.astro";
@@ -29,6 +29,7 @@ import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
 import { getProductView } from "@wocart/storefront";
 import { formatCurrency } from "@/theme/utils/money";
+import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
 
 interface Props {
   landing: LandingPage;
@@ -46,7 +47,7 @@ applyStorefrontEdgeCache(
   [`landing-${landing.id}`, `landing-slug-${landing.slug}`],
   preview,
 );
-const { config, content, locale } = Astro.locals.store;
+const { config, content, locale, client } = Astro.locals.store;
 const reads = createReadCache();
 reads.get(landingRead(landing.slug), async () => landing);
 const surface = landingSurface(landing.id);
@@ -91,6 +92,23 @@ const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyl
 const isHaleTemplate = builderConfig?.templateId === "hale-editorial-tryon";
 const isHalePreview = preview && Astro.url.searchParams.get("template") === "hale";
 const showHale = isHaleTemplate || isHalePreview;
+const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string };
+const showVitrine = builderConfig?.templateId === "vitrine-360-showroom" || builderConfig?.templateId === "vitrine_360_showroom" || templateConfig.storefront_template === "vitrine_360_showroom" || templateConfig.storefrontTemplate === "vitrine_360_showroom" || Astro.url.searchParams.get("template") === "vitrine";
+const vitrineProducts: ProductList[] = showVitrine ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const vitrineLabels = {
+  all: content.allProductsSection,
+  featured: content.featuredSection,
+  newArrivals: content.newArrivalsSection,
+  bestSellers: content.bestSellersSection,
+  order: content.formSubmit,
+  details: content.productDescriptionTitle,
+  close: content.staircaseCloseQuickShop,
+  previous: content.staircasePrevAria,
+  next: content.staircaseNextAria,
+  quantity: content.formDeliverySection,
+  options: content.productDescriptionTitle,
+  showroom: content.navProducts,
+};
 const haleProduct = landing.product;
 const haleView = haleProduct ? getProductView(haleProduct) : null;
 const haleImages = haleProduct ? [
@@ -115,6 +133,15 @@ const haleImages = haleProduct ? [
   preloadImages={images.slice(0, 2).map((image) => imageSource(image.url, config.media, 1080))}
 >
   {showStoreHeader && navMode !== "focused_funnel" && !isExpressMobile && <StoreLandingHeader />}
+  {showVitrine && (
+    <Vitrine360ShowroomMotion
+      client:visible
+      products={vitrineProducts.map((product) => ({ product, href: Astro.locals.store.href(storefrontPath("product", { handle: product.handle })) }))}
+      isRTL={Astro.locals.store.isRTL}
+      currency={config.currencySymbol}
+      labels={vitrineLabels}
+    />
+  )}
   {showHale && haleProduct && haleView && (
     <HaleEditorialTryOnMotion
       client:visible

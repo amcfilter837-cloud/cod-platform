@@ -191,6 +191,14 @@ export function TemplateGalleryModal({
           )}
 
           <p className="text-xs text-muted-foreground">{t("builder.templates_subtitle")}</p>
+          <a
+            href="http://localhost:4321/?template=vitrine"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-xs font-semibold text-primary underline underline-offset-2"
+          >
+            {t("new.vitrine_preview")}
+          </a>
           <div className="flex flex-wrap gap-1.5">
             {(["all", "men", "women", "kids", "footwear", "kids_baby", "robe_blanche", "gifts_boxes", "cosmetics_makeup"] as const).map((key) => (
               <button

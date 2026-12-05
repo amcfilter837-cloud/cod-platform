@@ -43,7 +43,8 @@
     "pick": "Choisir",
     "creating": "Création…",
     "empty": "Aucun produit trouvé",
-    "error_no_product": "Choisissez un produit pour continuer"
+    "error_no_product": "Choisissez un produit pour continuer",
+    "vitrine_preview": "Prévisualiser Vitrine 360"
   },
   "studio": {
     "title": "Studio de page",

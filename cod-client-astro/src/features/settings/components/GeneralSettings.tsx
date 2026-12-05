@@ -7,6 +7,7 @@ import { ImageUploader } from "@/features/uploads/components/ImageUploader";
 import type { MediaImage } from "@/features/uploads/api";
 import type { StoreConfig, UpdateStoreData } from "@/features/settings/types";
 import { FieldRow, SettingsSection } from "@/features/settings/components/SettingsSection";
+import { STOREFRONT_TEMPLATES } from "../../../../../cod-shared/templates/vitrine-360";
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */
 export function GeneralSettings({
@@ -53,7 +54,7 @@ export function GeneralSettings({
       </FieldRow>
       <FieldRow label={t("store.appearance_label")} help={t("store.appearance_hint")}>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {(["cosmos_boutique", "hale"] as const).map((template) => {
+          {STOREFRONT_TEMPLATES.map((template) => {
             const selected = storefrontTemplate === template;
             return (
               <button
@@ -65,6 +66,17 @@ export function GeneralSettings({
                 <span className="font-semibold text-sm">{t(`store.appearance_${template}_name`)}</span>
                 {template === "hale" && storeSector === "apparel" && <Badge tone="success" className="ms-2">{t("store.appearance_recommended")}</Badge>}
                 <span className="mt-1 block text-xs text-muted-foreground">{t(`store.appearance_${template}_desc`)}</span>
+                {template === "vitrine_360_showroom" && (
+                  <a
+                    href="http://localhost:4321/?template=vitrine"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => event.stopPropagation()}
+                    className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                  >
+                    {t("store.appearance_preview")}
+                  </a>
+                )}
               </button>
             );
           })}

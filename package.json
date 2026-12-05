@@ -24,6 +24,7 @@
     "deploy:db:remote": "npm --prefix cod-server run db:migrate:remote",
     "deploy:server": "npm --prefix cod-server run deploy",
     "typecheck": "npm --prefix cod-server run typecheck && npm --prefix cod-client-astro run typecheck && (cd cod-astro/theme-00 && npx astro check)",
+    "build": "npm run build:all",
     "build:all": "npm --prefix cod-server run build:ci && npm --prefix cod-client-astro run build && (cd cod-astro/theme-00 && npm run build)",
     "build:template": "npm --prefix cod-server run build:ci && npm --prefix cod-client-astro run build && (cd cod-astro/theme-00 && npm run build)",
     "test:load": "k6 run tests/load/k6-cod-funnel.js"

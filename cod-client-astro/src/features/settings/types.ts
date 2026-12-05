@@ -1,6 +1,7 @@
 import type { MediaImage } from "../../../../cod-shared/media/model";
 import type { StoreLocale } from "../../../../cod-shared/i18n/locales";
 import type { LocaleRow, StoreLanguage } from "../../../../cod-shared/stores/settings";
+import type { StorefrontTemplateKey } from "../../../../cod-shared/templates/vitrine-360";
 
 export type { StoreLanguage };
 
@@ -14,7 +15,7 @@ export interface StoreConfig {
   domain: string | null;
   logo: MediaImage | null;
   themeId: string;
-  storefrontTemplate: "cosmos_boutique" | "hale";
+  storefrontTemplate: StorefrontTemplateKey;
   storeSector: "apparel" | "general";
   /** The primary language: the storefront's language and first fallback. */
   lang: StoreLang;

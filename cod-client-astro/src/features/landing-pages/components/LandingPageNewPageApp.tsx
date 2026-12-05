@@ -168,6 +168,14 @@ function Gated() {
             );
           })}
         </div>
+        <a
+          href="http://localhost:4321/?template=vitrine"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-xs font-semibold text-brand underline underline-offset-2"
+        >
+          {t("new.vitrine_preview")}
+        </a>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">

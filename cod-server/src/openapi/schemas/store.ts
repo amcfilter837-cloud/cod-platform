@@ -51,7 +51,7 @@ export const StoreSchema = z
       description: 'The storefront theme\'s slug, e.g. "theme-00"',
       example: "theme-00",
      }),
-     storefrontTemplate: z.enum(["cosmos_boutique", "hale"]).openapi({ description: "The storefront presentation mode", example: "cosmos_boutique" }),
+      storefrontTemplate: z.enum(["cosmos_boutique", "hale", "vitrine_360_showroom"]).openapi({ description: "The storefront presentation mode", example: "cosmos_boutique" }),
      storeSector: z.enum(["apparel", "general"]).openapi({ description: "The store sector used for presentation recommendations", example: "apparel" }),
     lang: StoreLocaleEnum.openapi({
       description: "The store's primary language: its storefront language and first fallback",

@@ -117,7 +117,8 @@ export type LandingTemplateId =
   | "gifts_boxes_diy"
   | "cosmetics_makeup_swatches"
   | "cosmetics_makeup_bundles"
-  | "hale-editorial-tryon";
+  | "hale-editorial-tryon"
+  | "vitrine_360_showroom";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -1097,6 +1098,45 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("lookbook_story"),
         createDefaultBlock("masked_wordmark"),
         createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "vitrine_360_showroom",
+    sector: "general",
+    nameAr: "قالب VITRINE 360° البانورامي",
+    nameFr: "Vitrine 360 — Showroom panoramique",
+    nameEn: "Vitrine 360 — Panoramic Showroom",
+    descAr: "واجهة عرض بانورامية تقسم المنتجات النشطة إلى أربعة جدران، باتجاه عربي من اليمين إلى اليسار.",
+    descFr: "Une vitrine panoramique qui répartit les produits actifs sur quatre murs, en lecture française de gauche à droite.",
+    descEn: "A panoramic showroom that distributes active products across four walls, with an English left-to-right reading flow.",
+    document: {
+      templateId: "vitrine_360_showroom",
+      mode: "builder",
+      showStoreHeader: true,
+      showMoreProducts: true,
+      conversionOptions: { productShowcaseStyle: "cinematic_aura" },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#F3F0EA",
+          surface: "#FBFAF7",
+          textPrimary: "#171614",
+          textSecondary: "#716B62",
+          primaryButton: "#171614",
+          primaryButtonText: "#F3F0EA",
+          accentBadge: "#B08D57",
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("lookbook_story"),
         createDefaultBlock("numbered_guarantees"),
         createDefaultBlock("CodOrderForm"),
       ],

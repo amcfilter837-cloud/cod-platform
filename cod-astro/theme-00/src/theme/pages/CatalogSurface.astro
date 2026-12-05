@@ -1,0 +1,32 @@
+---
+import type { ProductList } from "@wocart/storefront";
+import { storefrontPath } from "@wocart/storefront";
+import SurfacePage from "./SurfacePage.astro";
+import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
+import LandingFloatingBar from "@/theme/components/landing/LandingFloatingBar.astro";
+import { listingCatalog } from "@/theme/catalog/families/listing";
+import { message } from "@/theme/content/messages";
+
+const { config, content, locale, client, isRTL, href } = Astro.locals.store;
+const document = await client.pageData.get("catalog");
+const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string };
+const active = templateConfig.storefront_template === "vitrine_360_showroom" || templateConfig.storefrontTemplate === "vitrine_360_showroom" || Astro.url.searchParams.get("template") === "vitrine";
+const products: ProductList[] = active ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const labels = {
+  all: content.allProductsSection,
+  featured: content.featuredSection,
+  newArrivals: content.newArrivalsSection,
+  bestSellers: content.bestSellersSection,
+  order: content.formSubmit,
+  details: content.productDescriptionTitle,
+  close: content.staircaseCloseQuickShop,
+  previous: content.staircasePrevAria,
+  next: content.staircaseNextAria,
+  quantity: content.formDeliverySection,
+  options: content.productDescriptionTitle,
+  showroom: content.navProducts,
+};
+---
+{active && <Vitrine360ShowroomMotion client:visible products={products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) }))} isRTL={isRTL} currency={config.currencySymbol} labels={labels} />}
+<SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)} />
+{active && <LandingFloatingBar config={config} content={content} productName={config.name} />}

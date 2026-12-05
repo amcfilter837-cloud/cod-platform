@@ -43,7 +43,8 @@
     "pick": "Select",
     "creating": "Creating…",
     "empty": "No products found",
-    "error_no_product": "Pick a product to continue"
+    "error_no_product": "Pick a product to continue",
+    "vitrine_preview": "Preview Vitrine 360"
   },
   "studio": {
     "title": "Landing page studio",
