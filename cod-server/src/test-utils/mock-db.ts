@@ -266,6 +266,9 @@ export function productRow(overrides: Record<string, unknown> = {}): Record<stri
     purchase_price_dzd: 0,
     packaging_cost_dzd: 0,
     estimated_ad_cost_dzd: 0,
+    reserved_quantity: 0,
+    aura_color_hex: null,
+    cutout_image_url: null,
     ...overrides,
   };
 }

@@ -23,6 +23,7 @@ import { arThankYou } from "./ar/thank-you";
 import { arTrackOrder } from "./ar/track-order";
 import { arExchange } from "./ar/exchange";
 import { arWhatsappWidget } from "./ar/whatsapp-widget";
+import { arSoleneMotion } from "./ar/solene-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -41,6 +42,7 @@ import { enThankYou } from "./en/thank-you";
 import { enTrackOrder } from "./en/track-order";
 import { enExchange } from "./en/exchange";
 import { enWhatsappWidget } from "./en/whatsapp-widget";
+import { enSoleneMotion } from "./en/solene-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -59,6 +61,7 @@ import { frThankYou } from "./fr/thank-you";
 import { frTrackOrder } from "./fr/track-order";
 import { frExchange } from "./fr/exchange";
 import { frWhatsappWidget } from "./fr/whatsapp-widget";
+import { frSoleneMotion } from "./fr/solene-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -83,8 +86,9 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["exchange", "الاستبدال والاسترجاع", "Échanges & Retours", "Exchanges & Returns", [arExchange, frExchange, enExchange]],
   ["contact", "اتصل بنا", "Contact", "Contact", [arContact, frContact, enContact]],
   ["whatsapp", "واتساب", "WhatsApp", "WhatsApp", [arWhatsappWidget, frWhatsappWidget, enWhatsappWidget]],
-  ["states", "الصفحات الفارغة وصفحات الخطأ", "Pages vides et d’erreur", "Empty and error pages", [arStates, frStates, enStates]],
+  ["states", "الصفحات الفارغة وصفحات الخطأ", "Pages vides et d'erreur", "Empty and error pages", [arStates, frStates, enStates]],
   ["general", "عام", "Général", "General", [arMisc, frMisc, enMisc]],
+  ["solene-motion", "سولين للحركة", "Solene Motion", "Solene Motion", [arSoleneMotion, frSoleneMotion, enSoleneMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

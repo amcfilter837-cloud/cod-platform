@@ -128,7 +128,7 @@ export function appOf(key: AppKey): App {
 /** The merchant's own systems: their webhooks (and their API key, which no Consumer is). */
 export const INTEGRATIONS = {
   permissions: { read: SCOPES.INTEGRATIONS_READ, manage: SCOPES.INTEGRATIONS_MANAGE },
-  consumerKinds: [WEBHOOK_KIND, "web_push"],
+  consumerKinds: [WEBHOOK_KIND, "web_push", "whatsapp"],
 } as const;
 
 export type ConsumerOwner = AppKey | "integrations";

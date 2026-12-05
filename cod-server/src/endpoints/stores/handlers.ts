@@ -18,7 +18,8 @@ export async function getMyStore(c: Context<AppContext>) {
   }
 
   const localeRows = await queries.listStoreLocales(db, store.id);
-  return c.json({ success: true, data: toStoreSettings(store, localeRows, mediaDeliveryOf(c.env)) }, 200);
+  const presentation = await queries.getStorePresentation?.(db, store.id);
+  return c.json({ success: true, data: toStoreSettings(store, localeRows, mediaDeliveryOf(c.env), presentation) }, 200);
 }
 
 export async function updateMyStore(c: Context<AppContext>) {
@@ -52,5 +53,6 @@ export async function updateMyStore(c: Context<AppContext>) {
   const replaced = [store.logoKey, store.ogImageKey].filter((key): key is string => key !== null && key !== updated.logoKey && key !== updated.ogImageKey);
   await releaseShown(c.env, replaced, `store ${store.id}`);
   const localeRows = plan.rows ?? current;
-  return c.json({ success: true, data: toStoreSettings(updated, localeRows, mediaDeliveryOf(c.env)) }, 200);
+  const presentation = await queries.getStorePresentation?.(db, store.id);
+  return c.json({ success: true, data: toStoreSettings(updated, localeRows, mediaDeliveryOf(c.env), presentation) }, 200);
 }

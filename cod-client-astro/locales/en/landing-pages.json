@@ -44,7 +44,8 @@
     "creating": "Creating…",
     "empty": "No products found",
     "error_no_product": "Pick a product to continue",
-    "vitrine_preview": "Preview Vitrine 360"
+    "vitrine_preview": "Preview Vitrine 360",
+    "solene_preview": "Preview Solène 3D"
   },
   "studio": {
     "title": "Landing page studio",
@@ -144,6 +145,7 @@
     "add_block": "Add Block",
     "tab_content": "Content",
     "tab_design": "Design",
+    "tab_lookbook": "Lookbook",
     "field_title": "Heading",
     "field_subtitle": "Subtitle",
     "field_badge": "Top Badge",
@@ -268,7 +270,8 @@
     "men": "Men's Apparel",
     "women": "Women's Apparel",
     "kids": "Kids & Baby",
-    "footwear": "Footwear & Accessories"
+    "footwear": "Footwear & Accessories",
+    "jewelry_accessories": "Jewelry & Accessories"
   },
   "sectors_16": {
     "title": "16 Specialized Commercial Sector Themes"
@@ -304,5 +307,24 @@
   },
   "niche_themes_6": {
     "section_title": "6 Specialized Niche Landing Themes (1-Click Apply)"
+  },
+  "solene": {
+    "title": "Solène 3D Lookbook & Mood Sets",
+    "subtitle": "Group 2–4 products per look with model photo & flat-lay thumbnail",
+    "preview_link": "Live Preview",
+    "ring_color": "3D Ring Color",
+    "wheel_bg": "Wheel Background",
+    "zero_config_hint": "Zero-config fallback active: existing store products are automatically grouped into 5–8 interactive looks.",
+    "auto_generate": "Auto-generate 5–8 Looks",
+    "looks_count": "Looks ({count})",
+    "add_look": "Add Look",
+    "linked_count": "{count}/4 products",
+    "look_name": "Look Name",
+    "model_photo": "Model Photo URL",
+    "outfit_thumb": "Flat-lay Outfit Thumbnail URL (optional)",
+    "linked_products_label": "Linked Store Products (2–4)",
+    "linked_products_range": "Select 2 to 4 products",
+    "loading_products": "Loading store products…",
+    "no_products": "No active products found in store."
   }
 }

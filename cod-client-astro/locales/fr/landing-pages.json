@@ -44,7 +44,8 @@
     "creating": "Création…",
     "empty": "Aucun produit trouvé",
     "error_no_product": "Choisissez un produit pour continuer",
-    "vitrine_preview": "Prévisualiser Vitrine 360"
+    "vitrine_preview": "Prévisualiser Vitrine 360",
+    "solene_preview": "Prévisualiser Solène 3D"
   },
   "studio": {
     "title": "Studio de page",
@@ -144,6 +145,7 @@
     "add_block": "Ajouter un bloc",
     "tab_content": "Contenu",
     "tab_design": "Design",
+    "tab_lookbook": "Lookbook",
     "field_title": "Titre principal",
     "field_subtitle": "Sous-titre",
     "field_badge": "Badge supérieur",
@@ -268,7 +270,8 @@
     "men": "Mode Homme",
     "women": "Mode Femme",
     "kids": "Enfant & Bébé",
-    "footwear": "Chaussures & Accessoires"
+    "footwear": "Chaussures & Accessoires",
+    "jewelry_accessories": "Bijoux & Accessoires"
   },
   "sectors_16": {
     "title": "16 Thèmes Sectoriels Spécialisés"
@@ -305,5 +308,24 @@
   },
   "niche_themes_6": {
     "section_title": "6 Thèmes de Niche Spécialisés (1 Clic)"
+  },
+  "solene": {
+    "title": "Lookbook & Roue d'assortiment Solène 3D",
+    "subtitle": "Groupez 2–4 produits par look avec photo mannequin et vignette",
+    "preview_link": "Aperçu en direct",
+    "ring_color": "Couleur de l'anneau 3D",
+    "wheel_bg": "Fond de la roue",
+    "zero_config_hint": "Mode auto actif : les produits existants de la boutique sont regroupés automatiquement en 5–8 looks interactifs.",
+    "auto_generate": "Générer 5–8 looks automatiquement",
+    "looks_count": "Looks ({count})",
+    "add_look": "Ajouter un look",
+    "linked_count": "{count}/4 produits",
+    "look_name": "Nom du look",
+    "model_photo": "URL photo mannequin",
+    "outfit_thumb": "URL vignette look (optionnel)",
+    "linked_products_label": "Produits associés (2–4)",
+    "linked_products_range": "Sélectionnez 2 à 4 produits",
+    "loading_products": "Chargement des produits…",
+    "no_products": "Aucun produit actif trouvé."
   }
 }

@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Palette, Ruler, Baby } from "lucide-react";
+import { formatAmount } from "../../utils/money";
 
 interface ProductForShowcase {
   id: string;
@@ -154,9 +155,9 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
                 <h3 className="focused-name">{displayProduct.name}</h3>
 
                 <div className="focused-price">
-                  <span className="current-price">{displayProduct.price.toLocaleString()} دج</span>
+                  <span className="current-price">{formatAmount(displayProduct.price)} دج</span>
                   {displayProduct.comparePrice && (
-                    <span className="compare-price">{displayProduct.comparePrice.toLocaleString()} دج</span>
+                    <span className="compare-price">{formatAmount(displayProduct.comparePrice)} دج</span>
                   )}
                 </div>
 
@@ -256,8 +257,8 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
                   <div className="card-info">
                     <h4 className="card-name">{product.name}</h4>
                     <div className="card-price">
-                      <span className="current">{product.price.toLocaleString()} دج</span>
-                      {product.comparePrice && <span className="compare">{product.comparePrice.toLocaleString()} دج</span>}
+                      <span className="current">{formatAmount(product.price)} دج</span>
+                      {product.comparePrice && <span className="compare">{formatAmount(product.comparePrice)} دج</span>}
                     </div>
                     <div className="card-colors">
                       {product.colors.slice(0, 4).map(c => (

@@ -47,6 +47,9 @@ describe("App Status", () => {
       "whatsapp-button": "not_set_up",
       telegram: "not_set_up",
       reviews: "on",
+      "google-sheets": "not_set_up",
+      tiktok: "not_set_up",
+      snapchat: "not_set_up",
     });
   });
 
@@ -67,6 +70,9 @@ describe("App Status", () => {
       "whatsapp-button": "on",
       telegram: "not_set_up",
       reviews: "off",
+      "google-sheets": "not_set_up",
+      tiktok: "not_set_up",
+      snapchat: "not_set_up",
     });
   });
 

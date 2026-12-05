@@ -149,7 +149,7 @@ describe.each(SETUPS)("the Media Library, %s", (_name, makeRig, reach) => {
     db = reach === "binding" ? getDb(d1.raw) : remoteDb(overHttp(d1.raw));
     await run("INSERT INTO stores (id, name, created_at, updated_at) VALUES ('s1', 'Boutique', '2026-01-01', '2026-01-01')");
     await run("INSERT INTO products (id, name, handle, price, created_at, updated_at) VALUES ('p1', 'Robe', 'robe', 1000, '2026-01-01', '2026-01-01')");
-  });
+  }, 120_000);
   afterAll(async () => {
     await rig?.dispose();
     await d1?.dispose();

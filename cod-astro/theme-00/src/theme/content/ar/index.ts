@@ -21,6 +21,7 @@ import { arListing } from "./listing";
 import { arTrackOrder } from "./track-order";
 import { arContact } from "./contact";
 import { arExchange } from "./exchange";
+import { arSoleneMotion } from "./solene-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -41,4 +42,5 @@ export const ar: StoreFrontContent = {
   ...arTrackOrder,
   ...arContact,
   ...arExchange,
+  ...arSoleneMotion,
 };

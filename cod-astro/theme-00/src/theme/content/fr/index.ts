@@ -21,6 +21,7 @@ import { frListing } from "./listing";
 import { frTrackOrder } from "./track-order";
 import { frContact } from "./contact";
 import { frExchange } from "./exchange";
+import { frSoleneMotion } from "./solene-motion";
 
 export const fr: StoreFrontContent = {
   ...frHome,
@@ -41,4 +42,5 @@ export const fr: StoreFrontContent = {
   ...frTrackOrder,
   ...frContact,
   ...frExchange,
+  ...frSoleneMotion,
 };

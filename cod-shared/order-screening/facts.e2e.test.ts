@@ -275,7 +275,7 @@ describe("the store's rules and settings", () => {
     await setProtectionEnabled(d1.db, "s1", false, NOW);
     await applyTemplate(d1.db, "s1", "recommended", "fr", NOW);
     const rules = await listRules(d1.db);
-    expect(rules).toHaveLength(8);
+    expect(rules).toHaveLength(templateRules("recommended", "fr").length);
     expect(rules.map((rule) => rule.name)).toEqual(templateRules("recommended", "fr").map((rule) => rule.name));
     expect(rules.map((rule) => rule.templateRule)).toEqual(templateRules("recommended", "fr").map((rule) => rule.templateRule));
     expect(rules.every((rule) => rule.templateKey === "recommended" && rule.conditions !== null)).toBe(true);

@@ -50,6 +50,7 @@ import {
 } from "../../../../../cod-shared/landing-pages/builder";
 import { deleteSavedLandingSection, listSavedLandingSections } from "../api";
 import { SaveSectionModal } from "./SaveSectionModal";
+import { SoleneLookbookEditor } from "./SoleneLookbookEditor";
 import { TemplateGalleryModal } from "./TemplateGalleryModal";
 
 export function VisualBuilderPanel({
@@ -70,7 +71,7 @@ export function VisualBuilderPanel({
   const doc = value ?? cloneTemplateDocument("direct-cod");
 
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(doc.blocks[0]?.id ?? null);
-  const [inspectorTab, setInspectorTab] = useState<"content" | "design">("content");
+  const [inspectorTab, setInspectorTab] = useState<"content" | "design" | "lookbook">("content");
   const [viewport, setViewport] = useState<"mobile" | "desktop">("mobile");
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
@@ -520,9 +521,9 @@ export function VisualBuilderPanel({
           </div>
         </div>
 
-        {/* Right Panel: Inspector (Content & Design Tabs) */}
+        {/* Right Panel: Inspector (Content, Design & Lookbook Tabs) */}
         <div className="space-y-4 rounded-xl border border-border bg-card p-3 lg:col-span-4">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
+          <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
             <button
               type="button"
               onClick={() => setInspectorTab("content")}
@@ -540,6 +541,15 @@ export function VisualBuilderPanel({
               }`}
             >
               {t("builder.tab_design")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setInspectorTab("lookbook")}
+              className={`rounded-md py-1.5 text-xs font-semibold ${
+                inspectorTab === "lookbook" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
+              }`}
+            >
+              {t("builder.tab_lookbook")}
             </button>
           </div>
 
@@ -716,6 +726,11 @@ export function VisualBuilderPanel({
             ) : (
               <div className="py-8 text-center text-xs text-muted-foreground">{t("builder.select_block_hint")}</div>
             )
+          ) : inspectorTab === "lookbook" ? (
+            <SoleneLookbookEditor
+              value={doc.soleneLookbook}
+              onChange={(soleneLookbook) => commit({ ...doc, soleneLookbook })}
+            />
           ) : (
             <div className="space-y-3">
               <div className="text-xs font-bold text-foreground">{t("builder.page_design_title")}</div>

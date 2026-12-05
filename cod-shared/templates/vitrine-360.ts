@@ -1,42 +1,17 @@
-export const STOREFRONT_TEMPLATES = [
-  "cosmos_boutique",
-  "hale",
-  "vitrine_360_showroom",
-] as const;
-
-export type StorefrontTemplateKey = (typeof STOREFRONT_TEMPLATES)[number];
-
-export interface StorefrontTemplateMeta {
-  key: StorefrontTemplateKey;
-  label: { ar: string; fr: string; en: string };
-  description: { ar: string; fr: string; en: string };
-  direction: { ar: "rtl"; fr: "ltr"; en: "ltr" };
-}
-
-export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, StorefrontTemplateMeta> = {
-  cosmos_boutique: {
-    key: "cosmos_boutique",
-    label: { ar: "كوزموس بوتيك", fr: "Cosmos Boutique", en: "Cosmos Boutique" },
-    description: { ar: "واجهة مرنة للكتالوجات العامة.", fr: "Vitrine flexible pour un catalogue général.", en: "Flexible storefront for a general catalog." },
-    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
-  },
-  hale: {
-    key: "hale",
-    label: { ar: "هيل التحريري", fr: "Hale Éditorial", en: "Hale Editorial" },
-    description: { ar: "عرض أزياء تحريري مع تجربة الإطلالة.", fr: "Présentation éditoriale pour les catalogues de mode.", en: "Editorial presentation for fashion catalogs." },
-    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
-  },
-  vitrine_360_showroom: {
-    key: "vitrine_360_showroom",
-    label: { ar: "قالب VITRINE 360° البانورامي", fr: "Modèle VITRINE 360° panoramique", en: "VITRINE 360° Panoramic Showroom" },
-    description: { ar: "صالة عرض بانورامية تنظم المنتجات النشطة على أربعة جدران كحد أقصى.", fr: "Showroom panoramique qui répartit les produits actifs sur quatre murs.", en: "Panoramic showroom that arranges active products across up to four walls." },
-    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
-  },
-};
-
-export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
-  return typeof value === "string" && (STOREFRONT_TEMPLATES as readonly string[]).includes(value);
-}
+export {
+  SOLENE_TEMPLATE_SLUG,
+  STOREFRONT_TEMPLATES,
+  type StorefrontTemplateKey,
+  type StorefrontTemplateMeta,
+  STOREFRONT_TEMPLATE_REGISTRY,
+  isStorefrontTemplate,
+  SOLENE_DESIGN_TOKENS,
+  type SoleneLook,
+  type SoleneLookItem,
+  type SoleneLookbookConfig,
+  DEFAULT_SOLENE_LOOKBOOK,
+  buildSoleneLookbookFromProducts,
+} from "./solene-3d-ring";
 
 export interface ShowroomProduct {
   id: string;

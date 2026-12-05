@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { Maximize2, ShoppingCart, ChevronLeft, ChevronRight, Share2, Heart, ShieldCheck, Zap } from "lucide-react";
+import { formatAmount } from "../../utils/money";
 
 interface ProductForShowcase {
   id: string;
@@ -20,7 +21,7 @@ interface ProductForShowcase {
 
 interface EditorialShowcaseMotionProps {
   product: ProductForShowcase;
-  onOrder: (product: ProductForShowcase, selections?: any) => void;
+  onOrder: (product: ProductForShowcase, selections?: Record<string, string>) => void;
   className?: string;
 }
 
@@ -167,9 +168,9 @@ export const EditorialShowcaseMotion: React.FC<EditorialShowcaseMotionProps> = (
             <h1 className="product-title">{product.name}</h1>
 
             <div className="price-container">
-              <span className="current-price">{product.price.toLocaleString()} دج</span>
+              <span className="current-price">{formatAmount(product.price)} دج</span>
               {product.comparePrice && (
-                <span className="compare-price">{product.comparePrice.toLocaleString()} دج</span>
+                <span className="compare-price">{formatAmount(product.comparePrice)} دج</span>
               )}
             </div>
 

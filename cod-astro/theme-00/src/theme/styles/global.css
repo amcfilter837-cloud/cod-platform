@@ -82,6 +82,15 @@
   --radius-tag: var(--r-tag);
   /* Round only for icon buttons, swatches, avatars and the WhatsApp launcher. */
   --radius-round: 9999px;
+  /* Additional radius for motion components */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --radius-badge: 0.375rem;
 
   /* Warm organic shadows for human-centric depth. */
   --shadow-sm: 0 1px 3px color-mix(in oklab, #1C1917 8%, transparent), 0 1px 2px color-mix(in oklab, #1C1917 4%, transparent);
@@ -168,6 +177,13 @@
   --clr-motion-gifts-accent: #F59E0B;
   --clr-motion-cosmetics: #DB2777;
   --clr-motion-cosmetics-accent: #F472B6;
+
+  /* Solene 3D Ring Lookbook colors */
+  --clr-solene-sky: #D8E0E8;
+  --clr-solene-butter: #F5F5DC;
+  --clr-solene-sand: #ECE8DF;
+  --clr-solene-terracotta: #E2725B;
+  --clr-solene-ink: #171614;
 
   /* Motion component surface & text tokens */
   --clr-motion-bridal-bg: linear-gradient(180deg, #FDFBF7 0%, #F7F1E5 100%);

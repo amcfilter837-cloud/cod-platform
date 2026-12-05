@@ -270,6 +270,17 @@ export function TemplateGalleryModal({
                       {isSelected && <Check size={15} className="shrink-0 text-primary" />}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
+                    {tpl.id === "solene_3d_ring" && (
+                      <a
+                        href="http://localhost:4321/?template=solene"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                      >
+                        {t("solene.preview_link")}
+                      </a>
+                    )}
                   </div>
 
                   <Button

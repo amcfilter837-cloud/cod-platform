@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React, { useState, useCallback, useEffect } from "react";
 import { Gift, ChevronLeft, ChevronRight, Heart, MessageSquare, Palette, Sparkles, Check, X, Ribbon } from "lucide-react";
+import { formatAmount } from "../../utils/money";
 
 interface GiftBoxProduct {
   id: string;
@@ -218,7 +219,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
                         </div>
                         <div className="content-info">
                           <h4 className="content-name">{item.name}</h4>
-                          <span className="content-price">{item.price.toLocaleString()} دج</span>
+                          <span className="content-price">{formatAmount(item.price)} دج</span>
                         </div>
                       </motion.div>
                     ))}
@@ -394,9 +395,9 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
       <div className="product-summary">
         <h3 className="summary-name">{product.name}</h3>
         <div className="summary-price">
-          <span className="current-price">{product.price.toLocaleString()} دج</span>
+          <span className="current-price">{formatAmount(product.price)} دج</span>
           {product.comparePrice && (
-            <span className="compare-price">{product.comparePrice.toLocaleString()} دج</span>
+            <span className="compare-price">{formatAmount(product.comparePrice)} دج</span>
           )}
         </div>
         <div className="summary-contents">

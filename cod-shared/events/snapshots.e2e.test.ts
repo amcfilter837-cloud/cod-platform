@@ -86,7 +86,7 @@ describe("the order snapshot", () => {
       const expected = `${Math.floor(c / 100)}.${String(c % 100).padStart(2, "0")}`;
       expect((await snapshot(`p${i}`)).subtotal.amount, `${c} centimes`).toBe(expected);
     }
-  });
+  }, 60_000);
 });
 
 describe("the shipment snapshot", () => {

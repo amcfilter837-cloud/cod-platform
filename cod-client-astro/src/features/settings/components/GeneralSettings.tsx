@@ -77,6 +77,17 @@ export function GeneralSettings({
                     {t("store.appearance_preview")}
                   </a>
                 )}
+                {template === "solene_3d_ring" && (
+                  <a
+                    href="http://localhost:4321/?template=solene"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => event.stopPropagation()}
+                    className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                  >
+                    {t("store.appearance_preview")}
+                  </a>
+                )}
               </button>
             );
           })}

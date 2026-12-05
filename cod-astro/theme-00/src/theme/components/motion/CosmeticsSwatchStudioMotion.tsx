@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { Sparkles, Palette, Layers, Check, ShoppingBag, Eye, Wand2 } from "lucide-react";
+import { formatAmount } from "../../utils/money";
 
 interface CosmeticsProduct {
   id: string;
@@ -246,17 +247,17 @@ export const CosmeticsSwatchStudioMotion: React.FC<CosmeticsSwatchStudioMotionPr
                 </p>
               </div>
               <div className="bundle-price-tag">
-                <span className="bundle-price">{product.bundleOffer.bundlePrice.toLocaleString()} دج</span>
-                <span className="single-price">{product.price.toLocaleString()} دج</span>
+                <span className="bundle-price">{formatAmount(product.bundleOffer.bundlePrice)} دج</span>
+                <span className="single-price">{formatAmount(product.price)} دج</span>
               </div>
             </motion.div>
           )}
 
           <div className="checkout-section">
             <div className="price-display">
-              <span className="final-price">{currentPrice.toLocaleString()} دج</span>
+              <span className="final-price">{formatAmount(currentPrice)} دج</span>
               {!isBundleSelected && product.comparePrice && (
-                <span className="compare-price">{product.comparePrice.toLocaleString()} دج</span>
+                <span className="compare-price">{formatAmount(product.comparePrice)} دج</span>
               )}
             </div>
 

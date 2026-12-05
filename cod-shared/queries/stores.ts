@@ -1,14 +1,37 @@
 import { and, eq, notInArray } from "drizzle-orm";
-import { storeContentOverrides, storeLocales, storeThemeSettings, stores } from "../db/schema";
+import { storeContentOverrides, storeLocales, storeSettings, storeThemeSettings, stores } from "../db/schema";
 import type { AppDb } from "../db/client";
 import type { LocaleRow } from "../stores/settings";
+import type { StorefrontTemplateKey } from "../templates/solene-3d-ring";
 
-type StoreUpdate = Partial<typeof stores.$inferInsert>;
+type StoreUpdate = Partial<typeof stores.$inferInsert> & {
+  storefrontTemplate?: StorefrontTemplateKey;
+  storeSector?: "apparel" | "general";
+};
 type BatchStatement = Parameters<AppDb["batch"]>[0][number];
 
 /** Single-tenant: returns the one store in this D1 database. */
 export async function getStore(db: AppDb) {
   return db.select().from(stores).get();
+}
+
+export async function getStorePresentation(
+  db: AppDb,
+  storeId: string,
+): Promise<{ storefrontTemplate: StorefrontTemplateKey; storeSector: "apparel" | "general" } | undefined> {
+  const row = await db
+    .select({
+      storefrontTemplate: storeSettings.storefrontTemplate,
+      storeSector: storeSettings.storeSector,
+    })
+    .from(storeSettings)
+    .where(eq(storeSettings.storeId, storeId))
+    .get();
+  if (!row) return undefined;
+  return {
+    storefrontTemplate: row.storefrontTemplate,
+    storeSector: row.storeSector === "general" ? "general" : "apparel",
+  };
 }
 
 export async function listStoreLocales(db: AppDb, storeId: string) {
@@ -31,9 +54,24 @@ export async function updateStore(
   locales: readonly LocaleRow[] | null = null,
 ) {
   const now = new Date().toISOString();
+  const { storefrontTemplate, storeSector, ...storeData } = data;
   const statements: BatchStatement[] = [
-    db.update(stores).set({ ...data, updatedAt: now }).where(eq(stores.id, storeId)),
+    db.update(stores).set({ ...storeData, updatedAt: now }).where(eq(stores.id, storeId)),
   ];
+  if (storefrontTemplate !== undefined || storeSector !== undefined) {
+    const settingsPatch: Partial<typeof storeSettings.$inferInsert> = { updatedAt: now };
+    if (storefrontTemplate !== undefined) settingsPatch.storefrontTemplate = storefrontTemplate;
+    if (storeSector !== undefined) settingsPatch.storeSector = storeSector;
+    statements.push(
+      db
+        .insert(storeSettings)
+        .values({ storeId, ...settingsPatch })
+        .onConflictDoUpdate({
+          target: storeSettings.storeId,
+          set: settingsPatch,
+        }),
+    );
+  }
   if (locales !== null) {
     statements.push(
       db.delete(storeLocales).where(

@@ -12,6 +12,7 @@ import type { MediaImage } from "../media/model";
 import { imageOf } from "../media/views";
 import type { stores } from "../db/schema";
 import { STORE_LOCALE_INFO, isStoreLocale, orderLocales, type StoreLocale, type StoreLocaleInfo } from "../i18n/locales";
+import type { StorefrontTemplateKey } from "../templates/solene-3d-ring";
 
 type StoreRow = typeof stores.$inferSelect;
 
@@ -44,6 +45,8 @@ export type StoreSettings = Omit<StoreRow, ThemePresentationColumns | ReviewColu
   logo: MediaImage | null;
   ogImage: MediaImage | null;
   languages: StoreLanguage[];
+  storefrontTemplate: StorefrontTemplateKey;
+  storeSector: "apparel" | "general";
 };
 
 /**
@@ -95,6 +98,7 @@ export function toStoreSettings(
   row: StoreRow,
   localeRows: readonly { locale: string; published: boolean }[],
   delivery: MediaDelivery,
+  presentation?: { storefrontTemplate?: StorefrontTemplateKey; storeSector?: "apparel" | "general" },
 ): StoreSettings {
   const {
     reviewsEnabled: _reviewsEnabled,
@@ -105,7 +109,14 @@ export function toStoreSettings(
     ogImageKey,
     ...settings
   } = row;
-  return { ...settings, logo: imageOf(logoKey, delivery), ogImage: imageOf(ogImageKey, delivery), languages: storeLanguages(row.lang, localeRows) };
+  return {
+    ...settings,
+    logo: imageOf(logoKey, delivery),
+    ogImage: imageOf(ogImageKey, delivery),
+    languages: storeLanguages(row.lang, localeRows),
+    storefrontTemplate: presentation?.storefrontTemplate ?? "cosmos_boutique",
+    storeSector: presentation?.storeSector ?? "apparel",
+  };
 }
 
 /** What a settings save may change about languages, beside the plain columns. */

@@ -27,9 +27,10 @@ import { landingRead } from "@/theme/catalog/product/shared";
 import { imageSource } from "@/theme/utils/images";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
-import { getProductView } from "@wocart/storefront";
+import { getProductListView, getProductView } from "@wocart/storefront";
 import { formatCurrency } from "@/theme/utils/money";
 import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
+import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
 
 interface Props {
   landing: LandingPage;
@@ -94,7 +95,28 @@ const isHalePreview = preview && Astro.url.searchParams.get("template") === "hal
 const showHale = isHaleTemplate || isHalePreview;
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string };
 const showVitrine = builderConfig?.templateId === "vitrine-360-showroom" || builderConfig?.templateId === "vitrine_360_showroom" || templateConfig.storefront_template === "vitrine_360_showroom" || templateConfig.storefrontTemplate === "vitrine_360_showroom" || Astro.url.searchParams.get("template") === "vitrine";
-const vitrineProducts: ProductList[] = showVitrine ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const showSolene =
+  builderConfig?.templateId === "solene_3d_ring" ||
+  builderConfig?.templateId === "solene-3d-ring-lookbook" ||
+  templateConfig.storefront_template === "solene_3d_ring" ||
+  templateConfig.storefront_template === "solene-3d-ring-lookbook" ||
+  templateConfig.storefrontTemplate === "solene_3d_ring" ||
+  templateConfig.storefrontTemplate === "solene-3d-ring-lookbook" ||
+  Astro.url.searchParams.get("template") === "solene";
+const vitrineProducts: ProductList[] = (showVitrine || showSolene) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const soleneProducts = showSolene
+  ? vitrineProducts.map((product) => {
+      const view = getProductListView(product);
+      const sizeOpt = product.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name));
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+        sizes: sizeOpt?.values.slice(0, 5).map((v) => v.value),
+      };
+    })
+  : [];
 const vitrineLabels = {
   all: content.allProductsSection,
   featured: content.featuredSection,
@@ -142,6 +164,7 @@ const haleImages = haleProduct ? [
       labels={vitrineLabels}
     />
   )}
+  {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {showHale && haleProduct && haleView && (
     <HaleEditorialTryOnMotion
       client:visible

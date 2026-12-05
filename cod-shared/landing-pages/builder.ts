@@ -1,7 +1,11 @@
 /**
  * Shared Visual Landing Page Builder schema, design tokens, block types,
- * and 6 ready-made COD templates.
+ * and ready-made COD templates.
  */
+import {
+  DEFAULT_SOLENE_LOOKBOOK,
+  type SoleneLookbookConfig,
+} from "../templates/solene-3d-ring";
 
 export const ARABIC_FONTS = [
   "IBM Plex Sans Arabic",
@@ -118,7 +122,8 @@ export type LandingTemplateId =
   | "cosmetics_makeup_swatches"
   | "cosmetics_makeup_bundles"
   | "hale-editorial-tryon"
-  | "vitrine_360_showroom";
+  | "vitrine_360_showroom"
+  | "solene_3d_ring";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -145,6 +150,7 @@ export interface LandingBuilderDocument {
   customHtml?: CustomHtmlTemplatePayload;
   expressOptions?: ExpressFunnelOptions;
   conversionOptions?: ConversionOptions;
+  soleneLookbook?: SoleneLookbookConfig;
   showStoreHeader?: boolean;
   showMoreProducts?: boolean;
   pageDesign: PageDesign;
@@ -259,7 +265,7 @@ export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
 
 export interface LandingTemplateMeta {
   id: LandingTemplateId;
-  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup";
+  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories";
   subSector?: "men" | "women" | "kids" | "footwear";
   nameAr: string;
   nameFr: string;
@@ -1137,6 +1143,49 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("mosaic_hero"),
         createDefaultBlock("editorial_carousel"),
         createDefaultBlock("lookbook_story"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "solene_3d_ring",
+    sector: "jewelry_accessories",
+    nameAr: "Solène — الحلقة ثلاثية الأبعاد وعجلة الإطلالات",
+    nameFr: "Solène — Anneau 3D et roue d'assortiment",
+    nameEn: "Solène — 3D Ring & Lookbook Wheel",
+    descAr: "حلقة ثلاثية الأبعاد تدور بالخاتم، وعجلة تنسيق تجمع 5–8 إطلالات من المنتجات الحالية مع صورة نموذج وصورة مصغرة للإطلالة و2–4 منتجات مرتبطة.",
+    descFr: "Anneau 3D qui tourne sur la bague, et une roue d'assortiment qui regroupe 5–8 looks à partir des produits existants avec photo mannequin, vignette look et 2–4 produits liés.",
+    descEn: "3D ring orbiting the band, plus a lookbook wheel that groups 5–8 looks from existing products with model photo, outfit thumbnail, and 2–4 linked products.",
+    document: {
+      templateId: "solene_3d_ring",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      soleneLookbook: DEFAULT_SOLENE_LOOKBOOK,
+      conversionOptions: { productShowcaseStyle: "lookbook_hotspots", showBundleTiers: true },
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: "#ECE8DF",
+          surface: "#F8F6F1",
+          textPrimary: "#171614",
+          textSecondary: "#5F5A52",
+          primaryButton: "#171614",
+          primaryButtonText: "#ECE8DF",
+          accentBadge: "#D8E0E8",
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("editorial_carousel"),
         createDefaultBlock("numbered_guarantees"),
         createDefaultBlock("CodOrderForm"),
       ],

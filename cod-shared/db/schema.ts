@@ -2848,7 +2848,7 @@ export const storeSettings = sqliteTable("store_settings", {
   tiktokUrl: text("tiktok_url").notNull().default(""),
   snapchatUrl: text("snapchat_url").notNull().default(""),
   supportPhone: text("support_phone").notNull().default(""),
-  storefrontTemplate: text("storefront_template", { enum: ["cosmos_boutique", "hale", "vitrine_360_showroom"] }).notNull().default("cosmos_boutique"),
+  storefrontTemplate: text("storefront_template", { enum: ["cosmos_boutique", "hale", "vitrine_360_showroom", "solene_3d_ring"] }).notNull().default("cosmos_boutique"),
   storeSector: text("store_sector").notNull().default("apparel"),
 });
 

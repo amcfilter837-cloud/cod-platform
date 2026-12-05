@@ -25,6 +25,7 @@ import type { ListingStrings } from "./types/listing";
 import type { TrackOrderStrings } from "./types/track-order";
 import type { ContactStrings } from "./types/contact";
 import type { ExchangeStrings } from "./types/exchange";
+import type { SoleneMotionStrings } from "./types/solene-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -43,4 +44,5 @@ export type StoreFrontContent = HomeStrings &
   ListingStrings &
   TrackOrderStrings &
   ContactStrings &
-  ExchangeStrings;
+  ExchangeStrings &
+  SoleneMotionStrings;

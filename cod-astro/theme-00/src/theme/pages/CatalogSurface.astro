@@ -1,9 +1,17 @@
 ---
-import type { ProductList } from "@wocart/storefront";
-import { storefrontPath } from "@wocart/storefront";
+import type { ProductDetail, ProductList } from "@wocart/storefront";
+import { getProductListView, getProductView, storefrontPath } from "@wocart/storefront";
+import { actions } from "astro:actions";
 import SurfacePage from "./SurfacePage.astro";
 import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
+import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
 import LandingFloatingBar from "@/theme/components/landing/LandingFloatingBar.astro";
+import OrderForm from "@/theme/components/order/OrderForm.astro";
+import ShippingIsland from "@/theme/components/product/ShippingIsland.astro";
+import { pageDataCopy } from "@/theme/bridges/island-props";
+import { PRODUCT_PAGE_DATA_ID, buildProductPageData } from "@/theme/bridges/product-page-data";
+import { imageSource } from "@/theme/utils/images";
+import { orderOutcome } from "@/theme/pages/order-outcome";
 import { listingCatalog } from "@/theme/catalog/families/listing";
 import { message } from "@/theme/content/messages";
 
@@ -11,7 +19,30 @@ const { config, content, locale, client, isRTL, href } = Astro.locals.store;
 const document = await client.pageData.get("catalog");
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string };
 const active = templateConfig.storefront_template === "vitrine_360_showroom" || templateConfig.storefrontTemplate === "vitrine_360_showroom" || Astro.url.searchParams.get("template") === "vitrine";
-const products: ProductList[] = active ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const isSolene =
+  templateConfig.storefront_template === "solene_3d_ring" ||
+  templateConfig.storefront_template === "solene-3d-ring-lookbook" ||
+  templateConfig.storefrontTemplate === "solene_3d_ring" ||
+  templateConfig.storefrontTemplate === "solene-3d-ring-lookbook" ||
+  Astro.url.searchParams.get("template") === "solene";
+const products: ProductList[] = (active || isSolene) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const soleneProducts = isSolene
+  ? products.map((product) => {
+      const view = getProductListView(product);
+      const sizeOpt = product.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name));
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+        sizes: sizeOpt?.values.slice(0, 5).map((v) => v.value),
+      };
+    })
+  : [];
+const solenePrimaryProduct: ProductDetail | null =
+  isSolene && products[0] ? await client.products.get(products[0].handle).catch(() => null) : null;
+const soleneView = solenePrimaryProduct ? getProductView(solenePrimaryProduct) : null;
+const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, locale);
 const labels = {
   all: content.allProductsSection,
   featured: content.featuredSection,
@@ -28,5 +59,40 @@ const labels = {
 };
 ---
 {active && <Vitrine360ShowroomMotion client:visible products={products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) }))} isRTL={isRTL} currency={config.currencySymbol} labels={labels} />}
+{isSolene && <Solene3DRingLookbookMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
+{isSolene && solenePrimaryProduct && soleneView && (
+  <section id="solene-order-wrapper" class="mx-auto max-w-2xl px-4 py-8">
+    <div
+      id={PRODUCT_PAGE_DATA_ID}
+      class="sr-only"
+      {...buildProductPageData({ product: solenePrimaryProduct, currencySymbol: config.currencySymbol, isRTL, basePrice: soleneView.basePrice, copy: pageDataCopy(content) })}
+    />
+    <ShippingIsland server:defer />
+    <OrderForm
+      product={solenePrimaryProduct}
+      content={content}
+      fieldErrors={fieldErrors}
+      notice={notice}
+      couponRefusal={couponRefusal}
+      basePrice={soleneView.basePrice}
+      defaultVariant={soleneView.defaultVariant ?? null}
+      cur={config.currencySymbol}
+      isRTL={isRTL}
+      offers={solenePrimaryProduct.offers}
+      defaultVariantId={soleneView.defaultVariant?.id ?? null}
+      isOutOfStock={soleneView.isOutOfStock}
+      otpEnabled={config.otpEnabled === true}
+      turnstileEnabled={config.turnstileEnabled === true}
+      turnstileSiteKey={config.turnstileSiteKey ?? null}
+      formPolicy={config.checkoutForm}
+    />
+  </section>
+)}
 <SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)} />
-{active && <LandingFloatingBar config={config} content={content} productName={config.name} />}
+{(active || isSolene) && <LandingFloatingBar config={config} content={content} productName={config.name} />}
+{isSolene && solenePrimaryProduct && (
+  <>
+    <script src="../scripts/product.ts"></script>
+    <script src="../scripts/track-abandonment.ts"></script>
+  </>
+)}

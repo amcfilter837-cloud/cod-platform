@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Sparkles, Eye, Ruler, Calendar, MessageSquare } from "lucide-react";
+import { formatAmount } from "../../utils/money";
 
 interface BridalProduct {
   id: string;
@@ -167,7 +168,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
                 </div>
 
                 <div className="modal-price">
-                  <span className="price-value">{product.price.toLocaleString()} دج</span>
+                  <span className="price-value">{formatAmount(product.price)} دج</span>
                   <span className="price-note">السعر يشمل الفستان فقط — الإكسسوارات تباع منفصلة</span>
                 </div>
 
@@ -289,7 +290,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
 
                 <div className="showcase-info">
                   <h3 className="showcase-name">{product.name}</h3>
-                  <div className="showcase-price">{product.price.toLocaleString()} دج</div>
+                  <div className="showcase-price">{formatAmount(product.price)} دج</div>
                   <div className="showcase-colors">
                     {product.colors.slice(0, 5).map(c => (
                       <span

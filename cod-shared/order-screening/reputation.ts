@@ -130,15 +130,24 @@ export function reputationStatement(
   const r = event === "returned" ? 1 : 0;
   const c = event === "cancelled" ? 1 : 0;
 
-  return sql`
-    INSERT INTO phone_reputation_hashes (phone_sha256_hash, total_delivered_count, total_returned_count, total_cancelled_count, last_event_at)
-    VALUES (${phoneHash}, ${d}, ${r}, ${c}, ${now})
-    ON CONFLICT (phone_sha256_hash) DO UPDATE SET
-      total_delivered_count = phone_reputation_hashes.total_delivered_count + ${d},
-      total_returned_count = phone_reputation_hashes.total_returned_count + ${r},
-      total_cancelled_count = phone_reputation_hashes.total_cancelled_count + ${c},
-      last_event_at = ${now}
-  ` as any;
+  return db
+    .insert(phoneReputationHashes)
+    .values({
+      phoneSha256Hash: phoneHash,
+      totalDeliveredCount: d,
+      totalReturnedCount: r,
+      totalCancelledCount: c,
+      lastEventAt: now,
+    })
+    .onConflictDoUpdate({
+      target: phoneReputationHashes.phoneSha256Hash,
+      set: {
+        totalDeliveredCount: sql`${phoneReputationHashes.totalDeliveredCount} + ${d}`,
+        totalReturnedCount: sql`${phoneReputationHashes.totalReturnedCount} + ${r}`,
+        totalCancelledCount: sql`${phoneReputationHashes.totalCancelledCount} + ${c}`,
+        lastEventAt: now,
+      },
+    });
 }
 
 /**

@@ -133,7 +133,7 @@ const DOMAIN_LABELS: Record<Lang, Record<string, string>> = {
     store_pages: "Store pages", collections: "Collections", navigation: "Navigation",
     meta: "Meta", dzverify: "DZVerify", turnstile: "Turnstile", sendili: "Sendili",
     "whatsapp-button": "WhatsApp button", integrations: "Integrations", telegram: "Telegram",
-    "order-protection": "Order Protection",
+    "order-protection": "Order Protection", google_sheets: "Google Sheets",
   },
   fr: {
     dashboard: "Tableau de bord", orders: "Commandes", customers: "Clients",
@@ -145,7 +145,7 @@ const DOMAIN_LABELS: Record<Lang, Record<string, string>> = {
     store_pages: "Pages de la boutique", collections: "Collections", navigation: "Navigation",
     meta: "Meta", dzverify: "DZVerify", turnstile: "Turnstile", sendili: "Sendili",
     "whatsapp-button": "Bouton WhatsApp", integrations: "Intégrations", telegram: "Telegram",
-    "order-protection": "Protection des commandes",
+    "order-protection": "Protection des commandes", google_sheets: "Google Sheets",
   },
   ar: {
     dashboard: "لوحة التحكم", orders: "الطلبات", customers: "العملاء",
@@ -157,7 +157,7 @@ const DOMAIN_LABELS: Record<Lang, Record<string, string>> = {
     store_pages: "صفحات المتجر", collections: "المجموعات", navigation: "التنقل",
     meta: "Meta", dzverify: "DZVerify", turnstile: "Turnstile", sendili: "Sendili",
     "whatsapp-button": "زر واتساب", integrations: "التكاملات", telegram: "تيليغرام",
-    "order-protection": "حماية الطلبات",
+    "order-protection": "حماية الطلبات", google_sheets: "جداول بيانات Google",
   },
 };
 

@@ -25,7 +25,7 @@ function walk(dir: string, out: string[]): string[] {
     if (entry.isDirectory()) {
       if (!SKIPPED_DIRECTORIES.has(entry.name)) walk(full, out);
     } else if (
-      (entry.name.endsWith(".ts") || entry.name.endsWith(".astro")) &&
+      (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx") || entry.name.endsWith(".astro")) &&
       !entry.name.includes(".test.")
     ) {
       out.push(full);

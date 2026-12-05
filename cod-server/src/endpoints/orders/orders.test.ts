@@ -28,6 +28,9 @@ import * as delivery from "./delivery";
 // The address rule is tested against the real reference tables
 // (store.queries-e2e); this file's mocked database cannot answer it.
 vi.mock("@/lib/order-address", () => ({ assertOrderAddress: vi.fn(async () => undefined) }));
+vi.mock("@/services/variant-modes", () => ({
+  validateOrderLineVariantMode: vi.fn(async () => ({ ok: true, mode: "none" })),
+}));
 
 vi.mock("@/db", () => ({ getDb: vi.fn(() => mockDb) }));
 vi.mock("./queries");

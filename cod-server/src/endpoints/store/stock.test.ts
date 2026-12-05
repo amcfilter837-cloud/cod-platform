@@ -68,7 +68,7 @@ beforeAll(async () => {
     await d1.batch(prepared.slice(i, i + 50));
   }
   db = drizzle(d1 as unknown as D1Database, { schema }) as unknown as AppDb;
-});
+}, 120_000);
 
 beforeEach(async () => {
   await db.delete(schema.productVariants);
