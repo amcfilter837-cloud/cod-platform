@@ -158,7 +158,11 @@ export type LandingTemplateId =
   | "luxury-watch-velvet-box"
   | "trousseau-bridal-pack"
   | "luxury-satin-pajamas"
-  | "boutique-lingerie-set";
+  | "boutique-lingerie-set"
+  | "appliance-smart-airfryer"
+  | "appliance-espresso-barista"
+  | "electronics-anc-smartwatch"
+  | "electronics-pro-device";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -308,7 +312,7 @@ export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
 
 export interface LandingTemplateMeta {
   id: LandingTemplateId;
-  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "trousseau_lingerie" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons";
+  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "trousseau_lingerie" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons" | "appliances_electronics";
   subSector?: "men" | "women" | "kids" | "footwear";
   nameAr: string;
   nameFr: string;
@@ -2246,6 +2250,427 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         makeBlock("CodOrderForm", {
           title: "أكملي طلبك بسرية تامة — 69 ولاية",
           ctaText: "تأكيد الطلب السري — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  // Appliances & Electronics — 4 high-converting studio templates
+  {
+    id: "appliance-smart-airfryer",
+    sector: "appliances_electronics",
+    nameAr: "المقلاة الهوائية الرقمية XXL (بدون زيت · سعة 6L / 8L)",
+    nameFr: "Friteuse sans huile XXL Numérique (6L / 8L · 1800W)",
+    nameEn: "Digital Smart Air Fryer XXL (Oil-Free · 6L / 8L)",
+    descAr: "قالب كهرومنزلي احترافي بلون التيتانيوم والأزرق التقني، جدول مواصفات 4 أعمدة، مقارنة الأداء، ضمان 12 شهراً وتوصيل آمن لـ 69 ولاية.",
+    descFr: "Modèle électroménager studio titane & bleu tech, fiche technique 4 colonnes, comparatif, garantie 12 mois et livraison sécurisée 69 wilayas.",
+    descEn: "Precision titanium-slate kitchen appliance template with 4-column specs, Us vs. Standard comparison, 12-month warranty & 69-Wilaya COD.",
+    document: {
+      templateId: "appliance-smart-airfryer",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#F8FAFC",
+          surface: "#FFFFFF",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#2563EB",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#0F172A",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "ضمان 12 شهراً • توصيل مؤمّن 69 ولاية",
+          title: "المقلاة الهوائية الرقمية XXL — طهي صحي مقرمش بدون زيت",
+          subtitle: "سعة عائلية 6L / 8L، قوة تسخين 1800W بتقنية تدوير الهواء السريع 360° وشاشة لمس ذكية بـ 8 برامج.",
+          ctaText: "اطلب الآن — الدفع عند الاستلام 69 ولاية",
+          copy: {
+            ar: "المقلاة الهوائية الرقمية XXL بدون زيت مع ضمان 12 شهراً وتوصيل لـ 69 ولاية.",
+            fr: "Friteuse sans huile XXL numérique 6L/8L, 1800W, garantie 12 mois & COD 69 wilayas.",
+            en: "Digital Smart Air Fryer XXL 6L/8L, 1800W rapid air, 12-month warranty & 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "ضمان حقيقي 12 شهراً مع فاتورة",
+            "تغليف مضاد للصدمات (Anti-Shock)",
+            "فحص وتشغيل قبل الدفع عند الاستلام",
+            "توصيل سريع إلى 69 ولاية",
+          ],
+          copy: {
+            ar: "ضمان 12 شهراً • تغليف مضاد للصدمات • فحص قبل الدفع",
+            fr: "Garantie 12 mois • Emballage antichoc • Vérification avant paiement",
+            en: "12-Month Warranty • Shockproof Packaging • Inspect Before Paying",
+          },
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "المواصفات التقنية الدقيقة",
+          columns: 4,
+          items: [
+            { title: "السعة: 6L / 8L", description: "حوض عائلي يكفي لتحضير دجاجة كاملة أو وجبة 6 أشخاص دفعة واحدة." },
+            { title: "القدرة: 1800W", description: "تسخين فوري خلال ثوانٍ مع توزيع حراري متجانس 360 درجة." },
+            { title: "الجهد: 220V–240V", description: "متوافق تماماً مع كهرباء المنازل في الجزائر ومزود بحماية من الحرارة الزائدة." },
+            { title: "الطلاء: سيراميك غير لاصق", description: "خالي من PFOA وآمن للغسل السريع في غسالة الصحون." },
+          ],
+          copy: {
+            ar: "مواصفات تقنية دقيقة في 4 أعمدة",
+            fr: "Fiche technique complète en 4 colonnes",
+            en: "4-Column Precision Technical Specs",
+          },
+        }),
+        makeBlock("ComparisonTable", {
+          title: "مقارنة الأداء: مقلاتنا الرقمية vs المقلاة التقليدية",
+          usLabel: "مقلاتنا الرقمية XXL",
+          othersLabel: "المقالي العادية",
+          rows: [
+            { feature: "استهلاك الزيت", us: "أقل بنسبة 90% (طهي بالهواء الساخن)", others: "استهلاك كبير للزيت وسعرات عالية" },
+            { feature: "التحكم بالحرارة والوقت", us: "شاشة لمس رقمية + 8 برامج ذكية", others: "مؤشر ميكانيكي غير دقيق" },
+            { feature: "جودة الحوض والتنظيف", us: "طلاء سيراميك ثقيل مقاوم للخدش", others: "طلاء رقيق يتقشر بسرعة" },
+            { feature: "الضمان وخدمة ما بعد البيع", us: "ضمان 12 شهراً + تغليف مضاد للصدمات", others: "بدون ضمان حقيقي" },
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختر السعة والعرض المناسب لعائلتك",
+          highlightLabel: "الأكثر مبيعاً في الجزائر",
+          tiers: [
+            { qty: 1, label: "المقلاة الهوائية 6L + 50 ورقة طهي مجانية", badge: "سعة قياسية" },
+            { qty: 2, label: "المقلاة الهوائية 8L XXL + طقم إكسسوارات شواء", badge: "الأكثر طلباً • توفير 20%" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تجارب الزبائن الموثقة من الولايات",
+          items: [
+            { author: "سمير ب. — الجزائر العاصمة", rating: 5, text: "وصلت في تغليف محكم ومضاد للصدمات، جربتها في البطاطا والدجاج والنتيجة مقرمشة بدون قطرة زيت." },
+            { author: "نادية ك. — سطيف", rating: 5, text: "سعة 8 لتر كبيرة وممتازة للعائلة، الشاشة الرقمية سهلة جداً والتوصيل استغرق 24 ساعة." },
+            { author: "عبد الرزاق م. — وهران", rating: 5, text: "فحصت الجهاز عند الاستلام وكان أصلياً مع بطاقة الضمان، أنصح بها بقوة." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "اطلب المقلاة الهوائية XXL الآن — 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "appliance-espresso-barista",
+    sector: "appliances_electronics",
+    nameAr: "آلة القهوة الإسبريسو الاحترافية 20 Bar",
+    nameFr: "Machine Expresso Barista Pro 20 Bar",
+    nameEn: "Professional Espresso Barista Machine 20 Bar",
+    descAr: "قالب مخصص لآلات القهوة الاحترافية بضغط 20 بار، عرض تقني للمكونات، جدول مقارنة مع المقاهي، ضمان وتوصيل مؤمّن لـ 69 ولاية.",
+    descFr: "Modèle dédié aux machines expresso 20 Bar : specs 4 colonnes, comparatif, garantie 12 mois & livraison sécurisée 69 wilayas.",
+    descEn: "Studio espresso machine landing page with 20-Bar pressure specs, comparison table, warranty badges & 69-Wilaya COD.",
+    document: {
+      templateId: "appliance-espresso-barista",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#F8FAFC",
+          surface: "#FFFFFF",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#2563EB",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#0F172A",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "ضغط إيطالي 20 Bar • ضمان 12 شهراً",
+          title: "آلة الإسبريسو والكابتشينو الاحترافية 20 Bar — باريستا في بيتك",
+          subtitle: "استخلاص مثالي بكريما ذهبية كثيفة، ذراع تبخير فولاذي للحليب، وهيكل ستانلس ستيل مقاوم للصدأ.",
+          ctaText: "اطلب آلة الباريستا الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "آلة القهوة الإسبريسو 20 Bar بكريما غنية وذراع تبخير احترافي.",
+            fr: "Machine Expresso Barista 20 Bar en acier inoxydable avec buse vapeur & garantie 12 mois.",
+            en: "Professional 20 Bar Espresso Machine with milk frother wand & 12-month warranty.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "ضمان 12 شهراً على المضخة والسخان",
+            "تغليف مزدوج مضاد للصدمات",
+            "فحص الجهاز قبل الدفع عند الاستلام",
+            "توصيل سريع إلى 69 ولاية",
+          ],
+          copy: {
+            ar: "ضمان 12 شهراً • تغليف مضاد للصدمات • توصيل 69 ولاية",
+            fr: "Garantie 12 mois • Emballage antichoc • Livraison 69 wilayas",
+            en: "12-Month Warranty • Shockproof Box • 69-Wilaya COD",
+          },
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "المواصفات الهندسية لآلة الباريستا",
+          columns: 4,
+          items: [
+            { title: "الضغط: 20 Bar حقيقي", description: "مضخة إيطالية عالية الضغط لاستخلاص كامل النكهة والكريما الذهبية." },
+            { title: "السخان: 1350W Thermoblock", description: "تسخين فوري للماء خلال 35 ثانية بدرجة حرارة ثابتة 92°C." },
+            { title: "الخزان: 1.5L قابل للإزالة", description: "خزان ماء شفاف بسعة كبيرة يكفي لتحضير أكثر من 15 كوباً." },
+            { title: "التبخير: ذراع ستانلس 360°", description: "رغوة حليب ناعمة للكابتشينو واللاتيه مثل المقاهي المختصة." },
+          ],
+          copy: {
+            ar: "مواصفات تقنية دقيقة في 4 أعمدة",
+            fr: "Spécifications techniques en 4 colonnes",
+            en: "4-Column Technical Specifications",
+          },
+        }),
+        makeBlock("ComparisonTable", {
+          title: "آلة الباريستا 20 Bar vs الآلات العادية",
+          usLabel: "باريستا برو 20 Bar",
+          othersLabel: "الآلات الاقتصادية",
+          rows: [
+            { feature: "ضغط الاستخلاص", us: "20 Bar ثابت + مقياس ضغط أمامي", others: "أقل من 12 Bar بدون كريما" },
+            { feature: "الهيكل والمكونات", us: "ستانلس ستيل مصقول + بورتافلتر مزدوج", others: "بلاستيك خفيف سريع الاهتراء" },
+            { feature: "التحضير المتوافق", us: "قهوة مطحونة + كبسولات (محول مرفق)", others: "نوع واحد فقط" },
+            { feature: "التغليف والضمان", us: "تغليف مضاد للصدمات + ضمان 12 شهراً", others: "ضمان محدود أو غير متوفر" },
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختر باقة الباريستا المناسبة",
+          highlightLabel: "باقة القهوة المتكاملة",
+          tiers: [
+            { qty: 1, label: "آلة الإسبريسو 20 Bar + بورتافلتر مزدوج", badge: "الجهاز الأساسي" },
+            { qty: 2, label: "الآلة + مطحنة قهوة ستانلس + إبريق تبخير", badge: "باقة الباريستا • توفير 18%" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "آراء عشاق القهوة في الجزائر",
+          items: [
+            { author: "يوسف ر. — قسنطينة", rating: 5, text: "الإسبريسو يخرج بكريما كثيفة تماماً مثل المقهى، وجهاز التبخير ممتاز للكابتشينو." },
+            { author: "كريم ح. — بجاية", rating: 5, text: "وصلتني سليمة في علبة محمية جيداً، تسخن بسرعة وصوتها هادئ مقارنة بالآلات الأخرى." },
+            { author: "أمينة ل. — البليدة", rating: 5, text: "أجمل إضافة لمطبخي، التصميم المعدني فخم جداً وخدمة التوصيل كانت سريعة." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "اطلب آلة القهوة 20 Bar الآن — 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "electronics-anc-smartwatch",
+    sector: "appliances_electronics",
+    nameAr: "سماعات لاسلكية بعزل الضوضاء / ساعة ذكية AMOLED",
+    nameFr: "Écouteurs ANC / Montre Connectée AMOLED",
+    nameEn: "ANC Wireless Earbuds / AMOLED Smartwatch",
+    descAr: "قالب تقني للإكسسوارات الذكية والسماعات والساعات: جدول مواصفات 4 أعمدة، مقارنة الأداء، ضمان استبدال فوري وتوصيل لـ 69 ولاية.",
+    descFr: "Modèle tech pour écouteurs ANC et montres AMOLED : specs 4 colonnes, comparatif, garantie échange et COD 69 wilayas.",
+    descEn: "Precision tech studio template for ANC earbuds & AMOLED smartwatches with 4-column specs, comparison & 69-Wilaya COD.",
+    document: {
+      templateId: "electronics-anc-smartwatch",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#F8FAFC",
+          surface: "#FFFFFF",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#2563EB",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#0F172A",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "أداء صوتي نقي ANC • شاشة AMOLED",
+          title: "تجربة صوت وذكاء متكاملة — عزل ضوضاء نشط وبطارية تدوم أياماً",
+          subtitle: "بلوتوث 5.3 فائق الثبات، مقاومة للماء والغبار IP68، شحن سريع Type-C وتوافق كامل مع Android و iPhone.",
+          ctaText: "اطلب الآن — الفحص قبل الدفع",
+          copy: {
+            ar: "سماعات ANC وساعة ذكية AMOLED ببلوتوث 5.3 وضمان استبدال.",
+            fr: "Écouteurs ANC & Montre AMOLED Bluetooth 5.3, étanche IP68 & paiement à la livraison.",
+            en: "ANC Earbuds & AMOLED Smartwatch with Bluetooth 5.3, IP68 & 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "ضمان 6 أشهر + استبدال فوري",
+            "فحص وتجربة الاتصال قبل الدفع",
+            "تغليف محكم مضاد للصدمات",
+            "توصيل سريع إلى 69 ولاية",
+          ],
+          copy: {
+            ar: "ضمان 6 أشهر • تجربة قبل الدفع • توصيل 69 ولاية",
+            fr: "Garantie 6 mois • Test avant paiement • Livraison 69 wilayas",
+            en: "6-Month Warranty • Test Before Pay • 69-Wilaya COD",
+          },
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "المواصفات التقنية الرئيسية",
+          columns: 4,
+          items: [
+            { title: "البلوتوث: v5.3 Pro", description: "اتصال فوري مستقر حتى مسافة 15 متراً بدون تقطيع." },
+            { title: "البطارية: حتى 36 ساعة", description: "شحن سريع 10 دقائق يمنحك 4 ساعات استخدام متواصل." },
+            { title: "الحماية: مقاوم للماء IP68", description: "مثالي للرياضة والمطر والاستخدام اليومي المكثف." },
+            { title: "العزل / الشاشة: -42dB / AMOLED", description: "صوت نقي في المواصلات وشاشة ساطعة واضحة تحت الشمس." },
+          ],
+          copy: {
+            ar: "مواصفات تقنية في 4 أعمدة",
+            fr: "Fiche technique 4 colonnes",
+            en: "4-Column Tech Specs",
+          },
+        }),
+        makeBlock("ComparisonTable", {
+          title: "نسختنا الأصلية vs النسخ العادية في السوق",
+          usLabel: "النسخة الأصلية Pro",
+          othersLabel: "النسخ المقلدة",
+          rows: [
+            { feature: "جودة الصوت والمكالمات", us: "عزل ضوضاء نشط ANC + ميكروفون مزدوج", others: "تشويش في المكالمات بدون عزل" },
+            { feature: "عمر البطارية الفعلي", us: "بطارية حقيقية تدوم طوال الأسبوع", others: "تنفد خلال ساعات قليلة" },
+            { feature: "التوافق والشحن", us: "منفذ Type-C + تطبيق رسمي iOS/Android", others: "تطبيقات رديئة وانقطاع متكرر" },
+            { feature: "الفحص والضمان", us: "فتح وتجربة عند الاستلام + ضمان", others: "ممنوع الفتح قبل الدفع" },
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "باقات التوفير الذكية",
+          highlightLabel: "العرض الثنائي الأكثر مبيعاً",
+          tiers: [
+            { qty: 1, label: "قطعة واحدة (السماعة أو الساعة الذكية)", badge: "ضمان 6 أشهر" },
+            { qty: 2, label: "الباقة المزدوجة (ساعة ذكية AMOLED + سماعات ANC)", badge: "توفير 25% + توصيل سريع" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تقييمات المشترين من مختلف الولايات",
+          items: [
+            { author: "أنس ب. — تيزي وزو", rating: 5, text: "عزل الضوضاء رائع جداً في القطار والشارع، والبطارية ممتازة." },
+            { author: "مروان د. — عنابة", rating: 5, text: "أخذت العرض المزدوج للساعة والسماعات، الشاشة AMOLED حقيقية والألوان واضحة." },
+            { author: "سارة ع. — باتنة", rating: 5, text: "جربت الربط بالآيفون قبل الدفع مع الموزع، كل شيء يعمل بسلاسة." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "اطلب نسختك الأصلية الآن — 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "electronics-pro-device",
+    sector: "appliances_electronics",
+    nameAr: "هاتف ذكي / حاسوب محمول بالأداء العالي والتوصيل المؤمّن",
+    nameFr: "Smartphone / PC Portable Haute Performance & Livraison Sécurisée",
+    nameEn: "High-Performance Smartphone / Laptop with Insured COD",
+    descAr: "قالب مخصص للهواتف الذكية والحواسيب المحمولة والشاشات: مواصفات المعالج والذاكرة في 4 أعمدة، مقارنة الأداء، شحن مؤمّن ومضاد للصدمات لـ 69 ولاية.",
+    descFr: "Modèle studio pour smartphones, laptops et moniteurs : specs CPU/RAM/Stockage en 4 colonnes, comparatif, livraison assurée 69 wilayas.",
+    descEn: "Pro tech studio template for smartphones, laptops & monitors with 4-column hardware specs, comparison table, insured shockproof 69-Wilaya COD.",
+    document: {
+      templateId: "electronics-pro-device",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: false,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#F8FAFC",
+          surface: "#FFFFFF",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#2563EB",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#0F172A",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "أصلي مختوم • توصيل مؤمّن 69 ولاية",
+          title: "أداء احترافي فائق السرعة — جاهز للعمل، الدراسة والألعاب",
+          subtitle: "معالج من الجيل الحديث، ذاكرة فائقة السرعة NVMe / UFS، شاشة عالية التردد مع ضمان رسمي وفحص قبل الدفع.",
+          ctaText: "احجز جهازك الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "جهاز احترافي أصلي بضمان رسمي وتوصيل مؤمّن مضاد للصدمات لـ 69 ولاية.",
+            fr: "Appareil Pro original scellé avec garantie officielle et livraison assurée antichoc 69 wilayas.",
+            en: "Original Pro Device with official warranty & insured shockproof 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "جهاز أصلي 100% + ضمان 12 شهراً",
+            "شحن مؤمّن في تغليف مضاد للصدمات",
+            "فحص العلبة والمواصفات عند الاستلام",
+            "توصيل سريع ومؤمّن لـ 69 ولاية",
+          ],
+          copy: {
+            ar: "أصلي 100% • شحن مؤمّن • فحص عند الاستلام",
+            fr: "100% Original • Livraison assurée • Vérification à la réception",
+            en: "100% Original • Insured Shipping • Inspect on Delivery",
+          },
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "المعمارية والمواصفات التقنية",
+          columns: 4,
+          items: [
+            { title: "المعالج: جيل حديث", description: "أداء سلس في المونتاج، البرمجة، وتعدد المهام بدون حرارة." },
+            { title: "الذاكرة والتخزين: 16GB / 512GB", description: "إقلاع فوري ونقل ملفات بسرعة عالية." },
+            { title: "الشاشة: FHD+ / 120Hz", description: "ألوان دقيقة مريحة للعين وسطوع ممتاز." },
+            { title: "البطارية والشحن: شحن سريع", description: "استقلالية ليوم عمل كامل مع شاحن أصلي مرفق." },
+          ],
+          copy: {
+            ar: "مواصفات الهاردوير في 4 أعمدة",
+            fr: "Spécifications matérielles en 4 colonnes",
+            en: "4-Column Hardware Specifications",
+          },
+        }),
+        makeBlock("ComparisonTable", {
+          title: "لماذا تطلب جهازك من متجرنا المعتمد؟",
+          usLabel: "متجرنا المعتمد (أصلي + ضمان)",
+          othersLabel: "الباعة غير المعتمدين",
+          rows: [
+            { feature: "حالة الجهاز والضمان", us: "أصلي مع ضمان 12 شهراً وفاتورة رسمية", others: "بدون فاتورة أو ضمان حقيقي" },
+            { feature: "أمان الشحن والتغليف", us: "صندوق مضاد للصدمات + تأمين كامل للشحنة", others: "تغليف عادي معرض للكسر" },
+            { feature: "حق الفحص قبل الدفع", us: "تأكّد من المواصفات والرقم التسلسلي قبل الدفع", others: "دفع مسبق أو بدون معاينة" },
+            { feature: "الدعم الفني بعد البيع", us: "مرافقة تقنية ودعم عبر الهاتف والواتساب", others: "انقطاع التواصل بعد البيع" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "شهادات الزبائن من مختلف الولايات",
+          items: [
+            { author: "إسلام ط. — الجزائر العاصمة", rating: 5, text: "وصل اللابتوب في تغليف مضاد للصدمات من الطراز الأول، والمواصفات مطابقة 100%." },
+            { author: "زكرياء ن. — وهران", rating: 5, text: "تحققت من السيريال والمواصفات عند الموزع قبل الدفع، خدمة احترافية جداً." },
+            { author: "ليلى ب. — قسنطينة", rating: 5, text: "الجهاز سريع جداً وممتاز للعمل والدراسة، أنصح بالتعامل معهم." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكمل طلب الجهاز الآن — التوصيل المؤمّن لـ 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
         }),
       ],
     },

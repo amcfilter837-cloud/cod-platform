@@ -27,6 +27,7 @@ export const SECTOR_KEYS = [
   "trousseau_lingerie",
   "gifts_boxes",
   "cosmetics_makeup",
+  "appliances_electronics",
 ] as const;
 
 export type SectorKey = (typeof SECTOR_KEYS)[number];
@@ -401,6 +402,28 @@ export const SECTORS_16: readonly SectorThemeMeta[] = [
       createDefaultBlock("HeroBanner"),
       createDefaultBlock("OfferTiers"),
       createDefaultBlock("TrustBadges"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("ReviewsVoiceNotes"),
+    ],
+  },
+  {
+    number: 22,
+    key: "appliances_electronics",
+    nameAr: "الأجهزة الكهرومنزلية والإلكترونيات",
+    nameFr: "Électroménager & Électronique",
+    nameEn: "Appliances & Electronics",
+    descAr: "أجهزة المطبخ الذكية، الإلكترونيات والهواتف بجدول مواصفات تقنية، مقارنة الأداء، ضمان 12 شهراً وتغليف مضاد للصدمات لـ 69 ولاية.",
+    descFr: "Électroménager intelligent et électronique haute performance avec fiche technique 4 colonnes, comparatif, garantie 12 mois et emballage antichoc 69 wilayas.",
+    descEn: "Smart home appliances & high-performance electronics with 4-column tech specs, comparison table, 12-month warranty & shockproof 69-Wilaya COD.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#2563EB", "#0F172A", "#F8FAFC", "#FFFFFF", "#0F172A", "#475569"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("TrustBadges"),
+      createDefaultBlock("FeaturesGrid"),
+      createDefaultBlock("ComparisonTable"),
       createDefaultBlock("CodOrderForm"),
       createDefaultBlock("ReviewsVoiceNotes"),
     ],

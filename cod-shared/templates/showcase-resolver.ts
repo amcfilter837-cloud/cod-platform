@@ -11,6 +11,7 @@ export type ShowcaseType =
   | "gift_box_unveil"
   | "cosmetics_swatch_studio"
   | "trousseau_lingerie"
+  | "appliances_tech"
   | "grid";
 
 export type MotionShowcaseComponentName =
@@ -24,7 +25,8 @@ export type MotionShowcaseComponentName =
   | "CosmeticsSwatchStudioMotion"
   | "TechShowcaseMotion"
   | "EditorialShowcaseMotion"
-  | "TrousseauSilkAtelierMotion";
+  | "TrousseauSilkAtelierMotion"
+  | "AppliancesTechAtelierMotion";
 
 export const CATEGORY_SHOWCASE_KEYS = [
   "apparel",
@@ -36,6 +38,7 @@ export const CATEGORY_SHOWCASE_KEYS = [
   "trousseau_lingerie",
   "gifts_boxes",
   "cosmetics_makeup",
+  "appliances_electronics",
   "computers_tech",
   "editorial_general",
 ] as const;
@@ -55,6 +58,7 @@ export const CATEGORY_MOTION_SHOWCASES: Record<
   trousseau_lingerie: { showcaseType: "trousseau_lingerie", component: "TrousseauSilkAtelierMotion" },
   gifts_boxes: { showcaseType: "gift_box_unveil", component: "GiftBoxUnveilMotion" },
   cosmetics_makeup: { showcaseType: "cosmetics_swatch_studio", component: "CosmeticsSwatchStudioMotion" },
+  appliances_electronics: { showcaseType: "appliances_tech", component: "AppliancesTechAtelierMotion" },
   computers_tech: { showcaseType: "tech_showcase", component: "TechShowcaseMotion" },
   editorial_general: { showcaseType: "editorial_showcase", component: "EditorialShowcaseMotion" },
 };
@@ -70,6 +74,7 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   trousseau_lingerie: "TrousseauSilkAtelierMotion",
   gift_box_unveil: "GiftBoxUnveilMotion",
   cosmetics_swatch_studio: "CosmeticsSwatchStudioMotion",
+  appliances_tech: "AppliancesTechAtelierMotion",
   tech_showcase: "TechShowcaseMotion",
   editorial_showcase: "EditorialShowcaseMotion",
   grid: "EditorialShowcaseMotion",
@@ -157,6 +162,38 @@ export function resolveCategoryShowcaseType(
   }
   if (c.includes("apparel") || c.includes("clothing") || c.includes("t-shirt") || c.includes("hoodie") || c.includes("veste") || c.includes("pantalon") || c.includes("قميص") || c.includes("سروال") || c.includes("هودي") || c.includes("جاكيت") || c.includes("ملابس") || c.includes("فستان")) {
     return "apparel_rail";
+  }
+  if (
+    c.includes("appliances_electronics") ||
+    c.includes("appliances_tech") ||
+    c.includes("appliances") ||
+    c.includes("كهرومنزلية") ||
+    c.includes("مقلاة هوائية") ||
+    c.includes("آلة قهوة") ||
+    c.includes("خلاط") ||
+    c.includes("مكنسة") ||
+    c.includes("مكيف") ||
+    c.includes("فرن") ||
+    c.includes("ميكروويف") ||
+    c.includes("إلكترونيات") ||
+    c.includes("هاتف") ||
+    c.includes("حاسوب") ||
+    c.includes("لابتوب") ||
+    c.includes("سماعات") ||
+    c.includes("ساعة ذكية") ||
+    c.includes("شاشة") ||
+    c.includes("باور بانك") ||
+    c.includes("air fryer") ||
+    c.includes("cafetière") ||
+    c.includes("aspirateur") ||
+    c.includes("électroménager") ||
+    c.includes("smartphone") ||
+    c.includes("laptop") ||
+    c.includes("pc") ||
+    c.includes("smartwatch") ||
+    c.includes("écouteurs")
+  ) {
+    return "appliances_tech";
   }
   if (c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) {
     return "luxury_pedestal";

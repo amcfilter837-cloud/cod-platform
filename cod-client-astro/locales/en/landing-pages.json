@@ -278,6 +278,7 @@
     "kids_baby": "Kids & Baby Care",
     "robe_blanche": "Wedding Dresses",
     "trousseau_lingerie": "Bridal Trousseau & Lingerie",
+    "appliances_electronics": "Appliances & Electronics",
     "gifts_boxes": "Gifts & Boxes",
     "cosmetics_makeup": "Cosmetics & Makeup"
   },
@@ -356,6 +357,7 @@
       "kids": "Kids & Baby",
       "wedding": "Wedding Dresses",
       "trousseau_lingerie": "Bridal Trousseau & Lingerie",
+      "appliances_electronics": "Appliances & Electronics",
       "gifts": "Gifts",
       "cosmetics": "Cosmetics",
       "electronics": "Electronics"

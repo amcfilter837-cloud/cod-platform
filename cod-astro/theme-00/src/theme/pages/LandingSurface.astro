@@ -35,6 +35,7 @@ import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion
 import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
+import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
@@ -143,6 +144,24 @@ const showTrousseau =
   showcaseParam === "trousseau" ||
   showcaseParam === "trousseau_lingerie" ||
   (!templateParam && !isCosmos && isTrousseauProduct);
+const isAppliancesProduct = Boolean(
+  landing.product &&
+  /appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(
+    `${landing.product.name ?? ""} ${landing.name ?? ""} ${landing.slug ?? ""}`,
+  ),
+);
+const showAppliances =
+  effectiveTemplate === "appliances_tech" ||
+  effectiveTemplate === "appliances_electronics" ||
+  effectiveTemplate === "appliance-smart-airfryer" ||
+  effectiveTemplate === "appliance-espresso-barista" ||
+  effectiveTemplate === "electronics-anc-smartwatch" ||
+  effectiveTemplate === "electronics-pro-device" ||
+  showcaseParam === "appliances" ||
+  showcaseParam === "tech" ||
+  showcaseParam === "appliances_tech" ||
+  showcaseParam === "appliances_electronics" ||
+  (!templateParam && !isCosmos && isAppliancesProduct);
 const isWatchBoxProduct = Boolean(
   landing.product &&
   /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
@@ -157,7 +176,7 @@ const showWatchBox =
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
-const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau || showDropso) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau || showAppliances || showDropso) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
       const view = getProductListView(product);
@@ -272,6 +291,38 @@ const trousseauProducts = showTrousseau
         }),
     ]
   : [];
+const appliancesProducts = showAppliances
+  ? [
+      ...(landing.product
+        ? [
+            {
+              id: landing.product.id,
+              name: landing.product.name,
+              price: getProductView(landing.product).basePrice,
+              comparePrice: landing.product.compareAtPrice ?? undefined,
+              image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+              images: [
+                ...images.map((img) => imageSource(img.url, config.media, 900)),
+                ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+              ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+              variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+            },
+          ]
+        : []),
+      ...vitrineProducts
+        .filter((p) => p.id !== landing.product?.id)
+        .map((product) => {
+          const view = getProductListView(product);
+          return {
+            id: product.id,
+            name: product.name,
+            price: view.basePrice,
+            comparePrice: product.compareAtPrice ?? undefined,
+            image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+          };
+        }),
+    ]
+  : [];
 ---
 
 <StoreLayout
@@ -302,6 +353,7 @@ const trousseauProducts = showTrousseau
   {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
   {showTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
+  {showAppliances && <AppliancesTechAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={appliancesProducts} />}
   {showDropso && (
     <DropsoEditorialDtcMotion
       client:visible

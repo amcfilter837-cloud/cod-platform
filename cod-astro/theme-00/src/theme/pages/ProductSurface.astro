@@ -13,6 +13,7 @@ import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
+import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { storefrontPath } from "@wocart/storefront";
@@ -63,6 +64,38 @@ const isTrousseau = Boolean(
   ),
 );
 const trousseauProducts = isTrousseau && product
+  ? [
+      {
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      },
+    ]
+  : [];
+const isAppliances = Boolean(
+  product && (
+    showcaseParam === "appliances" ||
+    showcaseParam === "tech" ||
+    showcaseParam === "appliances_tech" ||
+    showcaseParam === "appliances_electronics" ||
+    effectiveTemplate === "appliances_tech" ||
+    effectiveTemplate === "appliances_electronics" ||
+    effectiveTemplate === "appliance-smart-airfryer" ||
+    effectiveTemplate === "appliance-espresso-barista" ||
+    effectiveTemplate === "electronics-anc-smartwatch" ||
+    effectiveTemplate === "electronics-pro-device" ||
+    templateConfig.productShowcaseStyle === "appliances_tech" ||
+    config.themeSettings?.productShowcaseStyle === "appliances_tech" ||
+    /appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(
+      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
+    )
+  ),
+);
+const appliancesProducts = isAppliances && product
   ? [
       {
         id: product.id,
@@ -131,6 +164,15 @@ const preloadVariantImages = product
       content={content}
       currency={config.currencySymbol}
       products={trousseauProducts}
+    />
+  )}
+  {isAppliances && appliancesProducts.length > 0 && (
+    <AppliancesTechAtelierMotion
+      client:visible
+      isRTL={isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      products={appliancesProducts}
     />
   )}
   {isDropso && product && (

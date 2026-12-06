@@ -348,6 +348,22 @@
   --clr-motion-dropso-scratch-b: #A1A1AA;
   --clr-motion-dropso-scratch-c: #D4D4D8;
   --clr-motion-dropso-backdrop: rgba(10, 10, 10, 0.64);
+  --clr-motion-appliances-bg: linear-gradient(155deg, #F8FAFC 0%, #EEF2F6 100%);
+  --clr-motion-appliances-surface: #FFFFFF;
+  --clr-motion-appliances-soft: #F1F5F9;
+  --clr-motion-appliances-ink: #0F172A;
+  --clr-motion-appliances-muted: #475569;
+  --clr-motion-appliances-accent: #0284C7;
+  --clr-motion-appliances-accent-soft: #E0F2FE;
+  --clr-motion-appliances-border: #CBD5E1;
+  --clr-motion-appliances-grid: rgba(15, 23, 42, 0.055);
+  --clr-motion-appliances-pedestal: radial-gradient(ellipse at center, rgba(2, 132, 199, 0.14) 0%, rgba(15, 23, 42, 0.04) 48%, transparent 72%);
+  --clr-motion-appliances-finish-stainless: #CBD5E1;
+  --clr-motion-appliances-finish-black: #1E293B;
+  --clr-motion-appliances-trust-bg: #F0F9FF;
+  --clr-motion-appliances-trust-border: #BAE6FD;
+  --clr-motion-appliances-trust-ink: #0C4A6E;
+  --clr-motion-appliances-pin-ring: rgba(2, 132, 199, 0.28);
   --shadow-motion-dropso-card: 0 12px 32px rgba(10, 10, 10, 0.08);
   --shadow-motion-dropso-sticky: 0 -8px 28px rgba(10, 10, 10, 0.1);
 }

@@ -27,6 +27,7 @@ import { arUrbanStudioMotion } from "./urban-studio-motion";
 import { arVelveticaMotion } from "./velvetica-motion";
 import { arTrousseauMotion } from "./trousseau-motion";
 import { arDropsoMotion } from "./dropso-motion";
+import { arAppliancesMotion } from "./appliances-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -53,4 +54,5 @@ export const ar: StoreFrontContent = {
   ...arVelveticaMotion,
   ...arTrousseauMotion,
   ...arDropsoMotion,
+  ...arAppliancesMotion,
 };

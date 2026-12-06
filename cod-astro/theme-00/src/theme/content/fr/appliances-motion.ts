@@ -1,0 +1,30 @@
+import type { AppliancesMotionStrings } from "../types/appliances-motion";
+
+export const frAppliancesMotion: AppliancesMotionStrings = {
+  appliancesStudioBadge: "Studio Électroménager & Tech",
+  appliancesTitle: "Vitrine Technique 360°",
+  appliancesAngleFront: "Façade",
+  appliancesAngleSide: "Angles",
+  appliancesAngleDetail: "Détails",
+  appliancesSwipeHint: "Glissez ou touchez pour changer d'angle",
+  appliancesHotspotsTitle: "Points Techniques Interactifs (+)",
+  appliancesSpecWattageLabel: "Puissance / Wattage",
+  appliancesSpecWattageValue: "1800W · Haute Performance",
+  appliancesSpecCapacityLabel: "Capacité / Édition",
+  appliancesSpecCapacityValue: "Capacité Pro Optimisée",
+  appliancesSpecProcessorLabel: "Processeur / Batterie",
+  appliancesSpecProcessorValue: "Puce Intelligente · Longue Autonomie",
+  appliancesSpecEfficiencyLabel: "Économie d'énergie A+++",
+  appliancesSpecEfficiencyValue: "Classe énergétique A+++ certifiée",
+  appliancesCapacityLabel: "Capacité / Édition",
+  appliancesFinishLabel: "Finition",
+  appliancesFinishStainless: "Inox Brossé",
+  appliancesFinishMatteBlack: "Noir Mat",
+  appliancesWarrantyBadge: "Garantie Réelle 12/24 Mois",
+  appliancesTrustStrip:
+    "🛡️ Garantie réelle 12/24 mois · Emballage renforcé antichoc · Vérification à la livraison dans 69 wilayas",
+  appliancesOrderCta: "Commander · Paiement à la livraison",
+  appliancesPrevAria: "Produit précédent",
+  appliancesNextAria: "Produit suivant",
+  appliancesPinAria: "Afficher la spécification",
+};

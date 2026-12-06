@@ -1,0 +1,30 @@
+import type { AppliancesMotionStrings } from "../types/appliances-motion";
+
+export const enAppliancesMotion: AppliancesMotionStrings = {
+  appliancesStudioBadge: "Smart Appliances & Tech Studio",
+  appliancesTitle: "Precision 360° Tech Showcase",
+  appliancesAngleFront: "Front",
+  appliancesAngleSide: "Angles",
+  appliancesAngleDetail: "Details",
+  appliancesSwipeHint: "Swipe horizontally or tap to switch angles",
+  appliancesHotspotsTitle: "Interactive Spec Pins (Tap +)",
+  appliancesSpecWattageLabel: "Wattage / Power",
+  appliancesSpecWattageValue: "1800W · High-Output Precision",
+  appliancesSpecCapacityLabel: "Capacity / Edition",
+  appliancesSpecCapacityValue: "Engineered Pro Daily Capacity",
+  appliancesSpecProcessorLabel: "Chip / Battery",
+  appliancesSpecProcessorValue: "Smart Processor · Long Endurance",
+  appliancesSpecEfficiencyLabel: "Energy Rating A+++",
+  appliancesSpecEfficiencyValue: "Certified A+++ Eco Efficiency",
+  appliancesCapacityLabel: "Capacity / Edition",
+  appliancesFinishLabel: "Finish",
+  appliancesFinishStainless: "Brushed Stainless",
+  appliancesFinishMatteBlack: "Matte Black",
+  appliancesWarrantyBadge: "12/24-Month Real Warranty",
+  appliancesTrustStrip:
+    "🛡️ 12/24-Month Real Warranty · Shockproof Reinforced Packaging · Inspect on Delivery across 69 Wilayas",
+  appliancesOrderCta: "Order Now · Cash on Delivery",
+  appliancesPrevAria: "Previous device",
+  appliancesNextAria: "Next device",
+  appliancesPinAria: "Inspect technical spec",
+};

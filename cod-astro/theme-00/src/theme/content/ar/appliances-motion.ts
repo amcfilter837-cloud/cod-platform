@@ -1,0 +1,30 @@
+import type { AppliancesMotionStrings } from "../types/appliances-motion";
+
+export const arAppliancesMotion: AppliancesMotionStrings = {
+  appliancesStudioBadge: "استوديو الأجهزة الذكية والإلكترونيات",
+  appliancesTitle: "عرض تقني تفاعلي بدقة 360°",
+  appliancesAngleFront: "الواجهة",
+  appliancesAngleSide: "الزوايا",
+  appliancesAngleDetail: "التفاصيل",
+  appliancesSwipeHint: "اسحب أفقياً أو انقر لتغيير زاوية العرض",
+  appliancesHotspotsTitle: "نقاط المواصفات التقنية (انقر على +)",
+  appliancesSpecWattageLabel: "الاستطاعة / Wattage",
+  appliancesSpecWattageValue: "1800W · أداء عالي وثبات حراري",
+  appliancesSpecCapacityLabel: "السعة / Capacity",
+  appliancesSpecCapacityValue: "سعة عملية مدروسة للاستخدام اليومي",
+  appliancesSpecProcessorLabel: "البطارية / المعالج",
+  appliancesSpecProcessorValue: "معالج ذكي · كفاءة تشغيل مستمرة",
+  appliancesSpecEfficiencyLabel: "توفير الطاقة A+++",
+  appliancesSpecEfficiencyValue: "استهلاك اقتصادي معتمد A+++",
+  appliancesCapacityLabel: "السعة / الإصدار",
+  appliancesFinishLabel: "اللون والتشطيب",
+  appliancesFinishStainless: "فضي ستانلس",
+  appliancesFinishMatteBlack: "أسود مطفي",
+  appliancesWarrantyBadge: "ضمان حقيقي 12/24 شهر",
+  appliancesTrustStrip:
+    "🛡️ ضمان حقيقي 12/24 شهر · تغليف مقوّى ضد الصدمات · معاينة المنتج عند الاستلام في 69 ولاية",
+  appliancesOrderCta: "اطلب الآن · الدفع عند الاستلام",
+  appliancesPrevAria: "المنتج السابق",
+  appliancesNextAria: "المنتج التالي",
+  appliancesPinAria: "عرض المواصفة التقنية",
+};

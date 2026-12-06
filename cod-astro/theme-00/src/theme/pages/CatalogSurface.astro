@@ -10,6 +10,7 @@ import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTry
 import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
+import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
@@ -59,6 +60,24 @@ const isTrousseau =
     templateConfig.productShowcaseStyle === "trousseau_lingerie" ||
     config.themeSettings?.productShowcaseStyle === "trousseau_lingerie" ||
     /trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(
+      Astro.url.searchParams.get("category") ?? "",
+    )
+  ));
+const isAppliances =
+  effectiveTemplate === "appliances_tech" ||
+  effectiveTemplate === "appliances_electronics" ||
+  effectiveTemplate === "appliance-smart-airfryer" ||
+  effectiveTemplate === "appliance-espresso-barista" ||
+  effectiveTemplate === "electronics-anc-smartwatch" ||
+  effectiveTemplate === "electronics-pro-device" ||
+  showcaseParam === "appliances" ||
+  showcaseParam === "tech" ||
+  showcaseParam === "appliances_tech" ||
+  showcaseParam === "appliances_electronics" ||
+  (!templateParam && (
+    templateConfig.productShowcaseStyle === "appliances_tech" ||
+    config.themeSettings?.productShowcaseStyle === "appliances_tech" ||
+    /appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(
       Astro.url.searchParams.get("category") ?? "",
     )
   ));
@@ -125,6 +144,20 @@ const trousseauProducts = isTrousseau
       };
     })
   : [];
+const appliancesProducts = isAppliances
+  ? products.map((product) => {
+      const view = getProductListView(product);
+      const capOpt = product.variantOptions?.find((opt) => /size|capacity|storage|edition|سعة|حجم|ذاكرة/i.test(opt.name));
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+        capacities: capOpt?.values.slice(0, 4).map((v) => v.value),
+      };
+    })
+  : [];
 const dropsoProducts = isDropso
   ? products.map((product) => {
       const view = getProductListView(product);
@@ -168,6 +201,7 @@ const labels = {
   {isSolene && <Solene3DRingLookbookMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {isWatchBox && <LuxuryPedestalMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
   {isTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
+  {isAppliances && <AppliancesTechAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={appliancesProducts} />}
   {isDropso && (
     <DropsoEditorialDtcMotion
       client:visible
@@ -220,7 +254,7 @@ const labels = {
     />
   )}
   {primaryOrderProduct && primaryOrderView && (
-    <section id={isTrousseau ? "trousseau-order-wrapper" : isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
+    <section id={isAppliances ? "appliances-order-wrapper" : isTrousseau ? "trousseau-order-wrapper" : isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
       <div
         id={PRODUCT_PAGE_DATA_ID}
         class="sr-only"
@@ -245,6 +279,7 @@ const labels = {
         turnstileSiteKey={config.turnstileSiteKey ?? null}
         formPolicy={config.checkoutForm}
         discreetCod={isTrousseau}
+        appliancesCod={isAppliances}
       />
     </section>
   )}

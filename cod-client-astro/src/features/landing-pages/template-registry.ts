@@ -23,6 +23,7 @@ export const UNIFIED_TEMPLATE_CATEGORIES = [
   "kids",
   "wedding",
   "trousseau_lingerie",
+  "appliances_electronics",
   "gifts",
   "cosmetics",
   "electronics",
@@ -135,6 +136,8 @@ function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCa
       return ["wedding"];
     case "trousseau_lingerie":
       return ["trousseau_lingerie"];
+    case "appliances_electronics":
+      return ["appliances_electronics", "electronics"];
     case "gifts_boxes":
       return ["gifts"];
     case "cosmetics_makeup":
@@ -156,6 +159,8 @@ function mapSectorCategories(key: SectorKey): UnifiedTemplateCategory[] {
       return ["wedding", "apparel"];
     case "trousseau_lingerie":
       return ["trousseau_lingerie", "apparel"];
+    case "appliances_electronics":
+      return ["appliances_electronics", "electronics"];
     case "gifts_boxes":
       return ["gifts"];
     case "cosmetics_makeup":
@@ -245,6 +250,8 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
                   ? "dropso"
                   : tpl.sector === "trousseau_lingerie"
                   ? "showcase=trousseau"
+                  : tpl.sector === "appliances_electronics"
+                  ? "showcase=appliances"
                   : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
@@ -276,7 +283,12 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
       borderRadius: shape.borderRadius,
       blockCount: sector.blocks().length,
       badge: `#${sector.number}`,
-      previewParam: sector.key === "trousseau_lingerie" ? "showcase=trousseau" : undefined,
+      previewParam:
+        sector.key === "trousseau_lingerie"
+          ? "showcase=trousseau"
+          : sector.key === "appliances_electronics"
+            ? "showcase=appliances"
+            : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           {
