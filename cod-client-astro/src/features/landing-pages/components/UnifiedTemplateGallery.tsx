@@ -268,7 +268,7 @@ export function UnifiedTemplateGallery({
                     </span>
                     {entry.previewParam && (
                       <a
-                        href={`http://localhost:4321/?template=${entry.previewParam}`}
+                        href={`http://localhost:4321/?${entry.previewParam.includes("=") ? entry.previewParam : `template=${entry.previewParam}`}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-primary hover:underline"

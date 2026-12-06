@@ -22,6 +22,7 @@ export const UNIFIED_TEMPLATE_CATEGORIES = [
   "watches_accessories",
   "kids",
   "wedding",
+  "trousseau_lingerie",
   "gifts",
   "cosmetics",
   "electronics",
@@ -131,6 +132,8 @@ function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCa
       return ["footwear"];
     case "robe_blanche":
       return ["wedding"];
+    case "trousseau_lingerie":
+      return ["trousseau_lingerie"];
     case "gifts_boxes":
       return ["gifts"];
     case "cosmetics_makeup":
@@ -150,6 +153,8 @@ function mapSectorCategories(key: SectorKey): UnifiedTemplateCategory[] {
       return ["kids"];
     case "robe_blanche":
       return ["wedding", "apparel"];
+    case "trousseau_lingerie":
+      return ["trousseau_lingerie", "apparel"];
     case "gifts_boxes":
       return ["gifts"];
     case "cosmetics_makeup":
@@ -219,7 +224,7 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
       descAr: tpl.descAr,
       descFr: tpl.descFr,
       descEn: tpl.descEn,
-      categories: mapBuilderSubSector(tpl.subSector, tpl.id),
+      categories: mapBuilderSubSector(tpl.sector ?? tpl.subSector, tpl.id),
       primaryColor: colors.primaryButton,
       accentColor: colors.accentBadge,
       backgroundColor: colors.background,
@@ -235,7 +240,9 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
               ? "urban-studio"
               : tpl.id === "velvetica_dark_lookbook" || tpl.id === "velvetica-dark-lookbook"
                 ? "velvetica"
-                : undefined,
+                : tpl.sector === "trousseau_lingerie"
+                  ? "showcase=trousseau"
+                  : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           cloneTemplateDocument(tpl.id),
@@ -266,6 +273,7 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
       borderRadius: shape.borderRadius,
       blockCount: sector.blocks().length,
       badge: `#${sector.number}`,
+      previewParam: sector.key === "trousseau_lingerie" ? "showcase=trousseau" : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           {

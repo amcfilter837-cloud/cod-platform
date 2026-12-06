@@ -10,6 +10,7 @@ export type ShowcaseType =
   | "bridal_runway"
   | "gift_box_unveil"
   | "cosmetics_swatch_studio"
+  | "trousseau_lingerie"
   | "grid";
 
 export type MotionShowcaseComponentName =
@@ -22,7 +23,8 @@ export type MotionShowcaseComponentName =
   | "GiftBoxUnveilMotion"
   | "CosmeticsSwatchStudioMotion"
   | "TechShowcaseMotion"
-  | "EditorialShowcaseMotion";
+  | "EditorialShowcaseMotion"
+  | "TrousseauSilkAtelierMotion";
 
 export const CATEGORY_SHOWCASE_KEYS = [
   "apparel",
@@ -31,6 +33,7 @@ export const CATEGORY_SHOWCASE_KEYS = [
   "watches_accessories",
   "kids_baby",
   "robe_blanche",
+  "trousseau_lingerie",
   "gifts_boxes",
   "cosmetics_makeup",
   "computers_tech",
@@ -49,6 +52,7 @@ export const CATEGORY_MOTION_SHOWCASES: Record<
   watches_accessories: { showcaseType: "luxury_pedestal", component: "LuxuryPedestalMotion" },
   kids_baby: { showcaseType: "kids_playful_stage", component: "KidsPlayfulStageMotion" },
   robe_blanche: { showcaseType: "bridal_runway", component: "BridalRunwayMotion" },
+  trousseau_lingerie: { showcaseType: "trousseau_lingerie", component: "TrousseauSilkAtelierMotion" },
   gifts_boxes: { showcaseType: "gift_box_unveil", component: "GiftBoxUnveilMotion" },
   cosmetics_makeup: { showcaseType: "cosmetics_swatch_studio", component: "CosmeticsSwatchStudioMotion" },
   computers_tech: { showcaseType: "tech_showcase", component: "TechShowcaseMotion" },
@@ -63,6 +67,7 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   luxury_velvet_box: "LuxuryPedestalMotion",
   kids_playful_stage: "KidsPlayfulStageMotion",
   bridal_runway: "BridalRunwayMotion",
+  trousseau_lingerie: "TrousseauSilkAtelierMotion",
   gift_box_unveil: "GiftBoxUnveilMotion",
   cosmetics_swatch_studio: "CosmeticsSwatchStudioMotion",
   tech_showcase: "TechShowcaseMotion",
@@ -114,6 +119,24 @@ export function resolveCategoryShowcaseType(
 ): ShowcaseType {
   const c = extractShowcaseText(productOrSector, categoryOrTitle);
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
+  if (
+    c.includes("trousseau_lingerie") ||
+    c.includes("trousseau") ||
+    c.includes("lingerie") ||
+    c.includes("pyjama") ||
+    c.includes("pajama") ||
+    c.includes("nuisette") ||
+    c.includes("satin") ||
+    c.includes("جهاز العروس") ||
+    c.includes("تجهيزات العروس") ||
+    c.includes("لانجري") ||
+    c.includes("بيجاما") ||
+    c.includes("روب ساتان") ||
+    c.includes("ملابس داخلية نسائية") ||
+    c.includes("ساتان")
+  ) {
+    return "trousseau_lingerie";
+  }
   if (c.includes("brid") || c.includes("robe_blanche") || c.includes("wedding") || c.includes("mari") || c.includes("زفاف") || c.includes("عروس")) {
     return "bridal_runway";
   }

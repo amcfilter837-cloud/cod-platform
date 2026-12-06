@@ -25,6 +25,7 @@ import { arSoleneMotion } from "./solene-motion";
 import { arVelvetBoxMotion } from "./velvet-box-motion";
 import { arUrbanStudioMotion } from "./urban-studio-motion";
 import { arVelveticaMotion } from "./velvetica-motion";
+import { arTrousseauMotion } from "./trousseau-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -49,4 +50,5 @@ export const ar: StoreFrontContent = {
   ...arVelvetBoxMotion,
   ...arUrbanStudioMotion,
   ...arVelveticaMotion,
+  ...arTrousseauMotion,
 };

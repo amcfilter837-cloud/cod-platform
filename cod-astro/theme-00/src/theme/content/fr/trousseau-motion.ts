@@ -1,0 +1,30 @@
+import type { TrousseauMotionStrings } from "../types/trousseau-motion";
+
+export const frTrousseauMotion: TrousseauMotionStrings = {
+  trousseauStudioBadge: "Atelier Trousseau & Lingerie Fine",
+  trousseauTitle: "Collection Satin & Dentelle",
+  trousseauFrontView: "Vue de face",
+  trousseauBackView: "Vue de dos",
+  trousseauSwipeHint: "Glissez ou touchez pour voir devant et dos",
+  trousseauColorLabel: "Couleur choisie",
+  trousseauFabricLabel: "Matière",
+  trousseauSizeLabel: "Taille",
+  trousseauPackLabel: "Pack Trousseau",
+  trousseauMeasurementsLabel: "Mensurations indicatives",
+  trousseauPack1: "1 Pièce",
+  trousseauPack3: "Pack Trousseau 3 Pièces -15%",
+  trousseauPack5: "Trousseau Complet 5 Pièces -25%",
+  trousseauSavingsLabel: "Économie",
+  trousseauOrderCta: "Commander · Paiement à la livraison",
+  trousseauDiscreetCodBadge:
+    "🔒 Emballage 100% discret et scellé sans mention du contenu · Paiement à la livraison dans 69 wilayas",
+  trousseauColorPearl: "Satin Nacré",
+  trousseauColorBlush: "Rose Poudré",
+  trousseauColorVelvet: "Noir Velours",
+  trousseauColorCrimson: "Rouge Carmin",
+  trousseauFabricSatin: "Satin",
+  trousseauFabricDentelle: "Dentelle",
+  trousseauFabricCoton: "Coton",
+  trousseauPrevAria: "Modèle précédent",
+  trousseauNextAria: "Modèle suivant",
+};

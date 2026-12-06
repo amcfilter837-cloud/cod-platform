@@ -315,6 +315,21 @@
   --clr-motion-velvetica-surface-light: #F5F5F7;
   --clr-motion-velvetica-reflection: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(25, 25, 25, 0) 100%);
   --clr-motion-velvetica-floor: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12) 0%, rgba(25, 25, 25, 0) 70%);
+  --clr-motion-trousseau-bg: linear-gradient(160deg, #FDF9F6 0%, #F5EBE6 100%);
+  --clr-motion-trousseau-surface: #FFFFFF;
+  --clr-motion-trousseau-soft: #FAF3EE;
+  --clr-motion-trousseau-ink: #2C1E1B;
+  --clr-motion-trousseau-muted: #78635E;
+  --clr-motion-trousseau-accent: #9E4759;
+  --clr-motion-trousseau-accent-soft: #F7E8EC;
+  --clr-motion-trousseau-gold: #C69C6D;
+  --clr-motion-trousseau-border: #E8D9D2;
+  --clr-motion-trousseau-swatch-pearl: #F7EFE9;
+  --clr-motion-trousseau-swatch-blush: #E8B4BC;
+  --clr-motion-trousseau-swatch-velvet: #221B1D;
+  --clr-motion-trousseau-swatch-crimson: #8F1D2C;
+  --clr-motion-trousseau-trust-bg: #F3ECE7;
+  --clr-motion-trousseau-trust-border: #D9C3B8;
 }
 @media (min-width: 1024px) { :root { --header-h: 4.75rem; } }
 

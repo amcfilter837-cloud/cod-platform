@@ -9,6 +9,7 @@ import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion
 import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
 import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
+import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import OrderForm from "@/theme/components/order/OrderForm.astro";
@@ -40,6 +41,21 @@ const isVelvetica =
   effectiveTemplate === "velvetica" ||
   effectiveTemplate === "velvetica_dark_lookbook" ||
   effectiveTemplate === "velvetica-dark-lookbook";
+const isTrousseau =
+  effectiveTemplate === "trousseau" ||
+  effectiveTemplate === "trousseau_lingerie" ||
+  effectiveTemplate === "trousseau-bridal-pack" ||
+  effectiveTemplate === "luxury-satin-pajamas" ||
+  effectiveTemplate === "boutique-lingerie-set" ||
+  showcaseParam === "trousseau" ||
+  showcaseParam === "trousseau_lingerie" ||
+  (!templateParam && (
+    templateConfig.productShowcaseStyle === "trousseau_lingerie" ||
+    config.themeSettings?.productShowcaseStyle === "trousseau_lingerie" ||
+    /trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(
+      Astro.url.searchParams.get("category") ?? "",
+    )
+  ));
 const isWatchBox =
   effectiveTemplate === "watch-box" ||
   effectiveTemplate === "luxury_velvet_box" ||
@@ -91,6 +107,18 @@ const urbanStudioData = isUrbanStudio
 const velveticaData = isVelvetica
   ? buildVelveticaShowcaseData(products, config.media, content, primaryOrderProduct)
   : null;
+const trousseauProducts = isTrousseau
+  ? products.map((product) => {
+      const view = getProductListView(product);
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+      };
+    })
+  : [];
 const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, locale);
 const labels = {
   all: content.allProductsSection,
@@ -111,6 +139,7 @@ const labels = {
   {active && <Vitrine360ShowroomMotion client:visible products={products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) }))} isRTL={isRTL} currency={config.currencySymbol} labels={labels} />}
   {isSolene && <Solene3DRingLookbookMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {isWatchBox && <LuxuryPedestalMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
+  {isTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
   {isUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={isRTL} />}
   {isVelvetica && velveticaData && (
     <VelveticaDarkLookbookMotion
@@ -140,7 +169,7 @@ const labels = {
     />
   )}
   {primaryOrderProduct && primaryOrderView && (
-    <section id={isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
+    <section id={isTrousseau ? "trousseau-order-wrapper" : isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
       <div
         id={PRODUCT_PAGE_DATA_ID}
         class="sr-only"
@@ -164,6 +193,7 @@ const labels = {
         turnstileEnabled={config.turnstileEnabled === true}
         turnstileSiteKey={config.turnstileSiteKey ?? null}
         formPolicy={config.checkoutForm}
+        discreetCod={isTrousseau}
       />
     </section>
   )}

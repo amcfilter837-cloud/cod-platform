@@ -148,7 +148,10 @@ export type LandingTemplateId =
   | "urban_studio_editorial"
   | "velvetica-dark-lookbook"
   | "velvetica_dark_lookbook"
-  | "luxury-watch-velvet-box";
+  | "luxury-watch-velvet-box"
+  | "trousseau-bridal-pack"
+  | "luxury-satin-pajamas"
+  | "boutique-lingerie-set";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -297,7 +300,7 @@ export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
 
 export interface LandingTemplateMeta {
   id: LandingTemplateId;
-  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons";
+  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "trousseau_lingerie" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons";
   subSector?: "men" | "women" | "kids" | "footwear";
   nameAr: string;
   nameFr: string;
@@ -1932,6 +1935,262 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("OfferTiers"),
         createDefaultBlock("TrustBadges"),
         createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  // Bridal Trousseau, Loungewear & Lingerie — 3 high-converting templates
+  {
+    id: "trousseau-bridal-pack",
+    sector: "trousseau_lingerie",
+    nameAr: "باقة جهاز العروس الملكية (روب ساتان + بيجاما + طقم متكامل)",
+    nameFr: "Pack Trousseau Royal (Peignoir Satin + Pyjama + Ensemble)",
+    nameEn: "Royal Bridal Trousseau Pack (Satin Robe + Pajama + Full Set)",
+    descAr: "باقة جهاز عروس متكاملة بلمسة لؤلؤية ناعمة، تغليف سري 100%، دليل مقاسات S–XXL، باقات توفير وتوصيل لـ 69 ولاية.",
+    descFr: "Pack trousseau de mariée complet aux tons nacre & champagne, emballage 100% discret, guide S–XXL et paiement à la livraison 69 wilayas.",
+    descEn: "Complete bridal trousseau pack in pearl-blush & champagne, 100% discreet packaging, S–XXL size guide, bundle tiers & 69-Wilaya COD.",
+    document: {
+      templateId: "trousseau-bridal-pack",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Readex Pro",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FDF9F6",
+          surface: "#F5EBE6",
+          textPrimary: "#2D1E22",
+          textSecondary: "#6E575D",
+          primaryButton: "#B76E79",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D4A373",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "تجهيز العروس الملكي • تغليف سري",
+          title: "باقة جهاز العروس الملكية — روب ساتان + بيجاما + طقم متكامل",
+          subtitle: "حرير ساتان ناعم بدرجات اللؤلؤي والشمبانيا مع دليل مقاسات دقيق S–XXL وتوصيل سري لـ 69 ولاية.",
+          ctaText: "اطلبي باقة الجهاز الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "باقة جهاز العروس الملكية بتغليف سري فاخر ودفع عند الاستلام.",
+            fr: "Pack Trousseau Royal en satin nacré, emballage discret & paiement à la livraison.",
+            en: "Royal Bridal Trousseau Pack in pearl-blush satin, discreet packaging & COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "تغليف سري 100% بدون اسم المنتج",
+            "توصيل سريع إلى 69 ولاية (COD)",
+            "حرير ساتان فاخر ومقاسات S–XXL",
+            "استبدال سهل ومضمون",
+          ],
+          copy: {
+            ar: "تغليف سري تام • توصيل 69 ولاية • مقاسات S–XXL",
+            fr: "Emballage 100% discret • Livraison 69 wilayas • Tailles S–XXL",
+            en: "100% Discreet Packaging • 69-Wilaya COD • Sizes S–XXL",
+          },
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختاري باقة الجهاز المناسبة ووفّري أكثر",
+          highlightLabel: "باقة العروس الأكثر طلباً",
+          tiers: [
+            { qty: 1, label: "القطعة الأساسية (روب ساتان)", badge: "S–XXL" },
+            { qty: 2, label: "باقة الثنائي (روب + بيجاما ساتان)", badge: "توفير 15%" },
+            { qty: 3, label: "باقة الجهاز الملكية (طقم 5 قطع كامل)", badge: "الأكثر مبيعاً • توفير 25%" },
+          ],
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "دليل المقاسات S–XXL وجودة الساتان",
+          items: [
+            { title: "مقاس S / M (36–40)", description: "قصة انسيابية ناعمة مع حزام خصر قابل للتعديل." },
+            { title: "مقاس L / XL (42–46)", description: "راحة مثالية وخامة ساتان باردة لا تلتصق بالجسم." },
+            { title: "مقاس XXL (48–50)", description: "تفصيل مريح وأنيق مع دانتيل فرنسي ناعم." },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تقييمات العرائس من مختلف الولايات",
+          items: [
+            { author: "إيمان ب. — الجزائر العاصمة", rating: 5, text: "القماش حريري ناعم جداً والتغليف كان سرياً وأنيقاً، وصلني في 24 ساعة." },
+            { author: "نور الهدى م. — قسنطينة", rating: 5, text: "طلبت باقة الجهاز الكاملة، المقاس L مضبوط تماماً واللون اللؤلؤي رائع." },
+            { author: "ياسمين د. — وهران", rating: 5, text: "أفضل تجربة شراء لجهاز العروس مع خدمة الدفع عند الاستلام." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكدي طلبية جهاز العروس — 69 ولاية",
+          ctaText: "تأكيد الطلب السري — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "luxury-satin-pajamas",
+    sector: "trousseau_lingerie",
+    nameAr: "بيجامات الساتان والقطن الفاخرة للمنزل",
+    nameFr: "Pyjamas Satin & Coton Luxe Maison",
+    nameEn: "Luxury Satin & Cotton Lounge Pajamas",
+    descAr: "بيجامات ساتان وقطن فاخرة للراحة المنزلية، باقات تعدد القطع، دليل مقاسات S–XXL وتغليف سري لـ 69 ولاية.",
+    descFr: "Pyjamas en satin et coton doux pour la maison, packs multi-pièces, guide S–XXL et livraison COD 69 wilayas.",
+    descEn: "Luxury satin & soft cotton loungewear sets with multi-pack tiers, S–XXL size guide and 69-Wilaya COD.",
+    document: {
+      templateId: "luxury-satin-pajamas",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FDF9F6",
+          surface: "#F5EBE6",
+          textPrimary: "#2D1E22",
+          textSecondary: "#6E575D",
+          primaryButton: "#B76E79",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D4A373",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "none" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "نعومة الساتان والقطن • S–XXL",
+          title: "بيجامات الساتان والقطن الفاخرة للمنزل",
+          subtitle: "أناقة يومية وملمس حريري بارد على البشرة مع عروض باقة القطعتين وتوصيل لـ 69 ولاية.",
+          ctaText: "اختاري مقاسك واطلبي الآن",
+          copy: {
+            ar: "بيجامات ساتان وقطن فاخرة بألوان هادئة ومقاسات S–XXL.",
+            fr: "Pyjamas en satin et coton doux, packs duo & livraison 69 wilayas.",
+            en: "Luxury satin & cotton lounge pajamas with bundle savings & 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "تغليف سري ومحترم 100%",
+            "مقاسات متوفرة من S إلى XXL",
+            "الدفع عند الاستلام عبر 69 ولاية",
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "عروض الباقات والتوفير",
+          highlightLabel: "وفرّي مع باقة الـ 3 بيجامات",
+          tiers: [
+            { qty: 1, label: "بيجاما واحدة (ساتان أو قطن)", badge: "S–XXL" },
+            { qty: 2, label: "عرض القطعتين (لونان مختلفان)", badge: "توصيل مخفّض" },
+            { qty: 3, label: "باقة التجديد الكاملة (3 بيجامات)", badge: "توصيل مجاني" },
+          ],
+        }),
+        makeBlock("FaqAccordion", {
+          title: "دليل المقاسات S–XXL والأسئلة الشائعة",
+          items: [
+            { q: "كيف أختار المقاس المناسب (S–XXL)؟", a: "S (36-38)، M (40)، L (42-44)، XL (46)، XXL (48-50). القصة مريحة ومضبوطة." },
+            { q: "هل يتغير لون الساتان بعد الغسيل؟", a: "لا، القماش معالج ضد الوبر ويحافظ على لمعانه عند الغسيل البارد." },
+            { q: "هل التغليف سري عند التوصيل؟", a: "نعم، الطرد مغلق تماماً ولا يحتوي على أي تفاصيل عن المحتوى." },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تجارب الزبونات في الجزائر",
+          items: [
+            { author: "سلمى ر. — البليدة", rating: 5, text: "بيجامات خفيفة ومريحة جداً في اللبس، أخذت عرض القطعتين." },
+            { author: "مريم ك. — سطيف", rating: 5, text: "الساتان فخم والخياطة نظيفة، شكراً على سرعة التوصيل." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "استمارة الطلب السريع — 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "boutique-lingerie-set",
+    sector: "trousseau_lingerie",
+    nameAr: "تشكيلة اللانجري النسائي الراقي بالتغليف السري",
+    nameFr: "Collection Lingerie Fine · Emballage Discret",
+    nameEn: "Boutique Lingerie Set · Discreet Packaging",
+    descAr: "تشكيلة لانجري ودانتيل راقية بخصوصية تامة وتغليف سري لا يكشف المحتوى، مقاسات S–XXL ودفع عند الاستلام.",
+    descFr: "Lingerie fine et dentelle élégante avec emballage 100% discret, guide des tailles S–XXL et paiement COD.",
+    descEn: "Refined boutique lingerie sets with 100% discreet opaque packaging, S–XXL size guide and 69-Wilaya COD.",
+    document: {
+      templateId: "boutique-lingerie-set",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showScarcityMeter: true,
+        remainingStock: 14,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FDF9F6",
+          surface: "#F5EBE6",
+          textPrimary: "#2D1E22",
+          textSecondary: "#6E575D",
+          primaryButton: "#B76E79",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D4A373",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "gradient", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "خصوصية تامة • تغليف سري 100%",
+          title: "تشكيلة اللانجري النسائي الراقي بالتغليف السري",
+          subtitle: "دانتيل فرنسي ناعم وساتان فاخر بمقاسات S–XXL مع شحن مغلف بسرية تامة لجميع الولايات الـ 69.",
+          ctaText: "اطلبي بكل خصوصية — الدفع عند الاستلام",
+          copy: {
+            ar: "لانجري راقٍ بالتغليف السري التام والمقاسات S–XXL.",
+            fr: "Lingerie raffinée avec emballage 100% opaque et discret, tailles S–XXL.",
+            en: "Boutique lingerie with 100% discreet packaging, S–XXL & 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "طرد معتم وسري 100% بدون أي وصف",
+            "خصوصية بيانات الزبونة مضمونة",
+            "دليل مقاسات S–XXL دقيق",
+            "الدفع عند الاستلام — 69 ولاية",
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "باقات التشكيلة الخاصة",
+          highlightLabel: "اختيار العرائس",
+          tiers: [
+            { qty: 1, label: "طقم واحد راقٍ", badge: "تغليف سري" },
+            { qty: 2, label: "طقمين متنوعين", badge: "خصم فوري" },
+            { qty: 3, label: "بوكس العروس (3 أطقم + هدية)", badge: "أفضل قيمة" },
+          ],
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "لماذا تختارين بوتيك اللانجري لدينا؟",
+          items: [
+            { title: "تغليف سري غير شفاف", description: "ملصق الشحن لا يذكر نوع المنتج نهائياً لحفظ خصوصيتك." },
+            { title: "مقاسات S–XXL مضبوطة", description: "مرونة مريحة تناسب جميع القامات (S، M، L، XL، XXL)." },
+            { title: "خامات لطيفة على البشرة", description: "دانتيل ناعم ومبطن بالقطن لراحة تدوم طوال اليوم." },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "آراء الزبونات الموثقة",
+          items: [
+            { author: "هدى ز. — عنابة", rating: 5, text: "التغليف سري جداً كما هو مكتوب والخامة ناعمة للغاية." },
+            { author: "أمل س. — تلمسان", rating: 5, text: "وصلتني الطلبية في الوقت والمقاس M مناسب جداً." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكملي طلبك بسرية تامة — 69 ولاية",
+          ctaText: "تأكيد الطلب السري — الدفع عند الاستلام",
+        }),
       ],
     },
   },

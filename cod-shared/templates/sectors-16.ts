@@ -24,6 +24,7 @@ export const SECTOR_KEYS = [
   "industrial_marine_enterprise",
   "kids_baby",
   "robe_blanche",
+  "trousseau_lingerie",
   "gifts_boxes",
   "cosmetics_makeup",
 ] as const;
@@ -382,6 +383,27 @@ export const SECTORS_16: readonly SectorThemeMeta[] = [
     minOrderQtyDefault: 1,
     pageDesign: makeDesign("#DB2777", "#F472B6", "#FFFDFC", "#FBF5F3", "#1F1F1F", "#6B7280"),
     blocks: () => [createDefaultBlock("HeroBanner"), createDefaultBlock("ImageStack"), createDefaultBlock("CodOrderForm"), createDefaultBlock("ComparisonTable")],
+  },
+  {
+    number: 21,
+    key: "trousseau_lingerie",
+    nameAr: "تجهيزات العروس، البيجامات واللانجري",
+    nameFr: "Trousseau de Mariée, Pyjamas & Lingerie",
+    nameEn: "Bridal Trousseau, Loungewear & Lingerie",
+    descAr: "تجهيزات العروس، روب ساتان، بيجامات ولانجري فاخر مع تغليف سري، دليل مقاسات S–XXL وباقات الجهاز.",
+    descFr: "Trousseau de mariée, peignoirs en satin, pyjamas et lingerie fine avec emballage discret, guide des tailles S–XXL et packs.",
+    descEn: "Bridal trousseau, satin robes, loungewear & lingerie with discreet packaging, S–XXL size guide and bundle tiers.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#B76E79", "#D4A373", "#FDF9F6", "#F5EBE6", "#2D1E22", "#6E575D"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("OfferTiers"),
+      createDefaultBlock("TrustBadges"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("ReviewsVoiceNotes"),
+    ],
   },
 ];
 

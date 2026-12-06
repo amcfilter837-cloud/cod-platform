@@ -13,7 +13,8 @@ export type ShowcaseStyle =
   | "cosmetics_swatch_studio_motion"
   | "luxury_velvet_box_motion"
   | "tech_showcase_motion"
-  | "editorial_showcase_motion";
+  | "editorial_showcase_motion"
+  | "trousseau_lingerie_motion";
 
 export type MotionShowcaseStyle = Exclude<ShowcaseStyle, "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase">;
 
@@ -42,6 +43,7 @@ export function resolveShowcaseStyle(
   if (param === "cosmetics") return "cosmetics_swatch_studio_motion";
   if (param === "tech") return "tech_showcase_motion";
   if (param === "editorial") return "editorial_showcase_motion";
+  if (param === "trousseau" || param === "trousseau_lingerie") return "trousseau_lingerie_motion";
 
   const candidate =
     explicitStyle ||
@@ -56,6 +58,7 @@ export function resolveShowcaseStyle(
     if (/perfume|parfum|beauty|عطر|عطور|برفان/.test(category)) return "perfume_atelier_motion";
     if (/staircase|footwear|chaussure|sneaker|boots|حذاء|أحذية|باسكات|سبادري/.test(category)) return "diagonal_staircase_motion";
     if (/kids|baby|enfant|bébé|أطفال|رضيع|بيبي/.test(category)) return "kids_playful_stage_motion";
+    if (/trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/.test(category)) return "trousseau_lingerie_motion";
     if (/bridal|wedding|mari|robe_blanche|زفاف|عروس/.test(category)) return "bridal_runway_motion";
     if (/gift|box|cadeau|coffret|هدية|هدايا|بوكس/.test(category)) return "gift_box_unveil_motion";
     if (/cosmetic|makeup|maquill|مكياج|روج|سيروم|كريم|تجميل/.test(category)) return "cosmetics_swatch_studio_motion";
@@ -77,9 +80,13 @@ export function resolveShowcaseStyle(
     candidate === "luxury_velvet_box_motion" ||
     candidate === "luxury_velvet_box" ||
     candidate === "tech_showcase_motion" ||
-    candidate === "editorial_showcase_motion"
+    candidate === "editorial_showcase_motion" ||
+    candidate === "trousseau_lingerie_motion" ||
+    candidate === "trousseau_lingerie"
   ) {
-    return candidate === "luxury_velvet_box" ? "luxury_velvet_box_motion" : candidate;
+    if (candidate === "luxury_velvet_box") return "luxury_velvet_box_motion";
+    if (candidate === "trousseau_lingerie") return "trousseau_lingerie_motion";
+    return candidate;
   }
   return "grid";
 }

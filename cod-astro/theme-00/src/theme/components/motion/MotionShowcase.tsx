@@ -8,6 +8,7 @@ import { CosmeticsSwatchStudioMotion } from "./CosmeticsSwatchStudioMotion";
 import { LuxuryPedestalMotion } from "./LuxuryPedestalMotion";
 import { TechShowcaseMotion } from "./TechShowcaseMotion";
 import { EditorialShowcaseMotion } from "./EditorialShowcaseMotion";
+import { TrousseauSilkAtelierMotion } from "./TrousseauSilkAtelierMotion";
 import type { StoreFrontContent } from "@/theme/content/types";
 
 export interface MotionShowcaseProduct {
@@ -29,7 +30,8 @@ interface Props {
     | "cosmetics_swatch_studio_motion"
     | "luxury_velvet_box_motion"
     | "tech_showcase_motion"
-    | "editorial_showcase_motion";
+    | "editorial_showcase_motion"
+    | "trousseau_lingerie_motion";
   products: MotionShowcaseProduct[];
   title?: string;
   content?: StoreFrontContent;
@@ -51,6 +53,24 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
         onOrder={() => {
           document.getElementById("order-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }}
+      />
+    );
+  }
+  if (mode === "trousseau_lingerie_motion") {
+    return (
+      <TrousseauSilkAtelierMotion
+        products={products.map((p) => ({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          comparePrice: p.comparePrice,
+          image: image(p),
+          images: p.images,
+        }))}
+        content={content}
+        isRTL={isRTL}
+        currency={currency}
+        title={title}
       />
     );
   }

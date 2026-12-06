@@ -8,10 +8,12 @@
 // preview of a store with no product yet renders the template empty, so the
 // editor can still show and arrange its sections.
 import { createReadCache } from "@wocart/theme/astro";
-import { productMeta, type Product } from "@wocart/storefront";
+import { productMeta, getProductView, type Product } from "@wocart/storefront";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
+import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
+import { imageSource } from "@/theme/utils/images";
 import { productCatalog } from "@/theme/catalog/families/product";
 import { productRead } from "@/theme/catalog/product/shared";
 import { message } from "@/theme/content/messages";
@@ -31,7 +33,38 @@ applyStorefrontEdgeCache(
   product ? [`product-${product.id}`, `product-handle-${product.handle}`] : [],
   preview,
 );
-const { config, content, locale } = Astro.locals.store;
+const { config, content, locale, isRTL } = Astro.locals.store;
+const showcaseParam = Astro.url.searchParams.get("showcase");
+const templateParam = Astro.url.searchParams.get("template");
+const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string; productShowcaseStyle?: string };
+const savedTemplate = templateConfig.storefront_template || templateConfig.storefrontTemplate;
+const effectiveTemplate = templateParam ?? savedTemplate ?? "cosmos_boutique";
+const isTrousseau = Boolean(
+  product && (
+    showcaseParam === "trousseau" ||
+    showcaseParam === "trousseau_lingerie" ||
+    effectiveTemplate === "trousseau" ||
+    effectiveTemplate === "trousseau_lingerie" ||
+    templateConfig.productShowcaseStyle === "trousseau_lingerie" ||
+    config.themeSettings?.productShowcaseStyle === "trousseau_lingerie" ||
+    /trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(
+      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
+    )
+  ),
+);
+const trousseauProducts = isTrousseau && product
+  ? [
+      {
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      },
+    ]
+  : [];
 const reads = createReadCache();
 if (product) reads.get(productRead(product.handle), async () => product);
 // What search engines and shared links read: what the merchant wrote for them, else the product's name and description.
@@ -81,6 +114,15 @@ const preloadVariantImages = product
   jsonLdBreadcrumbs={breadcrumbs}
   whatsapp={product ? { kind: "product", product: product.name } : undefined}
 >
+  {isTrousseau && trousseauProducts.length > 0 && (
+    <TrousseauSilkAtelierMotion
+      client:visible
+      isRTL={isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      products={trousseauProducts}
+    />
+  )}
   <Sections theme={productCatalog} surface="product" document={document} preview={preview} params={{ handle: product?.handle, preview: preview ? "true" : undefined }} reads={reads} />
   {(() => {
     const rawSpecs = (product as (Product & { specsJson?: string | null }) | null)?.specsJson;

@@ -29,6 +29,7 @@ import type { SoleneMotionStrings } from "./types/solene-motion";
 import type { VelvetBoxMotionStrings } from "./types/velvet-box-motion";
 import type { UrbanStudioMotionStrings } from "./types/urban-studio-motion";
 import type { VelveticaMotionStrings } from "./types/velvetica-motion";
+import type { TrousseauMotionStrings } from "./types/trousseau-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -51,4 +52,5 @@ export type StoreFrontContent = HomeStrings &
   SoleneMotionStrings &
   VelvetBoxMotionStrings &
   UrbanStudioMotionStrings &
-  VelveticaMotionStrings;
+  VelveticaMotionStrings &
+  TrousseauMotionStrings;

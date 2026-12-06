@@ -34,6 +34,7 @@ import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLo
 import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion";
 import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
+import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 
@@ -121,6 +122,21 @@ const showVelvetica =
   effectiveTemplate === "velvetica" ||
   effectiveTemplate === "velvetica_dark_lookbook" ||
   effectiveTemplate === "velvetica-dark-lookbook";
+const isTrousseauProduct = Boolean(
+  landing.product &&
+  /trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(
+    `${landing.product.name ?? ""} ${landing.name ?? ""} ${landing.slug ?? ""}`,
+  ),
+);
+const showTrousseau =
+  effectiveTemplate === "trousseau" ||
+  effectiveTemplate === "trousseau_lingerie" ||
+  effectiveTemplate === "trousseau-bridal-pack" ||
+  effectiveTemplate === "luxury-satin-pajamas" ||
+  effectiveTemplate === "boutique-lingerie-set" ||
+  showcaseParam === "trousseau" ||
+  showcaseParam === "trousseau_lingerie" ||
+  (!templateParam && !isCosmos && isTrousseauProduct);
 const isWatchBoxProduct = Boolean(
   landing.product &&
   /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
@@ -135,7 +151,7 @@ const showWatchBox =
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
-const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
       const view = getProductListView(product);
@@ -218,6 +234,38 @@ const velveticaData = showVelvetica
       images.map((img) => imageSource(img.url, config.media, 900)),
     )
   : null;
+const trousseauProducts = showTrousseau
+  ? [
+      ...(landing.product
+        ? [
+            {
+              id: landing.product.id,
+              name: landing.product.name,
+              price: getProductView(landing.product).basePrice,
+              comparePrice: landing.product.compareAtPrice ?? undefined,
+              image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+              images: [
+                ...images.map((img) => imageSource(img.url, config.media, 900)),
+                ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+              ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+              variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+            },
+          ]
+        : []),
+      ...vitrineProducts
+        .filter((p) => p.id !== landing.product?.id)
+        .map((product) => {
+          const view = getProductListView(product);
+          return {
+            id: product.id,
+            name: product.name,
+            price: view.basePrice,
+            comparePrice: product.compareAtPrice ?? undefined,
+            image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+          };
+        }),
+    ]
+  : [];
 ---
 
 <StoreLayout
@@ -247,6 +295,7 @@ const velveticaData = showVelvetica
   )}
   {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
+  {showTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
   {showUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={Astro.locals.store.isRTL} />}
   {showVelvetica && velveticaData && (
     <VelveticaDarkLookbookMotion

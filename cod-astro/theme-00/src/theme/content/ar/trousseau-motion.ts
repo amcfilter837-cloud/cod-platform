@@ -1,0 +1,30 @@
+import type { TrousseauMotionStrings } from "../types/trousseau-motion";
+
+export const arTrousseauMotion: TrousseauMotionStrings = {
+  trousseauStudioBadge: "أتيليه جهاز العروس واللانجري الفاخر",
+  trousseauTitle: "تشكيلة الساتان والدانتيل",
+  trousseauFrontView: "الواجهة الأمامية",
+  trousseauBackView: "الواجهة الخلفية",
+  trousseauSwipeHint: "اسحب أفقياً أو انقر للتبديل بين الأمام والخلف",
+  trousseauColorLabel: "اللون المختار",
+  trousseauFabricLabel: "القماش",
+  trousseauSizeLabel: "المقاس",
+  trousseauPackLabel: "باقة التجهيز",
+  trousseauMeasurementsLabel: "القياسات التقريبية",
+  trousseauPack1: "قطعة واحدة",
+  trousseauPack3: "باقة جهاز 3 قطع -15%",
+  trousseauPack5: "جهاز عروس كامل 5 قطع -25%",
+  trousseauSavingsLabel: "توفير",
+  trousseauOrderCta: "اطلبي الآن · الدفع عند الاستلام",
+  trousseauDiscreetCodBadge:
+    "🔒 تغليف سري 100% ومغلق بإحكام بدون ذكر المحتوى على الطرد · الدفع عند الاستلام في 69 ولاية",
+  trousseauColorPearl: "ساتان لؤلؤي",
+  trousseauColorBlush: "وردي بودري",
+  trousseauColorVelvet: "أسود مخملي",
+  trousseauColorCrimson: "أحمر قاني",
+  trousseauFabricSatin: "Satin",
+  trousseauFabricDentelle: "Dentelle",
+  trousseauFabricCoton: "Coton",
+  trousseauPrevAria: "الموديل السابق",
+  trousseauNextAria: "الموديل التالي",
+};

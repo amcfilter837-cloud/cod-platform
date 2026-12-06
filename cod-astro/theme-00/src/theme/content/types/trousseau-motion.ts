@@ -1,0 +1,27 @@
+export type TrousseauMotionStrings = {
+  trousseauStudioBadge: string;
+  trousseauTitle: string;
+  trousseauFrontView: string;
+  trousseauBackView: string;
+  trousseauSwipeHint: string;
+  trousseauColorLabel: string;
+  trousseauFabricLabel: string;
+  trousseauSizeLabel: string;
+  trousseauPackLabel: string;
+  trousseauMeasurementsLabel: string;
+  trousseauPack1: string;
+  trousseauPack3: string;
+  trousseauPack5: string;
+  trousseauSavingsLabel: string;
+  trousseauOrderCta: string;
+  trousseauDiscreetCodBadge: string;
+  trousseauColorPearl: string;
+  trousseauColorBlush: string;
+  trousseauColorVelvet: string;
+  trousseauColorCrimson: string;
+  trousseauFabricSatin: string;
+  trousseauFabricDentelle: string;
+  trousseauFabricCoton: string;
+  trousseauPrevAria: string;
+  trousseauNextAria: string;
+};

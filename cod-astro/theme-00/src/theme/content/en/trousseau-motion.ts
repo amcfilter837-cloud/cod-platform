@@ -1,0 +1,30 @@
+import type { TrousseauMotionStrings } from "../types/trousseau-motion";
+
+export const enTrousseauMotion: TrousseauMotionStrings = {
+  trousseauStudioBadge: "Bridal Trousseau & Silk Atelier",
+  trousseauTitle: "Silk & Lace Collection",
+  trousseauFrontView: "Front View",
+  trousseauBackView: "Back View",
+  trousseauSwipeHint: "Swipe horizontally or tap to switch Front & Back",
+  trousseauColorLabel: "Selected Color",
+  trousseauFabricLabel: "Fabric",
+  trousseauSizeLabel: "Size",
+  trousseauPackLabel: "Trousseau Pack",
+  trousseauMeasurementsLabel: "Approx. Measurements",
+  trousseauPack1: "1 Piece",
+  trousseauPack3: "3-Piece Trousseau Pack -15%",
+  trousseauPack5: "5-Piece Complete Trousseau -25%",
+  trousseauSavingsLabel: "You Save",
+  trousseauOrderCta: "Order Now · Cash on Delivery",
+  trousseauDiscreetCodBadge:
+    "🔒 100% Discreet sealed packaging with no contents listed on parcel · COD across 69 Wilayas",
+  trousseauColorPearl: "Pearl Satin",
+  trousseauColorBlush: "Powder Blush",
+  trousseauColorVelvet: "Velvet Black",
+  trousseauColorCrimson: "Crimson Silk",
+  trousseauFabricSatin: "Satin",
+  trousseauFabricDentelle: "Dentelle",
+  trousseauFabricCoton: "Coton",
+  trousseauPrevAria: "Previous piece",
+  trousseauNextAria: "Next piece",
+};

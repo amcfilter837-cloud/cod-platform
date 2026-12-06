@@ -25,6 +25,7 @@ import { frSoleneMotion } from "./solene-motion";
 import { frVelvetBoxMotion } from "./velvet-box-motion";
 import { frUrbanStudioMotion } from "./urban-studio-motion";
 import { frVelveticaMotion } from "./velvetica-motion";
+import { frTrousseauMotion } from "./trousseau-motion";
 
 export const fr: StoreFrontContent = {
   ...frHome,
@@ -49,4 +50,5 @@ export const fr: StoreFrontContent = {
   ...frVelvetBoxMotion,
   ...frUrbanStudioMotion,
   ...frVelveticaMotion,
+  ...frTrousseauMotion,
 };
