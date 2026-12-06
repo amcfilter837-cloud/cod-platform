@@ -33,6 +33,8 @@ export const SECTOR_KEYS = [
   "gifts_boxes",
   "cosmetics_makeup",
   "appliances_electronics",
+  "skincare",
+  "press_on_nails",
 ] as const;
 
 export type SectorKey = (typeof SECTOR_KEYS)[number];
@@ -89,6 +91,10 @@ function resolveSectorMotionComponent(key: SectorKey): MotionShowcaseComponentNa
       return "GiftBoxUnveilMotion";
     case "cosmetics_makeup":
       return "CosmeticsSwatchStudioMotion";
+    case "skincare":
+      return "SkincareRitualMotion";
+    case "press_on_nails":
+      return "PressOnNailsStudioMotion";
     case "appliances_electronics":
     case "home_electronics":
     case "large_home_appliances":
@@ -464,6 +470,50 @@ const RAW_SECTORS_16: readonly RawSectorThemeMeta[] = [
       createDefaultBlock("HeroBanner"),
       createDefaultBlock("TrustBadges"),
       createDefaultBlock("FeaturesGrid"),
+      createDefaultBlock("ComparisonTable"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("ReviewsVoiceNotes"),
+    ],
+  },
+  {
+    number: 23,
+    key: "skincare",
+    nameAr: "العناية بالبشرة",
+    nameFr: "Soins du Visage & Skincare",
+    nameEn: "Skincare & Facial Rituals",
+    descAr: "سيرومات، غسولات، مرطبات وواقيات شمس مع جدول مقارنة النتائج، باقات الروتين اليومي وتوصيل لـ 69 ولاية.",
+    descFr: "Sérums, nettoyants, hydratants et écrans solaires avec tableau comparatif, packs routine et paiement à la livraison 69 wilayas.",
+    descEn: "Serums, cleansers, moisturizers & sunscreens with results comparison, routine bundles & 69-Wilaya COD.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#1B6B52", "#D97706", "#FAFBF8", "#F1F5F0", "#111827", "#4B5563"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("TrustBadges"),
+      createDefaultBlock("OfferTiers"),
+      createDefaultBlock("ComparisonTable"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("ReviewsVoiceNotes"),
+    ],
+  },
+  {
+    number: 24,
+    key: "press_on_nails",
+    nameAr: "الأظافر المركبة والعناية بالأظافر",
+    nameFr: "Faux Ongles & Manucure",
+    nameEn: "Press-On Nails & Nail Care",
+    descAr: "أظافر مركبة جاهزة بلمسة الصالون قابلة لإعادة الاستخدام مع علبة 24 قطعة، أدوات التثبيت، باقات التوفير وتوصيل لـ 69 ولاية.",
+    descFr: "Faux ongles press-on réutilisables qualité salon, coffret 24 pièces, kit de pose, packs économie et paiement à la livraison 69 wilayas.",
+    descEn: "Salon-grade reusable press-on nails with 24-piece kit, application tools, bundle tiers & 69-Wilaya COD.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#BE185D", "#F472B6", "#FFFDFC", "#FDF2F8", "#1F1218", "#6B4F5B"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("TrustBadges"),
+      createDefaultBlock("OfferTiers"),
       createDefaultBlock("ComparisonTable"),
       createDefaultBlock("CodOrderForm"),
       createDefaultBlock("ReviewsVoiceNotes"),

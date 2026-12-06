@@ -280,7 +280,9 @@
     "trousseau_lingerie": "تجهيزات العروس والبيجامات",
     "appliances_electronics": "كهرومنزلية وإلكترونيات",
     "gifts_boxes": "الهدايا وعلب التقديم",
-    "cosmetics_makeup": "مستحضرات التجميل"
+    "cosmetics_makeup": "مستحضرات التجميل",
+    "skincare": "العناية بالبشرة",
+    "press_on_nails": "الأظافر المركبة"
   },
   "sectors_16": {
     "title": "ثيمات القطاعات التجارية الـ 16"
@@ -365,6 +367,8 @@
       "appliances_electronics": "كهرومنزلية وإلكترونيات",
       "gifts": "الهدايا",
       "cosmetics": "مستحضرات التجميل",
+      "skincare": "العناية بالبشرة",
+      "press_on_nails": "الأظافر المركبة",
       "electronics": "إلكترونيات"
     }
   }

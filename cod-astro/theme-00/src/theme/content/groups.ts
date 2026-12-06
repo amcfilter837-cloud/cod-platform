@@ -31,6 +31,8 @@ import { arTrousseauMotion } from "./ar/trousseau-motion";
 import { arDropsoMotion } from "./ar/dropso-motion";
 import { arAppliancesMotion } from "./ar/appliances-motion";
 import { arEditorialMotion } from "./ar/editorial-motion";
+import { arSkincareMotion } from "./ar/skincare-motion";
+import { arNailsMotion } from "./ar/nails-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -57,6 +59,8 @@ import { enTrousseauMotion } from "./en/trousseau-motion";
 import { enDropsoMotion } from "./en/dropso-motion";
 import { enAppliancesMotion } from "./en/appliances-motion";
 import { enEditorialMotion } from "./en/editorial-motion";
+import { enSkincareMotion } from "./en/skincare-motion";
+import { enNailsMotion } from "./en/nails-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -83,6 +87,8 @@ import { frTrousseauMotion } from "./fr/trousseau-motion";
 import { frDropsoMotion } from "./fr/dropso-motion";
 import { frAppliancesMotion } from "./fr/appliances-motion";
 import { frEditorialMotion } from "./fr/editorial-motion";
+import { frSkincareMotion } from "./fr/skincare-motion";
+import { frNailsMotion } from "./fr/nails-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -117,6 +123,8 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["dropso-motion", "دروبسو", "Dropso", "Dropso", [arDropsoMotion, frDropsoMotion, enDropsoMotion]],
   ["appliances-motion", "استوديو الأجهزة والتقنية", "Studio Électroménager & Tech", "Appliances & Tech Studio", [arAppliancesMotion, frAppliancesMotion, enAppliancesMotion]],
   ["editorial-motion", "العرض التفاعلي الشامل", "Présentation Éditoriale", "Editorial Showcase", [arEditorialMotion, frEditorialMotion, enEditorialMotion]],
+  ["skincare-motion", "مختبر العناية بالبشرة", "Studio Soins Visage", "Skincare Clinical Studio", [arSkincareMotion, frSkincareMotion, enSkincareMotion]],
+  ["nails-motion", "أتيليه الأظافر الفاخرة", "Atelier Ongles Press-On", "Press-On Nails Atelier", [arNailsMotion, frNailsMotion, enNailsMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

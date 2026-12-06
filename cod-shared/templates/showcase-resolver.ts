@@ -12,6 +12,8 @@ export type ShowcaseType =
   | "cosmetics_swatch_studio"
   | "trousseau_lingerie"
   | "appliances_tech"
+  | "skincare"
+  | "press_on_nails"
   | "hale_editorial_tryon"
   | "vitrine_360_showroom"
   | "solene_3d_ring"
@@ -33,6 +35,8 @@ export type MotionShowcaseComponentName =
   | "EditorialShowcaseMotion"
   | "TrousseauSilkAtelierMotion"
   | "AppliancesTechAtelierMotion"
+  | "SkincareRitualMotion"
+  | "PressOnNailsStudioMotion"
   | "HaleEditorialTryOnMotion"
   | "Vitrine360ShowroomMotion"
   | "Solene3DRingLookbookMotion"
@@ -62,6 +66,8 @@ export const CATEGORY_SHOWCASE_KEYS = [
   "trousseau_lingerie",
   "gifts_boxes",
   "cosmetics_makeup",
+  "skincare",
+  "press_on_nails",
   "appliances_electronics",
   "computers_tech",
   "editorial_general",
@@ -82,6 +88,8 @@ export const CATEGORY_MOTION_SHOWCASES: Record<
   trousseau_lingerie: { showcaseType: "trousseau_lingerie", component: "TrousseauSilkAtelierMotion" },
   gifts_boxes: { showcaseType: "gift_box_unveil", component: "GiftBoxUnveilMotion" },
   cosmetics_makeup: { showcaseType: "cosmetics_swatch_studio", component: "CosmeticsSwatchStudioMotion" },
+  skincare: { showcaseType: "skincare", component: "SkincareRitualMotion" },
+  press_on_nails: { showcaseType: "press_on_nails", component: "PressOnNailsStudioMotion" },
   appliances_electronics: { showcaseType: "appliances_tech", component: "AppliancesTechAtelierMotion" },
   computers_tech: { showcaseType: "tech_showcase", component: "TechShowcaseMotion" },
   editorial_general: { showcaseType: "editorial_showcase", component: "EditorialShowcaseMotion" },
@@ -98,6 +106,8 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   trousseau_lingerie: "TrousseauSilkAtelierMotion",
   gift_box_unveil: "GiftBoxUnveilMotion",
   cosmetics_swatch_studio: "CosmeticsSwatchStudioMotion",
+  skincare: "SkincareRitualMotion",
+  press_on_nails: "PressOnNailsStudioMotion",
   appliances_tech: "AppliancesTechAtelierMotion",
   tech_showcase: "TechShowcaseMotion",
   editorial_showcase: "EditorialShowcaseMotion",
@@ -186,6 +196,43 @@ export function resolveCategoryShowcaseType(
   }
   if (c.includes("gift") || c.includes("box") || c.includes("cadeau") || c.includes("coffret") || c.includes("هدية") || c.includes("هدايا") || c.includes("بوكس")) {
     return "gift_box_unveil";
+  }
+  if (
+    c.includes("press_on_nails") ||
+    c.includes("press-on nails") ||
+    c.includes("faux ongles") ||
+    c.includes("ongles") ||
+    c.includes("manucure") ||
+    c.includes("nails") ||
+    c.includes("أظافر مركبة") ||
+    c.includes("اضافر مركبة") ||
+    c.includes("أظافر صناعية") ||
+    c.includes("جل أظافر") ||
+    c.includes("مانيكير") ||
+    c.includes("أظافر") ||
+    c.includes("اضافر")
+  ) {
+    return "press_on_nails";
+  }
+  if (
+    c.includes("skincare") ||
+    c.includes("soin visage") ||
+    c.includes("sérum") ||
+    c.includes("crème") ||
+    c.includes("écran solaire") ||
+    c.includes("nettoyant") ||
+    c.includes("acné") ||
+    c.includes("عناية بالبشرة") ||
+    c.includes("بشرة") ||
+    c.includes("سيروم") ||
+    c.includes("غسول") ||
+    c.includes("مرطب") ||
+    c.includes("واقي شمس") ||
+    c.includes("كريم وجه") ||
+    c.includes("تفتيح") ||
+    c.includes("حب الشباب")
+  ) {
+    return "skincare";
   }
   if (c.includes("cosmetic") || c.includes("makeup") || c.includes("maquill") || c.includes("مكياج") || c.includes("روج") || c.includes("سيروم") || c.includes("كريم") || c.includes("تجميل")) {
     return "cosmetics_swatch_studio";

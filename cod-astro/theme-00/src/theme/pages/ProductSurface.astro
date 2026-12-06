@@ -14,6 +14,8 @@ import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
+import SkincareRitualMotion from "@/theme/components/motion/SkincareRitualMotion";
+import PressOnNailsStudioMotion from "@/theme/components/motion/PressOnNailsStudioMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
 import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
@@ -109,6 +111,65 @@ const appliancesProducts = isAppliances && product
       },
     ]
   : [];
+const isSkincare = Boolean(
+  product && (
+    showcaseParam === "skincare" ||
+    showcaseParam === "skincare_ritual" ||
+    effectiveTemplate === "skincare" ||
+    effectiveTemplate === "skincare_ritual" ||
+    effectiveTemplate === "skincare-glow-serum" ||
+    effectiveTemplate === "skincare-clear-routine" ||
+    effectiveTemplate === "skincare-spf-shield" ||
+    templateConfig.productShowcaseStyle === "skincare" ||
+    config.themeSettings?.productShowcaseStyle === "skincare" ||
+    /skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(
+      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
+    )
+  ),
+);
+const skincareProducts = isSkincare && product
+  ? [
+      {
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      },
+    ]
+  : [];
+const isNails = Boolean(
+  product && (
+    showcaseParam === "nails" ||
+    showcaseParam === "press_on_nails" ||
+    showcaseParam === "press-on-nails" ||
+    effectiveTemplate === "press_on_nails" ||
+    effectiveTemplate === "press-on-nails" ||
+    effectiveTemplate === "nails-classic-french" ||
+    effectiveTemplate === "nails-glossy-almond" ||
+    effectiveTemplate === "nails-3box-bundle" ||
+    templateConfig.productShowcaseStyle === "press_on_nails" ||
+    config.themeSettings?.productShowcaseStyle === "press_on_nails" ||
+    /press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(
+      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
+    )
+  ),
+);
+const nailsProducts = isNails && product
+  ? [
+      {
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      },
+    ]
+  : [];
 const reads = createReadCache();
 if (product) reads.get(productRead(product.handle), async () => product);
 // What search engines and shared links read: what the merchant wrote for them, else the product's name and description.
@@ -177,6 +238,24 @@ const preloadVariantImages = product
       products={appliancesProducts}
     />
   )}
+  {isSkincare && skincareProducts.length > 0 && (
+    <SkincareRitualMotion
+      client:visible
+      isRTL={isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      products={skincareProducts}
+    />
+  )}
+  {isNails && nailsProducts.length > 0 && (
+    <PressOnNailsStudioMotion
+      client:visible
+      isRTL={isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      products={nailsProducts}
+    />
+  )}
   {isDropso && product && (
     <DropsoEditorialDtcMotion
       client:visible
@@ -212,7 +291,7 @@ const preloadVariantImages = product
       }}
     />
   )}
-  {!isTrousseau && !isAppliances && !isDropso && product && (
+  {!isTrousseau && !isAppliances && !isSkincare && !isNails && !isDropso && product && (
     <EditorialShowcaseMotion
       client:visible
       isRTL={isRTL}

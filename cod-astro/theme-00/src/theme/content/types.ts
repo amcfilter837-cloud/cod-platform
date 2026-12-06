@@ -33,6 +33,8 @@ import type { TrousseauMotionStrings } from "./types/trousseau-motion";
 import type { DropsoMotionStrings } from "./types/dropso-motion";
 import type { AppliancesMotionStrings } from "./types/appliances-motion";
 import type { EditorialMotionStrings } from "./types/editorial-motion";
+import type { SkincareMotionStrings } from "./types/skincare-motion";
+import type { NailsMotionStrings } from "./types/nails-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -59,4 +61,6 @@ export type StoreFrontContent = HomeStrings &
   TrousseauMotionStrings &
   DropsoMotionStrings &
   AppliancesMotionStrings &
-  EditorialMotionStrings;
+  EditorialMotionStrings &
+  SkincareMotionStrings &
+  NailsMotionStrings;

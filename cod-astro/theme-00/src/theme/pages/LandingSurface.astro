@@ -36,6 +36,8 @@ import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioSt
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
+import SkincareRitualMotion from "@/theme/components/motion/SkincareRitualMotion";
+import PressOnNailsStudioMotion from "@/theme/components/motion/PressOnNailsStudioMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
 import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
@@ -174,12 +176,45 @@ const showWatchBox =
   effectiveTemplate === "luxury_velvet_box" ||
   effectiveTemplate === "luxury-watch-velvet-box" ||
   (!templateParam && !isCosmos && isWatchBoxProduct);
+const isSkincareProduct = Boolean(
+  landing.product &&
+  /skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(
+    `${landing.product.name ?? ""} ${landing.name ?? ""} ${landing.slug ?? ""}`,
+  ),
+);
+const showSkincare =
+  effectiveTemplate === "skincare" ||
+  effectiveTemplate === "skincare_ritual" ||
+  effectiveTemplate === "skincare-glow-serum" ||
+  effectiveTemplate === "skincare-clear-routine" ||
+  effectiveTemplate === "skincare-spf-shield" ||
+  showcaseParam === "skincare" ||
+  showcaseParam === "skincare_ritual" ||
+  (!templateParam && !isCosmos && isSkincareProduct);
+const isNailsProduct = Boolean(
+  landing.product &&
+  /press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(
+    `${landing.product.name ?? ""} ${landing.name ?? ""} ${landing.slug ?? ""}`,
+  ),
+);
+const showNails =
+  effectiveTemplate === "press_on_nails" ||
+  effectiveTemplate === "press-on-nails" ||
+  effectiveTemplate === "nails-classic-french" ||
+  effectiveTemplate === "nails-glossy-almond" ||
+  effectiveTemplate === "nails-3box-bundle" ||
+  showcaseParam === "nails" ||
+  showcaseParam === "press_on_nails" ||
+  showcaseParam === "press-on-nails" ||
+  (!templateParam && !isCosmos && isNailsProduct);
 const showEditorialDefault =
   !showVitrine &&
   !showSolene &&
   !showWatchBox &&
   !showTrousseau &&
   !showAppliances &&
+  !showSkincare &&
+  !showNails &&
   !showDropso &&
   !showUrbanStudio &&
   !showVelvetica &&
@@ -187,7 +222,7 @@ const showEditorialDefault =
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
-const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau || showAppliances || showDropso) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau || showAppliances || showSkincare || showNails || showDropso) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
       const view = getProductListView(product);
@@ -302,6 +337,70 @@ const trousseauProducts = showTrousseau
         }),
     ]
   : [];
+const skincareProducts = showSkincare
+  ? [
+      ...(landing.product
+        ? [
+            {
+              id: landing.product.id,
+              name: landing.product.name,
+              price: getProductView(landing.product).basePrice,
+              comparePrice: landing.product.compareAtPrice ?? undefined,
+              image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+              images: [
+                ...images.map((img) => imageSource(img.url, config.media, 900)),
+                ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+              ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+              variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+            },
+          ]
+        : []),
+      ...vitrineProducts
+        .filter((p) => p.id !== landing.product?.id)
+        .map((product) => {
+          const view = getProductListView(product);
+          return {
+            id: product.id,
+            name: product.name,
+            price: view.basePrice,
+            comparePrice: product.compareAtPrice ?? undefined,
+            image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+          };
+        }),
+    ]
+  : [];
+const nailsProducts = showNails
+  ? [
+      ...(landing.product
+        ? [
+            {
+              id: landing.product.id,
+              name: landing.product.name,
+              price: getProductView(landing.product).basePrice,
+              comparePrice: landing.product.compareAtPrice ?? undefined,
+              image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+              images: [
+                ...images.map((img) => imageSource(img.url, config.media, 900)),
+                ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+              ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+              variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+            },
+          ]
+        : []),
+      ...vitrineProducts
+        .filter((p) => p.id !== landing.product?.id)
+        .map((product) => {
+          const view = getProductListView(product);
+          return {
+            id: product.id,
+            name: product.name,
+            price: view.basePrice,
+            comparePrice: product.compareAtPrice ?? undefined,
+            image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+          };
+        }),
+    ]
+  : [];
 const appliancesProducts = showAppliances
   ? [
       ...(landing.product
@@ -366,6 +465,8 @@ const appliancesProducts = showAppliances
   {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
   {showTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
   {showAppliances && <AppliancesTechAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={appliancesProducts} />}
+  {showSkincare && <SkincareRitualMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={skincareProducts} />}
+  {showNails && <PressOnNailsStudioMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={nailsProducts} />}
   {showDropso && (
     <DropsoEditorialDtcMotion
       client:visible

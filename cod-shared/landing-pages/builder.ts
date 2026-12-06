@@ -167,7 +167,13 @@ export type LandingTemplateId =
   | "appliance-smart-airfryer"
   | "appliance-espresso-barista"
   | "electronics-anc-smartwatch"
-  | "electronics-pro-device";
+  | "electronics-pro-device"
+  | "skincare-glow-serum"
+  | "skincare-clear-routine"
+  | "skincare-spf-shield"
+  | "nails-classic-french"
+  | "nails-glossy-almond"
+  | "nails-3box-bundle";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -317,7 +323,7 @@ export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
 
 export interface LandingTemplateMeta {
   id: LandingTemplateId;
-  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "trousseau_lingerie" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons" | "appliances_electronics";
+  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "trousseau_lingerie" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons" | "appliances_electronics" | "skincare" | "press_on_nails";
   subSector?: "men" | "women" | "kids" | "footwear";
   nameAr: string;
   nameFr: string;
@@ -364,6 +370,8 @@ function resolveLandingTemplateMotionComponent(
   if (template.sector === "trousseau_lingerie") return "TrousseauSilkAtelierMotion";
   if (template.sector === "gifts_boxes") return "GiftBoxUnveilMotion";
   if (template.sector === "cosmetics_makeup") return "CosmeticsSwatchStudioMotion";
+  if (template.sector === "skincare") return "SkincareRitualMotion";
+  if (template.sector === "press_on_nails") return "PressOnNailsStudioMotion";
   if (template.sector === "beauty_perfumes_salons") return "PerfumeAtelierMotion";
   if (template.sector === "appliances_electronics") return "AppliancesTechAtelierMotion";
   return "EditorialShowcaseMotion";
@@ -2717,6 +2725,552 @@ const RAW_LANDING_TEMPLATES: readonly RawLandingTemplateMeta[] = [
         makeBlock("CodOrderForm", {
           title: "أكمل طلب الجهاز الآن — التوصيل المؤمّن لـ 69 ولاية",
           ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  // Skincare — 3 high-converting templates
+  {
+    id: "skincare-glow-serum",
+    sector: "skincare",
+    nameAr: "سيروم النضارة والترطيب العميق (Hyaluronic + Vitamin C)",
+    nameFr: "Sérum Éclat & Hydratation Intense (Hyaluronique + Vitamine C)",
+    nameEn: "Glow & Deep Hydration Serum (Hyaluronic + Vitamin C)",
+    descAr: "تركيبة سيروم مركزة لإشراقة فورية وترطيب 48 ساعة، جدول مقارنة الفعالية، باقات التوفير، تقييمات من ولايات الجزائر ودفع عند الاستلام لـ 69 ولاية.",
+    descFr: "Formule concentrée éclat immédiat & hydratation 48h, comparatif clinique, packs économie, avis vérifiés et paiement à la livraison 69 wilayas.",
+    descEn: "Concentrated glow & 48h hydration serum, clinical comparison table, bundle tiers, verified Algerian reviews & 69-Wilaya COD.",
+    document: {
+      templateId: "skincare-glow-serum",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#FAFBF8",
+          surface: "#F1F5F0",
+          textPrimary: "#111827",
+          textSecondary: "#4B5563",
+          primaryButton: "#1B6B52",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D97706",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "تركيبة طبية مركزة • إشراقة وترطيب 48 ساعة",
+          title: "سيروم النضارة والترطيب العميق — Hyaluronic + Vitamin C",
+          subtitle: "يعيد لبشرتك النضارة الطبيعية، يوحّد اللون ويملأ الخطوط الدقيقة بامتصاص سريع بدون ملمس دهني.",
+          ctaText: "اطلبي السيروم الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "سيروم النضارة والترطيب العميق بالهيالورونيك وفيتامين C مع توصيل لـ 69 ولاية.",
+            fr: "Sérum Éclat Hyaluronique + Vitamine C — Hydratation intense et paiement à la livraison 69 wilayas.",
+            en: "Hyaluronic + Vitamin C Glow Serum — Deep 48h hydration with 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "مفحوص جلدياً وخالٍ من البارابين",
+            "توصيل سريع إلى 69 ولاية (COD)",
+            "نتائج ملحوظة خلال 14 يوماً",
+            "المعاينة قبل الدفع 100%",
+          ],
+          copy: {
+            ar: "مفحوص جلدياً • توصيل 69 ولاية • المعاينة عند الاستلام",
+            fr: "Testé dermatologiquement • Livraison 69 wilayas • Paiement à la livraison",
+            en: "Dermatologically Tested • 69-Wilaya COD • Inspect Before Paying",
+          },
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختاري الباقة المناسبة لبشرتك ووفّري أكثر",
+          highlightLabel: "الأكثر طلباً لنتائج مضاعفة",
+          tiers: [
+            { qty: 1, label: "عبوة واحدة (30ml — تكفي شهراً)", badge: "تجربة أولى" },
+            { qty: 2, label: "عبوتان (كورس 60 يوماً + توصيل مخفّض)", badge: "الأكثر مبيعاً • توفير 20%" },
+            { qty: 3, label: "3 عبوات (باقة النضارة الكاملة + توصيل مجاني)", badge: "أفضل قيمة • توفير 30%" },
+          ],
+        }),
+        makeBlock("ComparisonTable", {
+          title: "لماذا سيروم النضارة المعتمد يتفوق على السيرومات العادية؟",
+          usLabel: "سيروم Hyaluronic + Vitamin C الأصلي",
+          othersLabel: "السيرومات التجارية العادية",
+          rows: [
+            { feature: "تركيز الفيتامين C والهيالورونيك", us: "نسبة نقية 15% + جزيئات هيالورونيك مزدوجة", others: "تركيز ضعيف ممدد بالماء والعطور" },
+            { feature: "الامتصاص والملمس", us: "امتصاص فوري بدون لزوجة أو انسداد مسام", others: "طبقة دهنية ثقيلة تسبب البثور" },
+            { feature: "الأمان والمكونات", us: "خالٍ من الكحول والبارابين ومناسب للبشرة الحساسة", others: "عطور صناعية مهيّجة للبشرة" },
+            { feature: "الضمان والمعاينة", us: "تغليف محكم + فحص العبوة قبل الدفع", others: "بدون ضمان أصالة" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تجارب حقيقية من زبوناتنا عبر ولايات الجزائر",
+          items: [
+            { author: "سارة م. — الجزائر العاصمة", rating: 5, text: "بشرتي كانت باهتة جداً، من الأسبوع الثاني لاحظت إشراقة واضحة وترطيب يدوم طوال اليوم." },
+            { author: "أميرة ب. — وهران", rating: 5, text: "خفيف جداً على البشرة المختلطة وما يتركش أي أثر دهني، التوصيل وصل في 24 ساعة." },
+            { author: "نسرين ك. — قسنطينة", rating: 5, text: "أخذت عرض العبوتين مع أختي، النتيجة رائعة والتصبغات الخفيفة بدأت تختفي." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكدي طلبك الآن — التوصيل السريع لـ 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "skincare-clear-routine",
+    sector: "skincare",
+    nameAr: "روتين تصفية البشرة وعلاج الحبوب المتكامل (3 خطوات)",
+    nameFr: "Routine Anti-Imperfections & Peau Nette (3 Étapes)",
+    nameEn: "Complete Clear Skin & Acne Control Routine (3 Steps)",
+    descAr: "مجموعة متكاملة من 3 خطوات (غسول + تونر/سيروم + كريم مهدئ) لتقليص المسام وتصفية الحبوب مع باقات توفير ودفع عند الاستلام.",
+    descFr: "Coffret complet 3 étapes (Nettoyant + Sérum + Crème apaisante) anti-imperfections, tableau comparatif et paiement à la livraison 69 wilayas.",
+    descEn: "3-step clear skin routine (Cleanser + Serum + Soothing Cream) with comparison table, bundle tiers & 69-Wilaya COD.",
+    document: {
+      templateId: "skincare-clear-routine",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#F8FAFC",
+          surface: "#ECFDF5",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#0F766E",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#10B981",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "روتين 3 خطوات • للبشرة الدهنية والمختلطة",
+          title: "روتين تصفية البشرة وعلاج الحبوب المتكامل",
+          subtitle: "ينظف المسام بعمق، ينظم إفراز الدهون ويهدئ الاحمرار دون أن يسبب جفاف البشرة.",
+          ctaText: "اطلبي الروتين الكامل الآن",
+          copy: {
+            ar: "روتين تصفية البشرة من 3 خطوات — تنظيف، علاج وترطيب متوازن مع الدفع عند الاستلام.",
+            fr: "Routine Peau Nette 3 étapes — Purifie, régule le sébum et apaise avec paiement à la livraison.",
+            en: "3-Step Clear Skin Routine — Deep pore care, sebum balance & soothing hydration with COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "خطوات الروتين الثلاث لنتيجة صافية خلال 21 يوماً",
+          items: [
+            { title: "1. الغسول المنقّي (Salicylic + Tea Tree)", description: "يزيل الشوائب والدهون الزائدة بلطف دون تجريد البشرة." },
+            { title: "2. سيروم الموازنة (Niacinamide 10%)", description: "يقلص مظهر المسام الواسعة ويخفف آثار الحبوب القديمة." },
+            { title: "3. الكريم المهدئ الخالي من الزيوت", description: "يرمم الحاجز الواقي للبشرة ويمنحها نعومة وملمساً صحياً." },
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختاري باقة الروتين المناسبة",
+          highlightLabel: "الروتين الكامل 3 خطوات",
+          tiers: [
+            { qty: 1, label: "طقم الروتين الكامل (3 منتجات أساسية)", badge: "الأكثر طلباً" },
+            { qty: 2, label: "طقمين (روتين لكِ ولصديقتك + توفير 18%)", badge: "عرض الثنائي" },
+            { qty: 3, label: "كورس العناية المكثف (3 أطقم + شحن مجاني)", badge: "توفير 28%" },
+          ],
+        }),
+        makeBlock("ComparisonTable", {
+          title: "مقارنة الروتين الطبي المتكامل بالحلول المؤقتة",
+          usLabel: "روتين التصفية المتكامل (3 خطوات)",
+          othersLabel: "المنتجات الأحادية القاسية",
+          rows: [
+            { feature: "التوازن المائي للجلد", us: "تنظيف عميق مع الحفاظ على رطوبة البشرة", others: "جفاف وتقشير شديد يزيد إفراز الدهون" },
+            { feature: "تناسق المكونات", us: "مكونات متكاملة (Niacinamide + BHA + Centella)", others: "مكونات متعارضة تسبب تهيجاً" },
+            { feature: "آثار الحبوب والمسام", us: "يعالج الحبوب النشطة ويقلل التصبغات معاً", others: "حل مؤقت للسطح فقط" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تقييمات موثقة من زبونات الولايات",
+          items: [
+            { author: "هدى ل. — سطيف", rating: 5, text: "أول روتين ما جففليش وجهي، الحبوب الصغيرة اختفت تماماً بعد 3 أسابيع." },
+            { author: "مروة ع. — بجاية", rating: 5, text: "المنتجات وصلت مغلفة بإحكام والنتيجة على المسام واللمعان ممتازة." },
+            { author: "رانيا ز. — عنابة", rating: 5, text: "الدفع عند الاستلام والتعامل راقٍ جداً، سأكرر الطلب بالتأكيد." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أدخلي معلومات التوصيل — 69 ولاية",
+          ctaText: "تأكيد طلب الروتين — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "skincare-spf-shield",
+    sector: "skincare",
+    nameAr: "واقي الشمس وكريم الحماية اليومي SPF 50+",
+    nameFr: "Écran Solaire Invisible & Protection Quotidienne SPF 50+",
+    nameEn: "Invisible Daily Sun Shield SPF 50+ Cream",
+    descAr: "حماية فائقة UVA/UVB بدون أثر أبيض أو لمعان، مناسب لجميع أنواع البشرة وتحت المكياج مع باقات العائلة والدفع عند الاستلام.",
+    descFr: "Haute protection UVA/UVB sans traces blanches ni effet gras, idéal sous maquillage, packs économie et COD 69 wilayas.",
+    descEn: "Broad-spectrum UVA/UVB SPF 50+ with zero white cast, makeup-friendly finish, bundle tiers & 69-Wilaya COD.",
+    document: {
+      templateId: "skincare-spf-shield",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#FFFDF9",
+          surface: "#FEF3C7",
+          textPrimary: "#1F2937",
+          textSecondary: "#6B7280",
+          primaryButton: "#D97706",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#0F766E",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "حماية SPF 50+ PA++++ • بدون أثر أبيض",
+          title: "واقي الشمس وكريم الحماية اليومي SPF 50+",
+          subtitle: "ملمس حريري خفيف يذوب فوراً على البشرة، يحمي من التصبغات وأشعة الشمس دون أي بياض مزعج.",
+          ctaText: "احمي بشرتك الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "واقي الشمس اليومي SPF 50+ بدون أثر أبيض ومناسب لجميع أنواع البشرة.",
+            fr: "Écran solaire SPF 50+ invisible sans traces blanches, fini sec et paiement à la livraison.",
+            en: "Daily Invisible SPF 50+ Sun Shield — Zero white cast, lightweight hydration & 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "حماية مزدوجة UVA + UVB",
+            "صفر أثر أبيض (Invisible Finish)",
+            "مقاوم للماء والتعرق",
+            "توصيل 69 ولاية والدفع عند الاستلام",
+          ],
+          copy: {
+            ar: "SPF 50+ حقيقي • بدون أثر أبيض • توصيل 69 ولاية",
+            fr: "SPF 50+ Certifié • Zéro trace blanche • Livraison 69 wilayas",
+            en: "Certified SPF 50+ • Zero White Cast • 69-Wilaya COD",
+          },
+        }),
+        makeBlock("OfferTiers", {
+          title: "باقات الحماية اليومية والعائلية",
+          highlightLabel: "الأكثر طلباً للصيف وكل الفصول",
+          tiers: [
+            { qty: 1, label: "عبوة واحدة (50ml — استخدام يومي)", badge: "السعر الأساسي" },
+            { qty: 2, label: "عبوتان (حماية مضاعفة لكِ وللشنطة)", badge: "توفير 15%" },
+            { qty: 3, label: "3 عبوات (باقة العائلة + توصيل مجاني)", badge: "أفضل عرض • توفير 25%" },
+          ],
+        }),
+        makeBlock("ComparisonTable", {
+          title: "الفرق بين واقي الشمس الخفيف والواقيات التقليدية",
+          usLabel: "واقي SPF 50+ الخفيف",
+          othersLabel: "الواقيات التقليدية الثقيلة",
+          rows: [
+            { feature: "الأثر الأبيض واللون", us: "شفاف تماماً يندمج مع كل درجات البشرة", others: "يترك طبقة بيضاء رمادية واضحة" },
+            { feature: "الاستخدام تحت المكياج", us: "يثبت المكياج كالبرايمر بدون تكتل", others: "يتكتل ويفسد الفاونديشن" },
+            { feature: "الملمس في الحر", us: "خفيف ومنعش ولا يسد المسام", others: "دهني ويزيد اللمعان والتعرق" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "آراء الزبونات في الجزائر",
+          items: [
+            { author: "إيمان ج. — الجزائر العاصمة", rating: 5, text: "أخيراً واقي شمس لا يترك لوناً أبيض وممتاز تحت المكياج." },
+            { author: "كنزة ط. — وهران", rating: 5, text: "ملمسه مثل المرطب الخفيف جداً ولا يسبب أي حرقة حول العين." },
+            { author: "سلمى و. — قسنطينة", rating: 5, text: "طلبت باقة الـ 3 عبوات للعائلة، التوصيل كان سريعاً والسعر ممتاز." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكدي طلبك الآن — توصيل 69 ولاية",
+          ctaText: "اطلبي الآن — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  // Press-On Nails — 3 high-converting templates
+  {
+    id: "nails-classic-french",
+    sector: "press_on_nails",
+    nameAr: "طقم الأظافر الفرنسية الكلاسيكية الجاهزة (24 قطعة)",
+    nameFr: "Kit Faux Ongles French Manucure Classique (24 Pièces)",
+    nameEn: "Classic French Press-On Nails Kit (24 Pieces)",
+    descAr: "أظافر فرنش مانيكير جاهزة في 5 دقائق بدون صالون، 12 مقاساً في كل علبة، قابلة لإعادة الاستخدام مع أدوات التركيب والدفع عند الاستلام.",
+    descFr: "Manucure French parfaite en 5 minutes, 24 pièces (12 tailles), réutilisable avec kit complet et paiement à la livraison 69 wilayas.",
+    descEn: "Salon French manicure in 5 minutes, 24-piece kit (12 sizes), reusable with application tools & 69-Wilaya COD.",
+    document: {
+      templateId: "nails-classic-french",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Readex Pro",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FFFDFC",
+          surface: "#FDF2F8",
+          textPrimary: "#1F1218",
+          textSecondary: "#6B4F5B",
+          primaryButton: "#BE185D",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D4A373",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "لمسة الصالون في 5 دقائق • 24 قطعة (12 مقاساً)",
+          title: "طقم الأظافر الفرنسية الكلاسيكية الجاهزة",
+          subtitle: "أناقة الفرنش مانيكير الدائمة بتركيب منزلي سهل في دقائق، آمنة على الظفر الطبيعي وقابلة لإعادة الاستخدام.",
+          ctaText: "اطلبي طقم الفرنش الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "طقم أظافر فرنش مانيكير جاهزة 24 قطعة مع أدوات التثبيت والتوصيل لـ 69 ولاية.",
+            fr: "Kit Faux Ongles French Classique 24 pièces — Pose en 5 min et paiement à la livraison.",
+            en: "Classic French Press-On Nails 24-Piece Kit — 5-minute salon finish with 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "24 قطعة بمقاسات تناسب كل الأصابع",
+            "مبرد + ملصقات جل + غراء احترافي مجاناً",
+            "قابلة لإعادة الاستخدام عدة مرات",
+            "توصيل 69 ولاية — الدفع عند الاستلام",
+          ],
+          copy: {
+            ar: "24 قطعة • أدوات تركيب كاملة • قابلة لإعادة الاستخدام • 69 ولاية",
+            fr: "24 pièces • Kit de pose inclus • Réutilisables • Livraison 69 wilayas",
+            en: "24 Pieces • Full Prep Kit Included • Reusable • 69-Wilaya COD",
+          },
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختاري العرض المناسب لمناسباتك",
+          highlightLabel: "العرض الأكثر طلباً للعرائس والمناسبات",
+          tiers: [
+            { qty: 1, label: "علبة واحدة (24 ظفراً + طقم أدوات التثبيت)", badge: "مناسب للتجربة" },
+            { qty: 2, label: "علبتان (طقم للمناسبات + طقم يومي)", badge: "الأكثر مبيعاً • توفير 18%" },
+            { qty: 3, label: "3 علب (باقة التوفير + شحن مجاني)", badge: "أفضل قيمة • توفير 28%" },
+          ],
+        }),
+        makeBlock("ComparisonTable", {
+          title: "مقارنة الأظافر المركبة الجاهزة بجلسات الجل في الصالون",
+          usLabel: "طقم Press-On Nails الجاهز",
+          othersLabel: "جلسات الجل التقليدية في الصالون",
+          rows: [
+            { feature: "الوقت والتكلفة", us: "5 دقائق في المنزل وبسعر اقتصادي", others: "ساعتان في الصالون وتكلفة متكررة" },
+            { feature: "صحة الظفر الطبيعي", us: "لا يضعف الظفر ولا يحتاج برداً قاسياً", others: "يرقق الظفر الطبيعي ويكسره مع الإزالة" },
+            { feature: "إعادة الاستخدام", us: "تُزال وتُركب مرة أخرى بسهولة", others: "تُرمى ولا يمكن إعادة استخدامها" },
+            { feature: "الوضوء والمناسبات", us: "سهولة التبديل والإزالة في أي وقت", others: "ثابتة لأسابيع وتصعب إزالتها" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تقييمات الزبونات من مختلف الولايات",
+          items: [
+            { author: "لينا ب. — الجزائر العاصمة", rating: 5, text: "الكل ظن أنني عملتهم في صالون احترافي! المقاسات مضبوطة والشكل طبيعي جداً." },
+            { author: "صفاء م. — وهران", rating: 5, text: "ركبتهم في 5 دقائق لحفل خطوبة وثبتوا طوال السهرة بدون أي تحرك." },
+            { author: "مريم ر. — قسنطينة", rating: 5, text: "أجمل ما فيهم أنني أقدر أنزعهم وأرجعهم بأمان على أظافري." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكدي طلبك الآن — توصيل 69 ولاية",
+          ctaText: "تأكيد الطلب — الدفع عند الاستلام",
+        }),
+      ],
+    },
+  },
+  {
+    id: "nails-glossy-almond",
+    sector: "press_on_nails",
+    nameAr: "مجموعة الأظافر اللوزية اللامعة بلمسة الصالون",
+    nameFr: "Collection Ongles Amande Glossy Effet Gel Salon",
+    nameEn: "Glossy Almond Salon-Finish Press-On Nails",
+    descAr: "تصميم لوزي أنيق بلمعة جل فاخرة ومقاومة للخدش، مثالية للسهرات والأعراس مع علبة حفظ أنيقة ودفع عند الاستلام لـ 69 ولاية.",
+    descFr: "Forme amande élégante finition gel brillant anti-rayures, coffret de rangement inclus et paiement à la livraison 69 wilayas.",
+    descEn: "Chic almond silhouette with scratch-resistant gel gloss, storage case, bundle tiers & 69-Wilaya COD.",
+    document: {
+      templateId: "nails-glossy-almond",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FAF7F5",
+          surface: "#FCE7F3",
+          textPrimary: "#27141E",
+          textSecondary: "#6B4E5C",
+          primaryButton: "#9D174D",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#B45309",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "shine" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "قصة اللوز الأنيقة • لمعة جل فاخرة",
+          title: "مجموعة الأظافر اللوزية اللامعة بلمسة الصالون",
+          subtitle: "تطيل مظهر الأصابع بأناقة فائقة مع طبقة جل لامعة مقاومة للتقشر والماء.",
+          ctaText: "اختاري إطلالتك الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "أظافر لوزية لامعة بلمسة الجل الاحترافية — 24 قطعة مع توصيل لكل الولايات.",
+            fr: "Ongles Amande Glossy effet gel salon — 24 pièces réutilisables avec COD.",
+            en: "Glossy Almond Press-On Nails — Salon gel shine, 24 pieces & 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("FeaturesGrid", {
+          title: "محتويات علبة الأظافر اللوزية الفاخرة",
+          items: [
+            { title: "24 ظفراً بلمعة جل عالية", description: "12 مقاساً متدرجاً لتناسب جميع أشكال الأظافر بدقة." },
+            { title: "طقم التثبيت المزدوج", description: "24 ملصق جل للاستخدام المؤقت + غراء سائل للثبات الطويل حتى أسبوعين." },
+            { title: "أدوات التحضير الاحترافية", description: "مبرد ناعم + عود خشبي + مناديل كحولية لتعقيم الظفر قبل التركيب." },
+          ],
+        }),
+        makeBlock("OfferTiers", {
+          title: "باقات الأظافر اللوزية بأسعار مخفّضة",
+          highlightLabel: "توفير أكبر عند اختيار طقمين أو أكثر",
+          tiers: [
+            { qty: 1, label: "علبة واحدة (طقم لوزي متكامل)", badge: "السعر العادي" },
+            { qty: 2, label: "علبتان (لونان مختلفان للعمل والمناسبات)", badge: "توفير 20%" },
+            { qty: 3, label: "3 علب (مجموعة الصالون المنزلية + توصيل مجاني)", badge: "أفضل عرض • توفير 30%" },
+          ],
+        }),
+        makeBlock("ComparisonTable", {
+          title: "لماذا تختارين الأظافر اللوزية اللامعة من متجرنا؟",
+          usLabel: "أظافرنا بطبقة الجل السميكة",
+          othersLabel: "الأظافر البلاستيكية الخفيفة",
+          rows: [
+            { feature: "المرونة والمتانة", us: "قاعدة مرنة تلتصق بالظفر ولا تنكسر بسهولة", others: "بلاستيك رقيق ينثني ويتكسر سريعاً" },
+            { feature: "ثبات اللمعة", us: "طبقة UV Gloss لا تبهت مع الغسيل", others: "ينخدش الطلاء من اليوم الأول" },
+            { feature: "تناسق الحواف", us: "حافة رفيعة عند الجذر لإطلالة طبيعية 100%", others: "حواف سميكة تظهر كأظافر مركبة" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "تجارب الزبونات في الجزائر",
+          items: [
+            { author: "نور الهدى س. — الجزائر العاصمة", rating: 5, text: "قصة اللوز تجنن واللمعة ما راحتش أبداً رغم غسل اليدين." },
+            { author: "شيماء ق. — سطيف", rating: 5, text: "أخذت طقمين بتخفيض ممتاز، الحواف عند الجذر طبيعية للغاية." },
+            { author: "إيناس ح. — تلمسان", rating: 5, text: "التوصيل كان سريعاً والتغليف أنيق جداً، شكراً لكم." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكدي طلبك الآن — الدفع عند الاستلام",
+          ctaText: "اطلبي المجموعة الآن — 69 ولاية",
+        }),
+      ],
+    },
+  },
+  {
+    id: "nails-3box-bundle",
+    sector: "press_on_nails",
+    nameAr: "باقة التوفير 3 أطقم أظافر مركبة قابلة لإعادة الاستخدام",
+    nameFr: "Pack Économie 3 Coffrets Faux Ongles Réutilisables",
+    nameEn: "3-Box Value Bundle Reusable Press-On Nails",
+    descAr: "باقة اقتصادية تضم 3 تصاميم متنوعة (كلاسيك + نود + سهرة) تكفي لشهور مع أدوات تركيب مضاعفة، مقارنة التوفير، تقييمات ودفع عند الاستلام.",
+    descFr: "Pack économique 3 designs variés (Classic + Nude + Soirée) réutilisables avec kit complet et paiement à la livraison 69 wilayas.",
+    descEn: "3-box value bundle (Classic + Nude + Glam) reusable for months with extra prep tools, comparison table & 69-Wilaya COD.",
+    document: {
+      templateId: "nails-3box-bundle",
+      conversionOptions: {
+        productShowcaseStyle: "auto_motion",
+        showBundleTiers: true,
+        showComparisonTable: true,
+        showRatingHistogram: true,
+      },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        fontFamilyLatin: "Inter",
+        colors: {
+          background: "#FFFDFB",
+          surface: "#FDF2F8",
+          textPrimary: "#18181B",
+          textSecondary: "#52525B",
+          primaryButton: "#DB2777",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#7C3AED",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        makeBlock("HeroBanner", {
+          badge: "باقة التوفير 3 في 1 • 72 قطعة قابلة لإعادة الاستخدام",
+          title: "باقة التوفير 3 أطقم أظافر مركبة — إطلالات متجددة طوال الموسم",
+          subtitle: "احصلي على 3 علب كاملة بتصاميم مختلفة بسعر علبة ونصف تقريباً مع طقم أدوات متكامل.",
+          ctaText: "احجزي باقة الـ 3 أطقم الآن — الدفع عند الاستلام",
+          copy: {
+            ar: "باقة التوفير 3 أطقم أظافر مركبة (72 قطعة) قابلة لإعادة الاستخدام مع توصيل لـ 69 ولاية.",
+            fr: "Pack 3 Coffrets Faux Ongles (72 pièces) réutilisables — Livraison 69 wilayas.",
+            en: "3-Box Reusable Press-On Nails Bundle (72 pieces) with 69-Wilaya COD.",
+          },
+          imageUrl: "",
+        }),
+        makeBlock("TrustBadges", {
+          items: [
+            "72 قطعة في الباقة (3 علب × 24 قطعة)",
+            "توفير 35% مقارنة بالشراء الفردي",
+            "3 أطقم أدوات تثبيت + ملصقات جل إضافية",
+            "الدفع عند الاستلام عبر 69 ولاية",
+          ],
+          copy: {
+            ar: "72 قطعة • توفير 35% • قابلة لإعادة الاستخدام • 69 ولاية",
+            fr: "72 pièces • -35% de remise • Réutilisables • COD 69 wilayas",
+            en: "72 Pieces • Save 35% • Reusable • 69-Wilaya COD",
+          },
+        }),
+        makeBlock("OfferTiers", {
+          title: "اختاري باقة التوفير المناسبة لكِ أو للهدية",
+          highlightLabel: "باقة الـ 3 أطقم الأكثر مبيعاً",
+          tiers: [
+            { qty: 1, label: "باقة 3 أطقم (72 ظفراً + أدوات كاملة)", badge: "الأكثر طلباً • توفير 35%" },
+            { qty: 2, label: "باقتان — 6 أطقم (لكِ ولأختك أو صديقتك)", badge: "توصيل مجاني + هدية" },
+            { qty: 3, label: "باقة الصالون/التاجرات (9 أطقم كاملة)", badge: "أعلى توفير 45%" },
+          ],
+        }),
+        makeBlock("ComparisonTable", {
+          title: "احسبيها بنفسك: باقة الـ 3 أطقم مقابل تكلفة الصالون",
+          usLabel: "باقة 3 أطقم Press-On Nails",
+          othersLabel: "3 جلسات جل في الصالون",
+          rows: [
+            { feature: "عدد الإطلالات المتاحة", us: "أكثر من 10 مرات استخدام لكل طقم", others: "إطلالة واحدة تنتهي بعد أسبوعين" },
+            { feature: "حرية التغيير", us: "بدّلي بين النود والفرنش والسهرة متى شئتِ", others: "مقيدة بلون واحد حتى موعد الإزالة" },
+            { feature: "التكلفة الإجمالية", us: "توفير يفوق 70% مع أدوات التثبيت مجاناً", others: "تكلفة عالية لكل جلسة ورسوم إزالة" },
+          ],
+        }),
+        makeBlock("ReviewsVoiceNotes", {
+          title: "آراء الزبونات في باقة التوفير",
+          items: [
+            { author: "ياسمين ف. — الجزائر العاصمة", rating: 5, text: "الباقة اقتصادية جداً، كل علبة أحلى من الثانية وما استغنيتش عليهم في المناسبات." },
+            { author: "دعاء م. — بجاية", rating: 5, text: "طلبت باقتين مع أختي، الألوان فخمة وملصقات الجل ثابتة جداً." },
+            { author: "وفاء ك. — وهران", rating: 5, text: "خدمة توصيل سريعة والدفع عند الاستلام بعد المعاينة." },
+          ],
+        }),
+        makeBlock("CodOrderForm", {
+          title: "أكدي طلب الباقة الآن — 69 ولاية",
+          ctaText: "اطلبي باقة الـ 3 أطقم — الدفع عند الاستلام",
         }),
       ],
     },

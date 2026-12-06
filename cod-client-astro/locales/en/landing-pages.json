@@ -280,7 +280,9 @@
     "trousseau_lingerie": "Bridal Trousseau & Lingerie",
     "appliances_electronics": "Appliances & Electronics",
     "gifts_boxes": "Gifts & Boxes",
-    "cosmetics_makeup": "Cosmetics & Makeup"
+    "cosmetics_makeup": "Cosmetics & Makeup",
+    "skincare": "Skincare",
+    "press_on_nails": "Press-On Nails"
   },
   "sectors_16": {
     "title": "16 Specialized Commercial Sector Themes"
@@ -361,6 +363,8 @@
       "appliances_electronics": "Appliances & Electronics",
       "gifts": "Gifts",
       "cosmetics": "Cosmetics",
+      "skincare": "Skincare",
+      "press_on_nails": "Press-On Nails",
       "electronics": "Electronics"
     }
   }

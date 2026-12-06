@@ -26,6 +26,8 @@ export const UNIFIED_TEMPLATE_CATEGORIES = [
   "appliances_electronics",
   "gifts",
   "cosmetics",
+  "skincare",
+  "press_on_nails",
   "electronics",
 ] as const;
 
@@ -142,6 +144,10 @@ function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCa
       return ["gifts"];
     case "cosmetics_makeup":
       return ["cosmetics"];
+    case "skincare":
+      return ["skincare"];
+    case "press_on_nails":
+      return ["press_on_nails"];
     case "jewelry_accessories":
       return ["watches_accessories"];
     default:
@@ -165,6 +171,10 @@ function mapSectorCategories(key: SectorKey): UnifiedTemplateCategory[] {
       return ["gifts"];
     case "cosmetics_makeup":
       return ["cosmetics"];
+    case "skincare":
+      return ["skincare"];
+    case "press_on_nails":
+      return ["press_on_nails"];
     case "beauty_perfumes_salons":
       return ["perfumes", "cosmetics"];
     case "audio_gaming":
@@ -252,6 +262,10 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
                   ? "showcase=trousseau"
                   : tpl.sector === "appliances_electronics"
                   ? "showcase=appliances"
+                  : tpl.sector === "skincare"
+                  ? "showcase=skincare"
+                  : tpl.sector === "press_on_nails"
+                  ? "showcase=nails"
                   : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
@@ -288,7 +302,11 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
           ? "showcase=trousseau"
           : sector.key === "appliances_electronics"
             ? "showcase=appliances"
-            : undefined,
+            : sector.key === "skincare"
+              ? "showcase=skincare"
+              : sector.key === "press_on_nails"
+                ? "showcase=nails"
+                : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           {

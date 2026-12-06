@@ -29,6 +29,8 @@ import { arTrousseauMotion } from "./trousseau-motion";
 import { arDropsoMotion } from "./dropso-motion";
 import { arAppliancesMotion } from "./appliances-motion";
 import { arEditorialMotion } from "./editorial-motion";
+import { arSkincareMotion } from "./skincare-motion";
+import { arNailsMotion } from "./nails-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -57,4 +59,6 @@ export const ar: StoreFrontContent = {
   ...arDropsoMotion,
   ...arAppliancesMotion,
   ...arEditorialMotion,
+  ...arSkincareMotion,
+  ...arNailsMotion,
 };

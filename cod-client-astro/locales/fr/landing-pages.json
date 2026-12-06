@@ -280,7 +280,9 @@
     "trousseau_lingerie": "Trousseau, Pyjamas & Lingerie",
     "appliances_electronics": "Électroménager & Électronique",
     "gifts_boxes": "Cadeaux & Coffrets",
-    "cosmetics_makeup": "Cosmétiques & Maquillage"
+    "cosmetics_makeup": "Cosmétiques & Maquillage",
+    "skincare": "Soins de la peau",
+    "press_on_nails": "Faux ongles"
   },
   "sectors_16": {
     "title": "16 Thèmes Sectoriels Spécialisés"
@@ -362,6 +364,8 @@
       "appliances_electronics": "Électroménager & Électronique",
       "gifts": "Cadeaux",
       "cosmetics": "Cosmétiques",
+      "skincare": "Soins de la peau",
+      "press_on_nails": "Faux ongles",
       "electronics": "Électronique"
     }
   }

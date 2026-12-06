@@ -29,6 +29,8 @@ import { enTrousseauMotion } from "./trousseau-motion";
 import { enDropsoMotion } from "./dropso-motion";
 import { enAppliancesMotion } from "./appliances-motion";
 import { enEditorialMotion } from "./editorial-motion";
+import { enSkincareMotion } from "./skincare-motion";
+import { enNailsMotion } from "./nails-motion";
 
 export const en: StoreFrontContent = {
   ...enHome,
@@ -57,4 +59,6 @@ export const en: StoreFrontContent = {
   ...enDropsoMotion,
   ...enAppliancesMotion,
   ...enEditorialMotion,
+  ...enSkincareMotion,
+  ...enNailsMotion,
 };

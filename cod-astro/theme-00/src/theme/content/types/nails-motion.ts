@@ -1,0 +1,28 @@
+export type NailsMotionStrings = {
+  nailsStudioBadge: string;
+  nailsTitle: string;
+  nailsSubtitle: string;
+  nailsSkinToneLabel: string;
+  nailsSkinLight: string;
+  nailsSkinMedium: string;
+  nailsSkinDeep: string;
+  nailsShadeLabel: string;
+  nailsShadeFrench: string;
+  nailsShadeRose: string;
+  nailsShadeMocha: string;
+  nailsShadeBurgundy: string;
+  nailsShapeLabel: string;
+  nailsShapeAlmond: string;
+  nailsShapeCoffin: string;
+  nailsShapeFrench: string;
+  nailsShapeShort: string;
+  nailsKitBadge: string;
+  nailsBundleLabel: string;
+  nailsBundleSingle: string;
+  nailsBundleTriple: string;
+  nailsSavingsLabel: string;
+  nailsOrderCta: string;
+  nailsTrustStrip: string;
+  nailsPrevAria: string;
+  nailsNextAria: string;
+};

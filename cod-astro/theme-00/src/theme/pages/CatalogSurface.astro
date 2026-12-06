@@ -11,6 +11,8 @@ import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioSt
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
+import SkincareRitualMotion from "@/theme/components/motion/SkincareRitualMotion";
+import PressOnNailsStudioMotion from "@/theme/components/motion/PressOnNailsStudioMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
 import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
@@ -95,6 +97,37 @@ const isWatchBox =
       Astro.url.searchParams.get("category") ?? "",
     )
   ));
+const isSkincare =
+  effectiveTemplate === "skincare" ||
+  effectiveTemplate === "skincare_ritual" ||
+  effectiveTemplate === "skincare-glow-serum" ||
+  effectiveTemplate === "skincare-clear-routine" ||
+  effectiveTemplate === "skincare-spf-shield" ||
+  showcaseParam === "skincare" ||
+  showcaseParam === "skincare_ritual" ||
+  (!templateParam && (
+    templateConfig.productShowcaseStyle === "skincare" ||
+    config.themeSettings?.productShowcaseStyle === "skincare" ||
+    /skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(
+      Astro.url.searchParams.get("category") ?? "",
+    )
+  ));
+const isNails =
+  effectiveTemplate === "press_on_nails" ||
+  effectiveTemplate === "press-on-nails" ||
+  effectiveTemplate === "nails-classic-french" ||
+  effectiveTemplate === "nails-glossy-almond" ||
+  effectiveTemplate === "nails-3box-bundle" ||
+  showcaseParam === "nails" ||
+  showcaseParam === "press_on_nails" ||
+  showcaseParam === "press-on-nails" ||
+  (!templateParam && (
+    templateConfig.productShowcaseStyle === "press_on_nails" ||
+    config.themeSettings?.productShowcaseStyle === "press_on_nails" ||
+    /press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(
+      Astro.url.searchParams.get("category") ?? "",
+    )
+  ));
 const products: ProductList[] = await client.products.list({ limit: 24 }).catch(() => []);
 const soleneProducts = isSolene
   ? products.map((product) => {
@@ -159,6 +192,30 @@ const appliancesProducts = isAppliances
       };
     })
   : [];
+const skincareProducts = isSkincare
+  ? products.map((product) => {
+      const view = getProductListView(product);
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+      };
+    })
+  : [];
+const nailsProducts = isNails
+  ? products.map((product) => {
+      const view = getProductListView(product);
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+      };
+    })
+  : [];
 const dropsoProducts = isDropso
   ? products.map((product) => {
       const view = getProductListView(product);
@@ -188,6 +245,8 @@ const isEditorialDefault =
   !isWatchBox &&
   !isTrousseau &&
   !isAppliances &&
+  !isSkincare &&
+  !isNails &&
   !isDropso &&
   !isUrbanStudio &&
   !isVelvetica &&
@@ -213,6 +272,8 @@ const labels = {
   {isWatchBox && <LuxuryPedestalMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
   {isTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
   {isAppliances && <AppliancesTechAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={appliancesProducts} />}
+  {isSkincare && <SkincareRitualMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={skincareProducts} />}
+  {isNails && <PressOnNailsStudioMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={nailsProducts} />}
   {isDropso && (
     <DropsoEditorialDtcMotion
       client:visible
