@@ -363,13 +363,14 @@
       "watches_accessories": "ساعات وإكسسوارات",
       "kids": "منتجات الأطفال",
       "wedding": "فساتين الأعراس",
-      "trousseau_lingerie": "تجهيزات العروس والبيجامات",
+      "trousseau_lingerie": "تجهيزات العروس واللانجري",
       "appliances_electronics": "كهرومنزلية وإلكترونيات",
       "gifts": "الهدايا",
       "cosmetics": "مستحضرات التجميل",
       "skincare": "العناية بالبشرة",
       "press_on_nails": "الأظافر المركبة",
-      "electronics": "إلكترونيات"
+      "electronics": "تقنية وحواسيب",
+      "general": "عام"
     }
   },
   "ab_test": {

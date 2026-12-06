@@ -365,7 +365,8 @@
       "cosmetics": "Cosmetics",
       "skincare": "Skincare",
       "press_on_nails": "Press-On Nails",
-      "electronics": "Electronics"
+      "electronics": "Tech & Computers",
+      "general": "General"
     }
   },
   "ab_test": {

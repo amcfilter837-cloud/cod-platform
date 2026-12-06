@@ -8,11 +8,17 @@
 // preview of a store with no product yet renders the template empty, so the
 // editor can still show and arrange its sections.
 import { createReadCache } from "@wocart/theme/astro";
-import { productMeta, getProductView, type Product } from "@wocart/storefront";
+import { productMeta, getProductView, getProductListView, type Product, type ProductList } from "@wocart/storefront";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
 import NicheMotionLoader, { type NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
+import MotionShowcase from "@/theme/components/motion/MotionShowcase.astro";
+import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
+import { isMotionShowcaseStyle, resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
+import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
+import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
+import { formatCurrency } from "@/theme/utils/money";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { storefrontPath } from "@wocart/storefront";
@@ -48,6 +54,57 @@ const abAssignment = await resolveAbTestAssignment({
   targetType: "storefront",
 });
 const effectiveTemplate = templateParam ?? abAssignment?.template ?? savedTemplate ?? "cosmos_boutique";
+const isVitrine = Boolean(
+  product && (
+    effectiveTemplate === "vitrine" ||
+    effectiveTemplate === "vitrine_360_showroom" ||
+    effectiveTemplate === "vitrine-360-showroom"
+  ),
+);
+const isSolene = Boolean(
+  product && (
+    effectiveTemplate === "solene" ||
+    effectiveTemplate === "solene_3d_ring" ||
+    effectiveTemplate === "solene-3d-ring-lookbook"
+  ),
+);
+const isWatchBox = Boolean(
+  product && (
+    effectiveTemplate === "watch-box" ||
+    effectiveTemplate === "luxury_velvet_box" ||
+    effectiveTemplate === "luxury-watch-velvet-box" ||
+    showcaseParam === "watch-box" ||
+    showcaseParam === "luxury_velvet_box" ||
+    (!templateParam && (
+      templateConfig.productShowcaseStyle === "luxury_velvet_box" ||
+      config.themeSettings?.productShowcaseStyle === "luxury_velvet_box" ||
+      /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
+        `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
+      )
+    ))
+  ),
+);
+const isUrbanStudio = Boolean(
+  product && (
+    effectiveTemplate === "urban-studio" ||
+    effectiveTemplate === "urban_studio_editorial" ||
+    effectiveTemplate === "urban-studio-editorial"
+  ),
+);
+const isVelvetica = Boolean(
+  product && (
+    effectiveTemplate === "velvetica" ||
+    effectiveTemplate === "velvetica_dark_lookbook" ||
+    effectiveTemplate === "velvetica-dark-lookbook"
+  ),
+);
+const isHale = Boolean(
+  product && (
+    effectiveTemplate === "hale" ||
+    effectiveTemplate === "hale_editorial_tryon" ||
+    effectiveTemplate === "hale-editorial-tryon"
+  ),
+);
 const isDropso = Boolean(
   product && (
     effectiveTemplate === "dropso" ||
@@ -205,10 +262,114 @@ const preloadVariantImages = product
   ? [...new Set(product.images.slice(0, 4).map((img) => img.url))]
   : undefined;
 
+const resolvedShowcase = resolveShowcaseStyle(
+  Astro.url,
+  config as unknown as { productShowcaseStyle?: unknown; themeSettings?: Record<string, unknown> },
+  undefined,
+  product?.category?.name ?? product?.name,
+);
+const hasDirectShowcase = Boolean(
+  product &&
+  showcaseParam &&
+  showcaseParam !== "editorial" &&
+  (isMotionShowcaseStyle(resolvedShowcase) || resolvedShowcase === "clothing_rail") &&
+  !isTrousseau &&
+  !isAppliances &&
+  !isSkincare &&
+  !isNails &&
+  !isWatchBox,
+);
+const catalogProducts: ProductList[] = (isVitrine || isSolene || isUrbanStudio || isVelvetica)
+  ? await Astro.locals.store.client.products.list({ limit: 12 }).catch(() => [] as ProductList[])
+  : [];
+
 let resolvedMotionTemplate: NicheMotionTemplate | null = null;
 let motionPayload: Record<string, unknown> = {};
 
-if (isTrousseau && trousseauProducts.length > 0) {
+if (isVitrine && product) {
+  resolvedMotionTemplate = "vitrine";
+  const listForVitrine = catalogProducts.length > 0 ? catalogProducts : [product as unknown as ProductList];
+  motionPayload = {
+    products: listForVitrine.map((p) => ({
+      product: p,
+      href: Astro.locals.store.href(storefrontPath("product", { handle: p.handle })),
+    })),
+    labels: {
+      all: content.allProductsSection,
+      featured: content.featuredSection,
+      newArrivals: content.newArrivalsSection,
+      bestSellers: content.bestSellersSection,
+      order: content.formSubmit,
+      details: content.productDescriptionTitle,
+      close: content.staircaseCloseQuickShop,
+      previous: content.staircasePrevAria,
+      next: content.staircaseNextAria,
+      quantity: content.formDeliverySection,
+      options: content.productDescriptionTitle,
+      showroom: content.navProducts,
+    },
+  };
+} else if (isSolene && product) {
+  resolvedMotionTemplate = "solene";
+  const sizeOpt = product.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name));
+  const primarySolene = {
+    id: product.id,
+    name: product.name,
+    price: getProductView(product).basePrice,
+    image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+    sizes: sizeOpt?.values.slice(0, 5).map((v) => v.value),
+  };
+  const extraSolene = catalogProducts
+    .filter((p) => p.id !== product.id)
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      price: getProductListView(p).basePrice,
+      image: p.coverImage ? imageSource(p.coverImage.url, config.media, 900) : null,
+      sizes: p.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name))?.values.slice(0, 5).map((v) => v.value),
+    }));
+  motionPayload = { products: [primarySolene, ...extraSolene] };
+} else if (isWatchBox && product) {
+  resolvedMotionTemplate = "watch_box";
+  motionPayload = {
+    products: [
+      {
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      },
+    ],
+  };
+} else if (isUrbanStudio && product) {
+  resolvedMotionTemplate = "urban_studio";
+  motionPayload = {
+    data: buildUrbanStudioShowcaseData(catalogProducts, config.media, product),
+  };
+} else if (isVelvetica && product) {
+  resolvedMotionTemplate = "velvetica";
+  motionPayload = {
+    data: buildVelveticaShowcaseData(catalogProducts, config.media, content, product),
+    storeName: config.name,
+    homeHref: Astro.locals.store.href("/"),
+    catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
+    searchHref: Astro.locals.store.href(storefrontPath("search")),
+  };
+} else if (isHale && product) {
+  resolvedMotionTemplate = "hale";
+  motionPayload = {
+    product: {
+      id: product.id,
+      name: product.name,
+      price: formatCurrency(getProductView(product).basePrice, config.currencySymbol, locale),
+      currency: config.currencySymbol,
+      images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean).slice(0, 8),
+    },
+  };
+} else if (isTrousseau && trousseauProducts.length > 0) {
   resolvedMotionTemplate = "trousseau";
   motionPayload = { products: trousseauProducts };
 } else if (isAppliances && appliancesProducts.length > 0) {
@@ -231,6 +392,18 @@ if (isTrousseau && trousseauProducts.length > 0) {
     description: product.description ?? null,
     variantId: getProductView(product).defaultVariant?.id ?? null,
   };
+  const socialConfig = (config as typeof config & {
+    social?: {
+      facebook?: string | null;
+      instagram?: string | null;
+      tiktok?: string | null;
+      snapchat?: string | null;
+      facebookUrl?: string | null;
+      instagramUrl?: string | null;
+      tiktokUrl?: string | null;
+      snapchatUrl?: string | null;
+    };
+  }).social;
   motionPayload = {
     products: [dropsoPrimary],
     primaryProduct: dropsoPrimary,
@@ -239,12 +412,13 @@ if (isTrousseau && trousseauProducts.length > 0) {
     catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
     socialLinks: {
       whatsapp: storeWhatsApp(Astro.locals.store, { kind: "product", product: product.name, url: Astro.url.href })?.href ?? null,
-      facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
-      instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
-      tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+      facebook: socialConfig?.facebookUrl ?? socialConfig?.facebook ?? null,
+      instagram: socialConfig?.instagramUrl ?? socialConfig?.instagram ?? null,
+      tiktok: socialConfig?.tiktokUrl ?? socialConfig?.tiktok ?? null,
+      snapchat: socialConfig?.snapchatUrl ?? socialConfig?.snapchat ?? null,
     },
   };
-} else if (product) {
+} else if (product && !hasDirectShowcase) {
   resolvedMotionTemplate = "editorial";
   motionPayload = {
     product: {
@@ -301,6 +475,13 @@ if (isTrousseau && trousseauProducts.length > 0) {
       isRTL={isRTL}
       currency={config.currencySymbol}
     />
+  )}
+  {hasDirectShowcase && product && (
+    isMotionShowcaseStyle(resolvedShowcase) ? (
+      <MotionShowcase mode={resolvedShowcase} products={[product]} title={product.name} />
+    ) : resolvedShowcase === "clothing_rail" ? (
+      <InteractiveClothingRail products={[product]} title={product.name} />
+    ) : null
   )}
   </div>
   <Sections theme={productCatalog} surface="product" document={document} preview={preview} params={{ handle: product?.handle, preview: preview ? "true" : undefined }} reads={reads} />

@@ -95,6 +95,10 @@ export const CATEGORY_MOTION_SHOWCASES: Record<
   editorial_general: { showcaseType: "editorial_showcase", component: "EditorialShowcaseMotion" },
 };
 
+export const CATEGORY_COMPANION_COMPONENTS: Partial<Record<CategoryShowcaseKey, readonly string[]>> = {
+  apparel: ["ApparelRailMotion", "TryTheLookMotion"],
+};
+
 export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponentName> = {
   apparel_rail: "ApparelRailMotion",
   perfume_atelier: "PerfumeAtelierMotion",
@@ -234,22 +238,34 @@ export function resolveCategoryShowcaseType(
   ) {
     return "skincare";
   }
-  if (c.includes("cosmetic") || c.includes("makeup") || c.includes("maquill") || c.includes("مكياج") || c.includes("روج") || c.includes("سيروم") || c.includes("كريم") || c.includes("تجميل")) {
+  if (c.includes("editorial_general") || c.includes("editorial-general")) {
+    return "editorial_showcase";
+  }
+  if (c.includes("cosmetics_makeup") || c.includes("cosmetics-makeup") || c.includes("cosmetic") || c.includes("makeup") || c.includes("maquill") || c.includes("مكياج") || c.includes("روج") || c.includes("فون دو تان") || c.includes("ماسكارا") || c.includes("كريم") || c.includes("تجميل")) {
     return "cosmetics_swatch_studio";
   }
-  if (c.includes("perfume") || c.includes("beauty") || c.includes("parfum") || c.includes("عطر") || c.includes("عطور") || c.includes("برفان")) {
+  if (c.includes("perfumes") || c.includes("perfume") || c.includes("beauty") || c.includes("parfum") || c.includes("fragrance") || c.includes("عطر") || c.includes("عطور") || c.includes("برفان")) {
     return "perfume_atelier";
   }
-  if (c.includes("staircase") || c.includes("footwear") || c.includes("chaussure") || c.includes("sneaker") || c.includes("boots") || c.includes("حذاء") || c.includes("أحذية") || c.includes("باسكات") || c.includes("سبادري")) {
+  if (c.includes("staircase") || c.includes("footwear") || c.includes("chaussure") || c.includes("shoes") || c.includes("sneaker") || c.includes("boots") || c.includes("حذاء") || c.includes("أحذية") || c.includes("صباط") || c.includes("باسكات") || c.includes("سبادري")) {
     return "diagonal_staircase";
   }
-  if (c.includes("apparel") || c.includes("clothing") || c.includes("t-shirt") || c.includes("hoodie") || c.includes("veste") || c.includes("pantalon") || c.includes("قميص") || c.includes("سروال") || c.includes("هودي") || c.includes("جاكيت") || c.includes("ملابس") || c.includes("فستان")) {
+  if (c.includes("apparel") || c.includes("clothing") || c.includes("fashion") || c.includes("vêtement") || c.includes("vetement") || c.includes("t-shirt") || c.includes("hoodie") || c.includes("veste") || c.includes("pantalon") || c.includes("abaya") || c.includes("قميص") || c.includes("سروال") || c.includes("هودي") || c.includes("جاكيت") || c.includes("ملابس") || c.includes("فستان") || c.includes("عباية") || c.includes("قندورة")) {
     return "apparel_rail";
   }
   if (
     c.includes("appliances_electronics") ||
+    c.includes("appliances-electronics") ||
     c.includes("appliances_tech") ||
     c.includes("appliances") ||
+    c.includes("electromenager") ||
+    c.includes("électroménager") ||
+    c.includes("air fryer") ||
+    c.includes("cafetière") ||
+    c.includes("aspirateur") ||
+    c.includes("blender") ||
+    c.includes("micro-ondes") ||
+    c.includes("climatiseur") ||
     c.includes("كهرومنزلية") ||
     c.includes("مقلاة هوائية") ||
     c.includes("آلة قهوة") ||
@@ -259,30 +275,49 @@ export function resolveCategoryShowcaseType(
     c.includes("فرن") ||
     c.includes("ميكروويف") ||
     c.includes("إلكترونيات") ||
-    c.includes("هاتف") ||
+    c.includes("تلفاز") ||
+    c.includes("غسالة") ||
+    c.includes("ثلاجة")
+  ) {
+    return "appliances_tech";
+  }
+  if (
+    c.includes("computers_tech") ||
+    c.includes("computers-tech") ||
+    c.includes("tech_showcase") ||
+    c.includes("phone") ||
+    c.includes("smartphone") ||
+    c.includes("téléphone") ||
+    c.includes("computer") ||
+    c.includes("ordinateur") ||
+    c.includes("laptop") ||
+    c.includes("macbook") ||
+    c.includes("pc") ||
+    c.includes("smartwatch") ||
+    c.includes("écouteurs") ||
+    c.includes("ecouteurs") ||
+    c.includes("casque") ||
+    c.includes("clavier") ||
+    c.includes("souris") ||
+    c.includes("keyboard") ||
+    c.includes("mouse") ||
+    c.includes("gaming") ||
+    c.includes("tech") ||
     c.includes("حاسوب") ||
     c.includes("لابتوب") ||
+    c.includes("كمبيوتر") ||
+    c.includes("هاتف") ||
     c.includes("سماعات") ||
     c.includes("ساعة ذكية") ||
     c.includes("شاشة") ||
     c.includes("باور بانك") ||
-    c.includes("air fryer") ||
-    c.includes("cafetière") ||
-    c.includes("aspirateur") ||
-    c.includes("électroménager") ||
-    c.includes("smartphone") ||
-    c.includes("laptop") ||
-    c.includes("pc") ||
-    c.includes("smartwatch") ||
-    c.includes("écouteurs")
+    c.includes("ماوس") ||
+    c.includes("كيبورد")
   ) {
-    return "appliances_tech";
-  }
-  if (c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) {
-    return "luxury_pedestal";
-  }
-  if (c.includes("phone") || c.includes("computer") || c.includes("tech") || c.includes("pc") || c.includes("laptop") || c.includes("smartphone") || c.includes("حاسوب") || c.includes("هاتف") || c.includes("سماعات")) {
     return "tech_showcase";
+  }
+  if (c.includes("watches_accessories") || c.includes("watches-accessories") || c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) {
+    return "luxury_pedestal";
   }
   return "editorial_showcase";
 }

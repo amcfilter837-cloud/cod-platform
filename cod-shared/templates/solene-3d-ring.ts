@@ -176,11 +176,13 @@ export function isStorefrontTemplate(value: unknown): value is StorefrontTemplat
 
 export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateKey {
   if (value === "hale") return "hale_editorial_tryon";
-  if (value === "vitrine-360-showroom") return "vitrine_360_showroom";
-  if (value === "solene-3d-ring-lookbook") return "solene_3d_ring";
+  if (value === "vitrine-360-showroom" || value === "vitrine-360") return "vitrine_360_showroom";
+  if (value === "solene-3d-ring-lookbook" || value === "solene-3d-ring") return "solene_3d_ring";
   if (value === "urban-studio-editorial" || value === "urban-studio") return "urban_studio_editorial";
   if (value === "velvetica-dark-lookbook" || value === "velvetica") return "velvetica_dark_lookbook";
   if (value === "dropso-editorial-dtc" || value === "dropso") return "dropso_editorial_dtc";
+  if (value === "cosmos-boutique") return "cosmos_boutique";
+  if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;
 }
 

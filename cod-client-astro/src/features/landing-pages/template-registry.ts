@@ -29,6 +29,7 @@ export const UNIFIED_TEMPLATE_CATEGORIES = [
   "skincare",
   "press_on_nails",
   "electronics",
+  "general",
 ] as const;
 
 export type UnifiedTemplateCategory = (typeof UNIFIED_TEMPLATE_CATEGORIES)[number];
@@ -151,7 +152,7 @@ function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCa
     case "jewelry_accessories":
       return ["watches_accessories"];
     default:
-      return ["apparel", "electronics", "gifts"];
+      return ["general", "apparel", "electronics", "gifts"];
   }
 }
 
@@ -184,7 +185,7 @@ function mapSectorCategories(key: SectorKey): UnifiedTemplateCategory[] {
     case "large_home_appliances":
       return ["electronics"];
     default:
-      return ["gifts", "electronics"];
+      return ["general", "gifts", "electronics"];
   }
 }
 
@@ -207,7 +208,7 @@ function mapCatalog50Category(cat: TemplateCategoryId): UnifiedTemplateCategory[
     case "auto-parts-accessories":
     case "direct-cod-flash-deals":
     default:
-      return ["gifts", "electronics"];
+      return ["general", "gifts", "electronics"];
   }
 }
 
@@ -224,7 +225,7 @@ function mapNicheCategories(id: string): UnifiedTemplateCategory[] {
     case "it_equipment":
       return ["electronics"];
     default:
-      return ["gifts"];
+      return ["general", "gifts"];
   }
 }
 

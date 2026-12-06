@@ -1,5 +1,15 @@
-﻿import { motion } from "framer-motion";
+﻿import { motion, useReducedMotion } from "framer-motion";
 import React from "react";
-export const TechShowcaseMotion = ({ children }: { children: React.ReactNode }) => (
-  <motion.div initial={{ x: 100 }} animate={{ x: 0 }}>{children}</motion.div>
-);
+
+export const TechShowcaseMotion = ({ children }: { children: React.ReactNode }) => {
+  const reduceMotion = Boolean(useReducedMotion());
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, x: 48 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+};

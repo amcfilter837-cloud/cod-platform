@@ -1,4 +1,5 @@
 import { Suspense, lazy, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import type { StoreFrontContent } from "@/theme/content/types";
 
 const DiagonalStaircaseMotion = lazy(() => import("./DiagonalStaircaseMotion").then((m) => ({ default: m.DiagonalStaircaseMotion })));
@@ -46,7 +47,11 @@ const image = (product: MotionShowcaseProduct) => product.images[0] || "";
 export default function MotionShowcase({ mode, products, title, content, isRTL, currency }: Props) {
   if (products.length === 0) return null;
   const fallback = <ProductStrip products={products} title={title} />;
-  const wrap = (node: ReactNode) => <Suspense fallback={fallback}>{node}</Suspense>;
+  const wrap = (node: ReactNode) => (
+    <MotionConfig reducedMotion="user">
+      <Suspense fallback={fallback}>{node}</Suspense>
+    </MotionConfig>
+  );
 
   if (mode === "tech_showcase_motion") {
     return wrap(<TechShowcaseMotion><ProductStrip products={products} title={title} /></TechShowcaseMotion>);

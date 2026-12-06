@@ -84,11 +84,11 @@ const isWatchBox =
   effectiveTemplate === "watch-box" ||
   effectiveTemplate === "luxury_velvet_box" ||
   effectiveTemplate === "luxury-watch-velvet-box" ||
+  showcaseParam === "luxury_velvet_box" ||
+  showcaseParam === "watch-box" ||
   (!templateParam && (
     templateConfig.productShowcaseStyle === "luxury_velvet_box" ||
     config.themeSettings?.productShowcaseStyle === "luxury_velvet_box" ||
-    showcaseParam === "luxury_velvet_box" ||
-    showcaseParam === "watch-box" ||
     /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
       Astro.url.searchParams.get("category") ?? "",
     )
@@ -225,16 +225,29 @@ const dropsoProducts = isDropso
       };
     })
   : [];
-const dropsoConfigSocial = (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social;
+const dropsoConfigSocial = (config as typeof config & {
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    tiktok?: string | null;
+    snapchat?: string | null;
+    facebookUrl?: string | null;
+    instagramUrl?: string | null;
+    tiktokUrl?: string | null;
+    snapchatUrl?: string | null;
+  };
+}).social;
 const dropsoSocial = isDropso
   ? {
       whatsapp: storeWhatsApp(Astro.locals.store, { kind: "general", url: Astro.url.href })?.href ?? null,
-      facebook: dropsoConfigSocial?.facebook ?? null,
-      instagram: dropsoConfigSocial?.instagram ?? null,
-      tiktok: dropsoConfigSocial?.tiktok ?? null,
+      facebook: dropsoConfigSocial?.facebookUrl ?? dropsoConfigSocial?.facebook ?? null,
+      instagram: dropsoConfigSocial?.instagramUrl ?? dropsoConfigSocial?.instagram ?? null,
+      tiktok: dropsoConfigSocial?.tiktokUrl ?? dropsoConfigSocial?.tiktok ?? null,
+      snapchat: dropsoConfigSocial?.snapchatUrl ?? dropsoConfigSocial?.snapchat ?? null,
     }
   : {};
 const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, locale);
+const hasExplicitNonEditorialShowcase = Boolean(showcaseParam && showcaseParam !== "editorial");
 const isEditorialDefault =
   !active &&
   !isSolene &&
@@ -246,7 +259,8 @@ const isEditorialDefault =
   !isDropso &&
   !isUrbanStudio &&
   !isVelvetica &&
-  !isHale;
+  !isHale &&
+  !hasExplicitNonEditorialShowcase;
 const labels = {
   all: content.allProductsSection,
   featured: content.featuredSection,

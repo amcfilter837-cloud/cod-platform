@@ -1,4 +1,5 @@
 import { Suspense, lazy } from "react";
+import { MotionConfig } from "framer-motion";
 import type { StoreFrontContent } from "@/theme/content/types";
 
 const Vitrine360ShowroomMotion = lazy(() => import("./Vitrine360ShowroomMotion"));
@@ -44,7 +45,8 @@ export default function NicheMotionLoader({
   currency = "DZD",
 }: NicheMotionLoaderProps) {
   return (
-    <div data-motion-showcase={template}>
+    <MotionConfig reducedMotion="user">
+      <div data-motion-showcase={template}>
       <Suspense fallback={null}>
         {template === "vitrine" && (
           <Vitrine360ShowroomMotion
@@ -154,5 +156,6 @@ export default function NicheMotionLoader({
         )}
       </Suspense>
     </div>
+    </MotionConfig>
   );
 }

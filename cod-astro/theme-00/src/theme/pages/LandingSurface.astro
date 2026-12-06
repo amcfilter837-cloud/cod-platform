@@ -172,6 +172,8 @@ const showWatchBox =
   effectiveTemplate === "watch-box" ||
   effectiveTemplate === "luxury_velvet_box" ||
   effectiveTemplate === "luxury-watch-velvet-box" ||
+  showcaseParam === "watch-box" ||
+  showcaseParam === "luxury_velvet_box" ||
   (!templateParam && !isCosmos && isWatchBoxProduct);
 const isSkincareProduct = Boolean(
   landing.product &&
@@ -493,9 +495,10 @@ if (showVitrine) {
     catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
     socialLinks: {
       whatsapp: storeWhatsApp(Astro.locals.store, landing.product ? { kind: "product", product: landing.product.name, url: Astro.url.href } : { kind: "general", url: Astro.url.href })?.href ?? null,
-      facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
-      instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
-      tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+      facebook: (config as typeof config & { social?: { facebook?: string | null; facebookUrl?: string | null } }).social?.facebookUrl ?? (config as typeof config & { social?: { facebook?: string | null } }).social?.facebook ?? null,
+      instagram: (config as typeof config & { social?: { instagram?: string | null; instagramUrl?: string | null } }).social?.instagramUrl ?? (config as typeof config & { social?: { instagram?: string | null } }).social?.instagram ?? null,
+      tiktok: (config as typeof config & { social?: { tiktok?: string | null; tiktokUrl?: string | null } }).social?.tiktokUrl ?? (config as typeof config & { social?: { tiktok?: string | null } }).social?.tiktok ?? null,
+      snapchat: (config as typeof config & { social?: { snapchat?: string | null; snapchatUrl?: string | null } }).social?.snapchatUrl ?? (config as typeof config & { social?: { snapchat?: string | null } }).social?.snapchat ?? null,
     },
   };
 } else if (showUrbanStudio && urbanStudioData) {

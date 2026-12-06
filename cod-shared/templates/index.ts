@@ -7,6 +7,7 @@ export * from "./showcase-resolver";
 export * from "./sectors-16";
 export * from "./niche-landing-themes-6";
 export * from "./catalog-50";
+export * from "./unified-landing-registry";
 export {
   LANDING_TEMPLATES,
   LANDING_TEMPLATE_REGISTRY,

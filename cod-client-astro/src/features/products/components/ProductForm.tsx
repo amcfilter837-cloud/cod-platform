@@ -28,6 +28,7 @@ import {
 } from "@/features/landing-pages/api";
 import { withFallbackDemoVisuals } from "@/features/landing-pages/template-registry";
 import { cloneTemplateDocument } from "../../../../../cod-shared/landing-pages/builder";
+import { resolveCategoryShowcaseType } from "../../../../../cod-shared/templates/showcase-resolver";
 import {
   apiVariantOptions,
   calcMargin,
@@ -457,13 +458,39 @@ export function ProductForm({ productId }: { productId?: string }) {
               const firstImg = images[0];
               const primaryImageUrl =
                 firstImg.kind === "saved" ? firstImg.image.url : firstImg.url;
-              const builderConfig = withFallbackDemoVisuals(
-                cloneTemplateDocument("direct-cod"),
-                name.trim(),
-                "#0f172a",
-                "#38bdf8",
-                primaryImageUrl,
+              const secondImg = images[1];
+              const secondaryImageUrl = secondImg
+                ? secondImg.kind === "saved"
+                  ? secondImg.image.url
+                  : secondImg.url
+                : undefined;
+              const categoryName = groups.find((g) => g.id === categoryId)?.name;
+              const resolvedShowcase = resolveCategoryShowcaseType(
+                { name: name.trim(), categoryName },
+                categoryName,
               );
+              const validAuraHex = /^#[0-9a-fA-F]{6}$/.test(auraColorHex)
+                ? auraColorHex
+                : "#D97706";
+              const baseDoc = cloneTemplateDocument("direct-cod");
+              baseDoc.pageDesign.colors.primaryButton = validAuraHex;
+              baseDoc.pageDesign.colors.accentBadge = validAuraHex;
+              const builderConfig = withFallbackDemoVisuals(
+                baseDoc,
+                name.trim(),
+                validAuraHex,
+                "#0f172a",
+                cutoutImageUrl || primaryImageUrl,
+              );
+              for (const block of builderConfig.blocks) {
+                if (block.type === "HeroBanner") {
+                  const content = block.content as Record<string, unknown>;
+                  content.showcaseType = resolvedShowcase;
+                  if (secondaryImageUrl) {
+                    content.secondaryImageUrl = secondaryImageUrl;
+                  }
+                }
+              }
               const createdLp = await createLandingPage({
                 name: name.trim(),
                 ...(createdHandle ? { slug: createdHandle } : {}),

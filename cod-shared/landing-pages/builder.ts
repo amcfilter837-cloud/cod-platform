@@ -362,6 +362,10 @@ function resolveLandingTemplateMotionComponent(
       return "LuxuryPedestalMotion";
     case "perfumes-luxury-elixir":
       return "PerfumeAtelierMotion";
+    case "tech-specs":
+    case "electronics-anc-smartwatch":
+    case "electronics-pro-device":
+      return "TechShowcaseMotion";
   }
   if (template.subSector === "footwear") return "DiagonalStaircaseMotion";
   if (template.subSector === "kids" || template.sector === "kids_baby") return "KidsPlayfulStageMotion";
@@ -372,6 +376,7 @@ function resolveLandingTemplateMotionComponent(
   if (template.sector === "cosmetics_makeup") return "CosmeticsSwatchStudioMotion";
   if (template.sector === "skincare") return "SkincareRitualMotion";
   if (template.sector === "press_on_nails") return "PressOnNailsStudioMotion";
+  if (template.sector === "jewelry_accessories") return "LuxuryPedestalMotion";
   if (template.sector === "beauty_perfumes_salons") return "PerfumeAtelierMotion";
   if (template.sector === "appliances_electronics") return "AppliancesTechAtelierMotion";
   return "EditorialShowcaseMotion";

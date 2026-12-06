@@ -1,6 +1,22 @@
 import { z } from "zod";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
 import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
+
+const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[number]> = {
+  hale: "hale_editorial_tryon",
+  "vitrine-360-showroom": "vitrine_360_showroom",
+  "vitrine-360": "vitrine_360_showroom",
+  "solene-3d-ring-lookbook": "solene_3d_ring",
+  "solene-3d-ring": "solene_3d_ring",
+  "urban-studio-editorial": "urban_studio_editorial",
+  "urban-studio": "urban_studio_editorial",
+  "velvetica-dark-lookbook": "velvetica_dark_lookbook",
+  velvetica: "velvetica_dark_lookbook",
+  "dropso-editorial-dtc": "dropso_editorial_dtc",
+  dropso: "dropso_editorial_dtc",
+  "cosmos-boutique": "cosmos_boutique",
+  "auto-motion": "auto_motion",
+};
 import { THEME_KEY_RE } from "../../../../cod-shared/i18n/content-overrides";
 import { MediaKeySchema } from "@/openapi/schemas/media";
 
@@ -26,16 +42,7 @@ export const updateStoreSchema = z.object({
   themeId: z.string().regex(THEME_KEY_RE, "Invalid theme identifier").optional(),
   storefrontTemplate: z
     .preprocess(
-      (v) =>
-        v === "hale"
-          ? "hale_editorial_tryon"
-          : v === "urban-studio-editorial" || v === "urban-studio"
-            ? "urban_studio_editorial"
-            : v === "velvetica-dark-lookbook" || v === "velvetica"
-              ? "velvetica_dark_lookbook"
-              : v === "dropso-editorial-dtc" || v === "dropso"
-                ? "dropso_editorial_dtc"
-                : v,
+      (v) => (typeof v === "string" && v in STOREFRONT_TEMPLATE_ALIASES ? STOREFRONT_TEMPLATE_ALIASES[v] : v),
       z.enum(STOREFRONT_TEMPLATES),
     )
     .optional(),
