@@ -271,7 +271,11 @@
     "women": "Women's Apparel",
     "kids": "Kids & Baby",
     "footwear": "Footwear & Accessories",
-    "jewelry_accessories": "Jewelry & Accessories"
+    "jewelry_accessories": "Jewelry & Accessories",
+    "kids_baby": "Kids & Baby Care",
+    "robe_blanche": "Wedding Dresses",
+    "gifts_boxes": "Gifts & Boxes",
+    "cosmetics_makeup": "Cosmetics & Makeup"
   },
   "sectors_16": {
     "title": "16 Specialized Commercial Sector Themes"
@@ -326,5 +330,30 @@
     "linked_products_range": "Select 2 to 4 products",
     "loading_products": "Loading store products…",
     "no_products": "No active products found in store."
+  },
+  "registry_gallery": {
+    "title": "All Landing Page Templates",
+    "subtitle": "Every template is unlocked and ready to activate in 1 click with automatic demo visuals.",
+    "activate_btn": "Activate Template",
+    "activating": "Activating...",
+    "activated_success": "Template activated and landing page created",
+    "no_products_hint": "Add at least one product to activate and link a template.",
+    "add_product_cta": "Add Product",
+    "select_product_label": "Linked product:",
+    "demo_visual_badge": "Demo visuals ready",
+    "search_placeholder": "Search all templates...",
+    "empty_filter": "No templates match this category.",
+    "cats": {
+      "all": "All",
+      "apparel": "Apparel",
+      "perfumes": "Perfumes",
+      "footwear": "Footwear",
+      "watches_accessories": "Watches & Accessories",
+      "kids": "Kids & Baby",
+      "wedding": "Wedding Dresses",
+      "gifts": "Gifts",
+      "cosmetics": "Cosmetics",
+      "electronics": "Electronics"
+    }
   }
 }

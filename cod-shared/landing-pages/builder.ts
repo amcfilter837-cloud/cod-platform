@@ -113,16 +113,31 @@ export type LandingTemplateId =
   | "women_apparel"
   | "kids_baby_apparel"
   | "footwear_accessories"
+  | "perfumes-luxury-elixir"
   | "kids_baby_playful"
   | "kids_baby_essentials"
+  | "kids-organic-set"
+  | "kids-ortho-sneaker"
+  | "kids-maternity-bag"
   | "robe_blanche_princesse"
   | "robe_blanche_sirene"
+  | "bridal-princesse-lace"
+  | "bridal-sirene-modern"
+  | "bridal-complete-pack"
   | "gifts_boxes_curated"
   | "gifts_boxes_diy"
+  | "gift-men-luxury-box"
+  | "gift-women-royal-box"
+  | "gift-graduation-celebration"
   | "cosmetics_makeup_swatches"
   | "cosmetics_makeup_bundles"
+  | "cosmetics-matte-lip-kit"
+  | "cosmetics-glow-serum"
+  | "cosmetics-full-glam-set"
   | "hale-editorial-tryon"
+  | "vitrine-360-showroom"
   | "vitrine_360_showroom"
+  | "solene-3d-ring-lookbook"
   | "solene_3d_ring"
   | "luxury-watch-velvet-box";
 
@@ -141,7 +156,13 @@ export interface ConversionOptions {
   showComparisonTable?: boolean;
   showBoxSpecs?: boolean;
   showRatingHistogram?: boolean;
-  productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase";
+  productShowcaseStyle?:
+    | "grid"
+    | "clothing_rail"
+    | "cinematic_aura"
+    | "lookbook_hotspots"
+    | "diagonal_staircase"
+    | "auto_motion";
   clothingRailTitle?: string;
 }
 
@@ -266,7 +287,7 @@ export const ARCHETYPE_PRESETS: Record<DesignArchetype, ArchetypePreset> = {
 
 export interface LandingTemplateMeta {
   id: LandingTemplateId;
-  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories";
+  sector?: "apparel_men_women_kids" | "general" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories" | "beauty_perfumes_salons";
   subSector?: "men" | "women" | "kids" | "footwear";
   nameAr: string;
   nameFr: string;
@@ -1111,7 +1132,7 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     },
   },
   {
-    id: "vitrine_360_showroom",
+    id: "vitrine-360-showroom",
     sector: "general",
     nameAr: "قالب VITRINE 360° البانورامي",
     nameFr: "Vitrine 360 — Showroom panoramique",
@@ -1120,7 +1141,7 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     descFr: "Une vitrine panoramique qui répartit les produits actifs sur quatre murs, en lecture française de gauche à droite.",
     descEn: "A panoramic showroom that distributes active products across four walls, with an English left-to-right reading flow.",
     document: {
-      templateId: "vitrine_360_showroom",
+      templateId: "vitrine-360-showroom",
       mode: "builder",
       showStoreHeader: true,
       showMoreProducts: true,
@@ -1150,7 +1171,7 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     },
   },
   {
-    id: "solene_3d_ring",
+    id: "solene-3d-ring-lookbook",
     sector: "jewelry_accessories",
     nameAr: "Solène — الحلقة ثلاثية الأبعاد وعجلة الإطلالات",
     nameFr: "Solène — Anneau 3D et roue d'assortiment",
@@ -1159,7 +1180,7 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     descFr: "Anneau 3D qui tourne sur la bague, et une roue d'assortiment qui regroupe 5–8 looks à partir des produits existants avec photo mannequin, vignette look et 2–4 produits liés.",
     descEn: "3D ring orbiting the band, plus a lookbook wheel that groups 5–8 looks from existing products with model photo, outfit thumbnail, and 2–4 linked products.",
     document: {
-      templateId: "solene_3d_ring",
+      templateId: "solene-3d-ring-lookbook",
       mode: "builder",
       showStoreHeader: false,
       showMoreProducts: false,
@@ -1233,10 +1254,476 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
       ],
     },
   },
+  // Perfumes
+  {
+    id: "perfumes-luxury-elixir",
+    sector: "beauty_perfumes_salons",
+    nameAr: "عطور فاخرة — هرم النوتات والعرض الزجاجي",
+    nameFr: "Parfums de Luxe — Pyramide Olfactive",
+    nameEn: "Luxury Perfumes — Olfactory Atelier",
+    descAr: "عرض تفاعلي للعطور مع هرم النوتات، الثبات والفوحان، وخيارات السعات 30/50/100 مل.",
+    descFr: "Vitrine parfum avec pyramide olfactive, tenue, sillage et formats 30/50/100 ml.",
+    descEn: "Interactive perfume showcase with olfactory pyramid, longevity meter, and 30/50/100ml sizes.",
+    document: {
+      templateId: "perfumes-luxury-elixir",
+      conversionOptions: { productShowcaseStyle: "cinematic_aura", showBundleTiers: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Readex Pro",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#0B0B0C",
+          surface: "#161618",
+          textPrimary: "#F9FAFB",
+          textSecondary: "#9CA3AF",
+          primaryButton: "#D4AF37",
+          primaryButtonText: "#0B0B0C",
+          accentBadge: "#D4AF37",
+        },
+        shape: { borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine", cardShadow: "elevated" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("FeaturesGrid"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("ReviewsVoiceNotes"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  // Kids & Baby — 3 niche templates
+  {
+    id: "kids-organic-set",
+    sector: "kids_baby",
+    nameAr: "طقم أطفال قطني عضوي",
+    nameFr: "Ensemble Bébé Coton Bio",
+    nameEn: "Kids Organic Cotton Set",
+    descAr: "طقم ملابس قطن عضوي لطيف على البشرة مع اختيار العمر واللون وباقة التوفير.",
+    descFr: "Ensemble en coton bio doux pour la peau avec sélection par âge et pack duo.",
+    descEn: "Skin-safe organic cotton kids set with age selector, color sync, and multi-pack offer.",
+    document: {
+      templateId: "kids-organic-set",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBundleTiers: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#F0F9FF",
+          surface: "#FFFFFF",
+          textPrimary: "#0F172A",
+          textSecondary: "#475569",
+          primaryButton: "#0284C7",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#38BDF8",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("TrustBadges"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "kids-ortho-sneaker",
+    sector: "kids_baby",
+    nameAr: "حذاء أطفال طبي مريح",
+    nameFr: "Basket Orthopédique Enfant",
+    nameEn: "Kids Orthopedic Sneaker",
+    descAr: "حذاء طبي مرن لدعم خطوات الطفل مع جدول المقاسات والضمان.",
+    descFr: "Basket orthopédique souple pour le confort de marche avec guide des pointures.",
+    descEn: "Flexible orthopedic kids sneaker with arch support, size guide, and COD inspection.",
+    document: {
+      templateId: "kids-ortho-sneaker",
+      conversionOptions: { productShowcaseStyle: "diagonal_staircase" },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        colors: {
+          background: "#FEFCE8",
+          surface: "#FFFFFF",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#16A34A",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#FACC15",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("FeaturesGrid"),
+        createDefaultBlock("CodOrderForm"),
+        createDefaultBlock("FaqAccordion"),
+      ],
+    },
+  },
+  {
+    id: "kids-maternity-bag",
+    sector: "kids_baby",
+    nameAr: "حقيبة الأم والرضيع المتكاملة",
+    nameFr: "Sac Maternité & Bébé Complet",
+    nameEn: "Maternity & Baby Organizer Bag",
+    descAr: "حقيبة متعددة الجيوب للأم والرضيع مع سرير مدمج وتوصيل سريع.",
+    descFr: "Sac à langer multi-poches avec matelas intégré et livraison rapide 69 wilayas.",
+    descEn: "Multi-pocket maternity bag with foldable changing pad and fast nationwide COD.",
+    document: {
+      templateId: "kids-maternity-bag",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBundleTiers: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        colors: {
+          background: "#FFFDF9",
+          surface: "#FFFFFF",
+          textPrimary: "#1E293B",
+          textSecondary: "#64748B",
+          primaryButton: "#EA580C",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#FDBA74",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ProblemSolution"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  // Bridal / Robe Blanche — 3 niche templates
+  {
+    id: "bridal-princesse-lace",
+    sector: "robe_blanche",
+    nameAr: "فستان زفاف أميرة بالدانتيل",
+    nameFr: "Robe Princesse Dentelle Royale",
+    nameEn: "Bridal Princesse Lace Gown",
+    descAr: "فستان زفاف ملكي بتفاصيل دانتيل فرنسية مع حجز القياس والتفصيل.",
+    descFr: "Robe de mariée princesse en dentelle fine avec prise de mesures personnalisée.",
+    descEn: "Royal princess lace bridal gown with silhouette zoom and custom fitting notes.",
+    document: {
+      templateId: "bridal-princesse-lace",
+      conversionOptions: { productShowcaseStyle: "auto_motion" },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Readex Pro",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FDFBF7",
+          surface: "#F7F1E5",
+          textPrimary: "#292524",
+          textSecondary: "#78716C",
+          primaryButton: "#C5A059",
+          primaryButtonText: "#292524",
+          accentBadge: "#9F1239",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "none" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("ReviewsVoiceNotes"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "bridal-sirene-modern",
+    sector: "robe_blanche",
+    nameAr: "فستان زفاف حورية عصري",
+    nameFr: "Robe Sirène Moderne",
+    nameEn: "Bridal Sirène Modern Cut",
+    descAr: "تصميم حورية أنيق يبرز التفاصيل الدقيقة مع خيارات الطرحة.",
+    descFr: "Coupe sirène moderne avec détails brodés et options voile assorti.",
+    descEn: "Modern mermaid silhouette with embroidered back view and matching veil options.",
+    document: {
+      templateId: "bridal-sirene-modern",
+      conversionOptions: { productShowcaseStyle: "auto_motion" },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FAF9F6",
+          surface: "#FFFFFF",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#BE185D",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#C5A059",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "gradient", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("FeaturesGrid"),
+        createDefaultBlock("FaqAccordion"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "bridal-complete-pack",
+    sector: "robe_blanche",
+    nameAr: "باقة العروس المتكاملة (فستان + طرحة + إكسسوار)",
+    nameFr: "Pack Mariée Complet (Robe + Voile + Parure)",
+    nameEn: "Complete Bridal Pack (Gown + Veil + Tiara)",
+    descAr: "باقة زفاف كاملة تشمل الفستان والطرحة والتاج بتخفيض خاص.",
+    descFr: "Coffret mariée complet incluant robe, voile et parure à tarif privilégié.",
+    descEn: "All-in-one bridal bundle with gown, veil, and accessories at a special pack price.",
+    document: {
+      templateId: "bridal-complete-pack",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBundleTiers: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Readex Pro",
+        fontFamilyLatin: "Playfair Display",
+        colors: {
+          background: "#FFFDF9",
+          surface: "#F9F4EA",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#9F1239",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#C5A059",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("TrustBadges"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  // Gifts & Boxes — 3 niche templates
+  {
+    id: "gift-men-luxury-box",
+    sector: "gifts_boxes",
+    nameAr: "بوكس هدايا رجالي فاخر",
+    nameFr: "Coffret Cadeau Homme Luxe",
+    nameEn: "Men's Luxury Gift Box",
+    descAr: "علبة هدايا رجالية فاخرة (ساعة + عطر + محفظة) مع تغليف وبطاقة إهداء.",
+    descFr: "Coffret homme raffiné (montre + parfum + portefeuille) avec ruban et carte vœux.",
+    descEn: "Curated men's luxury gift box (watch + fragrance + wallet) with ribbon & gift card.",
+    document: {
+      templateId: "gift-men-luxury-box",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBoxSpecs: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        colors: {
+          background: "#0F1115",
+          surface: "#181B22",
+          textPrimary: "#F8FAFC",
+          textSecondary: "#94A3B8",
+          primaryButton: "#D4AF37",
+          primaryButtonText: "#0F1115",
+          accentBadge: "#D4AF37",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("FeaturesGrid"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "gift-women-royal-box",
+    sector: "gifts_boxes",
+    nameAr: "بوكس هدايا نسائي ملكي",
+    nameFr: "Coffret Cadeau Femme Royal",
+    nameEn: "Women's Royal Gift Box",
+    descAr: "بوكس هدايا نسائي أنيق مع كشف تفاعلي للمحتويات وتغليف فاخر.",
+    descFr: "Coffret femme royal avec ouverture interactive et emballage soigné.",
+    descEn: "Royal women's gift box with interactive lid unveil, ribbon selector, and message card.",
+    document: {
+      templateId: "gift-women-royal-box",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBoxSpecs: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#FFF9F8",
+          surface: "#FDF2F4",
+          textPrimary: "#450A0A",
+          textSecondary: "#9F1239",
+          primaryButton: "#BE185D",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F59E0B",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("TrustBadges"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "gift-graduation-celebration",
+    sector: "gifts_boxes",
+    nameAr: "بوكس التخرج والمناسبات السعيدة",
+    nameFr: "Coffret Diplôme & Célébration",
+    nameEn: "Graduation & Celebration Box",
+    descAr: "هدية مثالية لحفلات التخرج والنجاح مع كتابة الاسم والرسالة.",
+    descFr: "Coffret idéal pour remise de diplôme et réussite avec personnalisation.",
+    descEn: "Celebration & graduation gift box with custom name engraving and gift note.",
+    document: {
+      templateId: "gift-graduation-celebration",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBoxSpecs: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Cairo",
+        colors: {
+          background: "#FDFBF7",
+          surface: "#FFFFFF",
+          textPrimary: "#1C1917",
+          textSecondary: "#78716C",
+          primaryButton: "#9F1239",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#D97706",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("ReviewsVoiceNotes"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  // Cosmetics & Makeup — 3 niche templates
+  {
+    id: "cosmetics-matte-lip-kit",
+    sector: "cosmetics_makeup",
+    nameAr: "طقم أحمر شفاه مطفي بثبات طويل",
+    nameFr: "Kit Rouge à Lèvres Mat Longue Tenue",
+    nameEn: "Matte Lip Kit — Swatch Studio",
+    descAr: "اختيار الدرجات المباشر مع معاينة على درجات البشرة وعرض الحزمة.",
+    descFr: "Sélection de teintes en direct avec aperçu carnation et offre duo.",
+    descEn: "Live lip shade swatch studio with skin-tone preview and multi-shade bundle.",
+    document: {
+      templateId: "cosmetics-matte-lip-kit",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBundleTiers: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        colors: {
+          background: "#FFFDFC",
+          surface: "#FBF5F3",
+          textPrimary: "#1F1F1F",
+          textSecondary: "#6B7280",
+          primaryButton: "#DB2777",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F472B6",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "pill", buttonAnimation: "pulse" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ImageStack"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "cosmetics-glow-serum",
+    sector: "cosmetics_makeup",
+    nameAr: "سيروم النضارة والإشراقة اليومية",
+    nameFr: "Sérum Éclat & Hydratation",
+    nameEn: "Daily Glow Serum Funnel",
+    descAr: "صفحة تحويل لمنتجات العناية بالبشرة مع خطوات الاستخدام والنتائج.",
+    descFr: "Page conversion soin visage avec étapes d'application et résultats.",
+    descEn: "Skincare conversion page with usage steps, before/after proof, and COD form.",
+    document: {
+      templateId: "cosmetics-glow-serum",
+      conversionOptions: { productShowcaseStyle: "auto_motion" },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#FFFBF5",
+          surface: "#FFFFFF",
+          textPrimary: "#1E293B",
+          textSecondary: "#64748B",
+          primaryButton: "#D97706",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#FBBF24",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "gradient", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("ProblemSolution"),
+        createDefaultBlock("ComparisonTable"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "cosmetics-full-glam-set",
+    sector: "cosmetics_makeup",
+    nameAr: "طقم المكياج المتكامل Full Glam",
+    nameFr: "Coffret Maquillage Full Glam -15%",
+    nameEn: "Full Glam Makeup Set",
+    descAr: "مجموعة مكياج شاملة مع تنسيق الدرجات وخصم الباقة الكاملة.",
+    descFr: "Coffret maquillage complet avec assortiment de teintes et remise pack.",
+    descEn: "Complete glam kit with unified shade selector, bundle discount, and instant COD.",
+    document: {
+      templateId: "cosmetics-full-glam-set",
+      conversionOptions: { productShowcaseStyle: "auto_motion", showBundleTiers: true },
+      pageDesign: {
+        ...DEFAULT_PAGE_DESIGN,
+        fontFamilyAr: "Tajawal",
+        colors: {
+          background: "#FAF5FF",
+          surface: "#FFFFFF",
+          textPrimary: "#2D1B2E",
+          textSecondary: "#7E6584",
+          primaryButton: "#C026D3",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#F0ABFC",
+        },
+        shape: { ...DEFAULT_PAGE_DESIGN.shape, borderRadius: "24px", buttonStyle: "gradient", buttonAnimation: "shine" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("TrustBadges"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
 ];
 
+export const LANDING_TEMPLATE_REGISTRY: Record<string, LandingTemplateMeta> = Object.fromEntries(
+  LANDING_TEMPLATES.map((template) => [template.id, template]),
+);
+
+const TEMPLATE_ID_ALIASES: Record<string, LandingTemplateId> = {
+  vitrine_360_showroom: "vitrine-360-showroom",
+  solene_3d_ring: "solene-3d-ring-lookbook",
+};
+
+export function getLandingTemplateById(templateId: string): LandingTemplateMeta | undefined {
+  const canonicalId = TEMPLATE_ID_ALIASES[templateId] ?? templateId;
+  return LANDING_TEMPLATE_REGISTRY[canonicalId];
+}
+
 export function cloneTemplateDocument(templateId: LandingTemplateId): LandingBuilderDocument {
-  const found = LANDING_TEMPLATES.find((t) => t.id === templateId) ?? LANDING_TEMPLATES[1]!;
+  const found = getLandingTemplateById(templateId) ?? LANDING_TEMPLATES[1]!;
   return JSON.parse(JSON.stringify(found.document)) as LandingBuilderDocument;
 }
 

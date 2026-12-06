@@ -8,6 +8,7 @@ import { z } from "@hono/zod-openapi";
 import { ProductCategoryRowSchema } from "./products";
 import { MediaDeliverySchema, MediaImageSchema } from "./media";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
+import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
 
 /** A store language (`cod-shared/i18n/locales.ts`). */
 export const StoreLocaleEnum = z.enum(STORE_LOCALES);
@@ -51,7 +52,7 @@ export const StoreSchema = z
       description: 'The storefront theme\'s slug, e.g. "theme-00"',
       example: "theme-00",
      }),
-      storefrontTemplate: z.enum(["cosmos_boutique", "hale", "vitrine_360_showroom", "solene_3d_ring"]).openapi({ description: "The storefront presentation mode", example: "cosmos_boutique" }),
+      storefrontTemplate: z.enum(STOREFRONT_TEMPLATES).openapi({ description: "The storefront presentation mode", example: "auto_motion" }),
      storeSector: z.enum(["apparel", "general"]).openapi({ description: "The store sector used for presentation recommendations", example: "apparel" }),
     lang: StoreLocaleEnum.openapi({
       description: "The store's primary language: its storefront language and first fallback",
@@ -488,9 +489,17 @@ export const StoreConfigSchema = z
         "The merchant's values for the requesting theme's settings, as saved, by setting key; empty without `theme`. The theme reads them against its declaration (`resolveThemeSettings` in `@wocart/theme`), which falls back to its defaults.",
       example: { font: "Tajawal", headerMenu: "main-menu" },
     }),
-    productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase"]).default("grid").openapi({
+    productShowcaseStyle: z.enum(["grid", "clothing_rail", "cinematic_aura", "lookbook_hotspots", "diagonal_staircase", "auto_motion"]).default("auto_motion").openapi({
       description: "Storefront product showcase layout style",
       example: "cinematic_aura",
+    }),
+    storefrontTemplate: z.enum(STOREFRONT_TEMPLATES).default("auto_motion").openapi({
+      description: "The storefront presentation mode",
+      example: "auto_motion",
+    }),
+    storeSector: z.enum(["apparel", "general"]).default("apparel").openapi({
+      description: "The store sector used for presentation recommendations",
+      example: "apparel",
     }),
     whatsappNumber: z.string(),
     facebookUrl: z.string(),

@@ -22,6 +22,13 @@ import {
   updateVariant,
 } from "@/features/products/api";
 import {
+  createLandingPage,
+  listLandingPages,
+  publishLandingPage,
+} from "@/features/landing-pages/api";
+import { withFallbackDemoVisuals } from "@/features/landing-pages/template-registry";
+import { cloneTemplateDocument } from "../../../../../cod-shared/landing-pages/builder";
+import {
   apiVariantOptions,
   calcMargin,
   generateCombinations,
@@ -400,6 +407,7 @@ export function ProductForm({ productId }: { productId?: string }) {
       // Track how far the multi-step save got so the failure message can say
       // WHAT failed and the retry can never duplicate the product.
       let savedId: string | null = null;
+      let createdHandle: string | undefined;
       let failedStep: "variants" | "images" | null = null;
       let failedVariantLabel: string | null = null;
       try {
@@ -407,7 +415,9 @@ export function ProductForm({ productId }: { productId?: string }) {
           await updateProduct(productId, data as never);
           savedId = productId;
         } else {
-          savedId = (await createProduct(data as never)).data.id;
+          const created = (await createProduct(data as never)).data;
+          savedId = created.id;
+          createdHandle = created.handle;
         }
 
         if (hasVariants) {
@@ -440,6 +450,32 @@ export function ProductForm({ productId }: { productId?: string }) {
           await deleteVariant(savedId, variantId);
         }
         await saveImages(savedId);
+        if (!editing && images.length > 0) {
+          try {
+            const existingPages = await listLandingPages({ productId: savedId });
+            if (existingPages.length === 0) {
+              const firstImg = images[0];
+              const primaryImageUrl =
+                firstImg.kind === "saved" ? firstImg.image.url : firstImg.url;
+              const builderConfig = withFallbackDemoVisuals(
+                cloneTemplateDocument("direct-cod"),
+                name.trim(),
+                "#0f172a",
+                "#38bdf8",
+                primaryImageUrl,
+              );
+              const createdLp = await createLandingPage({
+                name: name.trim(),
+                ...(createdHandle ? { slug: createdHandle } : {}),
+                productId: savedId,
+                builderConfig,
+              });
+              await publishLandingPage(createdLp.data.id);
+            }
+          } catch {
+            // Non-blocking: product and images are already saved
+          }
+        }
         failedStep = null;
         notify.flashSuccess(t(editing ? "form.success_edit" : "form.success_add"));
         window.location.assign("/products");

@@ -271,7 +271,11 @@
     "women": "Mode Femme",
     "kids": "Enfant & Bébé",
     "footwear": "Chaussures & Accessoires",
-    "jewelry_accessories": "Bijoux & Accessoires"
+    "jewelry_accessories": "Bijoux & Accessoires",
+    "kids_baby": "Enfants & Bébés",
+    "robe_blanche": "Robes de Mariée",
+    "gifts_boxes": "Cadeaux & Coffrets",
+    "cosmetics_makeup": "Cosmétiques & Maquillage"
   },
   "sectors_16": {
     "title": "16 Thèmes Sectoriels Spécialisés"
@@ -327,5 +331,30 @@
     "linked_products_range": "Sélectionnez 2 à 4 produits",
     "loading_products": "Chargement des produits…",
     "no_products": "Aucun produit actif trouvé."
+  },
+  "registry_gallery": {
+    "title": "Catalogue complet des modèles",
+    "subtitle": "Tous les modèles sont débloqués et activables en 1 clic avec visuels de démo automatiques.",
+    "activate_btn": "Activer le modèle",
+    "activating": "Activation...",
+    "activated_success": "Modèle activé et page de destination créée",
+    "no_products_hint": "Ajoutez au moins un produit pour activer un modèle.",
+    "add_product_cta": "Ajouter un produit",
+    "select_product_label": "Produit lié :",
+    "demo_visual_badge": "Visuels démo prêts",
+    "search_placeholder": "Rechercher dans tous les modèles...",
+    "empty_filter": "Aucun modèle ne correspond à cette catégorie.",
+    "cats": {
+      "all": "Tout",
+      "apparel": "Vêtements",
+      "perfumes": "Parfums",
+      "footwear": "Chaussures",
+      "watches_accessories": "Montres & Accessoires",
+      "kids": "Enfants & Bébés",
+      "wedding": "Robes de Mariée",
+      "gifts": "Cadeaux",
+      "cosmetics": "Cosmétiques",
+      "electronics": "Électronique"
+    }
   }
 }

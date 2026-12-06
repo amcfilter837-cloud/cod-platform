@@ -6,6 +6,8 @@ import { BridalRunwayMotion } from "./BridalRunwayMotion";
 import { GiftBoxUnveilMotion } from "./GiftBoxUnveilMotion";
 import { CosmeticsSwatchStudioMotion } from "./CosmeticsSwatchStudioMotion";
 import { LuxuryPedestalMotion } from "./LuxuryPedestalMotion";
+import { TechShowcaseMotion } from "./TechShowcaseMotion";
+import { EditorialShowcaseMotion } from "./EditorialShowcaseMotion";
 import type { StoreFrontContent } from "@/theme/content/types";
 
 export interface MotionShowcaseProduct {
@@ -25,7 +27,9 @@ interface Props {
     | "bridal_runway_motion"
     | "gift_box_unveil_motion"
     | "cosmetics_swatch_studio_motion"
-    | "luxury_velvet_box_motion";
+    | "luxury_velvet_box_motion"
+    | "tech_showcase_motion"
+    | "editorial_showcase_motion";
   products: MotionShowcaseProduct[];
   title?: string;
   content?: StoreFrontContent;
@@ -36,6 +40,20 @@ interface Props {
 const image = (product: MotionShowcaseProduct) => product.images[0] || "";
 
 export default function MotionShowcase({ mode, products, title, content, isRTL, currency }: Props) {
+  if (products.length === 0) return null;
+  if (mode === "tech_showcase_motion") {
+    return <TechShowcaseMotion><ProductStrip products={products} title={title} /></TechShowcaseMotion>;
+  }
+  if (mode === "editorial_showcase_motion") {
+    return (
+      <EditorialShowcaseMotion
+        product={products[0]!}
+        onOrder={() => {
+          document.getElementById("order-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
+    );
+  }
   if (mode === "luxury_velvet_box_motion") {
     return (
       <LuxuryPedestalMotion

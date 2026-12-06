@@ -1,13 +1,53 @@
 import { useState } from "react";
-import { Check, Palette, Store } from "lucide-react";
-import { Badge, Input } from "@/components/ui";
+import { Check, ExternalLink, Loader2, Palette, Sparkles, Store } from "lucide-react";
+import { Badge, Button, Input } from "@/components/ui";
 import { useT } from "@/i18n/react";
+import { notify } from "@/lib/notify";
 import { STOREFRONT_THEME_OPTIONS } from "@/theme/config";
 import { ImageUploader } from "@/features/uploads/components/ImageUploader";
 import type { MediaImage } from "@/features/uploads/api";
 import type { StoreConfig, UpdateStoreData } from "@/features/settings/types";
 import { FieldRow, SettingsSection } from "@/features/settings/components/SettingsSection";
-import { STOREFRONT_TEMPLATES } from "../../../../../cod-shared/templates/vitrine-360";
+import {
+  STOREFRONT_TEMPLATES,
+  type StorefrontTemplateKey,
+} from "../../../../../cod-shared/templates/vitrine-360";
+
+const TEMPLATE_VISUALS: Record<
+  StorefrontTemplateKey,
+  { previewParam: string; gradient: string; accent: string; badgeText: string }
+> = {
+  cosmos_boutique: {
+    previewParam: "cosmos_boutique",
+    gradient: "from-slate-900 via-indigo-950 to-slate-800",
+    accent: "#6366f1",
+    badgeText: "HUB",
+  },
+  auto_motion: {
+    previewParam: "auto_motion",
+    gradient: "from-emerald-950 via-teal-900 to-slate-900",
+    accent: "#10b981",
+    badgeText: "MOTION",
+  },
+  hale_editorial_tryon: {
+    previewParam: "hale",
+    gradient: "from-stone-900 via-amber-950 to-neutral-900",
+    accent: "#d97706",
+    badgeText: "TRY-ON",
+  },
+  vitrine_360_showroom: {
+    previewParam: "vitrine",
+    gradient: "from-zinc-900 via-sky-950 to-slate-900",
+    accent: "#38bdf8",
+    badgeText: "360°",
+  },
+  solene_3d_ring: {
+    previewParam: "solene",
+    gradient: "from-[#171614] via-[#2c2824] to-[#4a443c]",
+    accent: "#ECE8DF",
+    badgeText: "3D RING",
+  },
+};
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */
 export function GeneralSettings({
@@ -20,11 +60,40 @@ export function GeneralSettings({
   const t = useT("settings");
   const [name, setName] = useState(storeConfig.name);
   const [themeId, setThemeId] = useState(storeConfig.themeId || "theme-00");
-  const [storefrontTemplate, setStorefrontTemplate] = useState(storeConfig.storefrontTemplate || "cosmos_boutique");
+  const [storefrontTemplate, setStorefrontTemplate] = useState<StorefrontTemplateKey>(
+    storeConfig.storefrontTemplate || "cosmos_boutique",
+  );
+  const [activatingTemplate, setActivatingTemplate] = useState<StorefrontTemplateKey | null>(null);
   const [storeSector, setStoreSector] = useState(storeConfig.storeSector || "general");
   const [logo, setLogo] = useState<MediaImage | null>(storeConfig.logo);
   const [currencySymbol, setCurrencySymbol] = useState(storeConfig.currencySymbol);
   const [domain, setDomain] = useState(storeConfig.domain ?? "");
+
+  const storefrontBaseUrl = storeConfig.domain
+    ? `https://${storeConfig.domain.replace(/^https?:\/\//i, "").replace(/\/+$/, "")}`
+    : "http://localhost:4321";
+
+  async function handleActivateTemplate(template: StorefrontTemplateKey) {
+    if (activatingTemplate) return;
+    setActivatingTemplate(template);
+    setStorefrontTemplate(template);
+    try {
+      await onSave({
+        name: name.trim() || storeConfig.name,
+        themeId,
+        storefrontTemplate: template,
+        storeSector,
+        logoKey: logo?.key ?? null,
+        currencySymbol: currencySymbol.trim() || storeConfig.currencySymbol,
+        domain: domain.trim() === "" ? null : domain.trim(),
+      });
+      notify.success(t("store.appearance_activated"));
+    } catch (cause) {
+      notify.error(cause instanceof Error ? cause.message : t("store.error_load"));
+    } finally {
+      setActivatingTemplate(null);
+    }
+  }
 
   return (
     <SettingsSection
@@ -53,42 +122,98 @@ export function GeneralSettings({
         />
       </FieldRow>
       <FieldRow label={t("store.appearance_label")} help={t("store.appearance_hint")}>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {STOREFRONT_TEMPLATES.map((template) => {
             const selected = storefrontTemplate === template;
+            const activating = activatingTemplate === template;
+            const visual = TEMPLATE_VISUALS[template];
+            const previewUrl = `${storefrontBaseUrl}/?template=${encodeURIComponent(visual.previewParam)}`;
             return (
-              <button
+              <div
                 key={template}
-                type="button"
                 onClick={() => setStorefrontTemplate(template)}
-                className={`relative rounded-xl border p-3.5 text-start transition-all ${selected ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border bg-card hover:border-foreground/30"}`}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setStorefrontTemplate(template);
+                  }
+                }}
+                className={`group relative flex cursor-pointer flex-col justify-between rounded-xl border p-3.5 text-start transition-all ${
+                  selected
+                    ? "border-primary bg-primary/5 shadow-sm ring-1 ring-primary"
+                    : "border-border bg-card hover:border-foreground/30"
+                }`}
               >
-                <span className="font-semibold text-sm">{t(`store.appearance_${template}_name`)}</span>
-                {template === "hale" && storeSector === "apparel" && <Badge tone="success" className="ms-2">{t("store.appearance_recommended")}</Badge>}
-                <span className="mt-1 block text-xs text-muted-foreground">{t(`store.appearance_${template}_desc`)}</span>
-                {template === "vitrine_360_showroom" && (
+                <div>
+                  <div
+                    className={`mb-3 flex h-20 flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br p-2.5 text-white ${visual.gradient}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                        style={{ backgroundColor: `${visual.accent}25`, color: visual.accent, border: `1px solid ${visual.accent}55` }}
+                      >
+                        <Sparkles size={10} aria-hidden="true" />
+                        {visual.badgeText}
+                      </span>
+                      {selected && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                          <Check size={10} strokeWidth={3} aria-hidden="true" />
+                          {t("store.appearance_active")}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-1.5 w-10 rounded-full bg-white/70" />
+                      <span className="h-1.5 w-6 rounded-full bg-white/35" />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-sm font-bold text-foreground">
+                      {t(`store.appearance_${template}_name`)}
+                    </span>
+                    {template === "hale_editorial_tryon" && storeSector === "apparel" && (
+                      <Badge tone="success">{t("store.appearance_recommended")}</Badge>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {t(`store.appearance_${template}_desc`)}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={selected ? "secondary" : "primary"}
+                    disabled={Boolean(activatingTemplate)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      void handleActivateTemplate(template);
+                    }}
+                  >
+                    {activating ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : selected ? (
+                      <Check size={13} />
+                    ) : null}
+                    <span>{selected ? t("store.appearance_active") : t("store.appearance_activate")}</span>
+                  </Button>
                   <a
-                    href="http://localhost:4321/?template=vitrine"
+                    href={previewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(event) => event.stopPropagation()}
-                    className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline underline-offset-2"
                   >
-                    {t("store.appearance_preview")}
+                    <span>{t("store.appearance_live_preview")}</span>
+                    <ExternalLink size={12} aria-hidden="true" />
                   </a>
-                )}
-                {template === "solene_3d_ring" && (
-                  <a
-                    href="http://localhost:4321/?template=solene"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
-                  >
-                    {t("store.appearance_preview")}
-                  </a>
-                )}
-              </button>
+                </div>
+              </div>
             );
           })}
         </div>

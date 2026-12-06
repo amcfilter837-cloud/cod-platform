@@ -2,7 +2,7 @@ import { and, eq, notInArray } from "drizzle-orm";
 import { storeContentOverrides, storeLocales, storeSettings, storeThemeSettings, stores } from "../db/schema";
 import type { AppDb } from "../db/client";
 import type { LocaleRow } from "../stores/settings";
-import type { StorefrontTemplateKey } from "../templates/solene-3d-ring";
+import { normalizeStorefrontTemplate, type StorefrontTemplateKey } from "../templates/solene-3d-ring";
 
 type StoreUpdate = Partial<typeof stores.$inferInsert> & {
   storefrontTemplate?: StorefrontTemplateKey;
@@ -29,7 +29,7 @@ export async function getStorePresentation(
     .get();
   if (!row) return undefined;
   return {
-    storefrontTemplate: row.storefrontTemplate,
+    storefrontTemplate: normalizeStorefrontTemplate(row.storefrontTemplate),
     storeSector: row.storeSector === "general" ? "general" : "apparel",
   };
 }

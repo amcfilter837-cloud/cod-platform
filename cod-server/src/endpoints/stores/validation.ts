@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
+import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
 import { THEME_KEY_RE } from "../../../../cod-shared/i18n/content-overrides";
 import { MediaKeySchema } from "@/openapi/schemas/media";
 
@@ -23,7 +24,9 @@ export const updateStoreSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   /** The storefront theme slug (e.g. theme-00, theme-01, theme-02, theme-03, theme-04, theme-05). */
   themeId: z.string().regex(THEME_KEY_RE, "Invalid theme identifier").optional(),
-  storefrontTemplate: z.enum(["cosmos_boutique", "hale", "vitrine_360_showroom", "solene_3d_ring"]).optional(),
+  storefrontTemplate: z
+    .preprocess((v) => (v === "hale" ? "hale_editorial_tryon" : v), z.enum(STOREFRONT_TEMPLATES))
+    .optional(),
   storeSector: z.enum(["apparel", "general"]).optional(),
   /** The logo's Media Key, from a completed upload; null removes it. */
   logoKey: MediaKeySchema.nullable().optional(),

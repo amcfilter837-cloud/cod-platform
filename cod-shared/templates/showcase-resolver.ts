@@ -2,7 +2,8 @@ export type ShowcaseType =
   | "apparel_rail"
   | "perfume_atelier"
   | "diagonal_staircase"
-  | "luxury_pedestal" | "luxury_velvet_box"
+  | "luxury_pedestal"
+  | "luxury_velvet_box"
   | "tech_showcase"
   | "editorial_showcase"
   | "kids_playful_stage"
@@ -11,16 +12,141 @@ export type ShowcaseType =
   | "cosmetics_swatch_studio"
   | "grid";
 
-export function resolveCategoryShowcaseType(categoryOrSector: string, title?: string): ShowcaseType {
-  const c = `${categoryOrSector ?? ""} ${title ?? ""}`.toLowerCase();
-  if (c.includes("luxury_velvet_box")) return "luxury_velvet_box"; if (c.includes("brid") || c.includes("robe_blanche") || c.includes("wedding") || c.includes("mari") || c.includes("زفاف") || c.includes("عروس")) return "bridal_runway";
-  if (c.includes("kids") || c.includes("baby") || c.includes("enfant") || c.includes("bébé") || c.includes("أطفال") || c.includes("رضيع") || c.includes("بيبي")) return "kids_playful_stage";
-  if (c.includes("gift") || c.includes("box") || c.includes("cadeau") || c.includes("coffret") || c.includes("هدية") || c.includes("هدايا") || c.includes("بوكس")) return "gift_box_unveil";
-  if (c.includes("cosmetic") || c.includes("makeup") || c.includes("maquill") || c.includes("مكياج") || c.includes("روج") || c.includes("سيروم") || c.includes("كريم") || c.includes("تجميل")) return "cosmetics_swatch_studio";
-  if (c.includes("perfume") || c.includes("beauty") || c.includes("parfum") || c.includes("عطر") || c.includes("عطور") || c.includes("برفان")) return "perfume_atelier";
-  if (c.includes("staircase") || c.includes("footwear") || c.includes("chaussure") || c.includes("sneaker") || c.includes("boots") || c.includes("حذاء") || c.includes("أحذية") || c.includes("باسكات") || c.includes("سبادري")) return "diagonal_staircase";
-  if (c.includes("apparel") || c.includes("clothing") || c.includes("t-shirt") || c.includes("hoodie") || c.includes("veste") || c.includes("pantalon") || c.includes("قميص") || c.includes("سروال") || c.includes("هودي") || c.includes("جاكيت") || c.includes("ملابس") || c.includes("فستان")) return "apparel_rail";
-  if (c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) return "luxury_velvet_box";
-  if (c.includes("phone") || c.includes("computer") || c.includes("tech") || c.includes("pc") || c.includes("laptop") || c.includes("smartphone") || c.includes("حاسوب") || c.includes("هاتف") || c.includes("سماعات")) return "tech_showcase";
+export type MotionShowcaseComponentName =
+  | "ApparelRailMotion"
+  | "PerfumeAtelierMotion"
+  | "DiagonalStaircaseMotion"
+  | "LuxuryPedestalMotion"
+  | "KidsPlayfulStageMotion"
+  | "BridalRunwayMotion"
+  | "GiftBoxUnveilMotion"
+  | "CosmeticsSwatchStudioMotion"
+  | "TechShowcaseMotion"
+  | "EditorialShowcaseMotion";
+
+export const CATEGORY_SHOWCASE_KEYS = [
+  "apparel",
+  "perfumes",
+  "footwear",
+  "watches_accessories",
+  "kids_baby",
+  "robe_blanche",
+  "gifts_boxes",
+  "cosmetics_makeup",
+  "computers_tech",
+  "editorial_general",
+] as const;
+
+export type CategoryShowcaseKey = (typeof CATEGORY_SHOWCASE_KEYS)[number];
+
+export const CATEGORY_MOTION_SHOWCASES: Record<
+  CategoryShowcaseKey,
+  { showcaseType: ShowcaseType; component: MotionShowcaseComponentName }
+> = {
+  apparel: { showcaseType: "apparel_rail", component: "ApparelRailMotion" },
+  perfumes: { showcaseType: "perfume_atelier", component: "PerfumeAtelierMotion" },
+  footwear: { showcaseType: "diagonal_staircase", component: "DiagonalStaircaseMotion" },
+  watches_accessories: { showcaseType: "luxury_pedestal", component: "LuxuryPedestalMotion" },
+  kids_baby: { showcaseType: "kids_playful_stage", component: "KidsPlayfulStageMotion" },
+  robe_blanche: { showcaseType: "bridal_runway", component: "BridalRunwayMotion" },
+  gifts_boxes: { showcaseType: "gift_box_unveil", component: "GiftBoxUnveilMotion" },
+  cosmetics_makeup: { showcaseType: "cosmetics_swatch_studio", component: "CosmeticsSwatchStudioMotion" },
+  computers_tech: { showcaseType: "tech_showcase", component: "TechShowcaseMotion" },
+  editorial_general: { showcaseType: "editorial_showcase", component: "EditorialShowcaseMotion" },
+};
+
+export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponentName> = {
+  apparel_rail: "ApparelRailMotion",
+  perfume_atelier: "PerfumeAtelierMotion",
+  diagonal_staircase: "DiagonalStaircaseMotion",
+  luxury_pedestal: "LuxuryPedestalMotion",
+  luxury_velvet_box: "LuxuryPedestalMotion",
+  kids_playful_stage: "KidsPlayfulStageMotion",
+  bridal_runway: "BridalRunwayMotion",
+  gift_box_unveil: "GiftBoxUnveilMotion",
+  cosmetics_swatch_studio: "CosmeticsSwatchStudioMotion",
+  tech_showcase: "TechShowcaseMotion",
+  editorial_showcase: "EditorialShowcaseMotion",
+  grid: "EditorialShowcaseMotion",
+};
+
+export interface ShowcaseProductInput {
+  name?: string | null;
+  title?: string | null;
+  sector?: string | null;
+  categoryName?: string | null;
+  category?: { name?: string | null; slug?: string | null } | string | null;
+}
+
+export type ShowcaseCategoryInput = { name?: string | null; slug?: string | null } | string | null | undefined;
+
+function extractShowcaseText(
+  productOrSector: ShowcaseProductInput | string | null | undefined,
+  categoryOrTitle?: ShowcaseCategoryInput,
+): string {
+  const parts: string[] = [];
+  if (typeof productOrSector === "string") {
+    parts.push(productOrSector);
+  } else if (productOrSector) {
+    if (productOrSector.sector) parts.push(productOrSector.sector);
+    if (productOrSector.categoryName) parts.push(productOrSector.categoryName);
+    if (typeof productOrSector.category === "string") {
+      parts.push(productOrSector.category);
+    } else if (productOrSector.category) {
+      if (productOrSector.category.slug) parts.push(productOrSector.category.slug);
+      if (productOrSector.category.name) parts.push(productOrSector.category.name);
+    }
+    if (productOrSector.name) parts.push(productOrSector.name);
+    if (productOrSector.title) parts.push(productOrSector.title);
+  }
+  if (typeof categoryOrTitle === "string") {
+    parts.push(categoryOrTitle);
+  } else if (categoryOrTitle) {
+    if (categoryOrTitle.slug) parts.push(categoryOrTitle.slug);
+    if (categoryOrTitle.name) parts.push(categoryOrTitle.name);
+  }
+  return parts.join(" ").toLowerCase();
+}
+
+export function resolveCategoryShowcaseType(
+  productOrSector: ShowcaseProductInput | string | null | undefined,
+  categoryOrTitle?: ShowcaseCategoryInput,
+): ShowcaseType {
+  const c = extractShowcaseText(productOrSector, categoryOrTitle);
+  if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
+  if (c.includes("brid") || c.includes("robe_blanche") || c.includes("wedding") || c.includes("mari") || c.includes("زفاف") || c.includes("عروس")) {
+    return "bridal_runway";
+  }
+  if (c.includes("kids") || c.includes("baby") || c.includes("enfant") || c.includes("bébé") || c.includes("أطفال") || c.includes("رضيع") || c.includes("بيبي")) {
+    return "kids_playful_stage";
+  }
+  if (c.includes("gift") || c.includes("box") || c.includes("cadeau") || c.includes("coffret") || c.includes("هدية") || c.includes("هدايا") || c.includes("بوكس")) {
+    return "gift_box_unveil";
+  }
+  if (c.includes("cosmetic") || c.includes("makeup") || c.includes("maquill") || c.includes("مكياج") || c.includes("روج") || c.includes("سيروم") || c.includes("كريم") || c.includes("تجميل")) {
+    return "cosmetics_swatch_studio";
+  }
+  if (c.includes("perfume") || c.includes("beauty") || c.includes("parfum") || c.includes("عطر") || c.includes("عطور") || c.includes("برفان")) {
+    return "perfume_atelier";
+  }
+  if (c.includes("staircase") || c.includes("footwear") || c.includes("chaussure") || c.includes("sneaker") || c.includes("boots") || c.includes("حذاء") || c.includes("أحذية") || c.includes("باسكات") || c.includes("سبادري")) {
+    return "diagonal_staircase";
+  }
+  if (c.includes("apparel") || c.includes("clothing") || c.includes("t-shirt") || c.includes("hoodie") || c.includes("veste") || c.includes("pantalon") || c.includes("قميص") || c.includes("سروال") || c.includes("هودي") || c.includes("جاكيت") || c.includes("ملابس") || c.includes("فستان")) {
+    return "apparel_rail";
+  }
+  if (c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) {
+    return "luxury_pedestal";
+  }
+  if (c.includes("phone") || c.includes("computer") || c.includes("tech") || c.includes("pc") || c.includes("laptop") || c.includes("smartphone") || c.includes("حاسوب") || c.includes("هاتف") || c.includes("سماعات")) {
+    return "tech_showcase";
+  }
   return "editorial_showcase";
+}
+
+export function resolveCategoryShowcaseComponent(
+  productOrSector: ShowcaseProductInput | string | null | undefined,
+  categoryOrTitle?: ShowcaseCategoryInput,
+): MotionShowcaseComponentName {
+  return SHOWCASE_COMPONENT_MAP[resolveCategoryShowcaseType(productOrSector, categoryOrTitle)];
 }

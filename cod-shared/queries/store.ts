@@ -6,6 +6,7 @@
  */
 
 import { servedCurrencySymbol } from "../i18n/currency";
+import { normalizeStorefrontTemplate } from "../templates/solene-3d-ring";
 import { MAX_ORDER_NUMBER_DRAWS, drawOrderNumber, isOrderNumberCollision } from "../lib/order-number";
 import { safeLikeTerm } from "./search";
 import {
@@ -278,19 +279,20 @@ export async function getStoreConfig(
     // The merchant's values for the requesting theme's settings, as saved:
     // the theme resolves them against its declaration and its defaults.
     themeSettings,
-    productShowcaseStyle: (settingsRow?.productShowcaseStyle ?? "grid") as
+    productShowcaseStyle: (settingsRow?.productShowcaseStyle ?? "auto_motion") as
       | "grid"
       | "clothing_rail"
       | "cinematic_aura"
        | "lookbook_hotspots"
-       | "diagonal_staircase",
+       | "diagonal_staircase"
+       | "auto_motion",
     whatsappNumber: settingsRow?.whatsappNumber ?? "",
     facebookUrl: settingsRow?.facebookUrl ?? "",
     instagramUrl: settingsRow?.instagramUrl ?? "",
     tiktokUrl: settingsRow?.tiktokUrl ?? "",
     snapchatUrl: settingsRow?.snapchatUrl ?? "",
      supportPhone: settingsRow?.supportPhone ?? "",
-     storefrontTemplate: settingsRow?.storefrontTemplate ?? "cosmos_boutique",
+     storefrontTemplate: normalizeStorefrontTemplate(settingsRow?.storefrontTemplate),
      storeSector: settingsRow?.storeSector ?? "apparel",
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a

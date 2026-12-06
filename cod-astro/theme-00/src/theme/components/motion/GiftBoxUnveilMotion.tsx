@@ -91,12 +91,16 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
   }, [product, selectedRibbon, selectedBoxStyle, giftMessage, onOrder]);
 
   const nextProduct = useCallback(() => {
+    if (!products.length) return;
     setActiveIndex(i => (i + 1) % products.length);
   }, [products.length]);
 
   const prevProduct = useCallback(() => {
+    if (!products.length) return;
     setActiveIndex(i => (i - 1 + products.length) % products.length);
   }, [products.length]);
+
+  if (!product) return null;
 
   return (
      <div className="gift-box-unveil">

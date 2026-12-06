@@ -271,7 +271,11 @@
     "women": "ملابس نساء",
     "kids": "ملابس أطفال ورضع",
     "footwear": "أحذية وإكسسوارات",
-    "jewelry_accessories": "مجوهرات وإكسسوارات"
+    "jewelry_accessories": "مجوهرات وإكسسوارات",
+    "kids_baby": "منتجات الأطفال والرضع",
+    "robe_blanche": "فساتين الأعراس",
+    "gifts_boxes": "الهدايا وعلب التقديم",
+    "cosmetics_makeup": "مستحضرات التجميل"
   },
   "sectors_16": {
     "title": "ثيمات القطاعات التجارية الـ 16"
@@ -330,5 +334,30 @@
     "linked_products_range": "اختر من 2 إلى 4 منتجات",
     "loading_products": "جارٍ تحميل منتجات المتجر…",
     "no_products": "لا توجد منتجات نشطة في المتجر."
+  },
+  "registry_gallery": {
+    "title": "معرض القوالب الشامل",
+    "subtitle": "جميع القوالب مفتوحة وجاهزة للتفعيل بنقرة واحدة مع صور عرض افتراضية ذكية.",
+    "activate_btn": "تفعيل القالب",
+    "activating": "جاري التفعيل...",
+    "activated_success": "تم تفعيل القالب وإنشاء صفحة الهبوط بنجاح",
+    "no_products_hint": "أضف منتجاً واحداً على الأقل لتفعيل القالب وربطه به.",
+    "add_product_cta": "إضافة منتج",
+    "select_product_label": "المنتج المرتبط:",
+    "demo_visual_badge": "صور عرض افتراضية جاهزة",
+    "search_placeholder": "ابحث في جميع القوالب...",
+    "empty_filter": "لا توجد قوالب مطابقة لهذا التصنيف.",
+    "cats": {
+      "all": "الكل",
+      "apparel": "ملابس",
+      "perfumes": "عطور",
+      "footwear": "أحذية",
+      "watches_accessories": "ساعات وإكسسوارات",
+      "kids": "منتجات الأطفال",
+      "wedding": "فساتين الأعراس",
+      "gifts": "الهدايا",
+      "cosmetics": "مستحضرات التجميل",
+      "electronics": "إلكترونيات"
+    }
   }
 }

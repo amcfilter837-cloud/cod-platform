@@ -61,7 +61,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
   const [fittingDate, setFittingDate] = useState("");
 
   const product = products[activeIndex];
-  const currentImage = product.images[activeView];
+  const currentImage = product ? product.images[activeView] : "";
   const activeViewLabel = VIEWS.find(v => v.key === activeView)?.label ?? "";
 
   const handleOrder = useCallback(() => {
@@ -71,14 +71,18 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
   }, [product, selectedColor, measurements, fittingDate, onOrder]);
 
   const nextProduct = useCallback(() => {
+    if (!products.length) return;
     setActiveIndex(i => (i + 1) % products.length);
     setFocused(false);
   }, [products.length]);
 
   const prevProduct = useCallback(() => {
+    if (!products.length) return;
     setActiveIndex(i => (i - 1 + products.length) % products.length);
     setFocused(false);
   }, [products.length]);
+
+  if (!product) return null;
 
   return (
      <div className="bridal-runway">

@@ -9,6 +9,7 @@ import { LinkButton, PageHeader } from "@/components/ui";
 import { useT } from "@/i18n/react";
 import { SCOPES } from "../../../../../cod-shared/rbac/scopes";
 import { LandingPagesList } from "@/features/landing-pages/components/LandingPagesList";
+import { UnifiedTemplateGallery } from "@/features/landing-pages/components/UnifiedTemplateGallery";
 
 function Gated() {
   const t = useT("landing-pages");
@@ -27,7 +28,10 @@ function Gated() {
           ) : undefined
         }
       />
-      <LandingPagesList />
+      <div className="space-y-8">
+        <LandingPagesList />
+        {canScope(identity, SCOPES.LANDING_PAGES_MANAGE) && <UnifiedTemplateGallery />}
+      </div>
     </DashboardPage>
   );
 }

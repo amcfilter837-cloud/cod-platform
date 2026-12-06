@@ -12,7 +12,7 @@ import type { MediaImage } from "../media/model";
 import { imageOf } from "../media/views";
 import type { stores } from "../db/schema";
 import { STORE_LOCALE_INFO, isStoreLocale, orderLocales, type StoreLocale, type StoreLocaleInfo } from "../i18n/locales";
-import type { StorefrontTemplateKey } from "../templates/solene-3d-ring";
+import { normalizeStorefrontTemplate, type StorefrontTemplateKey } from "../templates/solene-3d-ring";
 
 type StoreRow = typeof stores.$inferSelect;
 
@@ -114,7 +114,7 @@ export function toStoreSettings(
     logo: imageOf(logoKey, delivery),
     ogImage: imageOf(ogImageKey, delivery),
     languages: storeLanguages(row.lang, localeRows),
-    storefrontTemplate: presentation?.storefrontTemplate ?? "cosmos_boutique",
+    storefrontTemplate: normalizeStorefrontTemplate(presentation?.storefrontTemplate),
     storeSector: presentation?.storeSector ?? "apparel",
   };
 }

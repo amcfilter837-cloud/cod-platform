@@ -19,7 +19,7 @@ import LandingCustomHtmlView, { type CustomHtmlPayload } from "@/theme/component
 import LandingExpressFunnelView from "@/theme/components/landing/LandingExpressFunnelView.astro";
 import StoreLandingHeader from "@/theme/components/layout/StoreLandingHeader.astro";
 import StoreProductsGrid from "@/theme/components/product/StoreProductsGrid.astro";
-import LandingFloatingBar from "@/theme/components/landing/LandingFloatingBar.astro";
+import LandingOrder from "@/theme/components/landing/LandingOrder.astro";
 import { storefrontPath } from "@wocart/storefront";
 import { landingCatalog } from "@/theme/catalog/families/landing";
 import { theme00 } from "@/theme/theme";
@@ -91,19 +91,24 @@ const lpStyleVars = [
   designColors?.shape?.borderRadius ? `--lp-radius: ${designColors.shape.borderRadius}` : "",
 ].filter(Boolean).join("; ");
 const lpConvOpts = (builderConfig as { conversionOptions?: { productShowcaseStyle?: "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase"; clothingRailTitle?: string } } | null)?.conversionOptions;
-const isHaleTemplate = builderConfig?.templateId === "hale-editorial-tryon";
-const isHalePreview = preview && Astro.url.searchParams.get("template") === "hale";
-const showHale = isHaleTemplate || isHalePreview;
+const templateParam = Astro.url.searchParams.get("template");
+const showcaseParam = Astro.url.searchParams.get("showcase");
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string };
-const showVitrine = builderConfig?.templateId === "vitrine-360-showroom" || builderConfig?.templateId === "vitrine_360_showroom" || templateConfig.storefront_template === "vitrine_360_showroom" || templateConfig.storefrontTemplate === "vitrine_360_showroom" || Astro.url.searchParams.get("template") === "vitrine";
+const savedTemplate = builderConfig?.templateId || templateConfig.storefront_template || templateConfig.storefrontTemplate;
+const effectiveTemplate = templateParam ?? savedTemplate ?? "cosmos_boutique";
+const isCosmos = effectiveTemplate === "cosmos" || effectiveTemplate === "cosmos_boutique";
+const showHale =
+  effectiveTemplate === "hale" ||
+  effectiveTemplate === "hale_editorial_tryon" ||
+  effectiveTemplate === "hale-editorial-tryon";
+const showVitrine =
+  effectiveTemplate === "vitrine" ||
+  effectiveTemplate === "vitrine_360_showroom" ||
+  effectiveTemplate === "vitrine-360-showroom";
 const showSolene =
-  builderConfig?.templateId === "solene_3d_ring" ||
-  builderConfig?.templateId === "solene-3d-ring-lookbook" ||
-  templateConfig.storefront_template === "solene_3d_ring" ||
-  templateConfig.storefront_template === "solene-3d-ring-lookbook" ||
-  templateConfig.storefrontTemplate === "solene_3d_ring" ||
-  templateConfig.storefrontTemplate === "solene-3d-ring-lookbook" ||
-  Astro.url.searchParams.get("template") === "solene";
+  effectiveTemplate === "solene" ||
+  effectiveTemplate === "solene_3d_ring" ||
+  effectiveTemplate === "solene-3d-ring-lookbook";
 const isWatchBoxProduct = Boolean(
   landing.product &&
   /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
@@ -111,14 +116,13 @@ const isWatchBoxProduct = Boolean(
   ),
 );
 const showWatchBox =
-  builderConfig?.templateId === "luxury-watch-velvet-box" ||
-  builderConfig?.templateId === "luxury_velvet_box" ||
-  templateConfig.storefront_template === "luxury_velvet_box" ||
-  templateConfig.storefront_template === "luxury-watch-velvet-box" ||
-  templateConfig.storefrontTemplate === "luxury_velvet_box" ||
-  templateConfig.storefrontTemplate === "luxury-watch-velvet-box" ||
-  Astro.url.searchParams.get("template") === "watch-box" ||
-  isWatchBoxProduct;
+  effectiveTemplate === "watch-box" ||
+  effectiveTemplate === "luxury_velvet_box" ||
+  effectiveTemplate === "luxury-watch-velvet-box" ||
+  (!templateParam && !isCosmos && isWatchBoxProduct);
+const hasBuilderOrderForm = Boolean(
+  hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
+);
 const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
@@ -245,11 +249,12 @@ const haleImages = haleProduct ? [
     <div style={lpStyleVars}>
       <LandingBuilderView landing={landing} content={content} builder={builderConfig} preview={preview} />
       <NicheLandingBlocks blocks={builderConfig.blocks} />
+      {!hasBuilderOrderForm && <LandingOrder landing={landing} content={content} />}
     </div>
   ) : (
     <Sections theme={landingCatalog} surface={surface} document={page} preview={preview} params={{ slug: landing.slug, surface: "landing", preview: preview ? "true" : undefined }} reads={reads} />
   )}
-  {showMoreProducts && navMode !== "focused_funnel" && (
+  {((showMoreProducts && navMode !== "focused_funnel") || Boolean(showcaseParam)) && (
     <StoreProductsGrid
       excludeProductId={landing.product?.id}
       showcaseStyle={lpConvOpts?.productShowcaseStyle}
@@ -260,7 +265,7 @@ const haleImages = haleProduct ? [
 </StoreLayout>
 
   {/* Floating Bottom-Left Corner Bar: Home + Contact Popover */}
-  <LandingFloatingBar config={config} content={content} productName={landing.product?.name ?? landing.name} />
+
 
   <style>
   :global(main) {

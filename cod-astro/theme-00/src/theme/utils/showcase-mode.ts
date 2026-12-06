@@ -11,7 +11,9 @@ export type ShowcaseStyle =
   | "bridal_runway_motion"
   | "gift_box_unveil_motion"
   | "cosmetics_swatch_studio_motion"
-  | "luxury_velvet_box_motion";
+  | "luxury_velvet_box_motion"
+  | "tech_showcase_motion"
+  | "editorial_showcase_motion";
 
 export type MotionShowcaseStyle = Exclude<ShowcaseStyle, "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase">;
 
@@ -28,8 +30,18 @@ export function resolveShowcaseStyle(
   const param = url.searchParams.get("showcase");
   if (param === "aura") return "cinematic_aura";
   if (param === "rail") return "clothing_rail";
+  if (param === "apparel") return "apparel_rail_motion";
   if (param === "lookbook") return "lookbook_hotspots";
   if (param === "diagonal") return "diagonal_staircase";
+  if (param === "footwear") return "diagonal_staircase_motion";
+  if (param === "perfume") return "perfume_atelier_motion";
+  if (param === "watch-box" || param === "luxury_velvet_box") return "luxury_velvet_box_motion";
+  if (param === "kids") return "kids_playful_stage_motion";
+  if (param === "bridal") return "bridal_runway_motion";
+  if (param === "gifts") return "gift_box_unveil_motion";
+  if (param === "cosmetics") return "cosmetics_swatch_studio_motion";
+  if (param === "tech") return "tech_showcase_motion";
+  if (param === "editorial") return "editorial_showcase_motion";
 
   const candidate =
     explicitStyle ||
@@ -63,7 +75,9 @@ export function resolveShowcaseStyle(
     candidate === "gift_box_unveil_motion" ||
     candidate === "cosmetics_swatch_studio_motion" ||
     candidate === "luxury_velvet_box_motion" ||
-    candidate === "luxury_velvet_box"
+    candidate === "luxury_velvet_box" ||
+    candidate === "tech_showcase_motion" ||
+    candidate === "editorial_showcase_motion"
   ) {
     return candidate === "luxury_velvet_box" ? "luxury_velvet_box_motion" : candidate;
   }

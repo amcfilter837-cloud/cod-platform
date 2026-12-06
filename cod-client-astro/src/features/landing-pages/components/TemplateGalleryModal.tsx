@@ -17,6 +17,7 @@ import {
   listLandingTemplates,
   uploadLandingTemplate,
 } from "../api";
+import { UnifiedTemplateGallery } from "./UnifiedTemplateGallery";
 
 export function TemplateGalleryModal({
   open,
@@ -189,6 +190,13 @@ export function TemplateGalleryModal({
               </div>
             </div>
           )}
+
+          <UnifiedTemplateGallery
+            onSelectDocument={(doc) => {
+              onSelect(doc);
+              onClose();
+            }}
+          />
 
           <p className="text-xs text-muted-foreground">{t("builder.templates_subtitle")}</p>
           <a

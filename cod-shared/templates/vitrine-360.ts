@@ -1,10 +1,12 @@
 export {
   SOLENE_TEMPLATE_SLUG,
   STOREFRONT_TEMPLATES,
+  DEFAULT_STOREFRONT_TEMPLATE,
   type StorefrontTemplateKey,
   type StorefrontTemplateMeta,
   STOREFRONT_TEMPLATE_REGISTRY,
   isStorefrontTemplate,
+  normalizeStorefrontTemplate,
   SOLENE_DESIGN_TOKENS,
   type SoleneLook,
   type SoleneLookItem,
