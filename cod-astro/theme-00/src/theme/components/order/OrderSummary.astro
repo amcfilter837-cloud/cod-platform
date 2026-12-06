@@ -20,18 +20,18 @@ const { product, basePrice, cur, offers, content } = Astro.props;
       <span id="summary-qty-label" class="num">1 ×</span>
       <span id="summary-product-name">{product.name}</span>
     </span>
-    <span id="summary-item-price" class="num summary-amount">{formatCurrency(basePrice, cur)}</span>
+    <span id="summary-item-price" class="num summary-amount" dir="ltr">{formatCurrency(basePrice, cur)}</span>
   </p>
 
   <!-- Coupon line: filled by the product script from the server's quote -->
   <p id="summary-coupon-row" class="summary-line is-good" data-label-template={content.couponSummaryLabel} hidden>
     <span data-coupon-label></span>
-    <span class="num summary-amount" data-coupon-amount></span>
+    <span class="num summary-amount" dir="ltr" data-coupon-amount></span>
   </p>
 
   <p class="summary-line">
     <span>{content.shippingLabel}</span>
-    <span id="summary-shipping" class="num summary-amount is-quiet">{content.shippingCalculated}</span>
+    <span id="summary-shipping" class="num summary-amount is-quiet" dir="ltr">{content.shippingCalculated}</span>
   </p>
 
   {offers.map((offer) => {
@@ -58,17 +58,17 @@ const { product, basePrice, cur, offers, content } = Astro.props;
 <!-- The amount paid at the door -->
 <div class="cod-total">
   <span class="cod-total-label">{content.totalLabel}</span>
-  <span id="summary-total" class="price num">{formatCurrency(basePrice, cur)}</span>
+  <span id="summary-total" class="price num" dir="ltr">{formatCurrency(basePrice, cur)}</span>
 </div>
 
 <style>
-  .summary { display: grid; gap: 0.5rem; padding-top: 1rem; border-top: 1px dashed var(--clr-border-strong); font-size: var(--text-sm); }
+  .summary { display: grid; gap: 0.625rem; padding-top: 1rem; border-top: 1px solid var(--clr-border); font-size: var(--text-sm); }
   .summary-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; color: var(--clr-ink); }
   .summary-line.hidden { display: none; }
   .summary-line[hidden] { display: none; }
   .summary-name { display: flex; gap: 0.375rem; min-width: 0; }
   .summary-amount { flex: none; font-weight: 600; white-space: nowrap; }
-  .summary-amount.is-quiet { color: var(--clr-muted); font-weight: 500; }
+  .summary-amount.is-quiet { color: var(--clr-text); font-weight: 500; }
   .summary-line.is-good { color: var(--clr-success); }
-  .cod-total-label { font-weight: 600; }
+  .cod-total-label { font-weight: 700; color: var(--clr-ink); }
 </style>

@@ -204,7 +204,7 @@ const wilayaOptions = WILAYAS.map((w) => ({
             <span class:list={["delivery-face choice", i === 0 && "is-on"]}>
               <Icon name={icon} aria-hidden="true" />
               <span class="delivery-label">{label}</span>
-              <span class="delivery-price num" data-delivery-price={value} hidden></span>
+              <span class="delivery-price num" dir="ltr" data-delivery-price={value} hidden></span>
             </span>
           </label>
         ))}
@@ -273,7 +273,15 @@ const wilayaOptions = WILAYAS.map((w) => ({
   }
   .field :global(.form-input) { padding-inline-start: 2.5rem; }
   .field-error { margin-top: 0.375rem; padding-inline-start: 0.25rem; color: var(--clr-error); font-size: var(--text-xs); font-weight: 600; }
-  .delivery-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .delivery-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-input);
+    background: var(--clr-plate);
+    border: 1px solid var(--clr-border);
+  }
   .delivery-choices.is-single { grid-template-columns: 1fr; }
   .delivery-radio-label { cursor: pointer; }
   .is-single .delivery-radio-label { cursor: default; }
@@ -282,15 +290,27 @@ const wilayaOptions = WILAYAS.map((w) => ({
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3.25rem;
+    min-height: 3rem;
     padding-inline: 0.75rem;
+    border-radius: calc(var(--radius-input) - 0.125rem);
+    border: 1px solid var(--clr-clear);
+    background: var(--clr-clear);
+    color: var(--clr-text);
     font-size: var(--text-sm);
     font-weight: 600;
     user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .delivery-face :global(svg) { width: 1.25rem; height: 1.25rem; flex: none; }
-  .delivery-price { font-size: var(--text-xs); font-weight: 700; color: var(--clr-muted); white-space: nowrap; }
-  .delivery-face.is-on { border-color: var(--clr-ink); box-shadow: inset 0 0 0 1px var(--clr-ink); }
-  .delivery-face.is-on .delivery-price { color: var(--clr-ink); }
+  .delivery-face :global(svg) { width: 1.125rem; height: 1.125rem; flex: none; }
+  .delivery-price { font-size: var(--text-xs); font-weight: 700; color: var(--clr-text); white-space: nowrap; }
+  .delivery-face.is-on,
+  .delivery-radio-input:checked + .delivery-face {
+    background: var(--clr-surface);
+    color: var(--clr-ink);
+    border-color: var(--clr-border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+  .delivery-face.is-on .delivery-price,
+  .delivery-radio-input:checked + .delivery-face .delivery-price { color: var(--clr-ink); }
   .delivery-radio-input:focus-visible + .delivery-face { outline: 2px solid var(--clr-ink); outline-offset: 2px; }
 </style>

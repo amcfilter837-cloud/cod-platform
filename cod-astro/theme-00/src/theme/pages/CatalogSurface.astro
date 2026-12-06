@@ -1,20 +1,14 @@
 ---
 import type { ProductDetail, ProductList } from "@wocart/storefront";
 import { getProductListView, getProductView, storefrontPath } from "@wocart/storefront";
-import { actions } from "astro:actions";
 import SurfacePage from "./SurfacePage.astro";
 import NicheMotionLoader, { type NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
-import OrderForm from "@/theme/components/order/OrderForm.astro";
-import ShippingIsland from "@/theme/components/product/ShippingIsland.astro";
-import { pageDataCopy } from "@/theme/bridges/island-props";
-import { PRODUCT_PAGE_DATA_ID, buildProductPageData } from "@/theme/bridges/product-page-data";
 import { imageSource } from "@/theme/utils/images";
 import { formatCurrency } from "@/theme/utils/money";
-import { orderOutcome } from "@/theme/pages/order-outcome";
 import { listingCatalog } from "@/theme/catalog/families/listing";
 import { message } from "@/theme/content/messages";
 
@@ -221,7 +215,7 @@ const dropsoProducts = isDropso
         price: view.basePrice,
         comparePrice: product.compareAtPrice ?? undefined,
         image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
-        href: href(storefrontPath("product", { handle: product.handle })),
+        href: href(storefrontPath("landing", { slug: product.handle })),
       };
     })
   : [];
@@ -246,7 +240,6 @@ const dropsoSocial = isDropso
       snapchat: dropsoConfigSocial?.snapchatUrl ?? dropsoConfigSocial?.snapchat ?? null,
     }
   : {};
-const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, locale);
 const hasExplicitNonEditorialShowcase = Boolean(showcaseParam && showcaseParam !== "editorial");
 const isEditorialDefault =
   !active &&
@@ -282,7 +275,7 @@ let motionPayload: Record<string, unknown> = {};
 if (active) {
   resolvedMotionTemplate = "vitrine";
   motionPayload = {
-    products: products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) })),
+    products: products.map((product) => ({ product, href: href(storefrontPath("landing", { slug: product.handle })) })),
     labels,
   };
 } else if (isSolene) {
@@ -396,40 +389,4 @@ if (active) {
     />
   )}
   </div>
-  {primaryOrderProduct && primaryOrderView && (
-    <section id={isAppliances ? "appliances-order-wrapper" : isTrousseau ? "trousseau-order-wrapper" : isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
-      <div
-        id={PRODUCT_PAGE_DATA_ID}
-        class="sr-only"
-        {...buildProductPageData({ product: primaryOrderProduct, currencySymbol: config.currencySymbol, isRTL, basePrice: primaryOrderView.basePrice, copy: pageDataCopy(content) })}
-      />
-      <ShippingIsland server:defer />
-      <OrderForm
-        product={primaryOrderProduct}
-        content={content}
-        fieldErrors={fieldErrors}
-        notice={notice}
-        couponRefusal={couponRefusal}
-        basePrice={primaryOrderView.basePrice}
-        defaultVariant={primaryOrderView.defaultVariant ?? null}
-        cur={config.currencySymbol}
-        isRTL={isRTL}
-        offers={primaryOrderProduct.offers}
-        defaultVariantId={primaryOrderView.defaultVariant?.id ?? null}
-        isOutOfStock={primaryOrderView.isOutOfStock}
-        otpEnabled={config.otpEnabled === true}
-        turnstileEnabled={config.turnstileEnabled === true}
-        turnstileSiteKey={config.turnstileSiteKey ?? null}
-        formPolicy={config.checkoutForm}
-        discreetCod={isTrousseau}
-        appliancesCod={isAppliances}
-      />
-    </section>
-  )}
-  {primaryOrderProduct && (
-    <>
-      <script src="../scripts/product.ts"></script>
-      <script src="../scripts/track-abandonment.ts"></script>
-    </>
-  )}
 </SurfacePage>

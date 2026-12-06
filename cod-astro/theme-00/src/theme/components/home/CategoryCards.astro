@@ -82,9 +82,13 @@ const tiles = shown.length + (showAll ? 1 : 0);
       overflow: visible;
     }
   }
-  .category-tile { display: block; aspect-ratio: 4 / 5; color: var(--clr-ink); text-decoration: none; }
+  .category-tile { display: block; aspect-ratio: 4 / 5; color: var(--clr-ink); text-decoration: none; border: 1px solid var(--clr-border); border-radius: var(--radius-media); }
   .category-tile :global(img) { transition: transform 0.8s var(--ease-out-expo); }
   @media (hover: hover) { .category-tile:hover :global(img) { transform: scale(1.05); } }
+  @media (prefers-reduced-motion: reduce) {
+    .category-tile :global(img) { transition: none; }
+    .category-tile:hover :global(img) { transform: none; }
+  }
   .category-initial {
     display: flex;
     height: 100%;

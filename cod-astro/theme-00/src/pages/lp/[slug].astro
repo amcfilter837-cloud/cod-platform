@@ -9,10 +9,35 @@ import LandingSurface from "@/theme/pages/LandingSurface.astro";
 import { orderOutcome } from "@/theme/pages/order-outcome";
 
 const { config, content, client, href } = Astro.locals.store;
-const landing = await client.pages.landing(Astro.params.slug ?? "");
+const slug = Astro.params.slug ?? "";
+let landing = await client.pages.landing(slug);
 
 const outcome = orderOutcome(Astro.getActionResult(actions.placeOrder), content, Astro.locals.store.locale);
 if (outcome.redirect) return Astro.redirect(href(outcome.redirect), 303);
+
+if (!landing && slug) {
+  const product = await client.products.get(slug).catch(() => null);
+  if (product) {
+    landing = {
+      id: `product-lp-${product.id}`,
+      slug: product.handle,
+      name: product.name,
+      status: "published",
+      imageGap: 0,
+      metaTitle: product.metaTitle ?? product.name,
+      metaDescription: product.metaDescription ?? product.description ?? null,
+      publishedAt: null,
+      images: product.images.map((img, idx) => ({
+        ...img,
+        position: idx + 1,
+      })),
+      product,
+      tracking: { pixelId: config.pixelId ?? null },
+      document: null,
+    };
+  }
+}
+
 if (!landing) return notFound(Astro);
 
 const turnstileOn = config.turnstileEnabled === true && Boolean(config.turnstileSiteKey);

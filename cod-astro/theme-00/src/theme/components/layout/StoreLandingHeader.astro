@@ -22,7 +22,7 @@ const waContact = storeWhatsApp(
 const searchableProducts = catalogProducts.map((p) => ({
   id: p.id,
   name: p.name,
-  href: store.href(storefrontPath("product", { handle: p.handle })),
+  href: store.href(storefrontPath("landing", { slug: p.handle })),
   price: formatCurrency(p.price, config.currencySymbol),
   image: p.coverImage?.url ? imageSource(p.coverImage.url, config.media, 160) : "",
 }));
@@ -207,7 +207,7 @@ const searchableProducts = catalogProducts.map((p) => ({
     justify-content: space-between;
     padding: 0.75rem 1rem;
     background-color: var(--clr-bg);
-    border-bottom: 1px solid var(--clr-line);
+    border-bottom: 1px solid var(--clr-border);
     position: sticky;
     top: 0;
     z-index: 35;
@@ -316,9 +316,9 @@ const searchableProducts = catalogProducts.map((p) => ({
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--radius-pill, 9999px);
+    border-radius: var(--radius-round);
     background-color: var(--clr-surface);
-    border: 1px solid var(--clr-line);
+    border: 1px solid var(--clr-border);
   }
   .lp-search-ico {
     width: 1.1rem;

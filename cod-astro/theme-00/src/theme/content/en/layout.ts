@@ -5,7 +5,7 @@
 import type { LayoutStrings } from "../types/layout";
 
 export const enLayout: LayoutStrings = {
-  announcementText: "Cash on Delivery Available Across Algeria",
+  announcementText: "Cash on delivery • Delivery to 69 wilayas • Fast order confirmation",
   announcePrevious: "Previous announcement",
   announceNext: "Next announcement",
 

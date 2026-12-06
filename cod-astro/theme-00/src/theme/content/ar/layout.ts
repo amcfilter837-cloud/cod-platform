@@ -5,7 +5,7 @@
 import type { LayoutStrings } from "../types/layout";
 
 export const arLayout: LayoutStrings = {
-  announcementText: "الدفع عند الاستلام متاح لجميع الولايات",
+  announcementText: "الدفع عند الاستلام • توصيل لـ 69 ولاية • تأكيد سريع للطلب",
   announcePrevious: "الإعلان السابق",
   announceNext: "الإعلان التالي",
 

@@ -2,13 +2,13 @@
   "version": 1,
   "surface": "home",
   "sections": [
-    { "id": "cmp_h1hero", "type": "hero", "props": {} },
+    { "id": "cmp_h1hero", "type": "hero", "props": { "scheme": "scheme-3" } },
     { "id": "cmp_h1strip", "type": "marquee", "props": {} },
-    { "id": "cmp_h2cats", "type": "category-cards", "props": {} },
+    { "id": "cmp_h2cats", "type": "category-cards", "props": { "scheme": "scheme-1" } },
     {
       "id": "cmp_h3picks",
       "type": "product-tabs",
-      "props": {},
+      "props": { "scheme": "scheme-2" },
       "slots": {
         "tabs": [
           { "id": "cmp_h3tab1", "type": "product-tab", "props": { "collection": "best-sellers" } },
@@ -17,9 +17,9 @@
         ]
       }
     },
-    { "id": "cmp_h4offer", "type": "image-banner", "props": {} },
-    { "id": "cmp_h4how", "type": "how-it-works", "props": {} },
-    { "id": "cmp_h8reviews", "type": "customer-testimonials", "props": {} },
-    { "id": "cmp_h6feat", "type": "features-bar", "props": {} }
+    { "id": "cmp_h4offer", "type": "image-banner", "props": { "scheme": "scheme-3" } },
+    { "id": "cmp_h4how", "type": "how-it-works", "props": { "scheme": "scheme-1" } },
+    { "id": "cmp_h8reviews", "type": "customer-testimonials", "props": { "scheme": "scheme-2" } },
+    { "id": "cmp_h6feat", "type": "features-bar", "props": { "scheme": "scheme-3" } }
   ]
 }

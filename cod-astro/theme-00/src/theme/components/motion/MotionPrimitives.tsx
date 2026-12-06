@@ -17,7 +17,7 @@ export const MICRO_SPRING = {
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.16,
+  amount: "some",
 } as const;
 
 interface AmbientAuraGlowProps {

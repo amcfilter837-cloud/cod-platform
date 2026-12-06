@@ -57,7 +57,7 @@ export const FOOTER_AREA = "area:footer";
 export function sectionSpacing(banded = false): StyleValue {
   return banded
     ? { spacing: { paddingBlockStart: { base: "s8", lg: "s10" }, paddingBlockEnd: { base: "s8", lg: "s10" } }, size: { width: { base: "wide" } } }
-    : { spacing: { paddingBlockStart: { base: "s6", lg: "s8" }, paddingBlockEnd: { base: "s6", lg: "s8" } }, size: { width: { base: "wide" } } };
+    : { spacing: { paddingBlockStart: { base: "s8", lg: "s9" }, paddingBlockEnd: { base: "s8", lg: "s9" } }, size: { width: { base: "wide" } } };
 }
 
 /** Which of the store's color schemes a section or block wears. */

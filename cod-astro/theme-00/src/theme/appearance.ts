@@ -21,27 +21,27 @@ export const DEFAULT_SCHEMES = [
   {
     id: "scheme-1",
     name: SCHEME.light,
-    colors: { background: "#FAF9F7", text: "#5C5F62", heading: "#121212", accent: "#008060", button: "#111827", buttonText: "#FAF9F7", border: "#E7E5E4" },
+    colors: { background: "#FFFFFF", text: "#5C636A", heading: "#111315", accent: "#008060", button: "#111315", buttonText: "#FFFFFF", border: "#E5E7EB" },
   },
   {
     id: "scheme-2",
     name: SCHEME.stone,
-    colors: { background: "#F5F5F0", text: "#5C5F62", heading: "#121212", accent: "#008060", button: "#111827", buttonText: "#FAF9F7", border: "#E7E5E4" },
+    colors: { background: "#F6F6F7", text: "#5C636A", heading: "#111315", accent: "#008060", button: "#111315", buttonText: "#FFFFFF", border: "#E5E7EB" },
   },
   {
     id: "scheme-3",
     name: SCHEME.sand,
-    colors: { background: "#F2ECE4", text: "#5C5F62", heading: "#121212", accent: "#008060", button: "#111827", buttonText: "#FAF9F7", border: "#E2D9CE" },
+    colors: { background: "#FAF8F5", text: "#5C636A", heading: "#111315", accent: "#008060", button: "#111315", buttonText: "#FFFFFF", border: "#E5E7EB" },
   },
   {
     id: "scheme-4",
     name: SCHEME.saffron,
-    colors: { background: "#F59E0B", text: "#292524", heading: "#1C1917", accent: "#047857", button: "#1C1917", buttonText: "#FAF9F6", border: "#D97706" },
+    colors: { background: "#F59E0B", text: "#292524", heading: "#111315", accent: "#047857", button: "#111315", buttonText: "#FFFFFF", border: "#D97706" },
   },
   {
     id: "scheme-5",
     name: SCHEME.night,
-    colors: { background: "#0f1626", text: "#D6D3D1", heading: "#FAF9F6", accent: "#10B981", button: "#FAF9F6", buttonText: "#0f1626", border: "#292524" },
+    colors: { background: "#0f1626", text: "#D1D5DB", heading: "#FFFFFF", accent: "#10B981", button: "#FFFFFF", buttonText: "#0f1626", border: "#27272A" },
   },
 ] as const satisfies readonly ColorScheme[];
 

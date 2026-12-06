@@ -71,5 +71,9 @@ const iconOf = (name: string) => FEATURE_ICONS[name as keyof typeof FEATURE_ICON
   }
   .feature-icon-box :global(svg) { width: 1.5rem; height: 1.5rem; stroke-width: 1.5; }
   .feature-title { color: var(--clr-ink); font-weight: 600; font-size: var(--text-base); }
-  .feature-sub { color: var(--clr-muted); font-size: var(--text-xs); line-height: 1.5; }
+  .feature-sub { color: var(--clr-text); font-size: var(--text-xs); line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) {
+    .feature { transition: none; }
+    .feature:hover { transform: none; }
+  }
 </style>

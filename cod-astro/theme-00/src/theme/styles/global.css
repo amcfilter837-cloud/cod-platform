@@ -55,7 +55,7 @@
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.6;
   --text-base: 0.9375rem;
-  --text-base--line-height: 1.75;
+  --text-base--line-height: 1.6;
   --text-md: 1rem;
   --text-md--line-height: 1.7;
   --text-lg: 1.125rem;
@@ -118,13 +118,13 @@
 
 :root {
   /* The first default scheme: what a page shows when its scheme is missing. */
-  --wc-color-background: #FAF9F7;
-  --wc-color-text: #5C5F62;
-  --wc-color-heading: #121212;
+  --wc-color-background: #FFFFFF;
+  --wc-color-text: #5C636A;
+  --wc-color-heading: #111315;
   --wc-color-accent: #008060;
-  --wc-color-button: #111827;
-  --wc-color-button-text: #FAF9F7;
-  --wc-color-border: #E7E5E4;
+  --wc-color-button: #111315;
+  --wc-color-button-text: #FFFFFF;
+  --wc-color-border: #E5E7EB;
 
   --font-text: system-ui;
   --font-display: var(--font-text);
@@ -447,7 +447,7 @@ body {
   background: var(--clr-bg);
   color: var(--clr-text);
   font-size: var(--text-base);
-  line-height: 1.75;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
