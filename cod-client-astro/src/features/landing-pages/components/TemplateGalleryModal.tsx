@@ -278,7 +278,7 @@ export function TemplateGalleryModal({
                       {isSelected && <Check size={15} className="shrink-0 text-primary" />}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
-                    {tpl.id === "solene_3d_ring" && (
+                    {(tpl.id === "solene_3d_ring" || tpl.id === "solene-3d-ring-lookbook") && (
                       <a
                         href="http://localhost:4321/?template=solene"
                         target="_blank"
@@ -287,6 +287,28 @@ export function TemplateGalleryModal({
                         className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
                       >
                         {t("solene.preview_link")}
+                      </a>
+                    )}
+                    {(tpl.id === "urban_studio_editorial" || tpl.id === "urban-studio-editorial") && (
+                      <a
+                        href="http://localhost:4321/?template=urban-studio"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                      >
+                        {t("new.urban_studio_preview")}
+                      </a>
+                    )}
+                    {(tpl.id === "velvetica_dark_lookbook" || tpl.id === "velvetica-dark-lookbook") && (
+                      <a
+                        href="http://localhost:4321/?template=velvetica"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                      >
+                        {t("new.velvetica_preview")}
                       </a>
                     )}
                   </div>

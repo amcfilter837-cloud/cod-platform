@@ -116,8 +116,10 @@ export function withFallbackDemoVisuals(
 }
 
 function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCategory[] {
-  if (id === "solene_3d_ring") return ["watches_accessories", "apparel", "wedding"];
-  if (id === "vitrine_360_showroom") return ["apparel", "watches_accessories", "perfumes"];
+  if (id === "solene_3d_ring" || id === "solene-3d-ring-lookbook") return ["watches_accessories", "apparel", "wedding"];
+  if (id === "vitrine_360_showroom" || id === "vitrine-360-showroom") return ["apparel", "watches_accessories", "perfumes"];
+  if (id === "urban_studio_editorial" || id === "urban-studio-editorial") return ["apparel", "footwear", "watches_accessories"];
+  if (id === "velvetica_dark_lookbook" || id === "velvetica-dark-lookbook") return ["apparel", "footwear", "watches_accessories"];
   switch (subSector) {
     case "men":
     case "women":
@@ -225,11 +227,15 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
       borderRadius: shape.borderRadius,
       blockCount: tpl.document.blocks.length,
       previewParam:
-        tpl.id === "solene_3d_ring"
+        tpl.id === "solene_3d_ring" || tpl.id === "solene-3d-ring-lookbook"
           ? "solene"
-          : tpl.id === "vitrine_360_showroom"
+          : tpl.id === "vitrine_360_showroom" || tpl.id === "vitrine-360-showroom"
             ? "vitrine"
-            : undefined,
+            : tpl.id === "urban_studio_editorial" || tpl.id === "urban-studio-editorial"
+              ? "urban-studio"
+              : tpl.id === "velvetica_dark_lookbook" || tpl.id === "velvetica-dark-lookbook"
+                ? "velvetica"
+                : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           cloneTemplateDocument(tpl.id),

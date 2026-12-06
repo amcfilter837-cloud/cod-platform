@@ -1,0 +1,20 @@
+export type VelveticaMotionStrings = {
+  velveticaBrandTitle: string;
+  velveticaSeasonTitle: string;
+  velveticaSeasonSubtitle: string;
+  velveticaPiecesBadge: string;
+  velveticaAddFullLook: string;
+  velveticaComplementaryTitle: string;
+  velveticaComplementarySubtitle: string;
+  velveticaOrderPieceCta: string;
+  velveticaAddedToast: string;
+  velveticaSearchAria: string;
+  velveticaBagAria: string;
+  velveticaMenuAria: string;
+  velveticaPrevLookAria: string;
+  velveticaNextLookAria: string;
+  velveticaQuickAddAria: string;
+  velveticaLookGalleryOpening: string;
+  velveticaLookStudioDay: string;
+  velveticaLookCityEdit: string;
+};

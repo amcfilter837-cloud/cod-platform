@@ -25,7 +25,17 @@ export const updateStoreSchema = z.object({
   /** The storefront theme slug (e.g. theme-00, theme-01, theme-02, theme-03, theme-04, theme-05). */
   themeId: z.string().regex(THEME_KEY_RE, "Invalid theme identifier").optional(),
   storefrontTemplate: z
-    .preprocess((v) => (v === "hale" ? "hale_editorial_tryon" : v), z.enum(STOREFRONT_TEMPLATES))
+    .preprocess(
+      (v) =>
+        v === "hale"
+          ? "hale_editorial_tryon"
+          : v === "urban-studio-editorial" || v === "urban-studio"
+            ? "urban_studio_editorial"
+            : v === "velvetica-dark-lookbook" || v === "velvetica"
+              ? "velvetica_dark_lookbook"
+              : v,
+      z.enum(STOREFRONT_TEMPLATES),
+    )
     .optional(),
   storeSector: z.enum(["apparel", "general"]).optional(),
   /** The logo's Media Key, from a completed upload; null removes it. */

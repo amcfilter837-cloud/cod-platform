@@ -6,6 +6,11 @@ import {
   DEFAULT_SOLENE_LOOKBOOK,
   type SoleneLookbookConfig,
 } from "../templates/solene-3d-ring";
+import {
+  DEFAULT_VELVETICA_LOOKBOOK,
+  VELVETICA_DESIGN_TOKENS,
+  type VelveticaLookbookConfig,
+} from "../templates/velvetica-dark-lookbook";
 
 export const ARABIC_FONTS = [
   "IBM Plex Sans Arabic",
@@ -139,6 +144,10 @@ export type LandingTemplateId =
   | "vitrine_360_showroom"
   | "solene-3d-ring-lookbook"
   | "solene_3d_ring"
+  | "urban-studio-editorial"
+  | "urban_studio_editorial"
+  | "velvetica-dark-lookbook"
+  | "velvetica_dark_lookbook"
   | "luxury-watch-velvet-box";
 
 export interface ExpressFunnelOptions {
@@ -173,6 +182,7 @@ export interface LandingBuilderDocument {
   expressOptions?: ExpressFunnelOptions;
   conversionOptions?: ConversionOptions;
   soleneLookbook?: SoleneLookbookConfig;
+  velveticaLookbook?: VelveticaLookbookConfig;
   showStoreHeader?: boolean;
   showMoreProducts?: boolean;
   pageDesign: PageDesign;
@@ -1132,6 +1142,50 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     },
   },
   {
+    id: "velvetica-dark-lookbook",
+    sector: "apparel_men_women_kids",
+    subSector: "women",
+    nameAr: "قالب Velvetica Studio — منصة الإطلالات الليلية والتركيز البصري",
+    nameFr: "Velvetica Studio — Lookbook Nocturne & Contraste",
+    nameEn: "Velvetica Studio — Dark Editorial Lookbook",
+    descAr: "منصة إطلالات ليلية بخلفية فحمية #191919 وبطاقات داكنة #242424 مع تنسيق إطلالات من 3 قطع وشريط مكملات أبيض #FFFFFF.",
+    descFr: "Lookbook nocturne #191919 / #242424 avec silhouettes 3 pièces (Vernissage, Journée Studio, Édition Urbaine) et bande blanche complémentaire #FFFFFF.",
+    descEn: "Matte-charcoal #191919 / #242424 editorial lookbook with 3-piece outfits (Gallery Opening, Studio Day, The City Edit) and a crisp #FFFFFF complementary strip.",
+    document: {
+      templateId: "velvetica-dark-lookbook",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "lookbook_hotspots", showBundleTiers: true },
+      velveticaLookbook: DEFAULT_VELVETICA_LOOKBOOK,
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: VELVETICA_DESIGN_TOKENS.colors.background,
+          surface: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+          textPrimary: VELVETICA_DESIGN_TOKENS.colors.inkOnDark,
+          textSecondary: VELVETICA_DESIGN_TOKENS.colors.mutedOnDark,
+          primaryButton: VELVETICA_DESIGN_TOKENS.colors.whiteCanvas,
+          primaryButtonText: VELVETICA_DESIGN_TOKENS.colors.background,
+          accentBadge: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
     id: "vitrine-360-showroom",
     sector: "general",
     nameAr: "قالب VITRINE 360° البانورامي",
@@ -1171,6 +1225,50 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     },
   },
   {
+    id: "velvetica-dark-lookbook",
+    sector: "apparel_men_women_kids",
+    subSector: "women",
+    nameAr: "قالب Velvetica Studio — منصة الإطلالات الليلية والتركيز البصري",
+    nameFr: "Velvetica Studio — Lookbook Nocturne & Contraste",
+    nameEn: "Velvetica Studio — Dark Editorial Lookbook",
+    descAr: "منصة إطلالات ليلية بخلفية فحمية #191919 وبطاقات داكنة #242424 مع تنسيق إطلالات من 3 قطع وشريط مكملات أبيض #FFFFFF.",
+    descFr: "Lookbook nocturne #191919 / #242424 avec silhouettes 3 pièces (Vernissage, Journée Studio, Édition Urbaine) et bande blanche complémentaire #FFFFFF.",
+    descEn: "Matte-charcoal #191919 / #242424 editorial lookbook with 3-piece outfits (Gallery Opening, Studio Day, The City Edit) and a crisp #FFFFFF complementary strip.",
+    document: {
+      templateId: "velvetica-dark-lookbook",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "lookbook_hotspots", showBundleTiers: true },
+      velveticaLookbook: DEFAULT_VELVETICA_LOOKBOOK,
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: VELVETICA_DESIGN_TOKENS.colors.background,
+          surface: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+          textPrimary: VELVETICA_DESIGN_TOKENS.colors.inkOnDark,
+          textSecondary: VELVETICA_DESIGN_TOKENS.colors.mutedOnDark,
+          primaryButton: VELVETICA_DESIGN_TOKENS.colors.whiteCanvas,
+          primaryButtonText: VELVETICA_DESIGN_TOKENS.colors.background,
+          accentBadge: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
     id: "solene-3d-ring-lookbook",
     sector: "jewelry_accessories",
     nameAr: "Solène — الحلقة ثلاثية الأبعاد وعجلة الإطلالات",
@@ -1199,6 +1297,137 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
           primaryButton: "#171614",
           primaryButtonText: "#ECE8DF",
           accentBadge: "#D8E0E8",
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "velvetica-dark-lookbook",
+    sector: "apparel_men_women_kids",
+    subSector: "women",
+    nameAr: "قالب Velvetica Studio — منصة الإطلالات الليلية والتركيز البصري",
+    nameFr: "Velvetica Studio — Lookbook Nocturne & Contraste",
+    nameEn: "Velvetica Studio — Dark Editorial Lookbook",
+    descAr: "منصة إطلالات ليلية بخلفية فحمية #191919 وبطاقات داكنة #242424 مع تنسيق إطلالات من 3 قطع وشريط مكملات أبيض #FFFFFF.",
+    descFr: "Lookbook nocturne #191919 / #242424 avec silhouettes 3 pièces (Vernissage, Journée Studio, Édition Urbaine) et bande blanche complémentaire #FFFFFF.",
+    descEn: "Matte-charcoal #191919 / #242424 editorial lookbook with 3-piece outfits (Gallery Opening, Studio Day, The City Edit) and a crisp #FFFFFF complementary strip.",
+    document: {
+      templateId: "velvetica-dark-lookbook",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "lookbook_hotspots", showBundleTiers: true },
+      velveticaLookbook: DEFAULT_VELVETICA_LOOKBOOK,
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: VELVETICA_DESIGN_TOKENS.colors.background,
+          surface: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+          textPrimary: VELVETICA_DESIGN_TOKENS.colors.inkOnDark,
+          textSecondary: VELVETICA_DESIGN_TOKENS.colors.mutedOnDark,
+          primaryButton: VELVETICA_DESIGN_TOKENS.colors.whiteCanvas,
+          primaryButtonText: VELVETICA_DESIGN_TOKENS.colors.background,
+          accentBadge: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "urban-studio-editorial",
+    sector: "apparel_men_women_kids",
+    subSector: "women",
+    nameAr: "قالب URBAN STUDIO المتكامل",
+    nameFr: "URBAN STUDIO — Éditorial & Stories",
+    nameEn: "URBAN STUDIO — Editorial & Shoppable Stories",
+    descAr: "قالب تحريري بالأبيض والأسود: القصص التفاعلية، العلاّقة المقوّسة، تنسيق الإطلالات (3 قطع)، علاّقة الحقائب، وعجلة الأحذية ثلاثية الأبعاد.",
+    descFr: "Template éditorial #FFFFFF / #EBECEE / #111111 : stories shoppables, rail courbé, looks 3 pièces, rail sacs et roue chaussures 3D.",
+    descEn: "Crisp #FFFFFF / #EBECEE / #111111 editorial template: shoppable stories, curved apparel rail, 3-piece Try-the-Look, straight accessories rail, and 3D footwear wheel.",
+    document: {
+      templateId: "urban-studio-editorial",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "clothing_rail", showBundleTiers: true },
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        baseFontSize: "16px",
+        colors: {
+          background: "#FFFFFF",
+          surface: "#EBECEE",
+          textPrimary: "#111111",
+          textSecondary: "#6B7280",
+          primaryButton: "#111111",
+          primaryButtonText: "#FFFFFF",
+          accentBadge: "#EBECEE",
+        },
+        shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
+      },
+      blocks: [
+        createDefaultBlock("mosaic_hero"),
+        createDefaultBlock("lookbook_story"),
+        createDefaultBlock("angled_rail"),
+        createDefaultBlock("virtual_tryon"),
+        createDefaultBlock("editorial_carousel"),
+        createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "velvetica-dark-lookbook",
+    sector: "apparel_men_women_kids",
+    subSector: "women",
+    nameAr: "قالب Velvetica Studio — منصة الإطلالات الليلية والتركيز البصري",
+    nameFr: "Velvetica Studio — Lookbook Nocturne & Contraste",
+    nameEn: "Velvetica Studio — Dark Editorial Lookbook",
+    descAr: "منصة إطلالات ليلية بخلفية فحمية #191919 وبطاقات داكنة #242424 مع تنسيق إطلالات من 3 قطع وشريط مكملات أبيض #FFFFFF.",
+    descFr: "Lookbook nocturne #191919 / #242424 avec silhouettes 3 pièces (Vernissage, Journée Studio, Édition Urbaine) et bande blanche complémentaire #FFFFFF.",
+    descEn: "Matte-charcoal #191919 / #242424 editorial lookbook with 3-piece outfits (Gallery Opening, Studio Day, The City Edit) and a crisp #FFFFFF complementary strip.",
+    document: {
+      templateId: "velvetica-dark-lookbook",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "lookbook_hotspots", showBundleTiers: true },
+      velveticaLookbook: DEFAULT_VELVETICA_LOOKBOOK,
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: VELVETICA_DESIGN_TOKENS.colors.background,
+          surface: VELVETICA_DESIGN_TOKENS.colors.cardDark,
+          textPrimary: VELVETICA_DESIGN_TOKENS.colors.inkOnDark,
+          textSecondary: VELVETICA_DESIGN_TOKENS.colors.mutedOnDark,
+          primaryButton: VELVETICA_DESIGN_TOKENS.colors.whiteCanvas,
+          primaryButtonText: VELVETICA_DESIGN_TOKENS.colors.background,
+          accentBadge: VELVETICA_DESIGN_TOKENS.colors.cardDark,
         },
         shape: { borderRadius: "0px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "none" },
       },
@@ -1715,6 +1944,10 @@ export const LANDING_TEMPLATE_REGISTRY: Record<string, LandingTemplateMeta> = Ob
 const TEMPLATE_ID_ALIASES: Record<string, LandingTemplateId> = {
   vitrine_360_showroom: "vitrine-360-showroom",
   solene_3d_ring: "solene-3d-ring-lookbook",
+  urban_studio_editorial: "urban-studio-editorial",
+  "urban-studio": "urban-studio-editorial",
+  velvetica_dark_lookbook: "velvetica-dark-lookbook",
+  velvetica: "velvetica-dark-lookbook",
 };
 
 export function getLandingTemplateById(templateId: string): LandingTemplateMeta | undefined {

@@ -47,6 +47,18 @@ const TEMPLATE_VISUALS: Record<
     accent: "#ECE8DF",
     badgeText: "3D RING",
   },
+  urban_studio_editorial: {
+    previewParam: "urban-studio",
+    gradient: "from-[#111111] via-[#27272a] to-[#3f3f46]",
+    accent: "#FFFFFF",
+    badgeText: "URBAN",
+  },
+  velvetica_dark_lookbook: {
+    previewParam: "velvetica",
+    gradient: "from-[#191919] via-[#242424] to-[#111111]",
+    accent: "#FFFFFF",
+    badgeText: "VELVETICA",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

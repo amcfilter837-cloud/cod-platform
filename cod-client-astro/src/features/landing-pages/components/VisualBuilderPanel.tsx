@@ -51,6 +51,7 @@ import {
 import { deleteSavedLandingSection, listSavedLandingSections } from "../api";
 import { SaveSectionModal } from "./SaveSectionModal";
 import { SoleneLookbookEditor } from "./SoleneLookbookEditor";
+import { VelveticaLookbookEditor } from "./VelveticaLookbookEditor";
 import { TemplateGalleryModal } from "./TemplateGalleryModal";
 
 export function VisualBuilderPanel({
@@ -727,10 +728,17 @@ export function VisualBuilderPanel({
               <div className="py-8 text-center text-xs text-muted-foreground">{t("builder.select_block_hint")}</div>
             )
           ) : inspectorTab === "lookbook" ? (
-            <SoleneLookbookEditor
-              value={doc.soleneLookbook}
-              onChange={(soleneLookbook) => commit({ ...doc, soleneLookbook })}
-            />
+            doc.templateId === "velvetica-dark-lookbook" || doc.templateId === "velvetica_dark_lookbook" ? (
+              <VelveticaLookbookEditor
+                value={doc.velveticaLookbook}
+                onChange={(velveticaLookbook) => commit({ ...doc, velveticaLookbook })}
+              />
+            ) : (
+              <SoleneLookbookEditor
+                value={doc.soleneLookbook}
+                onChange={(soleneLookbook) => commit({ ...doc, soleneLookbook })}
+              />
+            )
           ) : (
             <div className="space-y-3">
               <div className="text-xs font-bold text-foreground">{t("builder.page_design_title")}</div>

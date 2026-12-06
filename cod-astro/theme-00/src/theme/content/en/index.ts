@@ -23,6 +23,8 @@ import { enContact } from "./contact";
 import { enExchange } from "./exchange";
 import { enSoleneMotion } from "./solene-motion";
 import { enVelvetBoxMotion } from "./velvet-box-motion";
+import { enUrbanStudioMotion } from "./urban-studio-motion";
+import { enVelveticaMotion } from "./velvetica-motion";
 
 export const en: StoreFrontContent = {
   ...enHome,
@@ -45,4 +47,6 @@ export const en: StoreFrontContent = {
   ...enExchange,
   ...enSoleneMotion,
   ...enVelvetBoxMotion,
+  ...enUrbanStudioMotion,
+  ...enVelveticaMotion,
 };

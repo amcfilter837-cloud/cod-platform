@@ -7,6 +7,10 @@ import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360Showro
 import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
 import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion";
 import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
+import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
+import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
+import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
+import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import OrderForm from "@/theme/components/order/OrderForm.astro";
 import ShippingIsland from "@/theme/components/product/ShippingIsland.astro";
 import { pageDataCopy } from "@/theme/bridges/island-props";
@@ -28,6 +32,14 @@ const isCosmos = effectiveTemplate === "cosmos" || effectiveTemplate === "cosmos
 const active = effectiveTemplate === "vitrine" || effectiveTemplate === "vitrine_360_showroom" || effectiveTemplate === "vitrine-360-showroom";
 const isSolene = effectiveTemplate === "solene" || effectiveTemplate === "solene_3d_ring" || effectiveTemplate === "solene-3d-ring-lookbook";
 const isHale = effectiveTemplate === "hale" || effectiveTemplate === "hale_editorial_tryon" || effectiveTemplate === "hale-editorial-tryon";
+const isUrbanStudio =
+  effectiveTemplate === "urban-studio" ||
+  effectiveTemplate === "urban_studio_editorial" ||
+  effectiveTemplate === "urban-studio-editorial";
+const isVelvetica =
+  effectiveTemplate === "velvetica" ||
+  effectiveTemplate === "velvetica_dark_lookbook" ||
+  effectiveTemplate === "velvetica-dark-lookbook";
 const isWatchBox =
   effectiveTemplate === "watch-box" ||
   effectiveTemplate === "luxury_velvet_box" ||
@@ -73,6 +85,12 @@ const primaryOrderView = primaryOrderProduct ? getProductView(primaryOrderProduc
 const haleImages = isHale && primaryOrderProduct
   ? primaryOrderProduct.images.map((image) => imageSource(image.url, config.media, 900)).filter(Boolean).slice(0, 8)
   : [];
+const urbanStudioData = isUrbanStudio
+  ? buildUrbanStudioShowcaseData(products, config.media, primaryOrderProduct)
+  : null;
+const velveticaData = isVelvetica
+  ? buildVelveticaShowcaseData(products, config.media, content, primaryOrderProduct)
+  : null;
 const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, locale);
 const labels = {
   all: content.allProductsSection,
@@ -93,6 +111,20 @@ const labels = {
   {active && <Vitrine360ShowroomMotion client:visible products={products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) }))} isRTL={isRTL} currency={config.currencySymbol} labels={labels} />}
   {isSolene && <Solene3DRingLookbookMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {isWatchBox && <LuxuryPedestalMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
+  {isUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={isRTL} />}
+  {isVelvetica && velveticaData && (
+    <VelveticaDarkLookbookMotion
+      client:visible
+      data={velveticaData}
+      content={content}
+      currency={config.currencySymbol}
+      isRTL={isRTL}
+      storeName={config.name}
+      homeHref={href("/")}
+      catalogHref={href(storefrontPath("catalog"))}
+      searchHref={href(storefrontPath("search"))}
+    />
+  )}
   {isHale && primaryOrderProduct && primaryOrderView && (
     <HaleEditorialTryOnMotion
       client:visible
@@ -108,7 +140,7 @@ const labels = {
     />
   )}
   {primaryOrderProduct && primaryOrderView && (
-    <section id={isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
+    <section id={isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
       <div
         id={PRODUCT_PAGE_DATA_ID}
         class="sr-only"

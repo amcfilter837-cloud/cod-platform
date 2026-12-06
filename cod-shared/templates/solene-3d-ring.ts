@@ -6,6 +6,8 @@ export const STOREFRONT_TEMPLATES = [
   "hale_editorial_tryon",
   "vitrine_360_showroom",
   "solene_3d_ring",
+  "urban_studio_editorial",
+  "velvetica_dark_lookbook",
 ] as const;
 
 export type StorefrontTemplateKey = (typeof STOREFRONT_TEMPLATES)[number];
@@ -90,6 +92,34 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
   },
+  urban_studio_editorial: {
+    key: "urban_studio_editorial",
+    label: {
+      ar: "قالب URBAN STUDIO — القصص التفاعلية، العلاّقة المقوّسة، تنسيق الإطلالات، وعجلة الأحذية",
+      fr: "URBAN STUDIO — Stories Shoppables, Rail Courbé, Lookbook & Roue Chaussures",
+      en: "URBAN STUDIO — Shoppable Stories, Curved Rail, Try-the-Look & Footwear Wheel",
+    },
+    description: {
+      ar: "عرض تحريري أبيض وأسود مع قصص تفاعلية، علاّقة ملابس مقوّسة، تنسيق إطلالات بـ 3 قطع، علاّقة حقائب وإكسسوارات، وعجلة أحذية ثلاثية الأبعاد.",
+      fr: "Vitrine éditoriale #FFFFFF / #EBECEE / #111111 avec stories shoppables, rail courbé, looks 3 pièces, rail sacs et roue chaussures 3D.",
+      en: "Crisp #FFFFFF / #EBECEE / #111111 editorial storefront with shoppable stories, curved apparel rail, 3-piece Try-the-Look bundles, straight accessories rail, and 3D footwear thumb-wheel.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+  },
+  velvetica_dark_lookbook: {
+    key: "velvetica_dark_lookbook",
+    label: {
+      ar: "قالب Velvetica Studio — منصة الإطلالات الليلية والتركيز البصري",
+      fr: "Velvetica Studio — Lookbook Nocturne & Contraste",
+      en: "Velvetica Studio — Dark Editorial Lookbook",
+    },
+    description: {
+      ar: "منصة إطلالات ليلية بخلفية فحمية #191919 وبطاقات داكنة #242424 مع تنسيق إطلالات من 3 قطع وشريط مكملات أبيض #FFFFFF.",
+      fr: "Lookbook nocturne #191919 / #242424 avec silhouettes 3 pièces (Vernissage, Journée Studio, Édition Urbaine) et bande blanche complémentaire #FFFFFF.",
+      en: "Matte-charcoal #191919 / #242424 editorial lookbook with 3-piece outfits (Gallery Opening, Studio Day, The City Edit) and a crisp #FFFFFF complementary strip.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -100,6 +130,8 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "hale") return "hale_editorial_tryon";
   if (value === "vitrine-360-showroom") return "vitrine_360_showroom";
   if (value === "solene-3d-ring-lookbook") return "solene_3d_ring";
+  if (value === "urban-studio-editorial" || value === "urban-studio") return "urban_studio_editorial";
+  if (value === "velvetica-dark-lookbook" || value === "velvetica") return "velvetica_dark_lookbook";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;
 }
 

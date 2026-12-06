@@ -1,5 +1,7 @@
 export * from "./solene-3d-ring";
 export * from "./vitrine-360";
+export * from "./urban-studio-editorial";
+export * from "./velvetica-dark-lookbook";
 export * from "./showcase-resolver";
 export * from "./sectors-16";
 export * from "./niche-landing-themes-6";

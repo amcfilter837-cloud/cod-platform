@@ -185,6 +185,22 @@ function Gated() {
           >
             {t("new.solene_preview")}
           </a>
+          <a
+            href="http://localhost:4321/?template=urban-studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
+          >
+            {t("new.urban_studio_preview")}
+          </a>
+          <a
+            href="http://localhost:4321/?template=velvetica"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
+          >
+            {t("new.velvetica_preview")}
+          </a>
         </div>
       </div>
 

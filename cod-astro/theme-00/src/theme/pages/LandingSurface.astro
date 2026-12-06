@@ -32,6 +32,10 @@ import { formatCurrency } from "@/theme/utils/money";
 import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
 import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
 import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion";
+import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
+import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
+import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
+import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 
 interface Props {
   landing: LandingPage;
@@ -109,6 +113,14 @@ const showSolene =
   effectiveTemplate === "solene" ||
   effectiveTemplate === "solene_3d_ring" ||
   effectiveTemplate === "solene-3d-ring-lookbook";
+const showUrbanStudio =
+  effectiveTemplate === "urban-studio" ||
+  effectiveTemplate === "urban_studio_editorial" ||
+  effectiveTemplate === "urban-studio-editorial";
+const showVelvetica =
+  effectiveTemplate === "velvetica" ||
+  effectiveTemplate === "velvetica_dark_lookbook" ||
+  effectiveTemplate === "velvetica-dark-lookbook";
 const isWatchBoxProduct = Boolean(
   landing.product &&
   /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
@@ -123,7 +135,7 @@ const showWatchBox =
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
-const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
       const view = getProductListView(product);
@@ -189,6 +201,23 @@ const haleImages = haleProduct ? [
   ...landing.images.sort((a, b) => a.position - b.position).map((image) => imageSource(image.url, config.media, 900)),
   ...haleProduct.images.map((image) => imageSource(image.url, config.media, 900)),
 ].filter((image, index, all) => Boolean(image) && all.indexOf(image) === index).slice(0, 8) : [];
+const urbanStudioData = showUrbanStudio
+  ? buildUrbanStudioShowcaseData(
+      vitrineProducts,
+      config.media,
+      landing.product,
+      images.map((img) => imageSource(img.url, config.media, 900)),
+    )
+  : null;
+const velveticaData = showVelvetica
+  ? buildVelveticaShowcaseData(
+      vitrineProducts,
+      config.media,
+      content,
+      landing.product,
+      images.map((img) => imageSource(img.url, config.media, 900)),
+    )
+  : null;
 ---
 
 <StoreLayout
@@ -218,6 +247,20 @@ const haleImages = haleProduct ? [
   )}
   {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
+  {showUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={Astro.locals.store.isRTL} />}
+  {showVelvetica && velveticaData && (
+    <VelveticaDarkLookbookMotion
+      client:visible
+      data={velveticaData}
+      content={content}
+      currency={config.currencySymbol}
+      isRTL={Astro.locals.store.isRTL}
+      storeName={config.name}
+      homeHref={Astro.locals.store.href("/")}
+      catalogHref={Astro.locals.store.href(storefrontPath("catalog"))}
+      searchHref={Astro.locals.store.href(storefrontPath("search"))}
+    />
+  )}
   {showHale && haleProduct && haleView && (
     <HaleEditorialTryOnMotion
       client:visible

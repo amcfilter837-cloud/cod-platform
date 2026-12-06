@@ -27,6 +27,8 @@ import type { ContactStrings } from "./types/contact";
 import type { ExchangeStrings } from "./types/exchange";
 import type { SoleneMotionStrings } from "./types/solene-motion";
 import type { VelvetBoxMotionStrings } from "./types/velvet-box-motion";
+import type { UrbanStudioMotionStrings } from "./types/urban-studio-motion";
+import type { VelveticaMotionStrings } from "./types/velvetica-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -47,4 +49,6 @@ export type StoreFrontContent = HomeStrings &
   ContactStrings &
   ExchangeStrings &
   SoleneMotionStrings &
-  VelvetBoxMotionStrings;
+  VelvetBoxMotionStrings &
+  UrbanStudioMotionStrings &
+  VelveticaMotionStrings;

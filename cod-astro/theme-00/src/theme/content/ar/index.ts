@@ -23,6 +23,8 @@ import { arContact } from "./contact";
 import { arExchange } from "./exchange";
 import { arSoleneMotion } from "./solene-motion";
 import { arVelvetBoxMotion } from "./velvet-box-motion";
+import { arUrbanStudioMotion } from "./urban-studio-motion";
+import { arVelveticaMotion } from "./velvetica-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -45,4 +47,6 @@ export const ar: StoreFrontContent = {
   ...arExchange,
   ...arSoleneMotion,
   ...arVelvetBoxMotion,
+  ...arUrbanStudioMotion,
+  ...arVelveticaMotion,
 };

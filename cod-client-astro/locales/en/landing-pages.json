@@ -45,7 +45,9 @@
     "empty": "No products found",
     "error_no_product": "Pick a product to continue",
     "vitrine_preview": "Preview Vitrine 360",
-    "solene_preview": "Preview Solène 3D"
+    "solene_preview": "Preview Solène 3D",
+    "urban_studio_preview": "Preview URBAN STUDIO",
+    "velvetica_preview": "Preview Velvetica Dark Studio"
   },
   "studio": {
     "title": "Landing page studio",

@@ -25,6 +25,8 @@ import { arExchange } from "./ar/exchange";
 import { arWhatsappWidget } from "./ar/whatsapp-widget";
 import { arSoleneMotion } from "./ar/solene-motion";
 import { arVelvetBoxMotion } from "./ar/velvet-box-motion";
+import { arUrbanStudioMotion } from "./ar/urban-studio-motion";
+import { arVelveticaMotion } from "./ar/velvetica-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -45,6 +47,8 @@ import { enExchange } from "./en/exchange";
 import { enWhatsappWidget } from "./en/whatsapp-widget";
 import { enSoleneMotion } from "./en/solene-motion";
 import { enVelvetBoxMotion } from "./en/velvet-box-motion";
+import { enUrbanStudioMotion } from "./en/urban-studio-motion";
+import { enVelveticaMotion } from "./en/velvetica-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -65,6 +69,8 @@ import { frExchange } from "./fr/exchange";
 import { frWhatsappWidget } from "./fr/whatsapp-widget";
 import { frSoleneMotion } from "./fr/solene-motion";
 import { frVelvetBoxMotion } from "./fr/velvet-box-motion";
+import { frUrbanStudioMotion } from "./fr/urban-studio-motion";
+import { frVelveticaMotion } from "./fr/velvetica-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -93,6 +99,8 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["general", "عام", "Général", "General", [arMisc, frMisc, enMisc]],
   ["solene-motion", "سولين للحركة", "Solene Motion", "Solene Motion", [arSoleneMotion, frSoleneMotion, enSoleneMotion]],
   ["velvet-box-motion", "عرض العلبة المخملية", "Écrin Velours", "Velvet Gift Box", [arVelvetBoxMotion, frVelvetBoxMotion, enVelvetBoxMotion]],
+  ["urban-studio-motion", "الاستوديو الحضري", "Urban Studio", "Urban Studio", [arUrbanStudioMotion, frUrbanStudioMotion, enUrbanStudioMotion]],
+  ["velvetica-motion", "ستوديو فيلفيتيكا", "Velvetica Studio", "Velvetica Studio", [arVelveticaMotion, frVelveticaMotion, enVelveticaMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({
