@@ -4,6 +4,11 @@ import {
   type BuilderBlock,
   type PageDesign,
 } from "../landing-pages/builder";
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "./showcase-resolver";
 
 export const SECTOR_KEYS = [
   "apparel_kids_workwear",
@@ -58,6 +63,42 @@ export interface SectorThemeMeta {
   minOrderQtyDefault: number;
   pageDesign: PageDesign;
   blocks: () => BuilderBlock[];
+  motionEnabled: true;
+  motionComponent: MotionShowcaseComponentName;
+  motionBadge: MotionBadgeLabel;
+}
+
+type RawSectorThemeMeta = Omit<
+  SectorThemeMeta,
+  "motionEnabled" | "motionComponent" | "motionBadge"
+>;
+
+function resolveSectorMotionComponent(key: SectorKey): MotionShowcaseComponentName {
+  switch (key) {
+    case "apparel_kids_workwear":
+      return "ApparelRailMotion";
+    case "beauty_perfumes_salons":
+      return "PerfumeAtelierMotion";
+    case "kids_baby":
+      return "KidsPlayfulStageMotion";
+    case "robe_blanche":
+      return "BridalRunwayMotion";
+    case "trousseau_lingerie":
+      return "TrousseauSilkAtelierMotion";
+    case "gifts_boxes":
+      return "GiftBoxUnveilMotion";
+    case "cosmetics_makeup":
+      return "CosmeticsSwatchStudioMotion";
+    case "appliances_electronics":
+    case "home_electronics":
+    case "large_home_appliances":
+    case "smart_devices_photo":
+    case "audio_gaming":
+    case "networking_telecom":
+      return "AppliancesTechAtelierMotion";
+    default:
+      return "EditorialShowcaseMotion";
+  }
 }
 
 function makeDesign(
@@ -84,7 +125,7 @@ function makeDesign(
   };
 }
 
-export const SECTORS_16: readonly SectorThemeMeta[] = [
+const RAW_SECTORS_16: readonly RawSectorThemeMeta[] = [
   {
     number: 1,
     key: "apparel_kids_workwear",
@@ -429,6 +470,13 @@ export const SECTORS_16: readonly SectorThemeMeta[] = [
     ],
   },
 ];
+
+export const SECTORS_16: readonly SectorThemeMeta[] = RAW_SECTORS_16.map((sector) => ({
+  ...sector,
+  motionEnabled: true as const,
+  motionComponent: resolveSectorMotionComponent(sector.key),
+  motionBadge: FRAMER_MOTION_BADGE,
+}));
 
 export function getSectorTheme(key?: string | null): SectorThemeMeta {
   return SECTORS_16.find((s) => s.key === key) ?? SECTORS_16[0]!;

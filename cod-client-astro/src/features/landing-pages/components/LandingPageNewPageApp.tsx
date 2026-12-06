@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, LayoutTemplate, Loader2, Search, Sparkles } from "lucide-react";
 import { canScope, RequireAuth, useIdentity } from "@/features/auth/components/RequireAuth";
 import { DashboardPage } from "@/components/layout/page";
-import { Alert, PageHeader, Skeleton } from "@/components/ui";
+import { Alert, Badge, PageHeader, Skeleton } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { SCOPES } from "../../../../../cod-shared/rbac/scopes";
 import {
@@ -161,6 +161,9 @@ function Gated() {
                   style={{ backgroundColor: tpl.document.pageDesign.colors.primaryButton }}
                 />
                 <span className="line-clamp-1 text-xs font-semibold text-foreground">{title}</span>
+                <Badge tone="info" size="sm" className="mt-1.5">
+                  {t("registry_gallery.framer_motion_badge")}
+                </Badge>
                 {active && (
                   <Check size={12} className="absolute end-2 top-2 text-brand" />
                 )}

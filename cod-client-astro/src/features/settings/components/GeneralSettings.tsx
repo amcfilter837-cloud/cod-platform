@@ -193,6 +193,9 @@ export function GeneralSettings({
                     <span className="text-sm font-bold text-foreground">
                       {t(`store.appearance_${template}_name`)}
                     </span>
+                    <Badge tone="info" size="sm">
+                      {t("store.appearance_framer_motion_badge")}
+                    </Badge>
                     {template === "hale_editorial_tryon" && storeSector === "apparel" && (
                       <Badge tone="success">{t("store.appearance_recommended")}</Badge>
                     )}

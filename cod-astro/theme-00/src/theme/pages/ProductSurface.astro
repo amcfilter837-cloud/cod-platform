@@ -15,6 +15,7 @@ import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
+import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { storefrontPath } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
@@ -207,6 +208,35 @@ const preloadVariantImages = product
         facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
         instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
         tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+      }}
+    />
+  )}
+  {!isTrousseau && !isAppliances && !isDropso && product && (
+    <EditorialShowcaseMotion
+      client:visible
+      isRTL={isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      product={{
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        description: product.description ?? undefined,
+        variants: product.variants.map((v) => ({
+          id: v.id,
+          name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+          options: v.variations,
+          price: v.price,
+          inventory: v.inventory,
+        })),
+        offers: product.offers.map((o) => ({
+          id: o.id,
+          quantity: o.triggerQuantity,
+          price: o.rewardUnitPrice ?? undefined,
+          label: o.name,
+        })),
       }}
     />
   )}

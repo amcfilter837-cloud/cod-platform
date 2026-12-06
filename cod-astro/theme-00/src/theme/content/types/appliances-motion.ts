@@ -1,4 +1,4 @@
-export interface AppliancesMotionStrings {
+export type AppliancesMotionStrings = {
   appliancesStudioBadge: string;
   appliancesTitle: string;
   appliancesAngleFront: string;

@@ -16,6 +16,11 @@ import {
   DROPSO_DESIGN_TOKENS,
   type DropsoEditorialConfig,
 } from "../templates/dropso-editorial-dtc";
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "../templates/showcase-resolver";
 
 export const ARABIC_FONTS = [
   "IBM Plex Sans Arabic",
@@ -321,6 +326,47 @@ export interface LandingTemplateMeta {
   descFr: string;
   descEn: string;
   document: LandingBuilderDocument;
+  motionEnabled: true;
+  motionComponent: MotionShowcaseComponentName;
+  motionBadge: MotionBadgeLabel;
+}
+
+type RawLandingTemplateMeta = Omit<
+  LandingTemplateMeta,
+  "motionEnabled" | "motionComponent" | "motionBadge"
+>;
+
+function resolveLandingTemplateMotionComponent(
+  template: RawLandingTemplateMeta,
+): MotionShowcaseComponentName {
+  switch (template.id) {
+    case "hale-editorial-tryon":
+      return "HaleEditorialTryOnMotion";
+    case "velvetica-dark-lookbook":
+      return "VelveticaDarkLookbookMotion";
+    case "dropso-editorial-dtc":
+      return "DropsoEditorialDtcMotion";
+    case "vitrine-360-showroom":
+      return "Vitrine360ShowroomMotion";
+    case "solene-3d-ring-lookbook":
+      return "Solene3DRingLookbookMotion";
+    case "urban-studio-editorial":
+      return "UrbanStudioStorefrontMotion";
+    case "luxury-watch-velvet-box":
+      return "LuxuryPedestalMotion";
+    case "perfumes-luxury-elixir":
+      return "PerfumeAtelierMotion";
+  }
+  if (template.subSector === "footwear") return "DiagonalStaircaseMotion";
+  if (template.subSector === "kids" || template.sector === "kids_baby") return "KidsPlayfulStageMotion";
+  if (template.sector === "apparel_men_women_kids") return "ApparelRailMotion";
+  if (template.sector === "robe_blanche") return "BridalRunwayMotion";
+  if (template.sector === "trousseau_lingerie") return "TrousseauSilkAtelierMotion";
+  if (template.sector === "gifts_boxes") return "GiftBoxUnveilMotion";
+  if (template.sector === "cosmetics_makeup") return "CosmeticsSwatchStudioMotion";
+  if (template.sector === "beauty_perfumes_salons") return "PerfumeAtelierMotion";
+  if (template.sector === "appliances_electronics") return "AppliancesTechAtelierMotion";
+  return "EditorialShowcaseMotion";
 }
 
 function makeBlock(type: BuilderBlockType, content: Record<string, unknown>, style?: BlockStyleOverride): BuilderBlock {
@@ -503,7 +549,7 @@ export function createDefaultBlock(type: BuilderBlockType): BuilderBlock {
   }
 }
 
-export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
+const RAW_LANDING_TEMPLATES: readonly RawLandingTemplateMeta[] = [
   {
     id: "blank",
     nameAr: "ابدأ من الصفر",
@@ -2676,6 +2722,15 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
     },
   },
 ];
+
+export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = RAW_LANDING_TEMPLATES.map(
+  (template) => ({
+    ...template,
+    motionEnabled: true as const,
+    motionComponent: resolveLandingTemplateMotionComponent(template),
+    motionBadge: FRAMER_MOTION_BADGE,
+  }),
+);
 
 export const LANDING_TEMPLATE_REGISTRY: Record<string, LandingTemplateMeta> = Object.fromEntries(
   LANDING_TEMPLATES.map((template) => [template.id, template]),

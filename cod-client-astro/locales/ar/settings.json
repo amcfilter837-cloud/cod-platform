@@ -46,6 +46,7 @@
     "appearance_active": "مفعّل حالياً",
     "appearance_activated": "تم تفعيل القالب بنجاح",
     "appearance_recommended": "موصى به للملابس",
+    "appearance_framer_motion_badge": "✨ Framer Motion",
     "sector_label": "مجال المتجر",
     "sector_hint": "يُستخدم لتخصيص توصيات الواجهة.",
     "sector_general": "كتالوج عام",

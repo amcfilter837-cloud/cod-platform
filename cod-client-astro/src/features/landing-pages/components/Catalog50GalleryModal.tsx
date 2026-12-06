@@ -211,9 +211,14 @@ export function Catalog50GalleryModal({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-sm font-bold truncate">{title}</h3>
-                      <Badge tone="neutral">{tpl.orderFormPlacement}</Badge>
+                      <div className="flex items-center gap-1">
+                        <Badge tone="info" size="sm">
+                          {t("registry_gallery.framer_motion_badge")}
+                        </Badge>
+                        <Badge tone="neutral">{tpl.orderFormPlacement}</Badge>
+                      </div>
                     </div>
                   </div>
 

@@ -46,6 +46,7 @@
     "appearance_active": "Activé",
     "appearance_activated": "Thème activé avec succès",
     "appearance_recommended": "Recommandé pour la mode",
+    "appearance_framer_motion_badge": "✨ Framer Motion",
     "sector_label": "Secteur de la boutique",
     "sector_hint": "Sert à adapter les recommandations de vitrine.",
     "sector_general": "Catalogue général",

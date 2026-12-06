@@ -1,3 +1,9 @@
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "./showcase-resolver";
+
 export type TemplateCategoryId =
   | "sneakers-streetwear"
   | "fashion-apparel"
@@ -59,6 +65,9 @@ export interface EcommerceTemplate50 {
   conversionFocus: TemplateConversionFocus;
   orderFormPlacement: "top" | "after-benefits";
   themeTokens: TemplateThemeTokens;
+  motionEnabled: true;
+  motionComponent: MotionShowcaseComponentName;
+  motionBadge: MotionBadgeLabel;
   blocks: TemplateBlockSpec[];
 }
 
@@ -1189,6 +1198,27 @@ export const ECOMMERCE_TEMPLATE_CATEGORIES: Array<{
   { id: "direct-cod-flash-deals", nameAr: "عروض سريعة COD", nameFr: "Offres Flash COD", nameEn: "Direct COD Flash" },
 ];
 
+function resolveCatalog50MotionComponent(seed: RawTemplateSeed): MotionShowcaseComponentName {
+  switch (seed.category) {
+    case "sneakers-streetwear":
+      return "DiagonalStaircaseMotion";
+    case "fashion-apparel":
+      return "ApparelRailMotion";
+    case "cosmetics-skincare":
+      return "CosmeticsSwatchStudioMotion";
+    case "perfumes-watches-luxury":
+      return seed.id.includes("watch") || seed.id.includes("chrono")
+        ? "LuxuryPedestalMotion"
+        : "PerfumeAtelierMotion";
+    case "electronics-gadgets":
+      return "AppliancesTechAtelierMotion";
+    case "kids-baby-care":
+      return "KidsPlayfulStageMotion";
+    default:
+      return "EditorialShowcaseMotion";
+  }
+}
+
 export const ECOMMERCE_TEMPLATES_50: EcommerceTemplate50[] = SEEDS.map((seed) => ({
   id: seed.id,
   slug: seed.id,
@@ -1198,6 +1228,9 @@ export const ECOMMERCE_TEMPLATES_50: EcommerceTemplate50[] = SEEDS.map((seed) =>
   badgeAr: seed.badgeAr,
   conversionFocus: seed.conversionFocus,
   orderFormPlacement: seed.orderFormPlacement,
+  motionEnabled: true,
+  motionComponent: resolveCatalog50MotionComponent(seed),
+  motionBadge: FRAMER_MOTION_BADGE,
   themeTokens: {
     primaryColor: seed.primaryColor,
     accentColor: seed.accentColor,

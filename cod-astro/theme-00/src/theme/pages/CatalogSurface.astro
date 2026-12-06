@@ -12,6 +12,7 @@ import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDark
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
+import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
@@ -181,6 +182,16 @@ const dropsoSocial = isDropso
     }
   : {};
 const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, locale);
+const isEditorialDefault =
+  !active &&
+  !isSolene &&
+  !isWatchBox &&
+  !isTrousseau &&
+  !isAppliances &&
+  !isDropso &&
+  !isUrbanStudio &&
+  !isVelvetica &&
+  !isHale;
 const labels = {
   all: content.allProductsSection,
   featured: content.featuredSection,
@@ -251,6 +262,42 @@ const labels = {
         currency: config.currencySymbol,
         images: haleImages,
       }}
+    />
+  )}
+  {isEditorialDefault && primaryOrderProduct && primaryOrderView && (
+    <EditorialShowcaseMotion
+      client:visible
+      isRTL={isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      product={{
+        id: primaryOrderProduct.id,
+        name: primaryOrderProduct.name,
+        price: primaryOrderView.basePrice,
+        comparePrice: primaryOrderProduct.compareAtPrice ?? undefined,
+        images: primaryOrderProduct.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+        description: primaryOrderProduct.description ?? undefined,
+        variants: primaryOrderProduct.variants.map((v) => ({
+          id: v.id,
+          name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+          options: v.variations,
+          price: v.price,
+          inventory: v.inventory,
+        })),
+        offers: primaryOrderProduct.offers.map((o) => ({
+          id: o.id,
+          quantity: o.triggerQuantity,
+          price: o.rewardUnitPrice ?? undefined,
+          label: o.name,
+        })),
+      }}
+      products={products.slice(0, 6).map((p) => ({
+        id: p.id,
+        name: p.name,
+        price: getProductListView(p).basePrice,
+        comparePrice: p.compareAtPrice ?? undefined,
+        images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)] : [],
+      }))}
     />
   )}
   {primaryOrderProduct && primaryOrderView && (

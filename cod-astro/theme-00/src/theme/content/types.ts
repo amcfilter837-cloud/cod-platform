@@ -32,6 +32,7 @@ import type { VelveticaMotionStrings } from "./types/velvetica-motion";
 import type { TrousseauMotionStrings } from "./types/trousseau-motion";
 import type { DropsoMotionStrings } from "./types/dropso-motion";
 import type { AppliancesMotionStrings } from "./types/appliances-motion";
+import type { EditorialMotionStrings } from "./types/editorial-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -57,4 +58,5 @@ export type StoreFrontContent = HomeStrings &
   VelveticaMotionStrings &
   TrousseauMotionStrings &
   DropsoMotionStrings &
-  AppliancesMotionStrings;
+  AppliancesMotionStrings &
+  EditorialMotionStrings;

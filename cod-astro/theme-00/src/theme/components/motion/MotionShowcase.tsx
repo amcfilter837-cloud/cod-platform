@@ -50,6 +50,10 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
     return (
       <EditorialShowcaseMotion
         product={products[0]!}
+        products={products}
+        content={content}
+        isRTL={isRTL}
+        currency={currency}
         onOrder={() => {
           document.getElementById("order-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }}

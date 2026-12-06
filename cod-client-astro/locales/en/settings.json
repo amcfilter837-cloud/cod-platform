@@ -46,6 +46,7 @@
     "appearance_active": "Active",
     "appearance_activated": "Theme activated successfully",
     "appearance_recommended": "Recommended for apparel",
+    "appearance_framer_motion_badge": "✨ Framer Motion",
     "sector_label": "Store sector",
     "sector_hint": "Used to tailor storefront recommendations.",
     "sector_general": "General catalog",

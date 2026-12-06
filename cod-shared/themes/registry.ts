@@ -1,3 +1,9 @@
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "../templates/showcase-resolver";
+
 /**
  * Official Storefront Themes Registry
  *
@@ -40,6 +46,9 @@ export interface StorefrontThemeMeta {
     ar: string;
   };
   defaultPort: number;
+  motionEnabled: true;
+  motionComponent: MotionShowcaseComponentName;
+  motionBadge: MotionBadgeLabel;
 }
 
 export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThemeMeta> = {
@@ -56,6 +65,9 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
       ar: "واجهة مرجعية مرنة ومتكاملة تناسب جميع أنواع المنتجات والتصنيفات.",
     },
     defaultPort: 4321,
+    motionEnabled: true,
+    motionComponent: "EditorialShowcaseMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   "theme-01": {
     id: "theme-01",
@@ -70,6 +82,9 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
       ar: "تصميم أنيق بطاقات طولية بنسبة 3:4 مع دليل المقاسات ودوائر الألوان.",
     },
     defaultPort: 4322,
+    motionEnabled: true,
+    motionComponent: "ApparelRailMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   "theme-02": {
     id: "theme-02",
@@ -84,6 +99,9 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
       ar: "تصميم تقني احترافي مع شارات الضمان الرسمي وجداول المواصفات وعدّادات التخفيض.",
     },
     defaultPort: 4323,
+    motionEnabled: true,
+    motionComponent: "AppliancesTechAtelierMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   "theme-03": {
     id: "theme-03",
@@ -98,6 +116,9 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
       ar: "مظهر هادئ وفاخر مع مشغل التقييمات الصوتية وخطوات روتين العناية وباقات التوفير.",
     },
     defaultPort: 4324,
+    motionEnabled: true,
+    motionComponent: "PerfumeAtelierMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   "theme-04": {
     id: "theme-04",
@@ -112,6 +133,9 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
       ar: "تصفح كثيف للمخزون مع البحث بتوافق السيارات وموديلاتها وباقات الورشات بالجملة.",
     },
     defaultPort: 4325,
+    motionEnabled: true,
+    motionComponent: "EditorialShowcaseMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   "theme-05": {
     id: "theme-05",
@@ -126,5 +150,8 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
       ar: "صفحة هبوط فائقة التحويل لمنتج رابح وحيد مع استمارة طلب فورية ودفع عند الاستلام.",
     },
     defaultPort: 4326,
+    motionEnabled: true,
+    motionComponent: "EditorialShowcaseMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
 };

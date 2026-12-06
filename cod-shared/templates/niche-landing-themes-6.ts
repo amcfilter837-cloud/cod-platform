@@ -1,3 +1,9 @@
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "./showcase-resolver";
+
 export type NicheLandingThemeId =
   | "perfumes"
   | "watches"
@@ -33,6 +39,9 @@ export interface NicheLandingTheme {
   nameFr: string;
   nameEn: string;
   badgeAr: string;
+  motionEnabled: true;
+  motionComponent: MotionShowcaseComponentName;
+  motionBadge: MotionBadgeLabel;
   themeTokens: {
     primaryColor: string;
     accentColor: string;
@@ -51,6 +60,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Parfums & Fragrances",
     nameEn: "Luxury Perfumes",
     badgeAr: "نوتات العطر + ثبات",
+    motionEnabled: true,
+    motionComponent: "PerfumeAtelierMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#D97706",
       accentColor: "#F59E0B",
@@ -86,6 +98,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Watches & Chronographs",
     nameEn: "Luxury Watches",
     badgeAr: "مواصفات + علبة هدية",
+    motionEnabled: true,
+    motionComponent: "LuxuryPedestalMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#1E293B",
       accentColor: "#B45309",
@@ -122,6 +137,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Cosmétiques & Soins",
     nameEn: "Cosmetics & Skincare",
     badgeAr: "قبل وبعد + خطوات الاستعمال",
+    motionEnabled: true,
+    motionComponent: "CosmeticsSwatchStudioMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#DB2777",
       accentColor: "#059669",
@@ -145,6 +163,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Accessoires & Sacs",
     nameEn: "Accessories & Bags",
     badgeAr: "عرض قطعتين + معاينة",
+    motionEnabled: true,
+    motionComponent: "LuxuryPedestalMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#18181B",
       accentColor: "#D97706",
@@ -168,6 +189,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Téléphones & PC",
     nameEn: "Phones & Laptops",
     badgeAr: "جدول مواصفات تقنية",
+    motionEnabled: true,
+    motionComponent: "AppliancesTechAtelierMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#2563EB",
       accentColor: "#38BDF8",
@@ -204,6 +228,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Matériel Informatique",
     nameEn: "IT & Office Equipment",
     badgeAr: "توافق تقني + شحن مؤمّن",
+    motionEnabled: true,
+    motionComponent: "AppliancesTechAtelierMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#059669",
       accentColor: "#0284C7",
@@ -239,6 +266,9 @@ export const NICHE_LANDING_THEMES_6: NicheLandingTheme[] = [
     nameFr: "Coffrets Cadeaux & Idées Cadeaux",
     nameEn: "Luxury Gifts & Coffrets",
     badgeAr: "تغليف + رسالة إهداء",
+    motionEnabled: true,
+    motionComponent: "GiftBoxUnveilMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
     themeTokens: {
       primaryColor: "#9F1239",
       accentColor: "#B45309",

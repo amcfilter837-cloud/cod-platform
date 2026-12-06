@@ -266,6 +266,9 @@ export function UnifiedTemplateGallery({
                       <Check size={10} aria-hidden="true" />
                       {t("registry_gallery.demo_visual_badge")}
                     </span>
+                    <Badge tone="info" size="sm">
+                      {t("registry_gallery.framer_motion_badge")}
+                    </Badge>
                     {entry.previewParam && (
                       <a
                         href={`http://localhost:4321/?${entry.previewParam.includes("=") ? entry.previewParam : `template=${entry.previewParam}`}`}

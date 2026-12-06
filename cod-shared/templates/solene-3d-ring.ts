@@ -1,3 +1,9 @@
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "./showcase-resolver";
+
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
@@ -20,6 +26,9 @@ export interface StorefrontTemplateMeta {
   label: { ar: string; fr: string; en: string };
   description: { ar: string; fr: string; en: string };
   direction: { ar: "rtl"; fr: "ltr"; en: "ltr" };
+  motionEnabled: true;
+  motionComponent: MotionShowcaseComponentName;
+  motionBadge: MotionBadgeLabel;
 }
 
 export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, StorefrontTemplateMeta> = {
@@ -36,6 +45,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "Full boutique hub storefront for general catalogs.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "EditorialShowcaseMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   auto_motion: {
     key: "auto_motion",
@@ -50,6 +62,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "Automatically activates category-adaptive Framer Motion showcases per product.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "EditorialShowcaseMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   hale_editorial_tryon: {
     key: "hale_editorial_tryon",
@@ -64,6 +79,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "Editorial presentation with angled rail and virtual try-on.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "HaleEditorialTryOnMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   vitrine_360_showroom: {
     key: "vitrine_360_showroom",
@@ -78,6 +96,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "Panoramic showroom that arranges active products across up to four walls.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "Vitrine360ShowroomMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   solene_3d_ring: {
     key: "solene_3d_ring",
@@ -92,6 +113,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "3D ring orbiting the band, plus a lookbook wheel that groups 5–8 looks from existing products with model photo, outfit thumbnail, and 2–4 linked products.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "Solene3DRingLookbookMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   urban_studio_editorial: {
     key: "urban_studio_editorial",
@@ -106,6 +130,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "Crisp #FFFFFF / #EBECEE / #111111 editorial storefront with shoppable stories, curved apparel rail, 3-piece Try-the-Look bundles, straight accessories rail, and 3D footwear thumb-wheel.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "UrbanStudioStorefrontMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   velvetica_dark_lookbook: {
     key: "velvetica_dark_lookbook",
@@ -120,6 +147,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "Matte-charcoal #191919 / #242424 editorial lookbook with 3-piece outfits (Gallery Opening, Studio Day, The City Edit) and a crisp #FFFFFF complementary strip.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "VelveticaDarkLookbookMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
   dropso_editorial_dtc: {
     key: "dropso_editorial_dtc",
@@ -134,6 +164,9 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
       en: "High-converting #FFFFFF / #F7F7F7 / #0A0A0A editorial DTC template with pastel accents (#FCE7F3 / #DBEAFE), welcome scratch-off, 3-tier quantity breaks, and photo reviews.",
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "DropsoEditorialDtcMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
   },
 };
 

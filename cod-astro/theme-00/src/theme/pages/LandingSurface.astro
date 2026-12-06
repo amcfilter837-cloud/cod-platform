@@ -37,6 +37,7 @@ import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDark
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
 import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
 import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
+import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
@@ -173,6 +174,16 @@ const showWatchBox =
   effectiveTemplate === "luxury_velvet_box" ||
   effectiveTemplate === "luxury-watch-velvet-box" ||
   (!templateParam && !isCosmos && isWatchBoxProduct);
+const showEditorialDefault =
+  !showVitrine &&
+  !showSolene &&
+  !showWatchBox &&
+  !showTrousseau &&
+  !showAppliances &&
+  !showDropso &&
+  !showUrbanStudio &&
+  !showVelvetica &&
+  !showHale;
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
@@ -423,6 +434,38 @@ const appliancesProducts = showAppliances
         price: formatCurrency(haleView.basePrice, config.currencySymbol, locale),
         currency: config.currencySymbol,
         images: haleImages,
+      }}
+    />
+  )}
+  {showEditorialDefault && landing.product && (
+    <EditorialShowcaseMotion
+      client:visible
+      isRTL={Astro.locals.store.isRTL}
+      content={content}
+      currency={config.currencySymbol}
+      product={{
+        id: landing.product.id,
+        name: landing.product.name,
+        price: getProductView(landing.product).basePrice,
+        comparePrice: landing.product.compareAtPrice ?? undefined,
+        images: [
+          ...images.map((img) => imageSource(img.url, config.media, 900)),
+          ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+        ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+        description: landing.product.description ?? undefined,
+        variants: landing.product.variants.map((v) => ({
+          id: v.id,
+          name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+          options: v.variations,
+          price: v.price,
+          inventory: v.inventory,
+        })),
+        offers: landing.product.offers.map((o) => ({
+          id: o.id,
+          quantity: o.triggerQuantity,
+          price: o.rewardUnitPrice ?? undefined,
+          label: o.name,
+        })),
       }}
     />
   )}

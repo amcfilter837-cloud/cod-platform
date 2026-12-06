@@ -12,6 +12,12 @@ export type ShowcaseType =
   | "cosmetics_swatch_studio"
   | "trousseau_lingerie"
   | "appliances_tech"
+  | "hale_editorial_tryon"
+  | "vitrine_360_showroom"
+  | "solene_3d_ring"
+  | "urban_studio_editorial"
+  | "velvetica_dark_lookbook"
+  | "dropso_editorial_dtc"
   | "grid";
 
 export type MotionShowcaseComponentName =
@@ -26,7 +32,25 @@ export type MotionShowcaseComponentName =
   | "TechShowcaseMotion"
   | "EditorialShowcaseMotion"
   | "TrousseauSilkAtelierMotion"
-  | "AppliancesTechAtelierMotion";
+  | "AppliancesTechAtelierMotion"
+  | "HaleEditorialTryOnMotion"
+  | "Vitrine360ShowroomMotion"
+  | "Solene3DRingLookbookMotion"
+  | "UrbanStudioStorefrontMotion"
+  | "VelveticaDarkLookbookMotion"
+  | "DropsoEditorialDtcMotion";
+
+export interface MotionBadgeLabel {
+  ar: string;
+  fr: string;
+  en: string;
+}
+
+export const FRAMER_MOTION_BADGE: MotionBadgeLabel = {
+  ar: "✨ مدعوم بـ Framer Motion",
+  fr: "✨ Propulsé par Framer Motion",
+  en: "✨ Powered by Framer Motion",
+};
 
 export const CATEGORY_SHOWCASE_KEYS = [
   "apparel",
@@ -77,6 +101,12 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   appliances_tech: "AppliancesTechAtelierMotion",
   tech_showcase: "TechShowcaseMotion",
   editorial_showcase: "EditorialShowcaseMotion",
+  hale_editorial_tryon: "HaleEditorialTryOnMotion",
+  vitrine_360_showroom: "Vitrine360ShowroomMotion",
+  solene_3d_ring: "Solene3DRingLookbookMotion",
+  urban_studio_editorial: "UrbanStudioStorefrontMotion",
+  velvetica_dark_lookbook: "VelveticaDarkLookbookMotion",
+  dropso_editorial_dtc: "DropsoEditorialDtcMotion",
   grid: "EditorialShowcaseMotion",
 };
 
@@ -123,6 +153,12 @@ export function resolveCategoryShowcaseType(
   categoryOrTitle?: ShowcaseCategoryInput,
 ): ShowcaseType {
   const c = extractShowcaseText(productOrSector, categoryOrTitle);
+  if (c.includes("hale_editorial_tryon") || c.includes("hale-editorial-tryon")) return "hale_editorial_tryon";
+  if (c.includes("vitrine_360_showroom") || c.includes("vitrine-360-showroom")) return "vitrine_360_showroom";
+  if (c.includes("solene_3d_ring") || c.includes("solene-3d-ring")) return "solene_3d_ring";
+  if (c.includes("urban_studio_editorial") || c.includes("urban-studio-editorial")) return "urban_studio_editorial";
+  if (c.includes("velvetica_dark_lookbook") || c.includes("velvetica-dark-lookbook")) return "velvetica_dark_lookbook";
+  if (c.includes("dropso_editorial_dtc") || c.includes("dropso-editorial-dtc")) return "dropso_editorial_dtc";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (
     c.includes("trousseau_lingerie") ||

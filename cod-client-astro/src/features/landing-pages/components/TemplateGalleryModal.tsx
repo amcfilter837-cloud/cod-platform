@@ -277,6 +277,11 @@ export function TemplateGalleryModal({
                       <h4 className="text-sm font-semibold text-foreground">{name}</h4>
                       {isSelected && <Check size={15} className="shrink-0 text-primary" />}
                     </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <Badge tone="info" size="sm">
+                        {t("registry_gallery.framer_motion_badge")}
+                      </Badge>
+                    </div>
                     <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
                     {(tpl.id === "solene_3d_ring" || tpl.id === "solene-3d-ring-lookbook") && (
                       <a
@@ -367,11 +372,16 @@ export function TemplateGalleryModal({
                 return (
                   <div key={sector.key} className="flex flex-col justify-between rounded-xl border border-border bg-card p-3">
                     <div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-bold text-foreground">
                           {sector.number}. {sName}
                         </span>
-                        <Badge tone="neutral">{t(`stock_sync.${sector.defaultStockSyncPolicy}`)}</Badge>
+                        <div className="flex flex-wrap items-center gap-1">
+                          <Badge tone="info" size="sm">
+                            {t("registry_gallery.framer_motion_badge")}
+                          </Badge>
+                          <Badge tone="neutral">{t(`stock_sync.${sector.defaultStockSyncPolicy}`)}</Badge>
+                        </div>
                       </div>
                       <p className="mt-1 text-[11px] text-muted-foreground">{sDesc}</p>
                     </div>
