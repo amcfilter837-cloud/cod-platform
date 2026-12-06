@@ -83,7 +83,7 @@ describe("the App's state", () => {
     const { status, body } = await admin.post(`${BASE}/template`, { key: "recommended" });
     expect(status).toBe(200);
     expect(body.data.enabled).toBe(true);
-    expect(body.data.rules).toHaveLength(8);
+    expect(body.data.rules).toHaveLength(9);
     expect(body.data.rules[0]).toMatchObject({ name: "Clients déjà livrés", templateRule: "good_customer" });
     expect((await admin.get("/api/apps")).body.data.find((app: any) => app.key === "order-protection").status).toBe("on");
   });
@@ -93,7 +93,7 @@ describe("the App's state", () => {
     expect((await admin.put(BASE, { enabled: false })).body.data).toEqual({ enabled: false });
     const { body } = await admin.get(BASE);
     expect(body.data.enabled).toBe(false);
-    expect(body.data.rules).toHaveLength(8);
+    expect(body.data.rules).toHaveLength(9);
     expect((await admin.get("/api/apps")).body.data.find((app: any) => app.key === "order-protection").status).toBe("off");
   });
 

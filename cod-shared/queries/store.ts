@@ -248,7 +248,8 @@ export async function getStoreConfig(
        })
       .from(storeSettings)
       .where(eq(storeSettings.storeId, storeId))
-      .get(),
+      .get()
+      .catch(() => undefined),
   ]);
   // What a theme reads, field by field: a column becomes public only by being
   // named here. The raw policy and widget columns, the API key and the

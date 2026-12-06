@@ -735,6 +735,14 @@ export async function setOrderProductReturn(
             createdBy: sql`${creditOf(author.actor).id}`.as("created_by"),
             createdByName: sql`${creditOf(author.actor).name}`.as("created_by_name"),
             createdAt: sql`${now}`.as("created_at"),
+            carrier: sql`null`.as("carrier"),
+            trackingId: sql`null`.as("tracking_id"),
+            idempotencyKey: sql`null`.as("idempotency_key"),
+            unitCostDzd: sql`null`.as("unit_cost_dzd"),
+            totalBatchCostDzd: sql`null`.as("total_batch_cost_dzd"),
+            previousAvgCostDzd: sql`null`.as("previous_avg_cost_dzd"),
+            newAvgCostDzd: sql`null`.as("new_avg_cost_dzd"),
+            supplierName: sql`null`.as("supplier_name"),
           })
           .from(sql`(select 1)`)
           .where(applies),

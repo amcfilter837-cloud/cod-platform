@@ -121,9 +121,32 @@ export async function getPendingRemittances(
   // 2. Query delivered or returned carrier shipments
   const query = db
     .select({
-      shipment: shipments,
-      order: orders,
-      company: deliveryCompanies,
+      shipment: {
+        id: shipments.id,
+        trackingNumber: shipments.trackingNumber,
+        carrierParcelId: shipments.carrierParcelId,
+        deliveryType: shipments.deliveryType,
+        codAmount: shipments.codAmount,
+        shippingCost: shipments.shippingCost,
+        returnFee: shipments.returnFee,
+        deliveredAt: shipments.deliveredAt,
+        returnedAt: shipments.returnedAt,
+        updatedAt: shipments.updatedAt,
+      },
+      order: {
+        id: orders.id,
+        orderNumber: orders.orderNumber,
+        customerName: orders.customerName,
+        phone: orders.phone,
+        price: orders.price,
+        codAmount: orders.codAmount,
+      },
+      company: {
+        id: deliveryCompanies.id,
+        name: deliveryCompanies.name,
+        nameAr: deliveryCompanies.nameAr,
+        code: deliveryCompanies.code,
+      },
     })
     .from(shipments)
     .innerJoin(orders, eq(shipments.orderId, orders.id))

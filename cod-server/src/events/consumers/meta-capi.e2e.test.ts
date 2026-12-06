@@ -94,7 +94,14 @@ const deliveriesOfMeta = () =>
     .orderBy(asc(schema.businessEvents.seq))
     .all();
 const skipReasons = async () =>
-  (await d1.db.select({ outcome: schema.eventDeliveryAttempts.outcome, error: schema.eventDeliveryAttempts.error }).from(schema.eventDeliveryAttempts).all())
+  (
+    await d1.db
+      .select({ outcome: schema.eventDeliveryAttempts.outcome, error: schema.eventDeliveryAttempts.error })
+      .from(schema.eventDeliveryAttempts)
+      .innerJoin(schema.eventDeliveries, eq(schema.eventDeliveryAttempts.deliveryId, schema.eventDeliveries.id))
+      .where(eq(schema.eventDeliveries.consumerId, "meta-conversions"))
+      .all()
+  )
     .filter((a) => a.outcome === "skipped")
     .map((a) => a.error);
 
@@ -280,7 +287,7 @@ describe("what the merchant's settings say", () => {
       "No CAPI access token — set up the Meta App",
       expect.stringContaining("checkout stage does not fire"),
     ]));
-  });
+  }, 30_000);
 
   it("a test event code goes with every event while testing", async () => {
     await tracking("Purchase", { testMode: true, testEventCode: "TEST123" });

@@ -159,6 +159,7 @@ export async function getStoreLandingPage(c: Context<AppContext>) {
   return c.json(
     {
       success: true,
+      requiresOtp: false,
       data: {
         id: lp.id,
         slug: lp.slug,
@@ -225,6 +226,7 @@ export async function getStoreOrderTracking(c: Context<AppContext>) {
   return c.json(
     {
       success: true,
+      requiresOtp: false,
       data: {
         pixelId: config.pixelId,
         event: decision.shouldFire ? decision.eventName ?? null : null,
@@ -494,7 +496,7 @@ export async function createStoreOrder(c: Context<AppContext>) {
       },
       now,
     );
-    if (held) return c.json({ success: true, data: held }, 201);
+    if (held) return c.json({ success: true, requiresOtp: false, data: held }, 201);
   }
 
   const order = await commitOrder(db, {
@@ -541,8 +543,6 @@ export async function createStoreOrder(c: Context<AppContext>) {
         deliveryFee: order.deliveryFee,
         total: order.price + order.deliveryFee,
         couponDiscount: order.couponDiscount,
-        isQuarantined: antifraud.isQuarantined,
-        pixelDispatched: antifraud.pixelDispatched,
       },
     },
     201
@@ -557,6 +557,7 @@ function checkoutReplay(c: Context<AppContext>, placed: NonNullable<Awaited<Retu
   return c.json(
     {
       success: true,
+      requiresOtp: false,
       data: {
         orderId: placed.id,
         orderNumber: placed.orderNumber,
@@ -658,6 +659,7 @@ export async function validateCart(c: Context<AppContext>) {
   return c.json(
     {
       success: true,
+      requiresOtp: false,
       data: {
         lines: resolved.map((entry) => ({
           productId: entry.line.productId,

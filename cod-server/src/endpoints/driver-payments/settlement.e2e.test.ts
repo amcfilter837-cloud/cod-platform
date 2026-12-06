@@ -100,7 +100,7 @@ async function deliveredInBulk(n: number, money: { price: number; deliveryFee: n
     codAmount: money.price + money.deliveryFee, driverFee: money.driverFee, deliveredAt: now, providerStatus: "delivered", revision: "r", createdAt: now, updatedAt: now,
   }));
   for (let i = 0; i < n; i += 5) {
-    await d1.db.insert(schema.orders).values(orderRows.slice(i, i + 5));
+    await d1.db.batch(orderRows.slice(i, i + 5).map((r) => d1.db.insert(schema.orders).values(r)) as [any, ...any[]]);
     await d1.db.insert(schema.shipments).values(shipmentRows.slice(i, i + 5));
   }
   await d1.db

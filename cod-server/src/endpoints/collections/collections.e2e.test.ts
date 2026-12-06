@@ -89,13 +89,15 @@ describe("collections through the real routes", () => {
     const product = (id: string, created: string, extra: Partial<typeof schema.products.$inferInsert> = {}) => ({
       id, name: `Produit ${id}`, handle: id, sku: id, price: 1000, createdAt: created, updatedAt: T, ...extra,
     });
-    await d1.db.insert(schema.products).values([
+    for (const row of [
       product("a", "2026-01-01"),
       product("b", "2026-01-02", { compareAtPrice: 1500 }),
       product("c", "2026-01-03", { compareAtPrice: 900 }),
       product("hidden", "2026-01-04", { showInStore: false }),
       product("draft", "2026-01-05", { status: "DRAFT" }),
-    ]);
+    ]) {
+      await d1.db.insert(schema.products).values(row);
+    }
     for (const statement of await defaultCollectionsSql({ id: STORE, lang: "fr" }, "2026-10-02T00:00:00.000Z")) await d1.raw.prepare(statement).run();
   });
 

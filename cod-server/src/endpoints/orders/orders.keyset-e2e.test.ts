@@ -90,7 +90,7 @@ beforeAll(async () => {
           updatedAt: now,
         };
       });
-    await db.insert(schema.orders).values(batch);
+    await db.batch(batch.map((row) => db.insert(schema.orders).values(row)) as [any, ...any[]]);
   }
 }, 120_000);
 

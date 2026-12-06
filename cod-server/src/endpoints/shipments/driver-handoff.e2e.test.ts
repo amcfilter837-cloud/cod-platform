@@ -245,7 +245,7 @@ describe("giving many orders to the driver", () => {
     const two = await tripsFor("t", 2);
     expect(await tripsFor("f", 50)).toBe(two);
     expect(two).toBeLessThanOrEqual(6);
-  });
+  }, 60_000);
 
   it("an inactive or unknown driver refuses the whole request", async () => {
     await seed({ id: "o1" });

@@ -68,6 +68,9 @@ describe("the list of Apps", () => {
       { key: "whatsapp-button", category: "storefront", status: "on" },
       { key: "telegram", category: "messaging", status: "not_set_up" },
       { key: "reviews", category: "storefront", status: "on" },
+      { key: "google-sheets", category: "marketing", status: "not_set_up" },
+      { key: "tiktok", category: "marketing", status: "not_set_up" },
+      { key: "snapchat", category: "marketing", status: "not_set_up" },
     ]);
   });
 

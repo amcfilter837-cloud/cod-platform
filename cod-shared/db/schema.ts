@@ -580,6 +580,8 @@ export const orders = sqliteTable("orders", {
   giftCardMessage: text("gift_card_message"),
   hidePriceOnParcel: integer("hide_price_on_parcel", { mode: "boolean" }).notNull().default(false),
   capiEventId: text("capi_event_id"),
+  isDemoSeed: integer("is_demo_seed", { mode: "boolean" }).notNull().default(false),
+  whatsappConfirmedAt: text("whatsapp_confirmed_at"),
 }, (t) => ({
   checkoutKeyUnique: uniqueIndex("orders_checkout_key").on(t.checkoutKey).where(sql`checkout_key IS NOT NULL`),
   confirmQueueIdx: index("orders_confirm_queue_idx").on(t.status, t.nextCallbackAt, t.callAttemptsCount),

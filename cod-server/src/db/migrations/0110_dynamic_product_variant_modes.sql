@@ -6,6 +6,7 @@ ALTER TABLE product_variants ADD COLUMN color_image_url TEXT;
 ALTER TABLE product_variants ADD COLUMN size_label TEXT;
 ALTER TABLE product_variants ADD COLUMN price_override_dzd INTEGER;
 
+-- data-safety: products.variant_mode — backfills variant_mode from existing product_variants
 UPDATE products
 SET variant_mode = CASE
   WHEN EXISTS (
