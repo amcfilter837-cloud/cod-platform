@@ -26,6 +26,7 @@ import type { TrackOrderStrings } from "./types/track-order";
 import type { ContactStrings } from "./types/contact";
 import type { ExchangeStrings } from "./types/exchange";
 import type { SoleneMotionStrings } from "./types/solene-motion";
+import type { VelvetBoxMotionStrings } from "./types/velvet-box-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -45,4 +46,5 @@ export type StoreFrontContent = HomeStrings &
   TrackOrderStrings &
   ContactStrings &
   ExchangeStrings &
-  SoleneMotionStrings;
+  SoleneMotionStrings &
+  VelvetBoxMotionStrings;

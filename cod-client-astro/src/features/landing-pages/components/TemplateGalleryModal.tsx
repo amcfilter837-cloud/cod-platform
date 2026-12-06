@@ -36,7 +36,7 @@ export function TemplateGalleryModal({
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploaded, setUploaded] = useState<LandingTemplateRecord[]>([]);
   const [uploading, setUploading] = useState(false);
-  const [subSectorFilter, setSubSectorFilter] = useState<"all" | "men" | "women" | "kids" | "footwear" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup">("all");
+  const [subSectorFilter, setSubSectorFilter] = useState<"all" | "men" | "women" | "kids" | "footwear" | "kids_baby" | "robe_blanche" | "gifts_boxes" | "cosmetics_makeup" | "jewelry_accessories">("all");
   const [policyFilter, setPolicyFilter] = useState<"all" | StockSyncPolicy>("all");
 
   const visibleSectors = policyFilter === "all"
@@ -45,7 +45,7 @@ export function TemplateGalleryModal({
 
   const visibleTemplates = subSectorFilter === "all"
     ? LANDING_TEMPLATES
-    : LANDING_TEMPLATES.filter((tpl) => tpl.subSector === subSectorFilter);
+    : LANDING_TEMPLATES.filter((tpl) => tpl.subSector === subSectorFilter || tpl.sector === subSectorFilter);
 
   useEffect(() => {
     if (!open) return;
@@ -200,7 +200,7 @@ export function TemplateGalleryModal({
             {t("new.vitrine_preview")}
           </a>
           <div className="flex flex-wrap gap-1.5">
-            {(["all", "men", "women", "kids", "footwear", "kids_baby", "robe_blanche", "gifts_boxes", "cosmetics_makeup"] as const).map((key) => (
+            {(["all", "men", "women", "kids", "footwear", "kids_baby", "robe_blanche", "gifts_boxes", "cosmetics_makeup", "jewelry_accessories"] as const).map((key) => (
               <button
                 key={key}
                 type="button"

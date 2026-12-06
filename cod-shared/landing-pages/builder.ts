@@ -123,7 +123,8 @@ export type LandingTemplateId =
   | "cosmetics_makeup_bundles"
   | "hale-editorial-tryon"
   | "vitrine_360_showroom"
-  | "solene_3d_ring";
+  | "solene_3d_ring"
+  | "luxury-watch-velvet-box";
 
 export interface ExpressFunnelOptions {
   showStickyMiniHeader?: boolean;
@@ -1187,6 +1188,47 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("virtual_tryon"),
         createDefaultBlock("editorial_carousel"),
         createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "luxury-watch-velvet-box",
+    sector: "jewelry_accessories",
+    nameAr: "قالب الساعات والإكسسوارات — وسادة العرض المخملية والتغليف الفاخر",
+    nameFr: "Montres & Accessoires — Écrin Velours & Coffret Luxe",
+    nameEn: "Watches & Accessories — Velvet Cushion & Luxury Gift Box",
+    descAr: "عرض تفاعلي للساعات والمجوهرات على وسادة مخملية مع حركة علبة الهدايا الفاخرة وباقات التغليف والدفع عند الاستلام.",
+    descFr: "Présentation interactive sur coussin de velours avec coffret cadeau animé, offres et paiement à la livraison.",
+    descEn: "Interactive velvet-cushion showcase with animated luxury gift-box presentation, bundle tiers, and instant COD checkout.",
+    document: {
+      templateId: "luxury-watch-velvet-box",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: { productShowcaseStyle: "cinematic_aura", showBundleTiers: true, showBoxSpecs: true },
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Playfair Display",
+        baseFontSize: "16px",
+        colors: {
+          background: "#0B0A09",
+          surface: "#161412",
+          textPrimary: "#F5EFE6",
+          textSecondary: "#B8AEA0",
+          primaryButton: "#C9A24D",
+          primaryButtonText: "#0B0A09",
+          accentBadge: "#C9A24D",
+        },
+        shape: { borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "pulse", cardShadow: "elevated" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("FeaturesGrid"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("TrustBadges"),
+        createDefaultBlock("FaqAccordion"),
         createDefaultBlock("CodOrderForm"),
       ],
     },

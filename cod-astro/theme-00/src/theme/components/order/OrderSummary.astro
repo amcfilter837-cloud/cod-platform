@@ -18,7 +18,7 @@ const { product, basePrice, cur, offers, content } = Astro.props;
   <p class="summary-line">
     <span class="summary-name">
       <span id="summary-qty-label" class="num">1 ×</span>
-      <span>{product.name}</span>
+      <span id="summary-product-name">{product.name}</span>
     </span>
     <span id="summary-item-price" class="num summary-amount">{formatCurrency(basePrice, cur)}</span>
   </p>

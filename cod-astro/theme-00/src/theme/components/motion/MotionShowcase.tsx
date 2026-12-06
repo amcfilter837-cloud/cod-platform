@@ -5,6 +5,8 @@ import { KidsPlayfulStageMotion } from "./KidsPlayfulStageMotion";
 import { BridalRunwayMotion } from "./BridalRunwayMotion";
 import { GiftBoxUnveilMotion } from "./GiftBoxUnveilMotion";
 import { CosmeticsSwatchStudioMotion } from "./CosmeticsSwatchStudioMotion";
+import { LuxuryPedestalMotion } from "./LuxuryPedestalMotion";
+import type { StoreFrontContent } from "@/theme/content/types";
 
 export interface MotionShowcaseProduct {
   id: string;
@@ -22,14 +24,36 @@ interface Props {
     | "kids_playful_stage_motion"
     | "bridal_runway_motion"
     | "gift_box_unveil_motion"
-    | "cosmetics_swatch_studio_motion";
+    | "cosmetics_swatch_studio_motion"
+    | "luxury_velvet_box_motion";
   products: MotionShowcaseProduct[];
   title?: string;
+  content?: StoreFrontContent;
+  isRTL?: boolean;
+  currency?: string;
 }
 
 const image = (product: MotionShowcaseProduct) => product.images[0] || "";
 
-export default function MotionShowcase({ mode, products, title }: Props) {
+export default function MotionShowcase({ mode, products, title, content, isRTL, currency }: Props) {
+  if (mode === "luxury_velvet_box_motion") {
+    return (
+      <LuxuryPedestalMotion
+        products={products.map((p) => ({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          comparePrice: p.comparePrice,
+          image: image(p),
+          images: p.images,
+        }))}
+        content={content}
+        isRTL={isRTL}
+        currency={currency}
+        title={title}
+      />
+    );
+  }
   if (mode === "apparel_rail_motion") {
     return <ApparelRailMotion><ProductStrip products={products} title={title} /></ApparelRailMotion>;
   }

@@ -185,6 +185,25 @@
   --clr-solene-terracotta: #E2725B;
   --clr-solene-ink: #171614;
 
+  /* Luxury Velvet Cushion & Gift-Box Showcase tokens */
+  --clr-motion-velvet-canvas: #FFFFFF;
+  --clr-motion-velvet-ink: #111111;
+  --clr-motion-velvet-muted: #52525B;
+  --clr-motion-velvet-cushion: #111111;
+  --clr-motion-velvet-cushion-sheen: radial-gradient(circle at 50% 35%, #262626 0%, #111111 68%, #09090B 100%);
+  --clr-motion-velvet-gold: #C59B27;
+  --clr-motion-velvet-gold-text: #B45309;
+  --clr-motion-velvet-gold-grad: linear-gradient(135deg, #D4AF37 0%, #C59B27 50%, #B45309 100%);
+  --clr-motion-velvet-pill-bg: #FEF3C7;
+  --clr-motion-velvet-pill-border: #FDE68A;
+  --clr-motion-velvet-box-base: linear-gradient(180deg, #1C1917 0%, #09090B 100%);
+  --clr-motion-velvet-box-lid: linear-gradient(180deg, #27272A 0%, #111111 100%);
+  --clr-motion-velvet-ribbon: linear-gradient(90deg, #18181B 0%, #27272A 40%, #C59B27 50%, #27272A 60%, #18181B 100%);
+  --clr-motion-velvet-border: #E4E4E7;
+  --shadow-motion-velvet-cushion: 0 24px 48px rgba(0, 0, 0, 0.22);
+  --shadow-motion-velvet-box: 0 28px 56px rgba(0, 0, 0, 0.28);
+  --shadow-motion-velvet-cta: 0 12px 24px rgba(17, 17, 17, 0.18);
+
   /* Motion component surface & text tokens */
   --clr-motion-bridal-bg: linear-gradient(180deg, #FDFBF7 0%, #F7F1E5 100%);
   --clr-motion-bridal-surface: #FDFBF7;

@@ -31,6 +31,7 @@ import { getProductListView, getProductView } from "@wocart/storefront";
 import { formatCurrency } from "@/theme/utils/money";
 import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
 import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
+import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion";
 
 interface Props {
   landing: LandingPage;
@@ -103,7 +104,22 @@ const showSolene =
   templateConfig.storefrontTemplate === "solene_3d_ring" ||
   templateConfig.storefrontTemplate === "solene-3d-ring-lookbook" ||
   Astro.url.searchParams.get("template") === "solene";
-const vitrineProducts: ProductList[] = (showVitrine || showSolene) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const isWatchBoxProduct = Boolean(
+  landing.product &&
+  /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
+    `${landing.product.name ?? ""} ${landing.name ?? ""}`,
+  ),
+);
+const showWatchBox =
+  builderConfig?.templateId === "luxury-watch-velvet-box" ||
+  builderConfig?.templateId === "luxury_velvet_box" ||
+  templateConfig.storefront_template === "luxury_velvet_box" ||
+  templateConfig.storefront_template === "luxury-watch-velvet-box" ||
+  templateConfig.storefrontTemplate === "luxury_velvet_box" ||
+  templateConfig.storefrontTemplate === "luxury-watch-velvet-box" ||
+  Astro.url.searchParams.get("template") === "watch-box" ||
+  isWatchBoxProduct;
+const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
       const view = getProductListView(product);
@@ -116,6 +132,38 @@ const soleneProducts = showSolene
         sizes: sizeOpt?.values.slice(0, 5).map((v) => v.value),
       };
     })
+  : [];
+const watchBoxProducts = showWatchBox
+  ? [
+      ...(landing.product
+        ? [
+            {
+              id: landing.product.id,
+              name: landing.product.name,
+              price: getProductView(landing.product).basePrice,
+              comparePrice: landing.product.compareAtPrice ?? undefined,
+              image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+              images: [
+                ...images.map((img) => imageSource(img.url, config.media, 900)),
+                ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+              ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+              variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+            },
+          ]
+        : []),
+      ...vitrineProducts
+        .filter((p) => p.id !== landing.product?.id)
+        .map((product) => {
+          const view = getProductListView(product);
+          return {
+            id: product.id,
+            name: product.name,
+            price: view.basePrice,
+            comparePrice: product.compareAtPrice ?? undefined,
+            image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+          };
+        }),
+    ]
   : [];
 const vitrineLabels = {
   all: content.allProductsSection,
@@ -165,6 +213,7 @@ const haleImages = haleProduct ? [
     />
   )}
   {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
+  {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
   {showHale && haleProduct && haleView && (
     <HaleEditorialTryOnMotion
       client:visible

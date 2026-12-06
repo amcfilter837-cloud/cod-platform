@@ -22,6 +22,7 @@ import { enTrackOrder } from "./track-order";
 import { enContact } from "./contact";
 import { enExchange } from "./exchange";
 import { enSoleneMotion } from "./solene-motion";
+import { enVelvetBoxMotion } from "./velvet-box-motion";
 
 export const en: StoreFrontContent = {
   ...enHome,
@@ -43,4 +44,5 @@ export const en: StoreFrontContent = {
   ...enContact,
   ...enExchange,
   ...enSoleneMotion,
+  ...enVelvetBoxMotion,
 };

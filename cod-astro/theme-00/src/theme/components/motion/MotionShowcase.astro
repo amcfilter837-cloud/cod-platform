@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { mode, products, title } = Astro.props;
-const media = Astro.locals.store.config.media;
+const { config, content, isRTL } = Astro.locals.store;
+const media = config.media;
 const motionProducts = products.slice(0, 8).map((product) => {
   const extended = product as ProductList & { coverImage?: { url: string } | null; images?: Array<{ url: string }> };
   const rawImages = [extended.coverImage?.url, ...(extended.images ?? []).map((image) => image.url)].filter((url): url is string => Boolean(url));
@@ -25,4 +26,4 @@ const motionProducts = products.slice(0, 8).map((product) => {
 });
 ---
 
-<MotionShowcase client:visible mode={mode} products={motionProducts} title={title} />
+<MotionShowcase client:visible mode={mode} products={motionProducts} title={title} content={content} isRTL={isRTL} currency={config.currencySymbol} />

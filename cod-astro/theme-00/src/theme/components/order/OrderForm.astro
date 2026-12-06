@@ -60,7 +60,7 @@ const comparePrice = getProductView(product).comparePrice;
 ---
 
 <!-- The order form: the product's options and offers, then the checkout panel. -->
-<div class="order" id="order-section" data-hale-order-target>
+<div class="order" id="order-section" data-hale-order-target data-watch-box-order-target>
   <form method="POST" action={actions.placeOrder} class="order-form" data-checkout data-vitrine-cod-form data-astro-reload>
     <!-- Hidden product fields -->
     <input type="hidden" name="productId"          value={product.id} />

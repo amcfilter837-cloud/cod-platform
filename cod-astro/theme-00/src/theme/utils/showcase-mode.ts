@@ -10,7 +10,8 @@ export type ShowcaseStyle =
   | "kids_playful_stage_motion"
   | "bridal_runway_motion"
   | "gift_box_unveil_motion"
-  | "cosmetics_swatch_studio_motion";
+  | "cosmetics_swatch_studio_motion"
+  | "luxury_velvet_box_motion";
 
 export type MotionShowcaseStyle = Exclude<ShowcaseStyle, "grid" | "clothing_rail" | "cinematic_aura" | "lookbook_hotspots" | "diagonal_staircase">;
 
@@ -46,6 +47,7 @@ export function resolveShowcaseStyle(
     if (/bridal|wedding|mari|robe_blanche|زفاف|عروس/.test(category)) return "bridal_runway_motion";
     if (/gift|box|cadeau|coffret|هدية|هدايا|بوكس/.test(category)) return "gift_box_unveil_motion";
     if (/cosmetic|makeup|maquill|مكياج|روج|سيروم|كريم|تجميل/.test(category)) return "cosmetics_swatch_studio_motion";
+    if (/luxury_velvet_box|watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/.test(category)) return "luxury_velvet_box_motion";
   }
 
   if (
@@ -59,9 +61,11 @@ export function resolveShowcaseStyle(
     candidate === "kids_playful_stage_motion" ||
     candidate === "bridal_runway_motion" ||
     candidate === "gift_box_unveil_motion" ||
-    candidate === "cosmetics_swatch_studio_motion"
+    candidate === "cosmetics_swatch_studio_motion" ||
+    candidate === "luxury_velvet_box_motion" ||
+    candidate === "luxury_velvet_box"
   ) {
-    return candidate;
+    return candidate === "luxury_velvet_box" ? "luxury_velvet_box_motion" : candidate;
   }
   return "grid";
 }
