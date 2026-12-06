@@ -25,12 +25,7 @@ const shown = hasBlocks(blocks, "default") || isPreview(blocks);
         <Icon name="heroicons:chevron-left" class="flip-rtl" aria-hidden="true" />
       </button>
       <div class="announce-track" aria-live="polite">
-        <div class="announce-marquee-run">
-          <Blocks of={blocks} slot="default" />
-        </div>
-        <div class="announce-marquee-run" aria-hidden="true">
-          <Blocks of={blocks} slot="default" />
-        </div>
+        <Blocks of={blocks} slot="default" />
       </div>
       <button type="button" class="announce-turn" data-announce-step="1" aria-label={content.announceNext} hidden>
         <Icon name="heroicons:chevron-right" class="flip-rtl" aria-hidden="true" />
@@ -82,42 +77,53 @@ const shown = hasBlocks(blocks, "default") || isPreview(blocks);
     z-index: 51;
     font-size: var(--text-xs);
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
     text-align: center;
   }
+  :global([dir="rtl"]) .announce { letter-spacing: 0; }
   @media (min-width: 640px) { .announce { font-size: var(--text-sm); } }
   .announce-inner {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.5rem;
+    min-height: 2.375rem;
   }
-  .announce-track { flex: 1; min-width: 0; display: flex; overflow: hidden; }
-  .announce-marquee-run {
+  .announce-track {
+    flex: 1;
+    min-width: 0;
     display: flex;
-    flex: none;
     align-items: center;
-    width: max-content;
-    will-change: transform;
-    animation: announce-marquee 28s linear infinite;
+    justify-content: center;
   }
-  .announce:hover .announce-marquee-run,
-  .announce:focus-within .announce-marquee-run { animation-play-state: paused; }
   .announce-track :global(.announce-item) {
     display: inline-flex;
     align-items: center;
-    gap: 1.25rem;
-    padding-inline-end: 1.25rem;
-    padding-block: 0.5rem;
-    white-space: nowrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.45rem;
+    text-wrap: balance;
   }
-  .announce-track :global(.announce-star) { opacity: 0.7; font-size: 0.75em; }
-  .announce-track :global(.announce-link) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
-  @keyframes announce-marquee { to { transform: translateX(-50%); } }
-  :global([dir="rtl"]) .announce-marquee-run { animation-name: announce-marquee-rtl; }
-  @keyframes announce-marquee-rtl { to { transform: translateX(50%); } }
-  @media (prefers-reduced-motion: reduce) { .announce-marquee-run { animation: none; } }
+  .announce[data-ready] .announce-track :global(.announce-item) {
+    display: none;
+  }
+  .announce[data-ready] .announce-track :global(.announce-item[data-active]) {
+    display: inline-flex;
+    animation: announce-fade 280ms var(--ease-out-expo) both;
+  }
+  @keyframes announce-fade {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .announce[data-ready] .announce-track :global(.announce-item[data-active]) { animation: none; }
+  }
+  .announce-track :global(.announce-link) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+  }
   .announce-turn {
     display: inline-flex;
     align-items: center;
@@ -128,7 +134,8 @@ const shown = hasBlocks(blocks, "default") || isPreview(blocks);
     border-radius: var(--radius-round);
     color: inherit;
     opacity: 0.75;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
   }
-  .announce-turn:hover { opacity: 1; }
+  .announce-turn:hover { opacity: 1; background: color-mix(in oklab, currentColor 10%, transparent); }
   .announce-turn :global(svg) { width: 1rem; height: 1rem; }
 </style>

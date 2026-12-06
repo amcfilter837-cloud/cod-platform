@@ -39,22 +39,25 @@ const LABELS: Record<ProductSort, string> = {
 <script src="../../scripts/listing-sort.ts"></script>
 
 <style>
-  .listing-sort { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 0.75rem; margin-bottom: 1.25rem; }
-  .listing-sort label { color: var(--clr-muted); font-size: var(--text-sm); }
+  .listing-sort { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 0.75rem; margin-bottom: 1.5rem; }
+  .listing-sort label { color: var(--clr-muted); font-size: var(--text-sm); font-weight: 500; }
   .listing-sort-field { position: relative; display: inline-flex; align-items: center; }
   .listing-sort select {
     appearance: none;
-    min-height: 2.75rem;
+    min-height: 2.625rem;
     padding-inline: 1rem 2.5rem;
-    border: 1px solid var(--clr-border-strong);
-    border-radius: var(--radius-round);
-    background: var(--clr-field);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-btn);
+    background: var(--clr-surface);
     color: var(--clr-ink);
     font: inherit;
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
     cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
+  .listing-sort select:hover { border-color: var(--clr-border-strong); }
   .listing-sort select:focus-visible { outline: 2px solid var(--clr-ink); outline-offset: 2px; }
   .listing-sort-field :global(svg) { position: absolute; inset-inline-end: 0.875rem; width: 1rem; height: 1rem; color: var(--clr-muted); pointer-events: none; }
 </style>

@@ -23,6 +23,15 @@ const units = { days: content.countdownDays, hours: content.countdownHours, minu
 
 <style>
   .offer-countdown:not(:has(:global(.countdown))) { display: none; }
-  .offer-countdown-inner { display: grid; justify-items: center; gap: 0.875rem; text-align: center; }
-  .offer-countdown-title { font-family: var(--font-heading); font-size: var(--text-xl); color: var(--clr-ink); }
+  .offer-countdown-inner {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    text-align: center;
+  }
+  .offer-countdown-title { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 700; color: var(--clr-ink); }
 </style>

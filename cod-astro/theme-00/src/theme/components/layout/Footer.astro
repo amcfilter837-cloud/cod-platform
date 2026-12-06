@@ -25,7 +25,7 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
       </div>
     )}
     <div class="footer-base">
-      <p>&copy; {year} {config.name}. {content.footerRights}</p>
+      <p>&copy; <span class="num">{year}</span> {config.name}. {content.footerRights}</p>
       <nav class="footer-legal" aria-label={content.footerQuickLinks}>
         <a href={Astro.locals.store.href("/policies/privacy")}>{content.footerPrivacy}</a>
         <a href={Astro.locals.store.href("/policies/returns")}>{content.footerReturns}</a>
@@ -49,14 +49,15 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
     padding-bottom: 2.75rem;
   }
   @media (min-width: 1024px) {
-    .footer-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; padding-bottom: 4rem; }
+    .footer-grid { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2.5rem; padding-bottom: 4rem; }
   }
   .footer-grid :global(.footer-col) { grid-column: span 1; min-width: 0; }
   .footer-grid :global(.footer-about) { grid-column: 1 / -1; }
   @media (min-width: 1024px) {
-    .footer-grid :global(.footer-col) { grid-column: span 3; }
-    .footer-grid :global(.footer-about) { grid-column: span 5; padding-inline-end: 3rem; }
-    .footer-grid :global(.footer-about ~ .footer-col) { grid-column: span 2; }
+    .footer-grid:has(:global(.footer-about)) {
+      grid-template-columns: minmax(16rem, 1.5fr) repeat(auto-fit, minmax(10.5rem, 1fr));
+    }
+    .footer-grid :global(.footer-about) { grid-column: span 1; padding-inline-end: 2rem; }
   }
   .footer-grid :global(.footer-brand) {
     display: inline-flex;
@@ -98,11 +99,12 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
   .footer-grid :global(.footer-title) {
     margin-bottom: 0.875rem;
     font-family: var(--font-body);
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0;
+    letter-spacing: 0.02em;
     color: var(--clr-ink);
   }
+  :global([dir="rtl"]) .footer-grid :global(.footer-title) { letter-spacing: 0; }
   .footer-grid :global(.footer-links) { display: grid; gap: 0.125rem; }
   .footer-grid :global(.footer-links a) {
     display: inline-flex;
@@ -125,7 +127,16 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
     color: var(--clr-text);
     font-size: var(--text-xs);
   }
-  .footer-pay { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--clr-ink); font-weight: 500; }
+  .footer-pay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-tag);
+    color: var(--clr-ink);
+    font-weight: 500;
+  }
   .footer-legal { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
   .footer-legal a { color: var(--clr-text); text-decoration: none; transition: color 0.2s ease; }
   .footer-legal a:hover { color: var(--clr-ink); text-decoration: underline; }

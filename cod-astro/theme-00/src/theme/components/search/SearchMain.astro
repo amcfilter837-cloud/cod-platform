@@ -59,12 +59,14 @@ const title = query ? message(content, "searchResults", { count: result.total, q
 </Section>
 
 <style>
-  .search-head { max-width: 40rem; margin: 0 auto 1.75rem; text-align: center; }
-  .search-head h1 { color: var(--clr-ink); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: 600; }
+  .search-head { max-width: 42rem; margin: 0 auto 2rem; text-align: center; }
+  .search-head h1 { color: var(--clr-ink); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: 600; letter-spacing: -0.02em; }
+  :global([dir="rtl"]) .search-head h1 { letter-spacing: 0; }
   .search-form { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
-  .search-field { position: relative; flex: 1; }
-  .search-field :global(svg) { position: absolute; inset-inline-start: 0.875rem; top: 50%; width: 1.25rem; height: 1.25rem; color: var(--clr-muted); transform: translateY(-50%); pointer-events: none; }
-  .search-field .form-input { padding-inline-start: 2.75rem; }
+  .search-field { position: relative; flex: 1; min-width: 0; }
+  .search-field :global(svg) { position: absolute; inset-inline-start: 0.875rem; top: 50%; width: 1.125rem; height: 1.125rem; color: var(--clr-muted); transform: translateY(-50%); pointer-events: none; }
+  .search-field .form-input { padding-inline-start: 2.625rem; border-color: var(--clr-border); background: var(--clr-surface); box-shadow: var(--shadow-sm); }
+  .search-field .form-input:focus { border-color: var(--clr-ink); }
   .product-row { margin: 0; padding: 0; list-style: none; }
   .search-empty { display: grid; justify-items: center; gap: 0.5rem; padding-block: 3rem; color: var(--clr-muted); text-align: center; }
   .search-empty h2 { color: var(--clr-ink); font-size: var(--text-lg); font-weight: 600; }

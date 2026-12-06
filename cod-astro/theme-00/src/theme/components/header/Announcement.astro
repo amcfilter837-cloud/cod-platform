@@ -11,6 +11,5 @@ const href = link ? (link.startsWith("/") && !link.startsWith("//") ? Astro.loca
 {text && (
   <p class="announce-item">
     {href ? <a href={href} class="announce-link">{text}</a> : <span>{text}</span>}
-    <span class="announce-star" aria-hidden="true">✦</span>
   </p>
 )}
