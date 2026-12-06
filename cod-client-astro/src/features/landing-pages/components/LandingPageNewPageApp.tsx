@@ -201,6 +201,14 @@ function Gated() {
           >
             {t("new.velvetica_preview")}
           </a>
+          <a
+            href="http://localhost:4321/?template=dropso"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
+          >
+            {t("new.dropso_preview")}
+          </a>
         </div>
       </div>
 

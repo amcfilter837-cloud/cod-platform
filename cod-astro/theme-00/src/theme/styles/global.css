@@ -330,6 +330,26 @@
   --clr-motion-trousseau-swatch-crimson: #8F1D2C;
   --clr-motion-trousseau-trust-bg: #F3ECE7;
   --clr-motion-trousseau-trust-border: #D9C3B8;
+  --clr-motion-dropso-bg: #FFFFFF;
+  --clr-motion-dropso-surface: #F7F7F7;
+  --clr-motion-dropso-ink: #0A0A0A;
+  --clr-motion-dropso-muted: #52525B;
+  --clr-motion-dropso-border: #E5E7EB;
+  --clr-motion-dropso-pink: #FCE7F3;
+  --clr-motion-dropso-blue: #DBEAFE;
+  --clr-motion-dropso-green-bg: #DCFCE7;
+  --clr-motion-dropso-green-ink: #166534;
+  --clr-motion-dropso-frost: rgba(255, 255, 255, 0.85);
+  --clr-motion-dropso-footer-bg: #0A0A0A;
+  --clr-motion-dropso-footer-ink: #FFFFFF;
+  --clr-motion-dropso-footer-muted: #A1A1AA;
+  --clr-motion-dropso-footer-border: rgba(255, 255, 255, 0.14);
+  --clr-motion-dropso-scratch-a: #E4E4E7;
+  --clr-motion-dropso-scratch-b: #A1A1AA;
+  --clr-motion-dropso-scratch-c: #D4D4D8;
+  --clr-motion-dropso-backdrop: rgba(10, 10, 10, 0.64);
+  --shadow-motion-dropso-card: 0 12px 32px rgba(10, 10, 10, 0.08);
+  --shadow-motion-dropso-sticky: 0 -8px 28px rgba(10, 10, 10, 0.1);
 }
 @media (min-width: 1024px) { :root { --header-h: 4.75rem; } }
 

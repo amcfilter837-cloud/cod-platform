@@ -59,6 +59,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#FFFFFF",
     badgeText: "VELVETICA",
   },
+  dropso_editorial_dtc: {
+    previewParam: "dropso",
+    gradient: "from-[#0A0A0A] via-[#1F2937] to-[#111827]",
+    accent: "#FCE7F3",
+    badgeText: "DROPSO",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

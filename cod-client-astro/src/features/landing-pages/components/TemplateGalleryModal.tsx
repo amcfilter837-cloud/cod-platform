@@ -311,6 +311,17 @@ export function TemplateGalleryModal({
                         {t("new.velvetica_preview")}
                       </a>
                     )}
+                    {(tpl.id === "dropso_editorial_dtc" || tpl.id === "dropso-editorial-dtc") && (
+                      <a
+                        href="http://localhost:4321/?template=dropso"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                      >
+                        {t("new.dropso_preview")}
+                      </a>
+                    )}
                   </div>
 
                   <Button

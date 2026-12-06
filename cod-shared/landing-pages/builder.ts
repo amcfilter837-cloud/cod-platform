@@ -11,6 +11,11 @@ import {
   VELVETICA_DESIGN_TOKENS,
   type VelveticaLookbookConfig,
 } from "../templates/velvetica-dark-lookbook";
+import {
+  DEFAULT_DROPSO_EDITORIAL_CONFIG,
+  DROPSO_DESIGN_TOKENS,
+  type DropsoEditorialConfig,
+} from "../templates/dropso-editorial-dtc";
 
 export const ARABIC_FONTS = [
   "IBM Plex Sans Arabic",
@@ -148,6 +153,8 @@ export type LandingTemplateId =
   | "urban_studio_editorial"
   | "velvetica-dark-lookbook"
   | "velvetica_dark_lookbook"
+  | "dropso-editorial-dtc"
+  | "dropso_editorial_dtc"
   | "luxury-watch-velvet-box"
   | "trousseau-bridal-pack"
   | "luxury-satin-pajamas"
@@ -186,6 +193,7 @@ export interface LandingBuilderDocument {
   conversionOptions?: ConversionOptions;
   soleneLookbook?: SoleneLookbookConfig;
   velveticaLookbook?: VelveticaLookbookConfig;
+  dropsoEditorial?: DropsoEditorialConfig;
   showStoreHeader?: boolean;
   showMoreProducts?: boolean;
   pageDesign: PageDesign;
@@ -1184,6 +1192,54 @@ export const LANDING_TEMPLATES: readonly LandingTemplateMeta[] = [
         createDefaultBlock("virtual_tryon"),
         createDefaultBlock("editorial_carousel"),
         createDefaultBlock("numbered_guarantees"),
+        createDefaultBlock("CodOrderForm"),
+      ],
+    },
+  },
+  {
+    id: "dropso-editorial-dtc",
+    sector: "general",
+    nameAr: "قالب DROPSO التحريري — بطاقة الخدش، باقات الكميات، والتقييمات المصورة",
+    nameFr: "DROPSO Éditorial DTC — Carte à Gratter, Packs Quantité & Avis Photos",
+    nameEn: "DROPSO Editorial DTC — Scratch-Off, Quantity Breaks & Photo Reviews",
+    descAr: "قالب تحريري عالي التحويل بخلفية بيضاء نقية #FFFFFF مع إبرازات باستيل (#FCE7F3 / #DBEAFE)، بطاقة خدش ترحيبية، باقات كميات 3 مستويات، وتقييمات مصورة.",
+    descFr: "Vitrine éditoriale haute conversion #FFFFFF / #F7F7F7 / #0A0A0A avec accents pastel (#FCE7F3 / #DBEAFE), carte à gratter, packs quantité 3 niveaux et avis photos.",
+    descEn: "High-converting #FFFFFF / #F7F7F7 / #0A0A0A editorial DTC template with pastel accents (#FCE7F3 / #DBEAFE), welcome scratch-off, 3-tier quantity breaks, and photo reviews.",
+    document: {
+      templateId: "dropso-editorial-dtc",
+      mode: "builder",
+      showStoreHeader: false,
+      showMoreProducts: false,
+      conversionOptions: {
+        showBundleTiers: true,
+        showScarcityMeter: true,
+        showRatingHistogram: true,
+        productShowcaseStyle: "grid",
+      },
+      dropsoEditorial: DEFAULT_DROPSO_EDITORIAL_CONFIG,
+      pageDesign: {
+        archetype: "shopify",
+        fontFamilyAr: "IBM Plex Sans Arabic",
+        fontFamilyLatin: "Inter",
+        baseFontSize: "16px",
+        colors: {
+          background: DROPSO_DESIGN_TOKENS.colors.background,
+          surface: DROPSO_DESIGN_TOKENS.colors.surface,
+          textPrimary: DROPSO_DESIGN_TOKENS.colors.ink,
+          textSecondary: DROPSO_DESIGN_TOKENS.colors.muted,
+          primaryButton: DROPSO_DESIGN_TOKENS.colors.ctaBg,
+          primaryButtonText: DROPSO_DESIGN_TOKENS.colors.ctaText,
+          accentBadge: DROPSO_DESIGN_TOKENS.colors.pastelPink,
+        },
+        shape: { borderRadius: "16px", buttonStyle: "solid", buttonAnimation: "none", cardShadow: "soft" },
+      },
+      blocks: [
+        createDefaultBlock("HeroBanner"),
+        createDefaultBlock("CountdownTimer"),
+        createDefaultBlock("FeaturesGrid"),
+        createDefaultBlock("OfferTiers"),
+        createDefaultBlock("ReviewsVoiceNotes"),
+        createDefaultBlock("FaqAccordion"),
         createDefaultBlock("CodOrderForm"),
       ],
     },
@@ -2207,6 +2263,8 @@ const TEMPLATE_ID_ALIASES: Record<string, LandingTemplateId> = {
   "urban-studio": "urban-studio-editorial",
   velvetica_dark_lookbook: "velvetica-dark-lookbook",
   velvetica: "velvetica-dark-lookbook",
+  dropso_editorial_dtc: "dropso-editorial-dtc",
+  dropso: "dropso-editorial-dtc",
 };
 
 export function getLandingTemplateById(templateId: string): LandingTemplateMeta | undefined {

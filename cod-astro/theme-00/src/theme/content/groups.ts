@@ -28,6 +28,7 @@ import { arVelvetBoxMotion } from "./ar/velvet-box-motion";
 import { arUrbanStudioMotion } from "./ar/urban-studio-motion";
 import { arVelveticaMotion } from "./ar/velvetica-motion";
 import { arTrousseauMotion } from "./ar/trousseau-motion";
+import { arDropsoMotion } from "./ar/dropso-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -51,6 +52,7 @@ import { enVelvetBoxMotion } from "./en/velvet-box-motion";
 import { enUrbanStudioMotion } from "./en/urban-studio-motion";
 import { enVelveticaMotion } from "./en/velvetica-motion";
 import { enTrousseauMotion } from "./en/trousseau-motion";
+import { enDropsoMotion } from "./en/dropso-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -74,6 +76,7 @@ import { frVelvetBoxMotion } from "./fr/velvet-box-motion";
 import { frUrbanStudioMotion } from "./fr/urban-studio-motion";
 import { frVelveticaMotion } from "./fr/velvetica-motion";
 import { frTrousseauMotion } from "./fr/trousseau-motion";
+import { frDropsoMotion } from "./fr/dropso-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -105,6 +108,7 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["urban-studio-motion", "الاستوديو الحضري", "Urban Studio", "Urban Studio", [arUrbanStudioMotion, frUrbanStudioMotion, enUrbanStudioMotion]],
   ["velvetica-motion", "ستوديو فيلفيتيكا", "Velvetica Studio", "Velvetica Studio", [arVelveticaMotion, frVelveticaMotion, enVelveticaMotion]],
   ["trousseau-motion", "أتيليه جهاز العروس", "Atelier Trousseau", "Trousseau Atelier", [arTrousseauMotion, frTrousseauMotion, enTrousseauMotion]],
+  ["dropso-motion", "دروبسو", "Dropso", "Dropso", [arDropsoMotion, frDropsoMotion, enDropsoMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

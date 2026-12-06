@@ -13,6 +13,9 @@ import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
+import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
+import { storefrontPath } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
 import { productCatalog } from "@/theme/catalog/families/product";
 import { productRead } from "@/theme/catalog/product/shared";
@@ -39,6 +42,13 @@ const templateParam = Astro.url.searchParams.get("template");
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string; productShowcaseStyle?: string };
 const savedTemplate = templateConfig.storefront_template || templateConfig.storefrontTemplate;
 const effectiveTemplate = templateParam ?? savedTemplate ?? "cosmos_boutique";
+const isDropso = Boolean(
+  product && (
+    effectiveTemplate === "dropso" ||
+    effectiveTemplate === "dropso_editorial_dtc" ||
+    effectiveTemplate === "dropso-editorial-dtc"
+  ),
+);
 const isTrousseau = Boolean(
   product && (
     showcaseParam === "trousseau" ||
@@ -121,6 +131,41 @@ const preloadVariantImages = product
       content={content}
       currency={config.currencySymbol}
       products={trousseauProducts}
+    />
+  )}
+  {isDropso && product && (
+    <DropsoEditorialDtcMotion
+      client:visible
+      products={[{
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        description: product.description ?? null,
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      }]}
+      primaryProduct={{
+        id: product.id,
+        name: product.name,
+        price: getProductView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+        description: product.description ?? null,
+        variantId: getProductView(product).defaultVariant?.id ?? null,
+      }}
+      content={content}
+      isRTL={isRTL}
+      currency={config.currencySymbol}
+      storeName={config.name}
+      homeHref={Astro.locals.store.href("/")}
+      catalogHref={Astro.locals.store.href(storefrontPath("catalog"))}
+      socialLinks={{
+        whatsapp: storeWhatsApp(Astro.locals.store, { kind: "product", product: product.name, url: Astro.url.href })?.href ?? null,
+        facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
+        instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
+        tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+      }}
     />
   )}
   <Sections theme={productCatalog} surface="product" document={document} preview={preview} params={{ handle: product?.handle, preview: preview ? "true" : undefined }} reads={reads} />

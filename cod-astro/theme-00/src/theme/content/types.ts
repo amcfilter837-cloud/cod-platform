@@ -30,6 +30,7 @@ import type { VelvetBoxMotionStrings } from "./types/velvet-box-motion";
 import type { UrbanStudioMotionStrings } from "./types/urban-studio-motion";
 import type { VelveticaMotionStrings } from "./types/velvetica-motion";
 import type { TrousseauMotionStrings } from "./types/trousseau-motion";
+import type { DropsoMotionStrings } from "./types/dropso-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -53,4 +54,5 @@ export type StoreFrontContent = HomeStrings &
   VelvetBoxMotionStrings &
   UrbanStudioMotionStrings &
   VelveticaMotionStrings &
-  TrousseauMotionStrings;
+  TrousseauMotionStrings &
+  DropsoMotionStrings;

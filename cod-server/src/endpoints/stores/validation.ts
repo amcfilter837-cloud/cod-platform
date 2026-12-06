@@ -33,7 +33,9 @@ export const updateStoreSchema = z.object({
             ? "urban_studio_editorial"
             : v === "velvetica-dark-lookbook" || v === "velvetica"
               ? "velvetica_dark_lookbook"
-              : v,
+              : v === "dropso-editorial-dtc" || v === "dropso"
+                ? "dropso_editorial_dtc"
+                : v,
       z.enum(STOREFRONT_TEMPLATES),
     )
     .optional(),

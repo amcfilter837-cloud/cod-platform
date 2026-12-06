@@ -35,6 +35,8 @@ import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion
 import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
 import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
 import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
+import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 
@@ -122,6 +124,10 @@ const showVelvetica =
   effectiveTemplate === "velvetica" ||
   effectiveTemplate === "velvetica_dark_lookbook" ||
   effectiveTemplate === "velvetica-dark-lookbook";
+const showDropso =
+  effectiveTemplate === "dropso" ||
+  effectiveTemplate === "dropso_editorial_dtc" ||
+  effectiveTemplate === "dropso-editorial-dtc";
 const isTrousseauProduct = Boolean(
   landing.product &&
   /trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(
@@ -151,7 +157,7 @@ const showWatchBox =
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
-const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
+const vitrineProducts: ProductList[] = (showVitrine || showSolene || showWatchBox || showUrbanStudio || showVelvetica || showTrousseau || showDropso) ? await client.products.list({ limit: 24 }).catch(() => []) : [];
 const soleneProducts = showSolene
   ? vitrineProducts.map((product) => {
       const view = getProductListView(product);
@@ -296,6 +302,50 @@ const trousseauProducts = showTrousseau
   {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
   {showTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
+  {showDropso && (
+    <DropsoEditorialDtcMotion
+      client:visible
+      products={vitrineProducts.map((product) => {
+        const view = getProductListView(product);
+        return {
+          id: product.id,
+          name: product.name,
+          price: view.basePrice,
+          comparePrice: product.compareAtPrice ?? undefined,
+          image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+          href: Astro.locals.store.href(storefrontPath("product", { handle: product.handle })),
+        };
+      })}
+      primaryProduct={landing.product ? {
+        id: landing.product.id,
+        name: landing.product.name,
+        price: getProductView(landing.product).basePrice,
+        comparePrice: landing.product.compareAtPrice ?? undefined,
+        image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+        description: landing.product.description ?? null,
+        variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+      } : null}
+      crossSellProduct={vitrineProducts[0] ? {
+        id: vitrineProducts[0].id,
+        name: vitrineProducts[0].name,
+        price: getProductListView(vitrineProducts[0]).basePrice,
+        comparePrice: vitrineProducts[0].compareAtPrice ?? undefined,
+        image: vitrineProducts[0].coverImage ? imageSource(vitrineProducts[0].coverImage.url, config.media, 900) : null,
+      } : null}
+      content={content}
+      isRTL={Astro.locals.store.isRTL}
+      currency={config.currencySymbol}
+      storeName={config.name}
+      homeHref={Astro.locals.store.href("/")}
+      catalogHref={Astro.locals.store.href(storefrontPath("catalog"))}
+      socialLinks={{
+        whatsapp: storeWhatsApp(Astro.locals.store, landing.product ? { kind: "product", product: landing.product.name, url: Astro.url.href } : { kind: "general", url: Astro.url.href })?.href ?? null,
+        facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
+        instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
+        tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+      }}
+    />
+  )}
   {showUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={Astro.locals.store.isRTL} />}
   {showVelvetica && velveticaData && (
     <VelveticaDarkLookbookMotion

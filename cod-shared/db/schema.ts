@@ -2858,6 +2858,7 @@ export const storeSettings = sqliteTable("store_settings", {
       "solene_3d_ring",
       "urban_studio_editorial",
       "velvetica_dark_lookbook",
+      "dropso_editorial_dtc",
     ],
   }).notNull().default("auto_motion"),
   storeSector: text("store_sector").notNull().default("apparel"),

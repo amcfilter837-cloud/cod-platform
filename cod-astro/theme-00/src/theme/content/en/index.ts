@@ -26,6 +26,7 @@ import { enVelvetBoxMotion } from "./velvet-box-motion";
 import { enUrbanStudioMotion } from "./urban-studio-motion";
 import { enVelveticaMotion } from "./velvetica-motion";
 import { enTrousseauMotion } from "./trousseau-motion";
+import { enDropsoMotion } from "./dropso-motion";
 
 export const en: StoreFrontContent = {
   ...enHome,
@@ -51,4 +52,5 @@ export const en: StoreFrontContent = {
   ...enUrbanStudioMotion,
   ...enVelveticaMotion,
   ...enTrousseauMotion,
+  ...enDropsoMotion,
 };

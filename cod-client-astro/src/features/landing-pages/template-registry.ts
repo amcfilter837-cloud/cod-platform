@@ -121,6 +121,7 @@ function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCa
   if (id === "vitrine_360_showroom" || id === "vitrine-360-showroom") return ["apparel", "watches_accessories", "perfumes"];
   if (id === "urban_studio_editorial" || id === "urban-studio-editorial") return ["apparel", "footwear", "watches_accessories"];
   if (id === "velvetica_dark_lookbook" || id === "velvetica-dark-lookbook") return ["apparel", "footwear", "watches_accessories"];
+  if (id === "dropso_editorial_dtc" || id === "dropso-editorial-dtc") return ["apparel", "electronics", "gifts", "cosmetics"];
   switch (subSector) {
     case "men":
     case "women":
@@ -240,7 +241,9 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
               ? "urban-studio"
               : tpl.id === "velvetica_dark_lookbook" || tpl.id === "velvetica-dark-lookbook"
                 ? "velvetica"
-                : tpl.sector === "trousseau_lingerie"
+                : tpl.id === "dropso_editorial_dtc" || tpl.id === "dropso-editorial-dtc"
+                  ? "dropso"
+                  : tpl.sector === "trousseau_lingerie"
                   ? "showcase=trousseau"
                   : undefined,
       toDocument: (primaryImageUrl) =>

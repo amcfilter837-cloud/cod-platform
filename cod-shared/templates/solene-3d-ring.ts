@@ -8,6 +8,7 @@ export const STOREFRONT_TEMPLATES = [
   "solene_3d_ring",
   "urban_studio_editorial",
   "velvetica_dark_lookbook",
+  "dropso_editorial_dtc",
 ] as const;
 
 export type StorefrontTemplateKey = (typeof STOREFRONT_TEMPLATES)[number];
@@ -120,6 +121,20 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     },
     direction: { ar: "rtl", fr: "ltr", en: "ltr" },
   },
+  dropso_editorial_dtc: {
+    key: "dropso_editorial_dtc",
+    label: {
+      ar: "قالب DROPSO التحريري — بطاقة الخدش، باقات الكميات، والتقييمات المصورة",
+      fr: "DROPSO Éditorial DTC — Carte à Gratter, Packs Quantité & Avis Photos",
+      en: "DROPSO Editorial DTC — Scratch-Off, Quantity Breaks & Photo Reviews",
+    },
+    description: {
+      ar: "قالب تحريري عالي التحويل بخلفية بيضاء نقية #FFFFFF مع إبرازات باستيل (#FCE7F3 / #DBEAFE)، بطاقة خدش ترحيبية، باقات كميات 3 مستويات، وتقييمات مصورة.",
+      fr: "Vitrine éditoriale haute conversion #FFFFFF / #F7F7F7 / #0A0A0A avec accents pastel (#FCE7F3 / #DBEAFE), carte à gratter, packs quantité 3 niveaux et avis photos.",
+      en: "High-converting #FFFFFF / #F7F7F7 / #0A0A0A editorial DTC template with pastel accents (#FCE7F3 / #DBEAFE), welcome scratch-off, 3-tier quantity breaks, and photo reviews.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -132,6 +147,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "solene-3d-ring-lookbook") return "solene_3d_ring";
   if (value === "urban-studio-editorial" || value === "urban-studio") return "urban_studio_editorial";
   if (value === "velvetica-dark-lookbook" || value === "velvetica") return "velvetica_dark_lookbook";
+  if (value === "dropso-editorial-dtc" || value === "dropso") return "dropso_editorial_dtc";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;
 }
 
