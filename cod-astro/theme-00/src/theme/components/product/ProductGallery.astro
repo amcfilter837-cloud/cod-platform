@@ -55,12 +55,12 @@ const goTo = (index: number) => message(content, "ariaGoToImage", { n: index + 1
             alt={img.altText ?? product.name}
             width={1200}
             height={1500}
-            widths={[480, 736, 960, 1200]}
+            widths={[420, 900]}
             sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
             priority={index === 0}
             fetchpriority={index === 0 ? "high" : undefined}
             loading={index === 0 ? "eager" : "lazy"}
-            decoding={index === 0 ? "sync" : "async"}
+            decoding="async"
             quality={85}
             class="gallery-img"
           />

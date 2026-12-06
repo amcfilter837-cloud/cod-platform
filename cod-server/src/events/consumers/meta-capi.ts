@@ -65,7 +65,7 @@ export const metaCapi: ConsumerKind = {
     const order = event.data.order;
 
     const attribution = await db
-      .select({ fbc: orders.fbc, fbp: orders.fbp, ipAddress: orders.ipAddress, userAgent: orders.userAgent, landingPageId: orders.landingPageId, landingPageSlug: landingPages.slug })
+      .select({ fbc: orders.fbc, fbp: orders.fbp, ipAddress: orders.ipAddress, userAgent: orders.userAgent, landingPageId: orders.landingPageId, landingPageSlug: landingPages.slug, capiEventId: orders.capiEventId })
       .from(orders)
       .leftJoin(landingPages, eq(orders.landingPageId, landingPages.id))
       .where(eq(orders.id, order.id))
@@ -105,7 +105,7 @@ export const metaCapi: ConsumerKind = {
       pixel.accessToken,
       {
         eventName: decision.eventName,
-        eventId: conversionEventId(order.id),
+        eventId: attribution.capiEventId ?? conversionEventId(order.id),
         eventTime: Math.floor(Date.parse(event.occurredAt) / 1000),
         eventSourceUrl: conversionSourceUrl(store.domain, attribution.landingPageSlug),
         userData: {

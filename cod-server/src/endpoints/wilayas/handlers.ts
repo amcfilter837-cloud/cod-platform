@@ -12,6 +12,9 @@ import { ERROR_CODES } from "../../../../cod-shared/errors/codes";
 import * as queries from "./queries";
 import * as validation from "./validation";
 import { LAST_WILAYA_ID, isWilayaId } from "../../../../cod-shared/places";
+import { buildWilayaShippingMatrix } from "../../../../cod-shared/shipping/wilaya-matrix";
+import { shippingProfiles, shippingRules } from "../../../../cod-shared/db/schema";
+import { eq } from "drizzle-orm";
 
 /**
  * GET /wilayas
@@ -48,5 +51,31 @@ export async function listCommunes(c: Context<AppContext>) {
   }
 
   const data = await queries.getCommunesByWilaya(db, wilayaId);
+  return c.json({ success: true, data, count: data.length }, 200);
+}
+
+export async function getWilayaShippingMatrix(c: Context<AppContext>) {
+  const db = getDb(c.env.DB);
+  const defaultProfile = await db
+    .select({ id: shippingProfiles.id })
+    .from(shippingProfiles)
+    .where(eq(shippingProfiles.isDefault, true))
+    .get();
+
+  const rules = defaultProfile
+    ? await db
+        .select({
+          wilayaId: shippingRules.wilayaId,
+          homePrice: shippingRules.homePrice,
+          stopDeskPrice: shippingRules.stopDeskPrice,
+          homeEnabled: shippingRules.homeEnabled,
+          stopDeskEnabled: shippingRules.stopDeskEnabled,
+        })
+        .from(shippingRules)
+        .where(eq(shippingRules.profileId, defaultProfile.id))
+        .all()
+    : [];
+
+  const data = buildWilayaShippingMatrix(rules);
   return c.json({ success: true, data, count: data.length }, 200);
 }

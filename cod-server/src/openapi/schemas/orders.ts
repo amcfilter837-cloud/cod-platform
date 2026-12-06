@@ -202,8 +202,15 @@ export const OrderTrustScoreSchema = z.object({
 /**
  * Order list item - includes joins but not heavy nested arrays
  */
+export const CodTrustScoreSchema = z.object({
+  score: z.enum(["trusted", "new", "high_return_risk"]),
+  delivered_count: z.number().int().nonnegative(),
+  returned_count: z.number().int().nonnegative(),
+}).nullable().optional().openapi({ description: "Historical COD order delivery & return trust score for customer_phone" });
+
 export const OrderListItemSchema = OrderBaseSchema.extend({
   trustScore: OrderTrustScoreSchema,
+  cod_trust_score: CodTrustScoreSchema,
   hasReview: z.number().int().optional().openapi({
     description:
       "1 if a customer review exists for this order, 0 otherwise. Included in list responses only (GET /api/orders).",
@@ -242,6 +249,7 @@ export const OrderListItemSchema = OrderBaseSchema.extend({
  */
 export const OrderDetailSchema = OrderBaseSchema.extend({
   trustScore: OrderTrustScoreSchema,
+  cod_trust_score: CodTrustScoreSchema,
   products: z.array(OrderProductSchema).optional().openapi({
     description: "Order line items. Included in GET /api/orders/{id} (detail view only).",
   }),

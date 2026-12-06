@@ -198,3 +198,32 @@ export interface GeneratedLandingPageDocument {
   }>;
 }
 
+export interface AbTestFunnelMetrics {
+  view: number;
+  motion_interact: number;
+  phone_start: number;
+  purchase: number;
+}
+
+export interface AbTestItem {
+  id: string;
+  store_id: string;
+  target_type: "storefront" | "landing_page";
+  target_id: string | null;
+  variant_a_template: string;
+  variant_b_template: string;
+  traffic_split: number;
+  status: "active" | "completed";
+  winner_template: string | null;
+  created_at: string;
+  metrics: Record<string, AbTestFunnelMetrics>;
+}
+
+export interface CreateAbTestInput {
+  target_type: "storefront" | "landing_page";
+  target_id?: string | null;
+  variant_a_template: string;
+  variant_b_template: string;
+  traffic_split?: number;
+}
+

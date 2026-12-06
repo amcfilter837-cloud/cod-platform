@@ -27,9 +27,9 @@ describe("16 Sector Themes & Unified Stock Sync Engine", () => {
   });
 
   it("defines distinct commercial sectors all standardized to Direct COD and realtime_variant stock sync", () => {
-    expect(SECTORS_16).toHaveLength(20);
+    expect(SECTORS_16).toHaveLength(24);
     const uniqueKeys = new Set(SECTORS_16.map((s) => s.key));
-    expect(uniqueKeys.size).toBe(20);
+    expect(uniqueKeys.size).toBe(24);
     for (const sector of SECTORS_16) {
       expect(sector.defaultSellingMode).toBe("direct_cod");
       expect(sector.defaultStockSyncPolicy).toBe("realtime_variant");

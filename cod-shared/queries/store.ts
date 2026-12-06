@@ -139,6 +139,7 @@ export interface StoreOrderData {
   userAgent?: string;
   /** The checkout attempt's key: an order already placed with it is never placed again (migration 0062). */
   checkoutKey?: string;
+  capiEventId?: string;
   /** The language the shopper checked out in: the one the storefront was served in. */
   locale: StoreLocale;
 }
@@ -1208,6 +1209,7 @@ export async function createStoreOrder(
         ipAddress: data.ipAddress ?? null,
         userAgent: data.userAgent ?? null,
         landingPageId: data.landingPageId ?? null,
+        capiEventId: data.capiEventId ?? null,
         createdAt: now,
         updatedAt: now,
         // Ride the existing insert rather than adding statements: the commit is

@@ -367,5 +367,33 @@
       "press_on_nails": "Press-On Nails",
       "electronics": "Electronics"
     }
+  },
+  "ab_test": {
+    "title": "Template A/B Split Tests",
+    "subtitle": "Pit any two templates against each other (50% / 50%) and track funnel conversion",
+    "new_btn": "New A/B Test",
+    "create_title": "Create Template A/B Test",
+    "target_label": "Target",
+    "target_storefront": "Storefront",
+    "target_landing_page": "Landing Page",
+    "landing_page_label": "Select Landing Page",
+    "variant_a": "Variant A",
+    "variant_b": "Variant B",
+    "start_btn": "Start Split Test",
+    "created": "A/B split test created",
+    "same_template_error": "Please select two different templates to compare",
+    "status_active": "Active",
+    "status_completed": "Completed",
+    "winner_badge": "Winner",
+    "approve_winner": "Approve Winner",
+    "winner_approved": "Winning template set for 100% of traffic",
+    "empty_title": "No A/B tests yet",
+    "empty_description": "Create a split test to compare two templates and find which converts best.",
+    "funnel": {
+      "views": "Views",
+      "motion_interact": "Motion Interact",
+      "phone_start": "Phone Start",
+      "confirmed_rate": "Confirmed %"
+    }
   }
 }

@@ -3,15 +3,14 @@ import { Card } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { communeLabel, wilayaLabel } from "@/lib/places";
 import type { OrderDetail } from "@/features/orders/types";
-import { TrustScoreBadge } from "@/features/orders/components/OrderProtectionCard";
+import { CodTrustScorePill, TrustScoreBadge } from "@/features/orders/components/OrderProtectionCard";
 
 interface OrderCustomerCardProps {
   order: Pick<
     OrderDetail,
-    "customerName" | "phone" | "wilaya" | "commune" | "address" | "customerEmail" | "trustScore"
+    "customerName" | "phone" | "wilaya" | "commune" | "address" | "customerEmail" | "trustScore" | "cod_trust_score"
   > &
-    Partial<Pick<OrderDetail, "wilayaId" | "communeId">
-  >;
+    Partial<Pick<OrderDetail, "wilayaId" | "communeId">>;
 }
 
 export function OrderCustomerCard({ order }: OrderCustomerCardProps) {
@@ -40,9 +39,13 @@ export function OrderCustomerCard({ order }: OrderCustomerCardProps) {
               <Phone size={13} />
               {order.phone}
             </a>
-            {order.trustScore && (
+            {(order.cod_trust_score || order.trustScore) && (
               <div className="mt-1.5">
-                <TrustScoreBadge score={order.trustScore} locale={locale} />
+                {order.cod_trust_score ? (
+                  <CodTrustScorePill codTrust={order.cod_trust_score} />
+                ) : (
+                  <TrustScoreBadge score={order.trustScore} locale={locale} />
+                )}
               </div>
             )}
             {/* Only when the shopper gave one — an empty row would suggest the

@@ -7,8 +7,47 @@ import { decidingFirst, listOf, useMatchName } from "@/features/apps/order-prote
 import { notify } from "@/lib/notify";
 import { addToBlockList, attemptOfOrder, type OrderAttempt } from "@/features/apps/order-protection/api";
 import { AttemptSignalsLine } from "@/features/apps/order-protection/AttemptSignals";
-import type { TrustScore } from "@/features/orders/types";
+import type { CodTrustScore, TrustScore } from "@/features/orders/types";
 import { SCOPES } from "../../../../../cod-shared/rbac/scopes";
+
+export function CodTrustScorePill({ codTrust }: { codTrust: CodTrustScore }) {
+  const ordersT = useT("orders");
+  const title = ordersT("cod_trust.stats_title", {
+    delivered: codTrust.delivered_count,
+    returned: codTrust.returned_count,
+  });
+
+  if (codTrust.score === "trusted") {
+    return (
+      <span
+        title={title}
+        className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+      >
+        {ordersT("cod_trust.trusted")}
+      </span>
+    );
+  }
+
+  if (codTrust.score === "high_return_risk") {
+    return (
+      <span
+        title={title}
+        className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+      >
+        {ordersT("cod_trust.high_return_risk")}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      title={title}
+      className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300"
+    >
+      {ordersT("cod_trust.new")}
+    </span>
+  );
+}
 
 export function TrustScoreBadge({ score, locale }: { score: TrustScore | null | undefined; locale: string }) {
   const ordersT = useT("orders");

@@ -1,6 +1,8 @@
 import { apiFetch } from "@/lib/api";
 import type {
+  AbTestItem,
   AiGenerateLandingPageInput,
+  CreateAbTestInput,
   CreateLandingPageInput,
   GeneratedLandingPageDocument,
   LandingPage,
@@ -235,6 +237,33 @@ export async function updateBrandShowcaseSettings(payload: {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       },
+    )
+  ).data;
+}
+
+// ─── A/B Split Tests ──────────────────────────────────────────────────────────
+
+export async function listAbTests() {
+  return (await apiFetch<ListEnvelope<AbTestItem>>("/api/ab-tests")).data;
+}
+
+export async function createAbTest(body: CreateAbTestInput) {
+  return (
+    await apiFetch<DataEnvelope<AbTestItem>>(
+      "/api/ab-tests",
+      json({ method: "POST", body: JSON.stringify(body) }),
+    )
+  ).data;
+}
+
+export async function updateAbTest(
+  testId: string,
+  body: { status?: "active" | "completed"; winner_template?: string | null; traffic_split?: number },
+) {
+  return (
+    await apiFetch<DataEnvelope<AbTestItem>>(
+      `/api/ab-tests/${id(testId)}`,
+      json({ method: "PATCH", body: JSON.stringify(body) }),
     )
   ).data;
 }

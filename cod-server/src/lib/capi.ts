@@ -46,7 +46,7 @@ function normaliseName(raw: string): string {
 }
 
 export interface CapiUserData {
-  phone: string;
+  phone?: string | null;
   /**
    * Captured at checkout when the merchant enables the email field. Optional
    * for the same reason the field is: most stores never ask for one, and an
@@ -64,7 +64,7 @@ export interface CapiUserData {
 }
 
 export interface CapiEventPayload {
-  eventName: "Lead" | "Purchase";
+  eventName: "Lead" | "Purchase" | "ViewContent" | "InitiateCheckout";
   eventId: string;
   eventTime: number;
   /** Verified-domain page URL — required by Meta for website events. */
@@ -96,9 +96,9 @@ export async function sendCapiEvent(
   const ud = payload.userData;
 
   const userData: Record<string, string> = {
-    ph: await sha256hex(normalisePhone(ud.phone)),
     country: await sha256hex("dz"),
   };
+  if (ud.phone) userData.ph = await sha256hex(normalisePhone(ud.phone));
   // Email is the strongest identifier Meta matches on after the phone, so it is
   // sent whenever the shopper gave one — the whole reason orders.customer_email
   // is worth storing beyond the receipt.

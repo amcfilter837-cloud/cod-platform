@@ -11,6 +11,7 @@ import type { StoreFrontContent } from "@/theme/content";
 import type { FieldErrors } from "@/theme/types";
 import { Icon } from "astro-icon/components";
 import { schemeClass } from "@wocart/theme";
+import { publicApiBaseUrl } from "@/theme/sdk";
 
 import VariantSelector from "./VariantSelector.astro";
 import OfferTiers from "./OfferTiers.astro";
@@ -98,12 +99,14 @@ const comparePrice = getProductView(product).comparePrice;
       <span>{content.appliancesTrustStrip}</span>
     </div>
   )}
-  <form method="POST" action={actions.placeOrder} class="order-form" data-checkout data-vitrine-cod-form data-astro-reload>
+  <form method="POST" action={actions.placeOrder} class="order-form" data-checkout data-vitrine-cod-form data-public-api={publicApiBaseUrl()} data-astro-reload>
     <!-- Hidden product fields -->
     <input type="hidden" name="productId"          value={product.id} />
-    <!-- Meta Pixel tracking (populated by JS at submit time) -->
+    <!-- Meta Pixel & CAPI deduplication tracking (populated by JS at submit time) -->
     <input type="hidden" name="fbc" id="fbc-input" value="" />
     <input type="hidden" name="fbp" id="fbp-input" value="" />
+    <input type="hidden" name="capiEventId" id="capi-event-id-input" value="" />
+    <input type="hidden" name="capi_event_id" id="capi-event-id-snake-input" value="" />
     <input type="hidden" name="productName"        value={product.name} />
     <input type="hidden" name="pricePerUnit"       value={basePrice} id="price-input" />
     <input type="hidden" name="variantId"          value={defaultVariant?.id ?? ""} id="variant-id-input" />
@@ -333,3 +336,4 @@ const comparePrice = getProductView(product).comparePrice;
 <script src="../../scripts/order-promo.ts"></script>
 <script src="../../scripts/color-swatch-sync.ts"></script>
 <script src="../../scripts/variant-depletion-guard.ts"></script>
+<script src="../../scripts/funnel-ab.ts"></script>

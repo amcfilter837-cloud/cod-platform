@@ -12,12 +12,8 @@ import { productMeta, getProductView, type Product } from "@wocart/storefront";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
-import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
-import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
-import SkincareRitualMotion from "@/theme/components/motion/SkincareRitualMotion";
-import PressOnNailsStudioMotion from "@/theme/components/motion/PressOnNailsStudioMotion";
-import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
-import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
+import NicheMotionLoader, { type NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
+import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { storefrontPath } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
@@ -45,7 +41,13 @@ const showcaseParam = Astro.url.searchParams.get("showcase");
 const templateParam = Astro.url.searchParams.get("template");
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string; productShowcaseStyle?: string };
 const savedTemplate = templateConfig.storefront_template || templateConfig.storefrontTemplate;
-const effectiveTemplate = templateParam ?? savedTemplate ?? "cosmos_boutique";
+const abAssignment = await resolveAbTestAssignment({
+  cookies: Astro.cookies,
+  url: Astro.url,
+  config,
+  targetType: "storefront",
+});
+const effectiveTemplate = templateParam ?? abAssignment?.template ?? savedTemplate ?? "cosmos_boutique";
 const isDropso = Boolean(
   product && (
     effectiveTemplate === "dropso" ||
@@ -202,6 +204,72 @@ const jsonLdProduct = product
 const preloadVariantImages = product
   ? [...new Set(product.images.slice(0, 4).map((img) => img.url))]
   : undefined;
+
+let resolvedMotionTemplate: NicheMotionTemplate | null = null;
+let motionPayload: Record<string, unknown> = {};
+
+if (isTrousseau && trousseauProducts.length > 0) {
+  resolvedMotionTemplate = "trousseau";
+  motionPayload = { products: trousseauProducts };
+} else if (isAppliances && appliancesProducts.length > 0) {
+  resolvedMotionTemplate = "appliances";
+  motionPayload = { products: appliancesProducts };
+} else if (isSkincare && skincareProducts.length > 0) {
+  resolvedMotionTemplate = "skincare";
+  motionPayload = { products: skincareProducts };
+} else if (isNails && nailsProducts.length > 0) {
+  resolvedMotionTemplate = "nails";
+  motionPayload = { products: nailsProducts };
+} else if (isDropso && product) {
+  resolvedMotionTemplate = "dropso";
+  const dropsoPrimary = {
+    id: product.id,
+    name: product.name,
+    price: getProductView(product).basePrice,
+    comparePrice: product.compareAtPrice ?? undefined,
+    image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
+    description: product.description ?? null,
+    variantId: getProductView(product).defaultVariant?.id ?? null,
+  };
+  motionPayload = {
+    products: [dropsoPrimary],
+    primaryProduct: dropsoPrimary,
+    storeName: config.name,
+    homeHref: Astro.locals.store.href("/"),
+    catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
+    socialLinks: {
+      whatsapp: storeWhatsApp(Astro.locals.store, { kind: "product", product: product.name, url: Astro.url.href })?.href ?? null,
+      facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
+      instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
+      tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+    },
+  };
+} else if (product) {
+  resolvedMotionTemplate = "editorial";
+  motionPayload = {
+    product: {
+      id: product.id,
+      name: product.name,
+      price: getProductView(product).basePrice,
+      comparePrice: product.compareAtPrice ?? undefined,
+      images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+      description: product.description ?? undefined,
+      variants: product.variants.map((v) => ({
+        id: v.id,
+        name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+        options: v.variations,
+        price: v.price,
+        inventory: v.inventory,
+      })),
+      offers: product.offers.map((o) => ({
+        id: o.id,
+        quantity: o.triggerQuantity,
+        price: o.rewardUnitPrice ?? undefined,
+        label: o.name,
+      })),
+    },
+  };
+}
 ---
 
 <StoreLayout
@@ -211,7 +279,6 @@ const preloadVariantImages = product
   noindex={Boolean(productExt?.noindex)}
   preloadImages={preloadVariantImages}
   hideMobileNav={true}
-  hideFloatingBar={isDropso}
   softNavigation={softNavigation}
   ogPriceAmount={product?.price ?? null}
   ogPriceCurrency="DZD"
@@ -220,106 +287,22 @@ const preloadVariantImages = product
   jsonLdBreadcrumbs={breadcrumbs}
   whatsapp={product ? { kind: "product", product: product.name } : undefined}
 >
-  {isTrousseau && trousseauProducts.length > 0 && (
-    <TrousseauSilkAtelierMotion
+  <div
+    data-ab-test-id={abAssignment?.abTestId}
+    data-ab-variant={abAssignment?.variant}
+    data-template-variant={abAssignment?.variant ?? effectiveTemplate}
+  >
+  {resolvedMotionTemplate && (
+    <NicheMotionLoader
       client:visible
-      isRTL={isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      products={trousseauProducts}
-    />
-  )}
-  {isAppliances && appliancesProducts.length > 0 && (
-    <AppliancesTechAtelierMotion
-      client:visible
-      isRTL={isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      products={appliancesProducts}
-    />
-  )}
-  {isSkincare && skincareProducts.length > 0 && (
-    <SkincareRitualMotion
-      client:visible
-      isRTL={isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      products={skincareProducts}
-    />
-  )}
-  {isNails && nailsProducts.length > 0 && (
-    <PressOnNailsStudioMotion
-      client:visible
-      isRTL={isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      products={nailsProducts}
-    />
-  )}
-  {isDropso && product && (
-    <DropsoEditorialDtcMotion
-      client:visible
-      products={[{
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        description: product.description ?? null,
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      }]}
-      primaryProduct={{
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        description: product.description ?? null,
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      }}
+      template={resolvedMotionTemplate}
+      payload={motionPayload}
       content={content}
       isRTL={isRTL}
       currency={config.currencySymbol}
-      storeName={config.name}
-      homeHref={Astro.locals.store.href("/")}
-      catalogHref={Astro.locals.store.href(storefrontPath("catalog"))}
-      socialLinks={{
-        whatsapp: storeWhatsApp(Astro.locals.store, { kind: "product", product: product.name, url: Astro.url.href })?.href ?? null,
-        facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
-        instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
-        tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
-      }}
     />
   )}
-  {!isTrousseau && !isAppliances && !isSkincare && !isNails && !isDropso && product && (
-    <EditorialShowcaseMotion
-      client:visible
-      isRTL={isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      product={{
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        description: product.description ?? undefined,
-        variants: product.variants.map((v) => ({
-          id: v.id,
-          name: Object.values(v.variations).join(" / ") || v.sku || v.id,
-          options: v.variations,
-          price: v.price,
-          inventory: v.inventory,
-        })),
-        offers: product.offers.map((o) => ({
-          id: o.id,
-          quantity: o.triggerQuantity,
-          price: o.rewardUnitPrice ?? undefined,
-          label: o.name,
-        })),
-      }}
-    />
-  )}
+  </div>
   <Sections theme={productCatalog} surface="product" document={document} preview={preview} params={{ handle: product?.handle, preview: preview ? "true" : undefined }} reads={reads} />
   {(() => {
     const rawSpecs = (product as (Product & { specsJson?: string | null }) | null)?.specsJson;

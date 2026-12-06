@@ -118,6 +118,7 @@ export async function commitOrder(db: AppDb, input: OrderToCommit) {
         ipAddress: input.ipAddress,
         userAgent: input.userAgent,
         customerEmail: data.email,
+        capiEventId: data.eventId ?? data.event_id,
         locale: input.locale,
         customFieldAnswers: input.customFieldAnswers,
         orderNumber: input.orderNumber,

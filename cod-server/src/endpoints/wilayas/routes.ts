@@ -68,11 +68,22 @@ const listCommunesRoute = defineRoute({
   handler: handlers.listCommunes,
 });
 
+const shippingMatrixRoute = defineRoute({
+  method: "get",
+  path: "/shipping-matrix",
+  auth: "api-key",
+  tags: ["Wilayas"],
+  summary: "69-Wilaya Domicile vs. Stop-Desk shipping matrix",
+  operationId: "getWilayaShippingMatrix",
+  handler: handlers.getWilayaShippingMatrix,
+});
+
 // ─── Router ───────────────────────────────────────────────────────────────────
 
 const wilayasRouter = new OpenAPIHono<AppContext>();
 
 wilayasRouter.openapi(listWilayasRoute.route, listWilayasRoute.handler);
+wilayasRouter.openapi(shippingMatrixRoute.route, shippingMatrixRoute.handler);
 wilayasRouter.openapi(
   listCommunesRoute.route,
   listCommunesRoute.handler,

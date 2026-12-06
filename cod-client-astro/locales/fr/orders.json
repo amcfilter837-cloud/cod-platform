@@ -189,7 +189,7 @@
     "recovered_order": "Commande {number}",
     "status_label": "Statut",
     "whatsapp_recover_btn": "Relancer via WhatsApp",
-    "whatsapp_recovery_message": "Bonjour {name}, vous n'avez pas finalisé votre commande ({product}) de {amount} DZD. Souhaitez-vous de l'aide pour la confirmer ?"
+    "whatsapp_recovery_message": "Bonjour {name}, vous n'avez pas finalisé votre commande ({product}) vers {wilaya} de {amount} DZD. Souhaitez-vous la confirmer maintenant avec une remise rapide ?"
   },
   "retour": {
     "badge_returns": "Retour : {returned} ({rate}%)",
@@ -611,5 +611,11 @@
     "badge": "🎁 Commande Cadeau",
     "hide_price_note": "Masquer le prix et la facture dans le colis"
   },
-  "whatsapp_confirm_btn": "WhatsApp"
+  "whatsapp_confirm_btn": "WhatsApp",
+  "cod_trust": {
+    "trusted": "✅ Client fiable",
+    "new": "🆕 1ère commande",
+    "high_return_risk": "⚠️ Alerte : retour passé",
+    "stats_title": "Livrées : {delivered} | Retours : {returned}"
+  }
 }

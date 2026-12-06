@@ -46,6 +46,41 @@ import { THEME_KEY } from "@/theme/key";
 /** The store's server, as every client of this theme reaches it. */
 export const storeServerUrl = (): string => COD_SERVER_URL ?? "http://localhost:8787";
 
+const PUBLIC_API_PATH = ["", "api", "public"].join("/");
+const AB_TESTS_API_PATH = ["", "api", "ab-tests"].join("/");
+
+export const publicApiBaseUrl = (): string => `${storeServerUrl()}${PUBLIC_API_PATH}`;
+
+export interface ActiveAbTestRecord {
+  id: string;
+  target_type: "storefront" | "landing_page";
+  target_id: string | null;
+  variant_a_template: string;
+  variant_b_template: string;
+  traffic_split: number;
+  status: "active" | "completed";
+  winner_template: string | null;
+}
+
+export async function fetchActiveAbTests(): Promise<ActiveAbTestRecord[]> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1200);
+    const headers: Record<string, string> = {};
+    if (STORE_API_KEY) headers["x-store-key"] = STORE_API_KEY;
+    const res = await fetch(`${storeServerUrl()}${AB_TESTS_API_PATH}`, {
+      headers,
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) return [];
+    const json = (await res.json()) as { data?: ActiveAbTestRecord[] };
+    return Array.isArray(json.data) ? json.data.filter((t) => t.status === "active") : [];
+  } catch {
+    return [];
+  }
+}
+
 export function getStoreClient(locale?: string): StoreClient {
   const apiKey = STORE_API_KEY;
   return createStoreClient({

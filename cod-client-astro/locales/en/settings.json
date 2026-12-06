@@ -106,7 +106,8 @@
     "tiktok_url_label": "TikTok URL",
     "tiktok_url_placeholder": "https://tiktok.com/@youraccount",
     "support_phone_label": "Support Phone",
-    "support_phone_placeholder": "e.g. 021 23 45 67"
+    "support_phone_placeholder": "e.g. 021 23 45 67",
+    "marketing_title": "Marketing & Pixels"
   },
   "shipping": {
     "title": "Shipping rates",
@@ -343,5 +344,26 @@
     "error_load": "Could not load social links",
     "error_save": "Could not save social links",
     "saved": "Social links saved"
+  },
+  "catalog_feed": {
+    "title": "Dynamic Product Catalog Feed (XML)",
+    "subtitle": "Connect your live product catalog to Meta Advantage+ and TikTok Catalog Ads",
+    "preview": "Preview XML",
+    "url_label": "Catalog feed URL",
+    "copy_btn": "Copy URL",
+    "copied_btn": "Copied",
+    "copied": "Catalog feed URL copied",
+    "copy_error": "Could not copy URL",
+    "meta_title": "Meta Advantage+ Catalog Ads",
+    "meta_steps": "In Meta Commerce Manager, go to Data Sources → Data Feed → Scheduled Feed, paste this URL, and schedule hourly or daily sync.",
+    "tiktok_title": "TikTok Catalog Ads",
+    "tiktok_steps": "In TikTok Ads Manager, open Assets → Catalogs → Add Products → Data Feed Schedule, and paste this URL to sync prices and images."
+  },
+  "wilaya_matrix": {
+    "title": "69-Wilaya Shipping Rates (Home & Stop-Desk)",
+    "subtitle": "Quickly edit À Domicile and Stop-Desk delivery fees for your default shipping profile",
+    "wilaya_col": "Wilaya",
+    "home_col": "À Domicile (DZD)",
+    "desk_col": "Stop-Desk (DZD)"
   }
 }

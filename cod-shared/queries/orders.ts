@@ -38,6 +38,7 @@ import {
 } from "drizzle-orm";
 
 import { getPhoneTrustScore, getBatchPhoneTrustScores, type TrustScore } from "../order-screening/reputation";
+import { getBatchCodTrustScores, getCodTrustScore } from "../orders/cod-trust";
 
 const driversAlias = aliasedTable(drivers, "d");
 
@@ -204,11 +205,15 @@ export async function getAllOrders(db: AppDb, filters: OrderFilters = {}) {
     .offset(offset)
     .all();
   const phones = rows.map((r) => r.phone).filter(Boolean);
-  const trustScores = await getBatchPhoneTrustScores(db, phones);
+  const [trustScores, codTrustScores] = await Promise.all([
+    getBatchPhoneTrustScores(db, phones),
+    getBatchCodTrustScores(db, phones),
+  ]);
   return rows.map(({ flagMatchesJson, ...row }) => ({
     ...row,
     flagReasons: flagReasonsOf(flagMatchesJson),
     trustScore: (row.phone ? trustScores.get(row.phone) : null) ?? null,
+    cod_trust_score: (row.phone ? codTrustScores.get(row.phone) : null) ?? null,
   }));
 }
 
@@ -253,9 +258,14 @@ export async function getOrderById(db: AppDb, orderId: string) {
       .orderBy(desc(businessEvents.seq)),
   ]);
 
+  const [trustScore, codTrustScore] = order.phone
+    ? await Promise.all([getPhoneTrustScore(db, order.phone), getCodTrustScore(db, order.phone)])
+    : [null, null];
+
   return {
     ...order,
-    trustScore: order.phone ? await getPhoneTrustScore(db, order.phone) : null,
+    trustScore,
+    cod_trust_score: codTrustScore,
     products: orderProductsList,
     /** The order's processing as its Business Events recorded it, newest first. */
     statusHistory: timeline.map((event) => ({

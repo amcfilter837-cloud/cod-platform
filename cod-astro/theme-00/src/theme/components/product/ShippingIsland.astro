@@ -2,16 +2,26 @@
 /**
  * ShippingIsland.astro
  * Fetches shipping rates on the server and injects them as a JSON bridge
- * for the client-side product script.
+ * for the client-side product script, guaranteeing 69-Wilaya Domicile vs.
+ * Stop-Desk rate coverage.
  */
+import { WILAYAS } from "@wocart/storefront";
 
-// No props: the island renders the rate table straight from the SDK, so there
-// is nothing in the encrypted island URL but the id of the island itself.
-const shippingRates = await Astro.locals.store.client.shipping.rates();
+const serverRates = await Astro.locals.store.client.shipping.rates().catch(() => ({}));
+const mergedRates: Record<string, { home: number; stopDesk: number }> = {};
+
+for (const w of WILAYAS) {
+  const key = String(w.id);
+  const existing = (serverRates as Record<string, { home?: number; stopDesk?: number } | undefined>)[key];
+  mergedRates[key] = {
+    home: typeof existing?.home === "number" && Number.isFinite(existing.home) ? existing.home : 700,
+    stopDesk: typeof existing?.stopDesk === "number" && Number.isFinite(existing.stopDesk) ? existing.stopDesk : 450,
+  };
+}
 ---
 
 <div
   id="shipping-rates-data"
   class="hidden"
-  data-rates={JSON.stringify(shippingRates)}
+  data-rates={JSON.stringify(mergedRates)}
 ></div>

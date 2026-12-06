@@ -188,7 +188,7 @@
     "recovered_order": "Order {number}",
     "status_label": "Status",
     "whatsapp_recover_btn": "Recover via WhatsApp",
-    "whatsapp_recovery_message": "Hi {name}, we noticed you didn't finish your order ({product}) for {amount} DZD. Need any help completing it?"
+    "whatsapp_recovery_message": "Hi {name}, we noticed you didn't finish your order ({product}) to {wilaya} for {amount} DZD. Would you like to complete it now with a quick discount?"
   },
   "retour": {
     "badge_returns": "Retour: {returned} ({rate}%)",
@@ -595,5 +595,11 @@
     "badge": "🎁 Gift Order",
     "hide_price_note": "Hide price & invoice inside parcel"
   },
-  "whatsapp_confirm_btn": "WhatsApp"
+  "whatsapp_confirm_btn": "WhatsApp",
+  "cod_trust": {
+    "trusted": "✅ Trusted customer",
+    "new": "🆕 First order",
+    "high_return_risk": "⚠️ Alert: prior return",
+    "stats_title": "Delivered: {delivered} | Returned: {returned}"
+  }
 }

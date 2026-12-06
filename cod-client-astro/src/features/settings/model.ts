@@ -1,9 +1,9 @@
-import { FileText, Globe, Languages, Search, ShoppingCart, Store, Truck, type LucideIcon } from "lucide-react";
+import { FileText, Globe, Languages, Megaphone, Search, ShoppingCart, Store, Truck, type LucideIcon } from "lucide-react";
 import { STORE_LOCALES, type StoreLocale } from "../../../../cod-shared/i18n/locales";
 import type { TranslatableKey } from "../../../../cod-shared/i18n/translations";
 import type { StoreLanguage } from "./types";
 
-export type CategoryId = "general" | "languages" | "seo" | "cart" | "delivery" | "legal" | "domain";
+export type CategoryId = "general" | "languages" | "seo" | "cart" | "delivery" | "marketing" | "legal" | "domain";
 
 export interface SettingsCategory {
   id: CategoryId;
@@ -19,6 +19,7 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
   { id: "seo", icon: Search, labelKey: "seo_title" },
   { id: "cart", icon: ShoppingCart, labelKey: "cart_title" },
   { id: "delivery", icon: Truck, labelKey: "delivery_pricing_title" },
+  { id: "marketing", icon: Megaphone, labelKey: "marketing_title" },
   { id: "legal", icon: FileText, labelKey: "legal_title" },
   { id: "domain", icon: Globe, labelKey: "domain_title" },
 ];

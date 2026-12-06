@@ -76,6 +76,7 @@
     "domain_placeholder": "boutique.exemple.com",
     "domain_hint": "Le domaine personnalisé de votre vitrine. Les liens de partage des pages d'atterrissage en sont dérivés. Laissez vide pour utiliser l'URL par défaut du déploiement.",
     "delivery_pricing_title": "Tarifs de livraison",
+    "marketing_title": "Marketing & Pixels",
     "legal_title": "Pages Légales",
     "domain_title": "Nom de domaine",
     "delivery_pricing_subtitle": "Seuil de livraison gratuite et tarification d'un panier multi-produits",
@@ -346,5 +347,26 @@
     "error_load": "Impossible de charger les liens sociaux",
     "error_save": "Impossible d'enregistrer les liens sociaux",
     "saved": "Liens sociaux enregistrés avec succès"
+  },
+  "catalog_feed": {
+    "title": "Flux catalogue dynamique (XML)",
+    "subtitle": "Connectez votre catalogue en direct à Meta Advantage+ et TikTok Catalog Ads",
+    "preview": "Aperçu XML",
+    "url_label": "URL du flux catalogue",
+    "copy_btn": "Copier l'URL",
+    "copied_btn": "Copié",
+    "copied": "URL du flux copiée",
+    "copy_error": "Impossible de copier l'URL",
+    "meta_title": "Publicités catalogue Meta Advantage+",
+    "meta_steps": "Dans Meta Commerce Manager, allez dans Sources de données → Flux de données → Flux planifié, collez cette URL et planifiez une synchronisation.",
+    "tiktok_title": "Publicités catalogue TikTok",
+    "tiktok_steps": "Dans TikTok Ads Manager, ouvrez Actifs → Catalogues → Ajouter des produits → Flux planifié et collez cette URL."
+  },
+  "wilaya_matrix": {
+    "title": "Tarifs 69 Wilayas (Domicile & Stop-Desk)",
+    "subtitle": "Modifiez rapidement les frais À Domicile et Stop-Desk pour votre profil par défaut",
+    "wilaya_col": "Wilaya",
+    "home_col": "À Domicile (DZD)",
+    "desk_col": "Point relais / Stop-Desk (DZD)"
   }
 }

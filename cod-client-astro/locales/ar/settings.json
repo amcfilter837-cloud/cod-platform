@@ -106,7 +106,8 @@
     "tiktok_url_label": "رابط تيك توك",
     "tiktok_url_placeholder": "https://tiktok.com/@حسابك",
     "support_phone_label": "هاتف الدعم",
-    "support_phone_placeholder": "مثال: 021 23 45 67"
+    "support_phone_placeholder": "مثال: 021 23 45 67",
+    "marketing_title": "التسويق والبيكسل"
   },
   "shipping": {
     "title": "أسعار التوصيل",
@@ -355,5 +356,26 @@
     "error_load": "تعذر تحميل روابط التواصل",
     "error_save": "تعذر حفظ روابط التواصل",
     "saved": "تم حفظ روابط التواصل بنجاح"
+  },
+  "catalog_feed": {
+    "title": "رابط كتالوج المنتجات الديناميكي (XML)",
+    "subtitle": "استخدم هذا الرابط لربط منتجاتك تلقائياً مع إعلانات Meta Advantage+ و TikTok Catalog",
+    "preview": "معاينة XML",
+    "url_label": "رابط خلاصة الكتالوج",
+    "copy_btn": "نسخ الرابط",
+    "copied_btn": "تم النسخ",
+    "copied": "تم نسخ رابط الكتالوج",
+    "copy_error": "تعذر نسخ الرابط",
+    "meta_title": "إعلانات Meta Advantage+ Catalog",
+    "meta_steps": "في Meta Commerce Manager، اختر Data Sources ← Data Feed ← Scheduled Feed، ثم الصق الرابط واضبط التحديث التلقائي كل ساعة أو يومياً.",
+    "tiktok_title": "إعلانات TikTok Catalog Ads",
+    "tiktok_steps": "في TikTok Ads Manager، افتح Assets ← Catalogs ← Add Products ← Data Feed Schedule، ثم الصق الرابط أعلاه لمزامنة الأسعار والصور تلقائياً."
+  },
+  "wilaya_matrix": {
+    "title": "أسعار التوصيل لـ 69 ولاية (للمنزل والمكتب)",
+    "subtitle": "تعديل سريع لتسعيرة التوصيل إلى المنزل (À Domicile) ونقطة الاستلام (Stop-Desk) للملف الافتراضي",
+    "wilaya_col": "الولاية",
+    "home_col": "للمنزل (دج)",
+    "desk_col": "مكتب الاستلام (دج)"
   }
 }

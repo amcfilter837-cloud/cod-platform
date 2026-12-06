@@ -38,6 +38,8 @@ export async function sendTikTokEvent(
     accessToken: string;
     testEventCode?: string | null;
     eventId: string;
+    eventName?: "CompletePayment" | "ViewContent" | "InitiateCheckout" | "PlaceAnOrder";
+    eventSourceUrl?: string | null;
     eventTimeSec: number;
     phone?: string | null;
     customerName?: string | null;
@@ -56,9 +58,10 @@ export async function sendTikTokEvent(
     ...(params.testEventCode ? { test_event_code: params.testEventCode } : {}),
     data: [
       {
-        event: "CompletePayment",
+        event: params.eventName ?? "CompletePayment",
         event_id: params.eventId,
         event_time: params.eventTimeSec,
+        ...(params.eventSourceUrl ? { page: { url: params.eventSourceUrl } } : {}),
         user: {
           ...(hashedPhone ? { phone: hashedPhone } : {}),
           ...(hashedExternalId ? { external_id: hashedExternalId } : {}),
@@ -118,6 +121,7 @@ export const tiktokCapi: ConsumerKind = {
         ipAddress: orders.ipAddress,
         userAgent: orders.userAgent,
         ttclid: orders.ttclid,
+        capiEventId: orders.capiEventId,
       })
       .from(orders)
       .where(eq(orders.id, order.id))
@@ -129,7 +133,7 @@ export const tiktokCapi: ConsumerKind = {
       pixelId: cfg.pixelId,
       accessToken: cfg.accessToken,
       testEventCode: cfg.testEventCode,
-      eventId: `${order.id}-${cfg.triggerOn}-${deliveryId}`,
+      eventId: row.capiEventId ?? `${order.id}-${cfg.triggerOn}-${deliveryId}`,
       eventTimeSec: Math.floor(Date.parse(event.occurredAt) / 1000) || Math.floor(Date.now() / 1000),
       phone: row.phone,
       customerName: row.customerName,

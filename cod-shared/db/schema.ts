@@ -579,6 +579,7 @@ export const orders = sqliteTable("orders", {
   isGiftOrder: integer("is_gift_order", { mode: "boolean" }).notNull().default(false),
   giftCardMessage: text("gift_card_message"),
   hidePriceOnParcel: integer("hide_price_on_parcel", { mode: "boolean" }).notNull().default(false),
+  capiEventId: text("capi_event_id"),
 }, (t) => ({
   checkoutKeyUnique: uniqueIndex("orders_checkout_key").on(t.checkoutKey).where(sql`checkout_key IS NOT NULL`),
   confirmQueueIdx: index("orders_confirm_queue_idx").on(t.status, t.nextCallbackAt, t.callAttemptsCount),
@@ -2877,3 +2878,49 @@ export const seoSlugRedirects = sqliteTable("seo_slug_redirects", {
   entityType: text("entity_type", { enum: ["product", "category", "landing_page"] }).notNull(),
   createdAt: text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
 });
+
+
+export const abandonedCheckouts = sqliteTable("abandoned_checkouts", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull(),
+  productId: text("product_id"),
+  landingPageSlug: text("landing_page_slug"),
+  templateVariant: text("template_variant"),
+  customerName: text("customer_name"),
+  customerPhone: text("customer_phone").notNull(),
+  wilayaCode: text("wilaya_code"),
+  deliveryMode: text("delivery_mode"),
+  totalDzd: real("total_dzd"),
+  recoveredAt: text("recovered_at"),
+  createdAt: text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+}, (t) => ({
+  storeCreatedIdx: index("idx_abandoned_checkouts_store_created").on(t.storeId, t.createdAt),
+  phoneIdx: index("idx_abandoned_checkouts_phone").on(t.customerPhone),
+}));
+
+export const templateAbTests = sqliteTable("template_ab_tests", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull(),
+  targetType: text("target_type", { enum: ["storefront", "landing_page"] }).notNull(),
+  targetId: text("target_id"),
+  variantATemplate: text("variant_a_template").notNull(),
+  variantBTemplate: text("variant_b_template").notNull(),
+  trafficSplit: integer("traffic_split").notNull().default(50),
+  status: text("status", { enum: ["active", "completed"] }).notNull().default("active"),
+  winnerTemplate: text("winner_template"),
+  createdAt: text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+}, (t) => ({
+  storeStatusIdx: index("idx_template_ab_tests_store_status").on(t.storeId, t.status),
+}));
+
+export const templateFunnelEvents = sqliteTable("template_funnel_events", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull(),
+  abTestId: text("ab_test_id").references(() => templateAbTests.id, { onDelete: "set null" }),
+  templateVariant: text("template_variant").notNull(),
+  eventType: text("event_type", { enum: ["view", "motion_interact", "phone_start", "purchase"] }).notNull(),
+  createdAt: text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+}, (t) => ({
+  testVariantIdx: index("idx_template_funnel_events_test_variant").on(t.abTestId, t.templateVariant, t.eventType),
+  storeCreatedIdx: index("idx_template_funnel_events_store_created").on(t.storeId, t.createdAt),
+}));

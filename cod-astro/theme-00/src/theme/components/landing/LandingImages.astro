@@ -6,7 +6,7 @@
 import type { InferProps } from "@wocart/theme";
 import type { LandingPage } from "@wocart/storefront";
 import Section from "@/theme/components/ui/Section.astro";
-import { imageSrcset, imageSource } from "@/theme/utils/images";
+import { responsiveSrcset4G, imageSource } from "@/theme/utils/images";
 import type { landingImages } from "@/theme/catalog/landing/landing.def";
 
 type Props = Pick<InferProps<typeof landingImages>, "first" | "count" | "scheme" | "style"> & { landing: LandingPage | null };
@@ -22,13 +22,13 @@ const opensPage = start === 0;
     <div class="landing-stack" style={`--landing-gap: ${landing.imageGap}px`}>
       {images.map((image, index) => (
         <img
-          src={imageSource(image.url, media, 1080)}
-          srcset={imageSrcset(image.url, media, [480, 720, 1080, 1440])}
-          sizes="(min-width: 768px) 672px, 100vw"
+          src={imageSource(image.url, media, 900)}
+          srcset={responsiveSrcset4G(image.url, media)}
+          sizes="(max-width: 640px) 420px, 900px"
           alt={image.altText ?? landing.name}
           width={image.width ?? undefined}
           height={image.height ?? undefined}
-          loading={opensPage && index < 2 ? "eager" : "lazy"}
+          loading={opensPage && index === 0 ? "eager" : "lazy"}
           fetchpriority={opensPage && index === 0 ? "high" : undefined}
           decoding="async"
         />

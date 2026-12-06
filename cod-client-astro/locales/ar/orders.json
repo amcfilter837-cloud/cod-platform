@@ -192,7 +192,7 @@
     "recovered_order": "الطلب {number}",
     "status_label": "الحالة",
     "whatsapp_recover_btn": "استرجاع عبر واتساب",
-    "whatsapp_recovery_message": "السلام عليكم {name}، لاحظنا أنك لم تُكمل طلبك ({product}) بقيمة {amount} دج. هل تحتاج أي مساعدة لإتمام الطلب؟"
+    "whatsapp_recovery_message": "السلام عليكم {name}، لاحظنا أنك لم تُكمل طلبك ({product}) للتوصيل إلى {wilaya} بقيمة {amount} دج. هل تود إتمام الطلب الآن مع خصم خاص لك؟"
   },
   "retour": {
     "badge_returns": "مرتجع: {returned} ({rate}%)",
@@ -659,5 +659,11 @@
     "badge": "🎁 طلبية هدية",
     "hide_price_note": "إخفاء السعر والفاتورة داخل الطرد"
   },
-  "whatsapp_confirm_btn": "واتساب"
+  "whatsapp_confirm_btn": "واتساب",
+  "cod_trust": {
+    "trusted": "✅ زبون موثوق",
+    "new": "🆕 طلب أول",
+    "high_return_risk": "⚠️ تنبيه: روتور سابق",
+    "stats_title": "تم التوصيل: {delivered} | روتور: {returned}"
+  }
 }

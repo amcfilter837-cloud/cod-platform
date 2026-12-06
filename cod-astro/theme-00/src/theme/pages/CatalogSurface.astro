@@ -3,18 +3,8 @@ import type { ProductDetail, ProductList } from "@wocart/storefront";
 import { getProductListView, getProductView, storefrontPath } from "@wocart/storefront";
 import { actions } from "astro:actions";
 import SurfacePage from "./SurfacePage.astro";
-import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
-import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
-import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion";
-import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
-import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
-import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
-import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
-import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
-import SkincareRitualMotion from "@/theme/components/motion/SkincareRitualMotion";
-import PressOnNailsStudioMotion from "@/theme/components/motion/PressOnNailsStudioMotion";
-import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
-import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
+import NicheMotionLoader, { type NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
+import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
@@ -34,7 +24,13 @@ const templateParam = Astro.url.searchParams.get("template");
 const showcaseParam = Astro.url.searchParams.get("showcase");
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string; productShowcaseStyle?: string };
 const savedTemplate = templateConfig.storefront_template || templateConfig.storefrontTemplate;
-const effectiveTemplate = templateParam ?? savedTemplate ?? "cosmos_boutique";
+const abAssignment = await resolveAbTestAssignment({
+  cookies: Astro.cookies,
+  url: Astro.url,
+  config,
+  targetType: "storefront",
+});
+const effectiveTemplate = templateParam ?? abAssignment?.template ?? savedTemplate ?? "cosmos_boutique";
 const isCosmos = effectiveTemplate === "cosmos" || effectiveTemplate === "cosmos_boutique";
 const active = effectiveTemplate === "vitrine" || effectiveTemplate === "vitrine_360_showroom" || effectiveTemplate === "vitrine-360-showroom";
 const isSolene = effectiveTemplate === "solene" || effectiveTemplate === "solene_3d_ring" || effectiveTemplate === "solene-3d-ring-lookbook";
@@ -265,102 +261,127 @@ const labels = {
   options: content.productDescriptionTitle,
   showroom: content.navProducts,
 };
+
+let resolvedMotionTemplate: NicheMotionTemplate | null = null;
+let motionPayload: Record<string, unknown> = {};
+
+if (active) {
+  resolvedMotionTemplate = "vitrine";
+  motionPayload = {
+    products: products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) })),
+    labels,
+  };
+} else if (isSolene) {
+  resolvedMotionTemplate = "solene";
+  motionPayload = { products: soleneProducts };
+} else if (isWatchBox) {
+  resolvedMotionTemplate = "watch_box";
+  motionPayload = { products: watchBoxProducts };
+} else if (isTrousseau) {
+  resolvedMotionTemplate = "trousseau";
+  motionPayload = { products: trousseauProducts };
+} else if (isAppliances) {
+  resolvedMotionTemplate = "appliances";
+  motionPayload = { products: appliancesProducts };
+} else if (isSkincare) {
+  resolvedMotionTemplate = "skincare";
+  motionPayload = { products: skincareProducts };
+} else if (isNails) {
+  resolvedMotionTemplate = "nails";
+  motionPayload = { products: nailsProducts };
+} else if (isDropso) {
+  resolvedMotionTemplate = "dropso";
+  motionPayload = {
+    products: dropsoProducts,
+    primaryProduct: primaryOrderProduct && primaryOrderView ? {
+      id: primaryOrderProduct.id,
+      name: primaryOrderProduct.name,
+      price: primaryOrderView.basePrice,
+      comparePrice: primaryOrderProduct.compareAtPrice ?? undefined,
+      image: primaryOrderProduct.images[0] ? imageSource(primaryOrderProduct.images[0].url, config.media, 900) : null,
+      description: primaryOrderProduct.description ?? null,
+      variantId: primaryOrderView.defaultVariant?.id ?? null,
+    } : dropsoProducts[0] ?? null,
+    crossSellProduct: dropsoProducts[1] ?? null,
+    storeName: config.name,
+    homeHref: href("/"),
+    catalogHref: href(storefrontPath("catalog")),
+    socialLinks: dropsoSocial,
+  };
+} else if (isUrbanStudio && urbanStudioData) {
+  resolvedMotionTemplate = "urban_studio";
+  motionPayload = { data: urbanStudioData };
+} else if (isVelvetica && velveticaData) {
+  resolvedMotionTemplate = "velvetica";
+  motionPayload = {
+    data: velveticaData,
+    storeName: config.name,
+    homeHref: href("/"),
+    catalogHref: href(storefrontPath("catalog")),
+    searchHref: href(storefrontPath("search")),
+  };
+} else if (isHale && primaryOrderProduct && primaryOrderView) {
+  resolvedMotionTemplate = "hale";
+  motionPayload = {
+    product: {
+      id: primaryOrderProduct.id,
+      name: primaryOrderProduct.name,
+      price: formatCurrency(primaryOrderView.basePrice, config.currencySymbol, locale),
+      currency: config.currencySymbol,
+      images: haleImages,
+    },
+  };
+} else if (isEditorialDefault && primaryOrderProduct && primaryOrderView) {
+  resolvedMotionTemplate = "editorial";
+  motionPayload = {
+    product: {
+      id: primaryOrderProduct.id,
+      name: primaryOrderProduct.name,
+      price: primaryOrderView.basePrice,
+      comparePrice: primaryOrderProduct.compareAtPrice ?? undefined,
+      images: primaryOrderProduct.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
+      description: primaryOrderProduct.description ?? undefined,
+      variants: primaryOrderProduct.variants.map((v) => ({
+        id: v.id,
+        name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+        options: v.variations,
+        price: v.price,
+        inventory: v.inventory,
+      })),
+      offers: primaryOrderProduct.offers.map((o) => ({
+        id: o.id,
+        quantity: o.triggerQuantity,
+        price: o.rewardUnitPrice ?? undefined,
+        label: o.name,
+      })),
+    },
+    products: products.slice(0, 6).map((p) => ({
+      id: p.id,
+      name: p.name,
+      price: getProductListView(p).basePrice,
+      comparePrice: p.compareAtPrice ?? undefined,
+      images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)] : [],
+    })),
+  };
+}
 ---
-<SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)} hideFloatingBar={isDropso}>
-  {active && <Vitrine360ShowroomMotion client:visible products={products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) }))} isRTL={isRTL} currency={config.currencySymbol} labels={labels} />}
-  {isSolene && <Solene3DRingLookbookMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
-  {isWatchBox && <LuxuryPedestalMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
-  {isTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
-  {isAppliances && <AppliancesTechAtelierMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={appliancesProducts} />}
-  {isSkincare && <SkincareRitualMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={skincareProducts} />}
-  {isNails && <PressOnNailsStudioMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={nailsProducts} />}
-  {isDropso && (
-    <DropsoEditorialDtcMotion
+<SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)}>
+  <div
+    data-ab-test-id={abAssignment?.abTestId}
+    data-ab-variant={abAssignment?.variant}
+    data-template-variant={abAssignment?.variant ?? effectiveTemplate}
+  >
+  {resolvedMotionTemplate && (
+    <NicheMotionLoader
       client:visible
-      products={dropsoProducts}
-      primaryProduct={primaryOrderProduct && primaryOrderView ? {
-        id: primaryOrderProduct.id,
-        name: primaryOrderProduct.name,
-        price: primaryOrderView.basePrice,
-        comparePrice: primaryOrderProduct.compareAtPrice ?? undefined,
-        image: primaryOrderProduct.images[0] ? imageSource(primaryOrderProduct.images[0].url, config.media, 900) : null,
-        description: primaryOrderProduct.description ?? null,
-        variantId: primaryOrderView.defaultVariant?.id ?? null,
-      } : dropsoProducts[0] ?? null}
-      crossSellProduct={dropsoProducts[1] ?? null}
+      template={resolvedMotionTemplate}
+      payload={motionPayload}
       content={content}
       isRTL={isRTL}
       currency={config.currencySymbol}
-      storeName={config.name}
-      homeHref={href("/")}
-      catalogHref={href(storefrontPath("catalog"))}
-      socialLinks={dropsoSocial}
     />
   )}
-  {isUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={isRTL} />}
-  {isVelvetica && velveticaData && (
-    <VelveticaDarkLookbookMotion
-      client:visible
-      data={velveticaData}
-      content={content}
-      currency={config.currencySymbol}
-      isRTL={isRTL}
-      storeName={config.name}
-      homeHref={href("/")}
-      catalogHref={href(storefrontPath("catalog"))}
-      searchHref={href(storefrontPath("search"))}
-    />
-  )}
-  {isHale && primaryOrderProduct && primaryOrderView && (
-    <HaleEditorialTryOnMotion
-      client:visible
-      isRTL={isRTL}
-      content={content}
-      product={{
-        id: primaryOrderProduct.id,
-        name: primaryOrderProduct.name,
-        price: formatCurrency(primaryOrderView.basePrice, config.currencySymbol, locale),
-        currency: config.currencySymbol,
-        images: haleImages,
-      }}
-    />
-  )}
-  {isEditorialDefault && primaryOrderProduct && primaryOrderView && (
-    <EditorialShowcaseMotion
-      client:visible
-      isRTL={isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      product={{
-        id: primaryOrderProduct.id,
-        name: primaryOrderProduct.name,
-        price: primaryOrderView.basePrice,
-        comparePrice: primaryOrderProduct.compareAtPrice ?? undefined,
-        images: primaryOrderProduct.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        description: primaryOrderProduct.description ?? undefined,
-        variants: primaryOrderProduct.variants.map((v) => ({
-          id: v.id,
-          name: Object.values(v.variations).join(" / ") || v.sku || v.id,
-          options: v.variations,
-          price: v.price,
-          inventory: v.inventory,
-        })),
-        offers: primaryOrderProduct.offers.map((o) => ({
-          id: o.id,
-          quantity: o.triggerQuantity,
-          price: o.rewardUnitPrice ?? undefined,
-          label: o.name,
-        })),
-      }}
-      products={products.slice(0, 6).map((p) => ({
-        id: p.id,
-        name: p.name,
-        price: getProductListView(p).basePrice,
-        comparePrice: p.compareAtPrice ?? undefined,
-        images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)] : [],
-      }))}
-    />
-  )}
+  </div>
   {primaryOrderProduct && primaryOrderView && (
     <section id={isAppliances ? "appliances-order-wrapper" : isTrousseau ? "trousseau-order-wrapper" : isWatchBox ? "watch-box-order-wrapper" : isSolene ? "solene-order-wrapper" : isHale ? "hale-order-wrapper" : isUrbanStudio ? "urban-studio-order-wrapper" : isVelvetica ? "velvetica-order-wrapper" : "catalog-order-wrapper"} class="mx-auto max-w-2xl px-4 py-8" data-template={isCosmos ? "cosmos" : effectiveTemplate}>
       <div

@@ -300,3 +300,19 @@ export interface CommuneOverrideDraft {
   homePrice?: number | null;
   stopDeskPrice?: number | null;
 }
+
+export interface WilayaShippingMatrixRow {
+  wilaya_id: number;
+  code: string;
+  name_ar: string;
+  name_fr: string;
+  name_en: string;
+  home_price_dzd: number;
+  stop_desk_price_dzd: number;
+  home_enabled: boolean;
+  stop_desk_enabled: boolean;
+}
+
+export async function getWilayaShippingMatrix() {
+  return (await apiFetch<ListEnvelope<WilayaShippingMatrixRow>>("/api/wilayas/shipping-matrix")).data;
+}

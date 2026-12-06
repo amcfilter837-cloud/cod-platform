@@ -196,6 +196,7 @@ function AbandonedDesktopRow({
     const message = t("abandoned.whatsapp_recovery_message", {
       name: row.customerName || "",
       product: buildAbandonedProductLabel(row),
+      wilaya: row.wilayaName || "-",
       amount: row.price ?? 0,
     });
     window.open(`https://wa.me/${formatted}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
@@ -220,15 +221,17 @@ function AbandonedDesktopRow({
       <TableCell className="whitespace-nowrap text-muted-foreground">{formatDate(row.createdAt, locale)}</TableCell>
       <TableCell className="w-px">
         <RowActions>
-          <IconButton
+          <Button
             type="button"
+            variant="secondary"
+            size="sm"
             onClick={recoverViaWhatsapp}
             disabled={busy || !row.phone}
-            aria-label={t("abandoned.whatsapp_recover_btn")}
-            title={t("abandoned.whatsapp_recover_btn")}
+            className="whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
           >
-            <MessageCircle size={15} className="text-emerald-600" />
-          </IconButton>
+            <MessageCircle size={14} className="text-emerald-600" />
+            <span>{t("abandoned.whatsapp_recover_btn")}</span>
+          </Button>
           {canManage && (
             <IconButton
               type="button"
@@ -270,6 +273,7 @@ function AbandonedMobileCard({
     const message = t("abandoned.whatsapp_recovery_message", {
       name: row.customerName || "",
       product: buildAbandonedProductLabel(row),
+      wilaya: row.wilayaName || "-",
       amount: row.price ?? 0,
     });
     window.open(`https://wa.me/${formatted}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");

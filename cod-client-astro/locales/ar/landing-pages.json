@@ -371,5 +371,33 @@
       "press_on_nails": "الأظافر المركبة",
       "electronics": "إلكترونيات"
     }
+  },
+  "ab_test": {
+    "title": "اختبار A/B بين القوالب",
+    "subtitle": "قارن أداء قالبين بنسبة 50% / 50% وتابع مسار التحويل لحظياً",
+    "new_btn": "اختبار جديد",
+    "create_title": "إنشاء اختبار A/B جديد",
+    "target_label": "الهدف",
+    "target_storefront": "واجهة المتجر",
+    "target_landing_page": "صفحة هبوط",
+    "landing_page_label": "اختر صفحة الهبوط",
+    "variant_a": "القالب A",
+    "variant_b": "القالب B",
+    "start_btn": "بدء الاختبار",
+    "created": "تم إنشاء اختبار A/B بنجاح",
+    "same_template_error": "يرجى اختيار قالبين مختلفين للمقارنة",
+    "status_active": "نشط",
+    "status_completed": "مكتمل",
+    "winner_badge": "الفائز المعتمد",
+    "approve_winner": "اعتماد الفائز",
+    "winner_approved": "تم اعتماد القالب الفائز لـ 100% من الزوار",
+    "empty_title": "لا توجد اختبارات A/B بعد",
+    "empty_description": "أنشئ اختباراً لمقارنة قالبين ومعرفة أيهما يحقق أعلى نسبة تأكيد للطلبات.",
+    "funnel": {
+      "views": "الزوار",
+      "motion_interact": "تفاعل الحركة",
+      "phone_start": "بدء الهاتف",
+      "confirmed_rate": "الطلبات المؤكدة %"
+    }
   }
 }

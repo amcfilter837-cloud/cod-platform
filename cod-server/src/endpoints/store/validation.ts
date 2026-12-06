@@ -153,6 +153,8 @@ export const storeOrderSchema = z.object({
   fbp: z.string().optional(),
   ttclid: z.string().optional(),
   sccid: z.string().optional(),
+  eventId: z.string().max(128).optional(),
+  event_id: z.string().max(128).optional(),
   // WhatsApp OTP verification proof (HMAC token from /store/otp/verify, or a
   // bypass token when dzverify could not serve the send). Required only when
   // the store's OTP verification is enabled.

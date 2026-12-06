@@ -26,20 +26,10 @@ import { theme00 } from "@/theme/theme";
 import { landingRead } from "@/theme/catalog/product/shared";
 import { imageSource } from "@/theme/utils/images";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
-import HaleEditorialTryOnMotion from "@/theme/components/motion/HaleEditorialTryOnMotion";
+import NicheMotionLoader, { type NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
+import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import { getProductListView, getProductView } from "@wocart/storefront";
 import { formatCurrency } from "@/theme/utils/money";
-import Vitrine360ShowroomMotion from "@/theme/components/motion/Vitrine360ShowroomMotion";
-import Solene3DRingLookbookMotion from "@/theme/components/motion/Solene3DRingLookbookMotion";
-import LuxuryPedestalMotion from "@/theme/components/motion/LuxuryPedestalMotion";
-import UrbanStudioStorefrontMotion from "@/theme/components/motion/UrbanStudioStorefrontMotion";
-import VelveticaDarkLookbookMotion from "@/theme/components/motion/VelveticaDarkLookbookMotion";
-import TrousseauSilkAtelierMotion from "@/theme/components/motion/TrousseauSilkAtelierMotion";
-import AppliancesTechAtelierMotion from "@/theme/components/motion/AppliancesTechAtelierMotion";
-import SkincareRitualMotion from "@/theme/components/motion/SkincareRitualMotion";
-import PressOnNailsStudioMotion from "@/theme/components/motion/PressOnNailsStudioMotion";
-import DropsoEditorialDtcMotion from "@/theme/components/motion/DropsoEditorialDtcMotion";
-import EditorialShowcaseMotion from "@/theme/components/motion/EditorialShowcaseMotion";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
@@ -106,7 +96,14 @@ const templateParam = Astro.url.searchParams.get("template");
 const showcaseParam = Astro.url.searchParams.get("showcase");
 const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string };
 const savedTemplate = builderConfig?.templateId || templateConfig.storefront_template || templateConfig.storefrontTemplate;
-const effectiveTemplate = templateParam ?? savedTemplate ?? "cosmos_boutique";
+const abAssignment = await resolveAbTestAssignment({
+  cookies: Astro.cookies,
+  url: Astro.url,
+  config,
+  targetType: "landing_page",
+  targetId: landing.id,
+});
+const effectiveTemplate = templateParam ?? abAssignment?.template ?? savedTemplate ?? "cosmos_boutique";
 const isCosmos = effectiveTemplate === "cosmos" || effectiveTemplate === "cosmos_boutique";
 const showHale =
   effectiveTemplate === "hale" ||
@@ -433,6 +430,126 @@ const appliancesProducts = showAppliances
         }),
     ]
   : [];
+
+let resolvedMotionTemplate: NicheMotionTemplate | null = null;
+let motionPayload: Record<string, unknown> = {};
+
+if (showVitrine) {
+  resolvedMotionTemplate = "vitrine";
+  motionPayload = {
+    products: vitrineProducts.map((product) => ({ product, href: Astro.locals.store.href(storefrontPath("product", { handle: product.handle })) })),
+    labels: vitrineLabels,
+  };
+} else if (showSolene) {
+  resolvedMotionTemplate = "solene";
+  motionPayload = { products: soleneProducts };
+} else if (showWatchBox) {
+  resolvedMotionTemplate = "watch_box";
+  motionPayload = { products: watchBoxProducts };
+} else if (showTrousseau) {
+  resolvedMotionTemplate = "trousseau";
+  motionPayload = { products: trousseauProducts };
+} else if (showAppliances) {
+  resolvedMotionTemplate = "appliances";
+  motionPayload = { products: appliancesProducts };
+} else if (showSkincare) {
+  resolvedMotionTemplate = "skincare";
+  motionPayload = { products: skincareProducts };
+} else if (showNails) {
+  resolvedMotionTemplate = "nails";
+  motionPayload = { products: nailsProducts };
+} else if (showDropso) {
+  resolvedMotionTemplate = "dropso";
+  motionPayload = {
+    products: vitrineProducts.map((product) => {
+      const view = getProductListView(product);
+      return {
+        id: product.id,
+        name: product.name,
+        price: view.basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+        href: Astro.locals.store.href(storefrontPath("product", { handle: product.handle })),
+      };
+    }),
+    primaryProduct: landing.product ? {
+      id: landing.product.id,
+      name: landing.product.name,
+      price: getProductView(landing.product).basePrice,
+      comparePrice: landing.product.compareAtPrice ?? undefined,
+      image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
+      description: landing.product.description ?? null,
+      variantId: getProductView(landing.product).defaultVariant?.id ?? null,
+    } : null,
+    crossSellProduct: vitrineProducts[0] ? {
+      id: vitrineProducts[0].id,
+      name: vitrineProducts[0].name,
+      price: getProductListView(vitrineProducts[0]).basePrice,
+      comparePrice: vitrineProducts[0].compareAtPrice ?? undefined,
+      image: vitrineProducts[0].coverImage ? imageSource(vitrineProducts[0].coverImage.url, config.media, 900) : null,
+    } : null,
+    storeName: config.name,
+    homeHref: Astro.locals.store.href("/"),
+    catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
+    socialLinks: {
+      whatsapp: storeWhatsApp(Astro.locals.store, landing.product ? { kind: "product", product: landing.product.name, url: Astro.url.href } : { kind: "general", url: Astro.url.href })?.href ?? null,
+      facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
+      instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
+      tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
+    },
+  };
+} else if (showUrbanStudio && urbanStudioData) {
+  resolvedMotionTemplate = "urban_studio";
+  motionPayload = { data: urbanStudioData };
+} else if (showVelvetica && velveticaData) {
+  resolvedMotionTemplate = "velvetica";
+  motionPayload = {
+    data: velveticaData,
+    storeName: config.name,
+    homeHref: Astro.locals.store.href("/"),
+    catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
+    searchHref: Astro.locals.store.href(storefrontPath("search")),
+  };
+} else if (showHale && haleProduct && haleView) {
+  resolvedMotionTemplate = "hale";
+  motionPayload = {
+    product: {
+      id: haleProduct.id,
+      name: haleProduct.name,
+      price: formatCurrency(haleView.basePrice, config.currencySymbol, locale),
+      currency: config.currencySymbol,
+      images: haleImages,
+    },
+  };
+} else if (showEditorialDefault && landing.product) {
+  resolvedMotionTemplate = "editorial";
+  motionPayload = {
+    product: {
+      id: landing.product.id,
+      name: landing.product.name,
+      price: getProductView(landing.product).basePrice,
+      comparePrice: landing.product.compareAtPrice ?? undefined,
+      images: [
+        ...images.map((img) => imageSource(img.url, config.media, 900)),
+        ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
+      ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
+      description: landing.product.description ?? undefined,
+      variants: landing.product.variants.map((v) => ({
+        id: v.id,
+        name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+        options: v.variations,
+        price: v.price,
+        inventory: v.inventory,
+      })),
+      offers: landing.product.offers.map((o) => ({
+        id: o.id,
+        quantity: o.triggerQuantity,
+        price: o.rewardUnitPrice ?? undefined,
+        label: o.name,
+      })),
+    },
+  };
+}
 ---
 
 <StoreLayout
@@ -448,129 +565,25 @@ const appliancesProducts = showAppliances
   footer={shown("footer")}
   whatsapp={landing.product ? { kind: "product", product: landing.product.name } : undefined}
   hideMobileNav={true}
-  hideFloatingBar={showDropso}
   preloadImages={images.slice(0, 2).map((image) => imageSource(image.url, config.media, 1080))}
 >
   {showStoreHeader && navMode !== "focused_funnel" && !isExpressMobile && <StoreLandingHeader />}
-  {showVitrine && (
-    <Vitrine360ShowroomMotion
+  <div
+    data-ab-test-id={abAssignment?.abTestId}
+    data-ab-variant={abAssignment?.variant}
+    data-template-variant={abAssignment?.variant ?? effectiveTemplate}
+  >
+  {resolvedMotionTemplate && (
+    <NicheMotionLoader
       client:visible
-      products={vitrineProducts.map((product) => ({ product, href: Astro.locals.store.href(storefrontPath("product", { handle: product.handle })) }))}
-      isRTL={Astro.locals.store.isRTL}
-      currency={config.currencySymbol}
-      labels={vitrineLabels}
-    />
-  )}
-  {showSolene && <Solene3DRingLookbookMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
-  {showWatchBox && <LuxuryPedestalMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
-  {showTrousseau && <TrousseauSilkAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={trousseauProducts} />}
-  {showAppliances && <AppliancesTechAtelierMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={appliancesProducts} />}
-  {showSkincare && <SkincareRitualMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={skincareProducts} />}
-  {showNails && <PressOnNailsStudioMotion client:visible isRTL={Astro.locals.store.isRTL} content={content} currency={config.currencySymbol} products={nailsProducts} />}
-  {showDropso && (
-    <DropsoEditorialDtcMotion
-      client:visible
-      products={vitrineProducts.map((product) => {
-        const view = getProductListView(product);
-        return {
-          id: product.id,
-          name: product.name,
-          price: view.basePrice,
-          comparePrice: product.compareAtPrice ?? undefined,
-          image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
-          href: Astro.locals.store.href(storefrontPath("product", { handle: product.handle })),
-        };
-      })}
-      primaryProduct={landing.product ? {
-        id: landing.product.id,
-        name: landing.product.name,
-        price: getProductView(landing.product).basePrice,
-        comparePrice: landing.product.compareAtPrice ?? undefined,
-        image: cover ? imageSource(cover.url, config.media, 900) : landing.product.images[0] ? imageSource(landing.product.images[0].url, config.media, 900) : null,
-        description: landing.product.description ?? null,
-        variantId: getProductView(landing.product).defaultVariant?.id ?? null,
-      } : null}
-      crossSellProduct={vitrineProducts[0] ? {
-        id: vitrineProducts[0].id,
-        name: vitrineProducts[0].name,
-        price: getProductListView(vitrineProducts[0]).basePrice,
-        comparePrice: vitrineProducts[0].compareAtPrice ?? undefined,
-        image: vitrineProducts[0].coverImage ? imageSource(vitrineProducts[0].coverImage.url, config.media, 900) : null,
-      } : null}
+      template={resolvedMotionTemplate}
+      payload={motionPayload}
       content={content}
       isRTL={Astro.locals.store.isRTL}
       currency={config.currencySymbol}
-      storeName={config.name}
-      homeHref={Astro.locals.store.href("/")}
-      catalogHref={Astro.locals.store.href(storefrontPath("catalog"))}
-      socialLinks={{
-        whatsapp: storeWhatsApp(Astro.locals.store, landing.product ? { kind: "product", product: landing.product.name, url: Astro.url.href } : { kind: "general", url: Astro.url.href })?.href ?? null,
-        facebook: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.facebook ?? null,
-        instagram: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.instagram ?? null,
-        tiktok: (config as typeof config & { social?: { facebook?: string | null; instagram?: string | null; tiktok?: string | null } }).social?.tiktok ?? null,
-      }}
     />
   )}
-  {showUrbanStudio && urbanStudioData && <UrbanStudioStorefrontMotion client:visible data={urbanStudioData} content={content} currency={config.currencySymbol} isRTL={Astro.locals.store.isRTL} />}
-  {showVelvetica && velveticaData && (
-    <VelveticaDarkLookbookMotion
-      client:visible
-      data={velveticaData}
-      content={content}
-      currency={config.currencySymbol}
-      isRTL={Astro.locals.store.isRTL}
-      storeName={config.name}
-      homeHref={Astro.locals.store.href("/")}
-      catalogHref={Astro.locals.store.href(storefrontPath("catalog"))}
-      searchHref={Astro.locals.store.href(storefrontPath("search"))}
-    />
-  )}
-  {showHale && haleProduct && haleView && (
-    <HaleEditorialTryOnMotion
-      client:visible
-      isRTL={Astro.locals.store.isRTL}
-      content={content}
-      product={{
-        id: haleProduct.id,
-        name: haleProduct.name,
-        price: formatCurrency(haleView.basePrice, config.currencySymbol, locale),
-        currency: config.currencySymbol,
-        images: haleImages,
-      }}
-    />
-  )}
-  {showEditorialDefault && landing.product && (
-    <EditorialShowcaseMotion
-      client:visible
-      isRTL={Astro.locals.store.isRTL}
-      content={content}
-      currency={config.currencySymbol}
-      product={{
-        id: landing.product.id,
-        name: landing.product.name,
-        price: getProductView(landing.product).basePrice,
-        comparePrice: landing.product.compareAtPrice ?? undefined,
-        images: [
-          ...images.map((img) => imageSource(img.url, config.media, 900)),
-          ...landing.product.images.map((img) => imageSource(img.url, config.media, 900)),
-        ].filter((img, idx, arr) => Boolean(img) && arr.indexOf(img) === idx),
-        description: landing.product.description ?? undefined,
-        variants: landing.product.variants.map((v) => ({
-          id: v.id,
-          name: Object.values(v.variations).join(" / ") || v.sku || v.id,
-          options: v.variations,
-          price: v.price,
-          inventory: v.inventory,
-        })),
-        offers: landing.product.offers.map((o) => ({
-          id: o.id,
-          quantity: o.triggerQuantity,
-          price: o.rewardUnitPrice ?? undefined,
-          label: o.name,
-        })),
-      }}
-    />
-  )}
+  </div>
   {navMode !== "focused_funnel" && (
     <nav class="lp-breadcrumb" aria-label={content.ariaBreadcrumb ?? config.name}>
       <a href={Astro.locals.store.href("/")}>{content.navHome}</a>

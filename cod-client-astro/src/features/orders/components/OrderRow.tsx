@@ -8,7 +8,7 @@ import type { DeliveryCompany, Driver, OrderListItem } from "@/features/orders/t
 import { StageBadge } from "@/features/orders/components/StageBadge";
 import { OrderDelivery } from "@/features/orders/components/OrderDelivery";
 import { OrderRowActions } from "@/features/orders/components/OrderRowActions";
-import { TrustScoreBadge } from "@/features/orders/components/OrderProtectionCard";
+import { CodTrustScorePill, TrustScoreBadge } from "@/features/orders/components/OrderProtectionCard";
 
 interface RowProps {
   order: OrderListItem;
@@ -79,7 +79,11 @@ export function OrderDesktopRow({ order, selection, selectable = false, ...actio
       <TableCell className="whitespace-nowrap tabular-nums text-muted-foreground">
         <div className="flex flex-col gap-1 items-start">
           <span dir="ltr">{order.phone}</span>
-          {order.trustScore && <TrustScoreBadge score={order.trustScore} locale={locale} />}
+          {order.cod_trust_score ? (
+            <CodTrustScorePill codTrust={order.cod_trust_score} />
+          ) : (
+            order.trustScore && <TrustScoreBadge score={order.trustScore} locale={locale} />
+          )}
         </div>
       </TableCell>
       <TableCell>
@@ -136,7 +140,11 @@ export function OrderMobileCard({ order, selection }: Pick<RowProps, "order" | "
             <span dir="ltr" className="tabular-nums text-muted-foreground">
               {order.phone}
             </span>
-            {order.trustScore && <TrustScoreBadge score={order.trustScore} locale={locale} />}
+            {order.cod_trust_score ? (
+              <CodTrustScorePill codTrust={order.cod_trust_score} />
+            ) : (
+              order.trustScore && <TrustScoreBadge score={order.trustScore} locale={locale} />
+            )}
           </div>
         </div>
         <div className="mt-2 flex min-w-0 items-center gap-3">

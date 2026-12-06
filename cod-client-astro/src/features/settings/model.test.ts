@@ -12,6 +12,7 @@ describe("settings model", () => {
       "seo",
       "cart",
       "delivery",
+      "marketing",
       "legal",
       "domain",
     ]);

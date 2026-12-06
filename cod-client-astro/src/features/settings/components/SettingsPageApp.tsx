@@ -23,6 +23,9 @@ import { LegalPoliciesSettings } from "@/features/settings/components/LegalPolic
 import { CustomDomainSettings } from "@/features/settings/components/CustomDomainSettings";
 import { SubscriptionDomainCard } from "@/features/settings/components/SubscriptionDomainCard";
 import { BoutiqueSocialContactCard } from "@/features/settings/components/BoutiqueSocialContactCard";
+import { CatalogFeedCard } from "@/features/settings/components/CatalogFeedCard";
+import { WilayaShippingMatrixCard } from "@/features/settings/components/WilayaShippingMatrixCard";
+import { AbSplitTestPanel } from "@/features/landing-pages/components/AbSplitTestPanel";
 
 function SettingsContent() {
   const t = useT("settings");
@@ -135,11 +138,19 @@ function SettingsContent() {
         return (
           <div className="space-y-6">
             <DeliveryPricingSettings storeConfig={storeConfig} onSave={handleSave} />
+            <WilayaShippingMatrixCard />
             <WhatsappArrivalSettingsCard />
           </div>
         );
       case "legal":
         return <LegalPoliciesSettings />;
+      case "marketing":
+        return (
+          <div className="space-y-6">
+            <CatalogFeedCard storeConfig={storeConfig} />
+            <AbSplitTestPanel />
+          </div>
+        );
       case "domain":
         return <CustomDomainSettings />;
       default:

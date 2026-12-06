@@ -67,6 +67,9 @@ import storeAbandonedRoutes from "@/endpoints/abandoned-orders/store-routes";
 import storeOtpRoutes from "@/endpoints/store-otp/store-routes";
 import publicRmaRoutes from "@/endpoints/rma/public";
 import adminRmaRoutes from "@/endpoints/rma/admin";
+import publicRoutes from "@/endpoints/public/routes";
+import abTestsRoutes from "@/endpoints/ab-tests/routes";
+import feedRoutes from "@/endpoints/feed/routes";
 
 import { drainAndContinue, wake, type DrainMessage } from "@/events/drain";
 import { pruneEventLog } from "../../cod-shared/events/deliveries";
@@ -127,6 +130,8 @@ app.route("/store/rma", publicRmaRoutes);
 
 // Public promo code validation for storefront checkout
 app.route("/api/promo-codes", promoCodesPublicRoutes);
+app.route("/api/public", publicRoutes);
+app.route("/feed", feedRoutes);
 
 // OAuth authorization endpoint — routed here by the OAuthProvider's
 // defaultHandler. Implements the Better Auth login-ticket bridge + consent.
@@ -200,6 +205,7 @@ app.route("/api/analytics", analyticsRoutes);
 app.route("/api/marketing/broadcasts", marketingBroadcastsRoutes);
 app.route("/api/push", pushRoutes);
 app.route("/api/abandoned-orders", abandonedOrdersRoutes);
+app.route("/api/ab-tests", abTestsRoutes);
 
 // 404 handler
 app.notFound((c) => {

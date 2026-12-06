@@ -368,5 +368,33 @@
       "press_on_nails": "Faux ongles",
       "electronics": "Électronique"
     }
+  },
+  "ab_test": {
+    "title": "Tests A/B de modèles",
+    "subtitle": "Comparez deux modèles à 50 % / 50 % et suivez l'entonnoir de conversion",
+    "new_btn": "Nouveau test A/B",
+    "create_title": "Créer un test A/B de modèles",
+    "target_label": "Cible",
+    "target_storefront": "Boutique",
+    "target_landing_page": "Page de destination",
+    "landing_page_label": "Choisir la page",
+    "variant_a": "Variante A",
+    "variant_b": "Variante B",
+    "start_btn": "Lancer le test",
+    "created": "Test A/B créé avec succès",
+    "same_template_error": "Veuillez choisir deux modèles différents à comparer",
+    "status_active": "Actif",
+    "status_completed": "Terminé",
+    "winner_badge": "Gagnant",
+    "approve_winner": "Valider le gagnant",
+    "winner_approved": "Modèle gagnant appliqué à 100 % du trafic",
+    "empty_title": "Aucun test A/B",
+    "empty_description": "Créez un test pour comparer deux modèles et identifier le plus performant.",
+    "funnel": {
+      "views": "Visiteurs",
+      "motion_interact": "Interaction",
+      "phone_start": "Saisie tél.",
+      "confirmed_rate": "Confirmées %"
+    }
   }
 }

@@ -2,7 +2,7 @@ import { canScope, RequireAuth, useIdentity } from "@/features/auth/components/R
 import { DashboardPage } from "@/components/layout/page";
 import { OrdersList } from "@/features/orders/components/OrdersList";
 import { useT } from "@/i18n/react";
-import { Plus } from "lucide-react";
+import { PackageX, Plus } from "lucide-react";
 import { Alert, LinkButton, PageHeader } from "@/components/ui";
 
 function Gated() {
@@ -20,12 +20,22 @@ function Gated() {
     <DashboardPage>
       <PageHeader
         title={t("page_title")}
-        actions={canScope(identity, "orders:create") && (
-          <LinkButton href="/orders/new">
-            <Plus size={15} aria-hidden="true" />
-            {t("new_order_button")}
-          </LinkButton>
-        )}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {canScope(identity, "abandoned_orders:read") && (
+              <LinkButton href="/orders/abandoned" variant="secondary">
+                <PackageX size={15} aria-hidden="true" />
+                {t("abandoned.title")}
+              </LinkButton>
+            )}
+            {canScope(identity, "orders:create") && (
+              <LinkButton href="/orders/new">
+                <Plus size={15} aria-hidden="true" />
+                {t("new_order_button")}
+              </LinkButton>
+            )}
+          </div>
+        }
       />
       <OrdersList />
     </DashboardPage>

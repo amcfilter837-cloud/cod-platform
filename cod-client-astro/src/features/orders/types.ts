@@ -82,6 +82,7 @@ export interface OrderBase {
   needsAttention: boolean;
   /** Shared COD trust & return-rate score. */
   trustScore?: TrustScore | null;
+  cod_trust_score?: CodTrustScore | null;
   riskScore?: number;
   riskReasonsJson?: string | null;
   isQuarantined?: boolean;
@@ -113,6 +114,12 @@ export interface OrderBlacklistEntry {
 }
 
 export type TrustTier = "trusted" | "new" | "moderate_risk" | "high_risk";
+
+export interface CodTrustScore {
+  score: "trusted" | "new" | "high_return_risk";
+  delivered_count: number;
+  returned_count: number;
+}
 
 export interface TrustScore {
   phoneHash: string;
