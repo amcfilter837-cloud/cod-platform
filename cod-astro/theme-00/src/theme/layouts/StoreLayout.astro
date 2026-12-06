@@ -28,6 +28,7 @@ interface Props {
    */
   config?: StoreConfig;
   hideMobileNav?: boolean;
+  hideFloatingBar?: boolean;
   /** Whether the page shows the store's header and footer areas: a landing page may leave them out. */
   header?: boolean;
   footer?: boolean;
@@ -56,7 +57,7 @@ interface Props {
   jsonLdBreadcrumbs?: { name: string; url: string }[] | null;
 }
 
-const { title, description, ogImage, noindex, header = true, footer = true, preloadImages, softNavigation = true, hideMobileNav = false, whatsapp: whatsappPage = { kind: "general" }, ogPriceAmount = null, ogPriceCurrency = "DZD", googleSiteVerification = null, jsonLdProduct = null, jsonLdFaqs = null, jsonLdBreadcrumbs = null } = Astro.props;
+const { title, description, ogImage, noindex, header = true, footer = true, preloadImages, softNavigation = true, hideMobileNav = false, hideFloatingBar = false, whatsapp: whatsappPage = { kind: "general" }, ogPriceAmount = null, ogPriceCurrency = "DZD", googleSiteVerification = null, jsonLdProduct = null, jsonLdFaqs = null, jsonLdBreadcrumbs = null } = Astro.props;
 
 // Client-side navigation: the page content lifts out and settles in, so a move
 // between pages reads as one motion. The header and footer stay in place.
@@ -158,7 +159,7 @@ const fonts = { body: themeFont(settings.font, BODY_FONT), heading: themeFont(se
     )}
 
     {!hideMobileNav && <MobileNav content={content} />}
-    <LandingFloatingBar config={config} content={content} productName={(whatsappPage.kind === "product" ? whatsappPage.product : config.name) ?? ""} />
+    {!hideFloatingBar && <LandingFloatingBar config={config} content={content} productName={(whatsappPage.kind === "product" ? whatsappPage.product : config.name) ?? ""} />}
     <QuickOrderModal content={content} currency={config.currencySymbol} />
     <script>
       import { storefrontTracking } from "@wocart/storefront";

@@ -24,12 +24,13 @@ interface Props {
   title?: string | undefined;
   description?: string | undefined;
   ogImage?: string | undefined;
+  hideFloatingBar?: boolean;
 }
 
-const { theme, surface, document, params = {}, reads, preview = false, title, description, ogImage } = Astro.props;
+const { theme, surface, document, params = {}, reads, preview = false, title, description, ogImage, hideFloatingBar = false } = Astro.props;
 ---
 
-<StoreLayout title={title} description={description} ogImage={ogImage}>
+<StoreLayout title={title} description={description} ogImage={ogImage} hideFloatingBar={hideFloatingBar}>
   <Sections theme={theme} surface={surface} document={document} preview={preview} params={{ ...params, surface, preview: preview ? "true" : undefined }} reads={reads} />
   <slot />
 </StoreLayout>

@@ -122,7 +122,7 @@
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
   --subtle: #f8fafc;
-  --subtle-foreground: #94a3b8;
+  --subtle-foreground: #64748b;
   --accent: #eff6ff;
   --accent-foreground: #1e3a8a;
   --destructive: #dc2626;
@@ -254,7 +254,7 @@ html[lang="ar"] body {
   --muted: #222225;
   --muted-foreground: #a6a6a6;
   --subtle: #1d1d20;
-  --subtle-foreground: #7c7c7c;
+  --subtle-foreground: #8c8c8c;
   --accent: #6d28d92e;
   --accent-foreground: #c9b8fd;
   --destructive: #ff8a7a;

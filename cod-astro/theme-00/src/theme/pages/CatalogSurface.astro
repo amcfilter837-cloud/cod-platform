@@ -207,7 +207,7 @@ const labels = {
   showroom: content.navProducts,
 };
 ---
-<SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)}>
+<SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)} hideFloatingBar={isDropso}>
   {active && <Vitrine360ShowroomMotion client:visible products={products.map((product) => ({ product, href: href(storefrontPath("product", { handle: product.handle })) }))} isRTL={isRTL} currency={config.currencySymbol} labels={labels} />}
   {isSolene && <Solene3DRingLookbookMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={soleneProducts} />}
   {isWatchBox && <LuxuryPedestalMotion client:visible isRTL={isRTL} content={content} currency={config.currencySymbol} products={watchBoxProducts} />}
