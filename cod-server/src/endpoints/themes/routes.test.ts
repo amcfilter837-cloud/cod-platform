@@ -113,13 +113,24 @@ describe("Themes router", () => {
         themeId: "theme-00",
       } as any);
 
-      const res = await app.request("/api/themes/theme-00/manifest");
-      expect(res.status).toBe(200);
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+        new Response(JSON.stringify({ key: "theme-00", contractVersion: 1 }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
 
-      const body: any = await res.json();
-      expect(body.success).toBe(true);
-      expect(body.data.key).toBe("theme-00");
-      expect(body.data.contractVersion).toBe(1);
+      try {
+        const res = await app.request("/api/themes/theme-00/manifest");
+        expect(res.status).toBe(200);
+
+        const body: any = await res.json();
+        expect(body.success).toBe(true);
+        expect(body.data.key).toBe("theme-00");
+        expect(body.data.contractVersion).toBe(1);
+      } finally {
+        fetchSpy.mockRestore();
+      }
     });
   });
 

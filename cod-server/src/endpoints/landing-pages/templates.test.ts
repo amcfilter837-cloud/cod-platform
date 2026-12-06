@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { strFromU8, unzipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { describe, expect, it } from "vitest";
 import {
   extractEditableSlots,
@@ -30,9 +30,30 @@ describe("Ready-made landing page template importer", () => {
   });
 
   it("extracts, sanitizes, and slots cod-custom-html-template.zip", () => {
-    const zipBytes = readFileSync(
-      "C:/Users/dell/.gemini/antigravity/brain/0256716e-2c44-4fa0-aee9-cecb5dd4940e/.user_uploaded/media_1795557017473_b252fcfe.zip",
-    );
+    const sampleHtml = `<!DOCTYPE html>
+<html>
+  <head><link rel="stylesheet" href="style.css" /></head>
+  <body>
+    <header>
+      <h1>Smart Watch Pro</h1>
+      <p>Track your health and fitness all day long.</p>
+      <a href="#cod-order-section">Order Now</a>
+    </header>
+    <main>
+      <img src="assets/product-hero.svg" alt="Product Hero" />
+      <h2>Why Customers Love It</h2>
+      <div id="order-form">Placeholder form</div>
+    </main>
+    <script>alert("xss")</script>
+  </body>
+</html>`;
+    const zipBytes = zipSync({
+      "index.html": strToU8(sampleHtml),
+      "style.css": strToU8("body { font-family: sans-serif; }"),
+      "assets/product-hero.svg": strToU8(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"></svg>',
+      ),
+    });
     const entries = unzipSync(new Uint8Array(zipBytes));
     expect(Object.keys(entries)).toEqual([
       "index.html",
