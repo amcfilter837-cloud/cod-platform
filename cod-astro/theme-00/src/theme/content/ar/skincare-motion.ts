@@ -17,7 +17,6 @@ export const arSkincareMotion: SkincareMotionStrings = {
   skincareActiveHyaluronic: "Hyaluronic Acid",
   skincareActiveCeramides: "Ceramides NP",
   skincareActiveSpf: "SPF 50+ PA++++",
-  skincareRoutineStepsLabel: "خطوات الاستخدام اليومي",
   skincareAmStepLabel: "الصباح AM",
   skincarePmStepLabel: "المساء PM",
   skincareAmOily: "غسول لطيف + سيروم نياسيناميد لتوازن الإفرازات + واقي شمس غير دهني",

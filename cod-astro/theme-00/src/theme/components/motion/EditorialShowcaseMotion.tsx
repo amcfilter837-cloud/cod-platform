@@ -335,6 +335,9 @@ export const EditorialShowcaseMotion: React.FC<EditorialShowcaseMotionProps> = (
                     src={images[safeImageIndex]}
                     alt={activeProduct.name}
                     draggable={false}
+                    loading="eager"
+                    fetchPriority={safeImageIndex === 0 ? "high" : "auto"}
+                    decoding="async"
                     animate={
                       reduceMotion
                         ? { scale: isZoomed ? 1.2 : 1, y: 0 }

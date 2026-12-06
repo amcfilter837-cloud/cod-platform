@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import {
   CheckCircle2,
   Inbox,
+  MessageCircle,
   PackageX,
   RefreshCw,
   Trash2,
   X,
 } from "lucide-react";
+import { formatAlgerianWhatsappPhone } from "@/features/orders/whatsapp-confirm";
 import {
   canScope,
   RequireAuth,
@@ -164,6 +166,13 @@ function AbandonedBasket({ row }: { row: AbandonedOrder }) {
   );
 }
 
+function buildAbandonedProductLabel(row: AbandonedOrder): string {
+  const view = abandonedBasketView(row);
+  if (view.kind === "product") return view.productName;
+  if (view.kind === "basket") return view.lines.map((l) => `${l.quantity}× ${l.productName}`).join(", ");
+  return row.productName ?? "";
+}
+
 function AbandonedDesktopRow({
   row,
   busy,
@@ -175,10 +184,25 @@ function AbandonedDesktopRow({
   onStatusChange: (row: AbandonedOrder, status: AbandonedOrderStatus) => void;
   onDelete: (row: AbandonedOrder) => void;
 }) {
+  const t = useT("orders");
   const common = useT("common");
   const locale = useLocale();
   const identity = useIdentity();
   const canManage = canScope(identity, "abandoned_orders:manage");
+
+  function recoverViaWhatsapp() {
+    const formatted = formatAlgerianWhatsappPhone(row.phone);
+    if (!formatted) return;
+    const message = t("abandoned.whatsapp_recovery_message", {
+      name: row.customerName || "",
+      product: buildAbandonedProductLabel(row),
+      amount: row.price ?? 0,
+    });
+    window.open(`https://wa.me/${formatted}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    if (canManage && (row.status === "pending" || row.status === "abandoned")) {
+      onStatusChange(row, "contacted");
+    }
+  }
 
   return (
     <TableRow>
@@ -195,8 +219,17 @@ function AbandonedDesktopRow({
       </TableCell>
       <TableCell className="whitespace-nowrap text-muted-foreground">{formatDate(row.createdAt, locale)}</TableCell>
       <TableCell className="w-px">
-        {canManage && (
-          <RowActions>
+        <RowActions>
+          <IconButton
+            type="button"
+            onClick={recoverViaWhatsapp}
+            disabled={busy || !row.phone}
+            aria-label={t("abandoned.whatsapp_recover_btn")}
+            title={t("abandoned.whatsapp_recover_btn")}
+          >
+            <MessageCircle size={15} className="text-emerald-600" />
+          </IconButton>
+          {canManage && (
             <IconButton
               type="button"
               variant="danger"
@@ -207,8 +240,8 @@ function AbandonedDesktopRow({
             >
               <Trash2 size={15} />
             </IconButton>
-          </RowActions>
-        )}
+          )}
+        </RowActions>
       </TableCell>
     </TableRow>
   );
@@ -225,10 +258,25 @@ function AbandonedMobileCard({
   onStatusChange: (row: AbandonedOrder, status: AbandonedOrderStatus) => void;
   onDelete: (row: AbandonedOrder) => void;
 }) {
+  const t = useT("orders");
   const common = useT("common");
   const locale = useLocale();
   const identity = useIdentity();
   const canManage = canScope(identity, "abandoned_orders:manage");
+
+  function recoverViaWhatsapp() {
+    const formatted = formatAlgerianWhatsappPhone(row.phone);
+    if (!formatted) return;
+    const message = t("abandoned.whatsapp_recovery_message", {
+      name: row.customerName || "",
+      product: buildAbandonedProductLabel(row),
+      amount: row.price ?? 0,
+    });
+    window.open(`https://wa.me/${formatted}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    if (canManage && (row.status === "pending" || row.status === "abandoned")) {
+      onStatusChange(row, "contacted");
+    }
+  }
 
   return (
     <article className="p-4">
@@ -243,6 +291,15 @@ function AbandonedMobileCard({
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <StatusControl row={row} busy={busy} onChange={(status) => onStatusChange(row, status)} />
+          <IconButton
+            type="button"
+            onClick={recoverViaWhatsapp}
+            disabled={busy || !row.phone}
+            aria-label={t("abandoned.whatsapp_recover_btn")}
+            title={t("abandoned.whatsapp_recover_btn")}
+          >
+            <MessageCircle size={16} className="text-emerald-600" />
+          </IconButton>
           {canManage && (
             <IconButton
               type="button"

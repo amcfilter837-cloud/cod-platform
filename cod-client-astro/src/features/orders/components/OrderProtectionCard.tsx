@@ -11,16 +11,28 @@ import type { TrustScore } from "@/features/orders/types";
 import { SCOPES } from "../../../../../cod-shared/rbac/scopes";
 
 export function TrustScoreBadge({ score, locale }: { score: TrustScore | null | undefined; locale: string }) {
+  const ordersT = useT("orders");
   if (!score) return null;
+
+  const title = locale === "ar" ? score.labelAr : locale === "fr" ? score.labelFr : score.labelEn;
+  const hasHistoryIssue = score.totalReturned > 0 || score.totalCancelled > 0;
+  const retourDetail =
+    score.totalReturned > 0 && score.totalCancelled > 0
+      ? ordersT("retour.badge_returns_cancelled", { returned: score.totalReturned, cancelled: score.totalCancelled })
+      : score.totalReturned > 0
+        ? ordersT("retour.badge_returns", { returned: score.totalReturned, rate: score.returnRate ?? 0 })
+        : score.totalCancelled > 0
+          ? ordersT("retour.badge_cancelled", { cancelled: score.totalCancelled })
+          : null;
 
   if (score.tier === "high_risk") {
     return (
       <span
-        title={locale === "ar" ? score.labelAr : locale === "fr" ? score.labelFr : score.labelEn}
+        title={title}
         className="inline-flex items-center gap-1 rounded bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800"
       >
         <AlertTriangle size={12} aria-hidden="true" />
-        <span>{locale === "ar" ? `تحذير: ${score.totalReturned} مرتجع (${score.returnRate}%)` : `${score.returnRate}% returns`}</span>
+        <span>{retourDetail ?? `${score.returnRate}% returns`}</span>
       </span>
     );
   }
@@ -28,34 +40,48 @@ export function TrustScoreBadge({ score, locale }: { score: TrustScore | null | 
   if (score.tier === "moderate_risk") {
     return (
       <span
-        title={locale === "ar" ? score.labelAr : locale === "fr" ? score.labelFr : score.labelEn}
+        title={title}
         className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
       >
         <AlertCircle size={12} aria-hidden="true" />
-        <span>{locale === "ar" ? `خطر متوسط (${score.returnRate}%)` : `Moderate (${score.returnRate}%)`}</span>
+        <span>{retourDetail ?? `${score.returnRate}%`}</span>
       </span>
     );
   }
 
   if (score.tier === "trusted" && score.deliveryRate !== null) {
     return (
-      <span
-        title={locale === "ar" ? score.labelAr : locale === "fr" ? score.labelFr : score.labelEn}
-        className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
-      >
-        <ShieldCheck size={12} aria-hidden="true" />
-        <span>{score.deliveryRate}% {locale === "ar" ? "موثوق" : "Trusted"}</span>
+      <span className="inline-flex flex-wrap items-center gap-1">
+        <span
+          title={title}
+          className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
+        >
+          <ShieldCheck size={12} aria-hidden="true" />
+          <span>{score.deliveryRate}% {ordersT("retour.trusted")}</span>
+        </span>
+        {hasHistoryIssue && retourDetail && (
+          <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
+            {retourDetail}
+          </span>
+        )}
       </span>
     );
   }
 
   return (
-    <span
-      title={locale === "ar" ? score.labelAr : locale === "fr" ? score.labelFr : score.labelEn}
-      className="inline-flex items-center gap-1 rounded bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground border border-border"
-    >
-      <UserCheck size={12} aria-hidden="true" />
-      <span>{locale === "ar" ? "زبون جديد" : "New Customer"}</span>
+    <span className="inline-flex flex-wrap items-center gap-1">
+      <span
+        title={title}
+        className="inline-flex items-center gap-1 rounded bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground border border-border"
+      >
+        <UserCheck size={12} aria-hidden="true" />
+        <span>{ordersT("retour.new_customer")}</span>
+      </span>
+      {hasHistoryIssue && retourDetail && (
+        <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
+          {retourDetail}
+        </span>
+      )}
     </span>
   );
 }

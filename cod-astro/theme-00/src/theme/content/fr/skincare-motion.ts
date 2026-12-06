@@ -17,7 +17,6 @@ export const frSkincareMotion: SkincareMotionStrings = {
   skincareActiveHyaluronic: "Hyaluronic Acid",
   skincareActiveCeramides: "Ceramides NP",
   skincareActiveSpf: "SPF 50+ PA++++",
-  skincareRoutineStepsLabel: "Protocole quotidien",
   skincareAmStepLabel: "Matin AM",
   skincarePmStepLabel: "Soir PM",
   skincareAmOily: "Nettoyant doux + Sérum Niacinamide sébo-régulateur + SPF fluide",

@@ -1,4 +1,4 @@
-﻿import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { formatAmount } from "@/theme/utils/money";
@@ -288,6 +288,9 @@ export const LuxuryPedestalMotion: React.FC<LuxuryPedestalMotionProps> = ({
                     alt={activeProduct.name}
                     className="h-full w-full select-none object-contain drop-shadow-2xl"
                     draggable={false}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                 </motion.div>
               </AnimatePresence>

@@ -423,6 +423,9 @@ export const TrousseauSilkAtelierMotion: React.FC<TrousseauSilkAtelierMotionProp
                             : ""
                         }`}
                         draggable={false}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-sm font-medium" style={{ color: "var(--clr-motion-trousseau-muted)" }}>

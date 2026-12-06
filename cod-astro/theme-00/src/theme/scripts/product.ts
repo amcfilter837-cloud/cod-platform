@@ -9,6 +9,7 @@ import {
   bindDeliveryFields,
   watchShippingRates,
   rateFor,
+  paintDeliveryOptionPrices,
   selectedWilayaId,
   currentDeliveryType,
   deliveryDestination,
@@ -580,9 +581,16 @@ export function initProductPage(): () => void {
     return JSON.stringify({ destination: deliveryDestination() ?? null, form: productFormBody(), coupon: couponAsk() });
   }
 
+  function syncDeliveryOptionPrices(): void {
+    paintDeliveryOptionPrices(rates, selectedWilayaId(), (fee) =>
+      fee === 0 ? shippingFree : formatCurrency(fee, cur),
+    );
+  }
+
   /** Shows the server's answer. Without a destination yet, the rate table prices delivery. */
   function applyQuote(answer: CartValidation): void {
     coupon?.show(answer.coupon);
+    syncDeliveryOptionPrices();
     const delivery = answer.delivery;
     if (delivery === undefined) {
       undeliverable = false;
@@ -619,6 +627,7 @@ export function initProductPage(): () => void {
 
     // 2. Until it answers, the merchant's rate table stands in.
     undeliverable = false;
+    syncDeliveryOptionPrices();
     currentShipping = rateFor(rates, selectedWilayaId(), currentDeliveryType());
     syncSubmit();
     updatePriceUI();

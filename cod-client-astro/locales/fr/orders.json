@@ -187,7 +187,16 @@
       "description": "Les clients qui commencent une commande sans la terminer apparaîtront ici comme des leads à récupérer."
     },
     "recovered_order": "Commande {number}",
-    "status_label": "Statut"
+    "status_label": "Statut",
+    "whatsapp_recover_btn": "Relancer via WhatsApp",
+    "whatsapp_recovery_message": "Bonjour {name}, vous n'avez pas finalisé votre commande ({product}) de {amount} DZD. Souhaitez-vous de l'aide pour la confirmer ?"
+  },
+  "retour": {
+    "badge_returns": "Retour : {returned} ({rate}%)",
+    "badge_returns_cancelled": "Retour : {returned} · Annulé : {cancelled}",
+    "badge_cancelled": "Annulé : {cancelled}",
+    "new_customer": "Nouveau client",
+    "trusted": "Fiable"
   },
   "stage": {
     "new": "Nouvelle",

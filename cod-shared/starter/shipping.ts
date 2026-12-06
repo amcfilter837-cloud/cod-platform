@@ -25,6 +25,17 @@ export const DEFAULT_SHIPPING_ZONES: readonly ShippingZone[] = [
   { key: "far-south", wilayas: [1, 11, 33, 37, 50, 53, 54, 56], home: 1200, stopDesk: 900 },
 ];
 
+export const DEFAULT_WILAYA_SHIPPING_RATES: Readonly<Record<number, { home: number; stopDesk: number }>> =
+  Object.fromEntries(
+    DEFAULT_SHIPPING_ZONES.flatMap((zone) =>
+      zone.wilayas.map((wilayaId) => [wilayaId, { home: zone.home, stopDesk: zone.stopDesk }]),
+    ),
+  );
+
+export function getDefaultWilayaShippingRate(wilayaId: number): { home: number; stopDesk: number } | null {
+  return DEFAULT_WILAYA_SHIPPING_RATES[wilayaId] ?? null;
+}
+
 export const DEFAULT_SHIPPING_PROFILE: { name: Readonly<Record<StoreLocale, string>>; notes: Readonly<Record<StoreLocale, string>> } = {
   name: { ar: "التوصيل القياسي", fr: "Livraison standard", en: "Standard delivery" },
   notes: {

@@ -142,7 +142,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <div className="box-body">
-                    <img src={product.images.boxClosed} alt={product.name} className="box-image" />
+                    <img src={product.images.boxClosed} alt={product.name} className="box-image" loading="eager" fetchPriority="high" decoding="async" />
                     <div
                       className="box-lid"
                       style={{

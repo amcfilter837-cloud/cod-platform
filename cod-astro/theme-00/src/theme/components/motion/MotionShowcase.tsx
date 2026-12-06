@@ -1,15 +1,17 @@
-import { DiagonalStaircaseMotion } from "./DiagonalStaircaseMotion";
-import { ApparelRailMotion } from "./ApparelRailMotion";
-import { PerfumeAtelierMotion } from "./PerfumeAtelierMotion";
-import { KidsPlayfulStageMotion } from "./KidsPlayfulStageMotion";
-import { BridalRunwayMotion } from "./BridalRunwayMotion";
-import { GiftBoxUnveilMotion } from "./GiftBoxUnveilMotion";
-import { CosmeticsSwatchStudioMotion } from "./CosmeticsSwatchStudioMotion";
-import { LuxuryPedestalMotion } from "./LuxuryPedestalMotion";
-import { TechShowcaseMotion } from "./TechShowcaseMotion";
-import { EditorialShowcaseMotion } from "./EditorialShowcaseMotion";
-import { TrousseauSilkAtelierMotion } from "./TrousseauSilkAtelierMotion";
+import { Suspense, lazy, type ReactNode } from "react";
 import type { StoreFrontContent } from "@/theme/content/types";
+
+const DiagonalStaircaseMotion = lazy(() => import("./DiagonalStaircaseMotion").then((m) => ({ default: m.DiagonalStaircaseMotion })));
+const ApparelRailMotion = lazy(() => import("./ApparelRailMotion").then((m) => ({ default: m.ApparelRailMotion })));
+const PerfumeAtelierMotion = lazy(() => import("./PerfumeAtelierMotion").then((m) => ({ default: m.PerfumeAtelierMotion })));
+const KidsPlayfulStageMotion = lazy(() => import("./KidsPlayfulStageMotion").then((m) => ({ default: m.KidsPlayfulStageMotion })));
+const BridalRunwayMotion = lazy(() => import("./BridalRunwayMotion").then((m) => ({ default: m.BridalRunwayMotion })));
+const GiftBoxUnveilMotion = lazy(() => import("./GiftBoxUnveilMotion").then((m) => ({ default: m.GiftBoxUnveilMotion })));
+const CosmeticsSwatchStudioMotion = lazy(() => import("./CosmeticsSwatchStudioMotion").then((m) => ({ default: m.CosmeticsSwatchStudioMotion })));
+const LuxuryPedestalMotion = lazy(() => import("./LuxuryPedestalMotion").then((m) => ({ default: m.LuxuryPedestalMotion })));
+const TechShowcaseMotion = lazy(() => import("./TechShowcaseMotion").then((m) => ({ default: m.TechShowcaseMotion })));
+const EditorialShowcaseMotion = lazy(() => import("./EditorialShowcaseMotion").then((m) => ({ default: m.EditorialShowcaseMotion })));
+const TrousseauSilkAtelierMotion = lazy(() => import("./TrousseauSilkAtelierMotion").then((m) => ({ default: m.TrousseauSilkAtelierMotion })));
 
 export interface MotionShowcaseProduct {
   id: string;
@@ -43,11 +45,14 @@ const image = (product: MotionShowcaseProduct) => product.images[0] || "";
 
 export default function MotionShowcase({ mode, products, title, content, isRTL, currency }: Props) {
   if (products.length === 0) return null;
+  const fallback = <ProductStrip products={products} title={title} />;
+  const wrap = (node: ReactNode) => <Suspense fallback={fallback}>{node}</Suspense>;
+
   if (mode === "tech_showcase_motion") {
-    return <TechShowcaseMotion><ProductStrip products={products} title={title} /></TechShowcaseMotion>;
+    return wrap(<TechShowcaseMotion><ProductStrip products={products} title={title} /></TechShowcaseMotion>);
   }
   if (mode === "editorial_showcase_motion") {
-    return (
+    return wrap(
       <EditorialShowcaseMotion
         product={products[0]!}
         products={products}
@@ -61,7 +66,7 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
     );
   }
   if (mode === "trousseau_lingerie_motion") {
-    return (
+    return wrap(
       <TrousseauSilkAtelierMotion
         products={products.map((p) => ({
           id: p.id,
@@ -79,7 +84,7 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
     );
   }
   if (mode === "luxury_velvet_box_motion") {
-    return (
+    return wrap(
       <LuxuryPedestalMotion
         products={products.map((p) => ({
           id: p.id,
@@ -97,42 +102,42 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
     );
   }
   if (mode === "apparel_rail_motion") {
-    return <ApparelRailMotion><ProductStrip products={products} title={title} /></ApparelRailMotion>;
+    return wrap(<ApparelRailMotion><ProductStrip products={products} title={title} /></ApparelRailMotion>);
   }
   if (mode === "perfume_atelier_motion") {
-    return <PerfumeAtelierMotion><ProductStrip products={products} title={title} /></PerfumeAtelierMotion>;
+    return wrap(<PerfumeAtelierMotion><ProductStrip products={products} title={title} /></PerfumeAtelierMotion>);
   }
   if (mode === "diagonal_staircase_motion") {
-    return <DiagonalStaircaseMotion><ProductStrip products={products} title={title} /></DiagonalStaircaseMotion>;
+    return wrap(<DiagonalStaircaseMotion><ProductStrip products={products} title={title} /></DiagonalStaircaseMotion>);
   }
   if (mode === "kids_playful_stage_motion") {
-    return <KidsPlayfulStageMotion products={products.map((p) => ({
+    return wrap(<KidsPlayfulStageMotion products={products.map((p) => ({
       ...p,
       images: p.images.length ? p.images : [image(p)],
       colors: [],
       sizes: [],
       ageGroup: "0-12m",
-    }))} title={title} onOrder={() => undefined} />;
+    }))} title={title} onOrder={() => undefined} />);
   }
   if (mode === "bridal_runway_motion") {
-    return <BridalRunwayMotion products={products.map((p) => ({
+    return wrap(<BridalRunwayMotion products={products.map((p) => ({
       ...p,
       images: { front: image(p), back: p.images[1] || image(p), train: p.images[2] || image(p) },
       silhouette: "a-line",
       colors: [],
       details: { fabric: "", neckline: "", sleeves: "", trainLength: "", embellishments: "" },
-    }))} title={title} onOrder={() => undefined} />;
+    }))} title={title} onOrder={() => undefined} />);
   }
   if (mode === "gift_box_unveil_motion") {
-    return <GiftBoxUnveilMotion products={products.map((p) => ({
+    return wrap(<GiftBoxUnveilMotion products={products.map((p) => ({
       ...p,
       images: { boxClosed: image(p), boxOpen: p.images[1] || image(p), contents: p.images },
       contents: [],
       ribbonColors: [],
       boxStyles: [{ name: "default", image: image(p) }],
-    }))} title={title} onOrder={() => undefined} />;
+    }))} title={title} onOrder={() => undefined} />);
   }
-  return <CosmeticsSwatchStudioMotion products={products.map((p) => ({
+  return wrap(<CosmeticsSwatchStudioMotion products={products.map((p) => ({
     ...p,
     category: "lipstick",
     shades: [{
@@ -143,7 +148,7 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
       finish: "satin",
       description: "",
     }],
-  }))} title={title} onOrder={() => undefined} />;
+  }))} title={title} onOrder={() => undefined} />);
 }
 
 function ProductStrip({ products, title }: { products: MotionShowcaseProduct[]; title?: string }) {

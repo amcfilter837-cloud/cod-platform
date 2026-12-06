@@ -43,6 +43,7 @@ import {
   bindDeliveryFields,
   watchShippingRates,
   rateFor,
+  paintDeliveryOptionPrices,
   selectedWilayaId,
   currentDeliveryType,
   deliveryDestination,
@@ -145,6 +146,9 @@ export function initCheckout(): () => void {
   }
 
   function render(): void {
+    paintDeliveryOptionPrices(rates, selectedWilayaId(), (fee) =>
+      fee === 0 ? copy.shippingFree : money(fee),
+    );
     const lines = getCart();
     if (loading) loading.hidden = true;
 

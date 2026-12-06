@@ -361,6 +361,7 @@ export default function VelveticaDarkLookbookMotion({
                         alt={look.title}
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                         loading={isCenter ? "eager" : "lazy"}
+                        fetchPriority={isCenter ? "high" : "auto"}
                         decoding="async"
                         draggable={false}
                       />

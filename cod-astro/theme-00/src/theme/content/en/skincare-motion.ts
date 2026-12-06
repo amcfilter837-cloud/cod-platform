@@ -17,7 +17,6 @@ export const enSkincareMotion: SkincareMotionStrings = {
   skincareActiveHyaluronic: "Hyaluronic Acid",
   skincareActiveCeramides: "Ceramides NP",
   skincareActiveSpf: "SPF 50+ PA++++",
-  skincareRoutineStepsLabel: "AM / PM Usage Steps",
   skincareAmStepLabel: "Morning AM",
   skincarePmStepLabel: "Evening PM",
   skincareAmOily: "Gentle cleanser + Niacinamide pore serum + Oil-free SPF",

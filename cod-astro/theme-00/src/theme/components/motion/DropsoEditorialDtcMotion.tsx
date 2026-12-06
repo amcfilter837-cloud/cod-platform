@@ -572,6 +572,8 @@ export const DropsoEditorialDtcMotion: React.FC<DropsoEditorialDtcMotionProps> =
                 alt={heroProduct.name}
                 className="h-full w-full object-cover"
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </motion.div>
           )}

@@ -146,6 +146,24 @@ export function rateFor(
   return typeof value === "number" && Number.isFinite(value) ? value : NaN;
 }
 
+export function paintDeliveryOptionPrices(
+  rates: ShippingRates,
+  wilayaId: string,
+  formatFee: (fee: number) => string,
+): void {
+  document.querySelectorAll<HTMLElement>("[data-delivery-price]").forEach((el) => {
+    const mode = el.dataset.deliveryPrice === "stop_desk" ? "stop_desk" : "home";
+    const fee = rateFor(rates, wilayaId, mode);
+    if (Number.isFinite(fee)) {
+      el.textContent = formatFee(fee);
+      el.hidden = false;
+    } else {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  });
+}
+
 /** Home delivery needs a street address; a stop desk does not. */
 export function toggleAddressFields(): void {
   const container = document.getElementById("address-field-container");

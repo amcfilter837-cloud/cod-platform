@@ -475,6 +475,8 @@ export const AppliancesTechAtelierMotion: React.FC<AppliancesTechAtelierMotionPr
                         className="max-h-[240px] w-full rounded-2xl object-contain drop-shadow-xl sm:max-h-[310px]"
                         draggable={false}
                         loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
                       />
                     ) : (
                       <div

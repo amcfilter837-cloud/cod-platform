@@ -97,7 +97,7 @@ export default function HaleEditorialTryOnMotion({ product, content, isRTL }: Pr
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -18, scale: 1.03, rotate: 3 }}
               transition={reduceMotion ? { duration: 0.01 } : spring}
             >
-              {image && <img src={image} alt={product.name} />}
+              {image && <img src={image} alt={product.name} loading="eager" fetchPriority="high" decoding="async" />}
             </motion.div>
           </AnimatePresence>
           <span className="hale-stage-index">{String(active + 1).padStart(2, "0")}</span>

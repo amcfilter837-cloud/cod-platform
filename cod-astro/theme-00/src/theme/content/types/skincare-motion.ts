@@ -15,7 +15,6 @@ export type SkincareMotionStrings = {
   skincareActiveHyaluronic: string;
   skincareActiveCeramides: string;
   skincareActiveSpf: string;
-  skincareRoutineStepsLabel: string;
   skincareAmStepLabel: string;
   skincarePmStepLabel: string;
   skincareAmOily: string;

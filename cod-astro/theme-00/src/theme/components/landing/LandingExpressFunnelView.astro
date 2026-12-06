@@ -141,6 +141,9 @@ const rootStyle = [
             sizes="(min-width: 768px) 520px, 100vw"
             alt={mainImage.altText ?? heroTitle}
             class="lp-ex-main-img"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
           {images.length > 1 && (
             <div class="lp-ex-thumbs">

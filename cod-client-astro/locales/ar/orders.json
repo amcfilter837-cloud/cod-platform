@@ -190,7 +190,16 @@
       "description": "المتسوقون الذين يبدأون طلباً ولا يُكملونه سيظهرون هنا كفرص استرجاع."
     },
     "recovered_order": "الطلب {number}",
-    "status_label": "الحالة"
+    "status_label": "الحالة",
+    "whatsapp_recover_btn": "استرجاع عبر واتساب",
+    "whatsapp_recovery_message": "السلام عليكم {name}، لاحظنا أنك لم تُكمل طلبك ({product}) بقيمة {amount} دج. هل تحتاج أي مساعدة لإتمام الطلب؟"
+  },
+  "retour": {
+    "badge_returns": "مرتجع: {returned} ({rate}%)",
+    "badge_returns_cancelled": "مرتجع: {returned} · ملغي: {cancelled}",
+    "badge_cancelled": "ملغي: {cancelled}",
+    "new_customer": "زبون جديد",
+    "trusted": "موثوق"
   },
   "stage": {
     "new": "جديدة",

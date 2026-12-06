@@ -3,11 +3,12 @@ import { Card } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { communeLabel, wilayaLabel } from "@/lib/places";
 import type { OrderDetail } from "@/features/orders/types";
+import { TrustScoreBadge } from "@/features/orders/components/OrderProtectionCard";
 
 interface OrderCustomerCardProps {
   order: Pick<
     OrderDetail,
-    "customerName" | "phone" | "wilaya" | "commune" | "address" | "customerEmail"
+    "customerName" | "phone" | "wilaya" | "commune" | "address" | "customerEmail" | "trustScore"
   > &
     Partial<Pick<OrderDetail, "wilayaId" | "communeId">
   >;
@@ -39,6 +40,11 @@ export function OrderCustomerCard({ order }: OrderCustomerCardProps) {
               <Phone size={13} />
               {order.phone}
             </a>
+            {order.trustScore && (
+              <div className="mt-1.5">
+                <TrustScoreBadge score={order.trustScore} locale={locale} />
+              </div>
+            )}
             {/* Only when the shopper gave one — an empty row would suggest the
                 merchant collects an email when they may not have asked. */}
             {order.customerEmail && (

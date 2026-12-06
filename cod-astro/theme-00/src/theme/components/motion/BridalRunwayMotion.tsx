@@ -285,7 +285,9 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
                     src={product.images.front}
                     alt={product.name}
                     className="showcase-image"
-                    loading="lazy"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                   <div className="silhouette-tag" style={{ background: "var(--gold)" }}>
                     {SILHOUETTE_PILLS.find(s => s.key === product.silhouette)?.label}

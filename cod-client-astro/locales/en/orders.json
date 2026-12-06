@@ -186,7 +186,16 @@
       "description": "Shoppers who start an order but don't finish it will appear here as recovery leads."
     },
     "recovered_order": "Order {number}",
-    "status_label": "Status"
+    "status_label": "Status",
+    "whatsapp_recover_btn": "Recover via WhatsApp",
+    "whatsapp_recovery_message": "Hi {name}, we noticed you didn't finish your order ({product}) for {amount} DZD. Need any help completing it?"
+  },
+  "retour": {
+    "badge_returns": "Retour: {returned} ({rate}%)",
+    "badge_returns_cancelled": "Retour: {returned} · Cancelled: {cancelled}",
+    "badge_cancelled": "Cancelled: {cancelled}",
+    "new_customer": "New Customer",
+    "trusted": "Trusted"
   },
   "stage": {
     "new": "New",

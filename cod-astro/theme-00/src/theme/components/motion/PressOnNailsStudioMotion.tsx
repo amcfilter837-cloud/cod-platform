@@ -399,6 +399,9 @@ export const PressOnNailsStudioMotion: React.FC<PressOnNailsStudioMotionProps> =
                       src={primaryImage}
                       alt={currentProduct.name}
                       className="h-full w-full object-cover"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
                     />
                   </div>
                 )}
