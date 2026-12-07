@@ -19,6 +19,7 @@
     "suspend:client": "node scripts/set-client-status.mjs --status=suspended",
     "activate:client": "node scripts/set-client-status.mjs --status=active",
     "verify:live": "node scripts/verify-live-site.mjs",
+    "simulate": "node scripts/simulate-marketplace.mjs",
     "simulate:browser": "node scripts/simulate-browser-e2e.mjs",
     "sim:browser": "node scripts/simulate-browser-agent.mjs",
     "ship": "node scripts/ship.mjs",
