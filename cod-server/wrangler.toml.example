@@ -86,10 +86,9 @@ queue   = "codflow-order-ingest"
 
 [[queues.consumers]]
 queue           = "codflow-order-ingest"
-max_batch_size  = 10
 max_concurrency = 1
-max_batch_size = 1
-max_retries    = 3
+max_batch_size  = 1
+max_retries     = 3
 
 [[ratelimits]]
 name = "REVIEW_RATE_LIMITER"
