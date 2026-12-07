@@ -7,10 +7,19 @@
 // Cloud control plane (Studio), never by this runtime. A preview marks each
 // section for the editor; anything in the default slot (the preview's bridge)
 // renders after the sections.
+import { createReadCache } from "@wocart/theme/astro";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
+import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
 import { homeCatalog } from "@/theme/catalog/families/home";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
+import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
+import {
+  buildMotionPayload,
+  loadCatalogProductsForMotion,
+  resolveEffectiveTemplate,
+  resolveMotionTemplateKey,
+} from "@/theme/utils/motion-surface";
 
 interface Props {
   /** The document to render: what the store saved (`null` when absent), or a preview's draft. */
@@ -20,9 +29,66 @@ interface Props {
 
 const { document, preview = false } = Astro.props;
 applyStorefrontEdgeCache(Astro.response, ["storefront-home"], preview);
+
+const { config, content, locale, client, isRTL, href } = Astro.locals.store;
+const reads = createReadCache();
+const abAssignment = await resolveAbTestAssignment({
+  cookies: Astro.cookies,
+  url: Astro.url,
+  config,
+  targetType: "storefront",
+});
+const effectiveTemplate = resolveEffectiveTemplate({
+  url: Astro.url,
+  config,
+  abTemplate: abAssignment?.template,
+});
+const resolvedMotionTemplate = resolveMotionTemplateKey({
+  url: Astro.url,
+  config,
+  effectiveTemplate,
+});
+const catalogProducts = resolvedMotionTemplate
+  ? await loadCatalogProductsForMotion(client, reads, 24)
+  : [];
+const primaryProduct =
+  resolvedMotionTemplate &&
+  (resolvedMotionTemplate === "hale" || resolvedMotionTemplate === "editorial" || resolvedMotionTemplate === "dropso" || resolvedMotionTemplate === "urban_studio" || resolvedMotionTemplate === "velvetica") &&
+  catalogProducts[0]
+    ? await client.products.get(catalogProducts[0].handle).catch(() => null)
+    : null;
+const motionPayload = resolvedMotionTemplate
+  ? buildMotionPayload({
+      template: resolvedMotionTemplate,
+      config,
+      content,
+      locale,
+      url: Astro.url,
+      href,
+      products: catalogProducts,
+      primaryProduct,
+      productRoute: "landing",
+    })
+  : {};
 ---
 
 <StoreLayout>
-  <Sections theme={homeCatalog} surface="home" document={document} preview={preview} />
+  <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
+  {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) && (
+    <div
+      data-ab-test-id={abAssignment?.abTestId}
+      data-ab-variant={abAssignment?.variant}
+      data-template-variant={abAssignment?.variant ?? effectiveTemplate}
+    >
+      <NicheMotionLoader
+        client:visible
+        template={resolvedMotionTemplate}
+        payload={motionPayload}
+        content={content}
+        isRTL={isRTL}
+        currency={config.currencySymbol}
+      />
+    </div>
+  )}
   <slot />
 </StoreLayout>

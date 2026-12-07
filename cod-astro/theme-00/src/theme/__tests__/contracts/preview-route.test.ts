@@ -11,6 +11,8 @@
  */
 import { describe, expect, it, vi } from "vitest";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { loadRenderers } from "astro:container";
+import { getContainerRenderer as reactContainerRenderer } from "@astrojs/react/container-renderer";
 import { Window } from "happy-dom";
 import { PREVIEW_PROTOCOL_VERSION, parsePreviewMarker, type ComponentInstance, type PageData, type PreviewPageMessage } from "@wocart/theme";
 import { PREVIEW_SECTION_LOAD_EVENT, startPreviewBridge } from "@wocart/theme/preview";
@@ -85,7 +87,8 @@ function store(empty = false) {
 }
 
 async function render(page: unknown, preview?: { draft: Record<string, unknown>; token?: string }, options: { empty?: boolean } = {}) {
-  const container = await AstroContainer.create();
+  const renderers = await loadRenderers([reactContainerRenderer()]);
+  const container = await AstroContainer.create({ renderers });
   const locals = { store: store(options.empty), ...(preview ? { preview: { claims, token: preview.token ?? "signed-token", draft: preview.draft } } : {}) };
   const response = await container.renderToResponse(page as never, { locals: locals as never, request: new Request("https://boutique.test/wocart-preview") });
   return { response, html: await response.text() };

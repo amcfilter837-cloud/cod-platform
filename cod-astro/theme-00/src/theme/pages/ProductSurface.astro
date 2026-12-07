@@ -8,21 +8,20 @@
 // preview of a store with no product yet renders the template empty, so the
 // editor can still show and arrange its sections.
 import { createReadCache } from "@wocart/theme/astro";
-import { productMeta, getProductView, getProductListView, type Product, type ProductList } from "@wocart/storefront";
+import { productMeta, type Product, type ProductList } from "@wocart/storefront";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheSpecsCard from "@/theme/components/product/NicheSpecsCard.astro";
-import NicheMotionLoader, { type NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
+import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
 import MotionShowcase from "@/theme/components/motion/MotionShowcase.astro";
 import InteractiveClothingRail from "@/theme/components/product/InteractiveClothingRail.astro";
 import { isMotionShowcaseStyle, resolveShowcaseStyle } from "@/theme/utils/showcase-mode";
-import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
-import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
-import { formatCurrency } from "@/theme/utils/money";
+import {
+  buildMotionPayload,
+  resolveEffectiveTemplate,
+  resolveMotionTemplateKey,
+} from "@/theme/utils/motion-surface";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
-import { storeWhatsApp } from "@/theme/utils/whatsapp";
-import { storefrontPath } from "@wocart/storefront";
-import { imageSource } from "@/theme/utils/images";
 import { productCatalog } from "@/theme/catalog/families/product";
 import { productRead } from "@/theme/catalog/product/shared";
 import { message } from "@/theme/content/messages";
@@ -42,193 +41,27 @@ applyStorefrontEdgeCache(
   product ? [`product-${product.id}`, `product-handle-${product.handle}`] : [],
   preview,
 );
-const { config, content, locale, isRTL } = Astro.locals.store;
+const { config, content, locale, isRTL, href } = Astro.locals.store;
 const showcaseParam = Astro.url.searchParams.get("showcase");
-const templateParam = Astro.url.searchParams.get("template");
-const templateConfig = config as typeof config & { storefront_template?: string; storefrontTemplate?: string; productShowcaseStyle?: string };
-const savedTemplate = templateConfig.storefront_template || templateConfig.storefrontTemplate;
 const abAssignment = await resolveAbTestAssignment({
   cookies: Astro.cookies,
   url: Astro.url,
   config,
   targetType: "storefront",
 });
-const effectiveTemplate = templateParam ?? abAssignment?.template ?? savedTemplate ?? "cosmos_boutique";
-const isVitrine = Boolean(
-  product && (
-    effectiveTemplate === "vitrine" ||
-    effectiveTemplate === "vitrine_360_showroom" ||
-    effectiveTemplate === "vitrine-360-showroom"
-  ),
-);
-const isSolene = Boolean(
-  product && (
-    effectiveTemplate === "solene" ||
-    effectiveTemplate === "solene_3d_ring" ||
-    effectiveTemplate === "solene-3d-ring-lookbook"
-  ),
-);
-const isWatchBox = Boolean(
-  product && (
-    effectiveTemplate === "watch-box" ||
-    effectiveTemplate === "luxury_velvet_box" ||
-    effectiveTemplate === "luxury-watch-velvet-box" ||
-    showcaseParam === "watch-box" ||
-    showcaseParam === "luxury_velvet_box" ||
-    (!templateParam && (
-      templateConfig.productShowcaseStyle === "luxury_velvet_box" ||
-      config.themeSettings?.productShowcaseStyle === "luxury_velvet_box" ||
-      /watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(
-        `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
-      )
-    ))
-  ),
-);
-const isUrbanStudio = Boolean(
-  product && (
-    effectiveTemplate === "urban-studio" ||
-    effectiveTemplate === "urban_studio_editorial" ||
-    effectiveTemplate === "urban-studio-editorial"
-  ),
-);
-const isVelvetica = Boolean(
-  product && (
-    effectiveTemplate === "velvetica" ||
-    effectiveTemplate === "velvetica_dark_lookbook" ||
-    effectiveTemplate === "velvetica-dark-lookbook"
-  ),
-);
-const isHale = Boolean(
-  product && (
-    effectiveTemplate === "hale" ||
-    effectiveTemplate === "hale_editorial_tryon" ||
-    effectiveTemplate === "hale-editorial-tryon"
-  ),
-);
-const isDropso = Boolean(
-  product && (
-    effectiveTemplate === "dropso" ||
-    effectiveTemplate === "dropso_editorial_dtc" ||
-    effectiveTemplate === "dropso-editorial-dtc"
-  ),
-);
-const isTrousseau = Boolean(
-  product && (
-    showcaseParam === "trousseau" ||
-    showcaseParam === "trousseau_lingerie" ||
-    effectiveTemplate === "trousseau" ||
-    effectiveTemplate === "trousseau_lingerie" ||
-    templateConfig.productShowcaseStyle === "trousseau_lingerie" ||
-    config.themeSettings?.productShowcaseStyle === "trousseau_lingerie" ||
-    /trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(
-      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
-    )
-  ),
-);
-const trousseauProducts = isTrousseau && product
-  ? [
-      {
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      },
-    ]
-  : [];
-const isAppliances = Boolean(
-  product && (
-    showcaseParam === "appliances" ||
-    showcaseParam === "tech" ||
-    showcaseParam === "appliances_tech" ||
-    showcaseParam === "appliances_electronics" ||
-    effectiveTemplate === "appliances_tech" ||
-    effectiveTemplate === "appliances_electronics" ||
-    effectiveTemplate === "appliance-smart-airfryer" ||
-    effectiveTemplate === "appliance-espresso-barista" ||
-    effectiveTemplate === "electronics-anc-smartwatch" ||
-    effectiveTemplate === "electronics-pro-device" ||
-    templateConfig.productShowcaseStyle === "appliances_tech" ||
-    config.themeSettings?.productShowcaseStyle === "appliances_tech" ||
-    /appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(
-      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
-    )
-  ),
-);
-const appliancesProducts = isAppliances && product
-  ? [
-      {
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      },
-    ]
-  : [];
-const isSkincare = Boolean(
-  product && (
-    showcaseParam === "skincare" ||
-    showcaseParam === "skincare_ritual" ||
-    effectiveTemplate === "skincare" ||
-    effectiveTemplate === "skincare_ritual" ||
-    effectiveTemplate === "skincare-glow-serum" ||
-    effectiveTemplate === "skincare-clear-routine" ||
-    effectiveTemplate === "skincare-spf-shield" ||
-    templateConfig.productShowcaseStyle === "skincare" ||
-    config.themeSettings?.productShowcaseStyle === "skincare" ||
-    /skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(
-      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
-    )
-  ),
-);
-const skincareProducts = isSkincare && product
-  ? [
-      {
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      },
-    ]
-  : [];
-const isNails = Boolean(
-  product && (
-    showcaseParam === "nails" ||
-    showcaseParam === "press_on_nails" ||
-    showcaseParam === "press-on-nails" ||
-    effectiveTemplate === "press_on_nails" ||
-    effectiveTemplate === "press-on-nails" ||
-    effectiveTemplate === "nails-classic-french" ||
-    effectiveTemplate === "nails-glossy-almond" ||
-    effectiveTemplate === "nails-3box-bundle" ||
-    templateConfig.productShowcaseStyle === "press_on_nails" ||
-    config.themeSettings?.productShowcaseStyle === "press_on_nails" ||
-    /press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(
-      `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
-    )
-  ),
-);
-const nailsProducts = isNails && product
-  ? [
-      {
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      },
-    ]
-  : [];
+const effectiveTemplate = resolveEffectiveTemplate({
+  url: Astro.url,
+  config,
+  abTemplate: abAssignment?.template,
+});
+const resolvedMotionTemplate = product
+  ? resolveMotionTemplateKey({
+      url: Astro.url,
+      config,
+      effectiveTemplate,
+      categoryText: `${product.name} ${product.category?.name ?? ""} ${product.category?.slug ?? ""}`,
+    })
+  : null;
 const reads = createReadCache();
 if (product) reads.get(productRead(product.handle), async () => product);
 // What search engines and shared links read: what the merchant wrote for them, else the product's name and description.
@@ -270,180 +103,41 @@ const resolvedShowcase = resolveShowcaseStyle(
 );
 const hasDirectShowcase = Boolean(
   product &&
-  showcaseParam &&
-  showcaseParam !== "editorial" &&
-  (isMotionShowcaseStyle(resolvedShowcase) || resolvedShowcase === "clothing_rail") &&
-  !isTrousseau &&
-  !isAppliances &&
-  !isSkincare &&
-  !isNails &&
-  !isWatchBox,
+  showcaseParam === "rail" &&
+  resolvedShowcase === "clothing_rail",
 );
-const catalogProducts: ProductList[] = (isVitrine || isSolene || isUrbanStudio || isVelvetica)
+const needsCatalogList = Boolean(
+  resolvedMotionTemplate &&
+  (resolvedMotionTemplate === "vitrine" ||
+    resolvedMotionTemplate === "solene" ||
+    resolvedMotionTemplate === "urban_studio" ||
+    resolvedMotionTemplate === "velvetica" ||
+    resolvedMotionTemplate === "apparel" ||
+    resolvedMotionTemplate === "perfumes" ||
+    resolvedMotionTemplate === "footwear" ||
+    resolvedMotionTemplate === "kids_baby" ||
+    resolvedMotionTemplate === "robe_blanche" ||
+    resolvedMotionTemplate === "gifts_boxes" ||
+    resolvedMotionTemplate === "cosmetics_makeup"),
+);
+const catalogProducts: ProductList[] = needsCatalogList
   ? await Astro.locals.store.client.products.list({ limit: 12 }).catch(() => [] as ProductList[])
   : [];
 
-let resolvedMotionTemplate: NicheMotionTemplate | null = null;
-let motionPayload: Record<string, unknown> = {};
-
-if (isVitrine && product) {
-  resolvedMotionTemplate = "vitrine";
-  const listForVitrine = catalogProducts.length > 0 ? catalogProducts : [product as unknown as ProductList];
-  motionPayload = {
-    products: listForVitrine.map((p) => ({
-      product: p,
-      href: Astro.locals.store.href(storefrontPath("product", { handle: p.handle })),
-    })),
-    labels: {
-      all: content.allProductsSection,
-      featured: content.featuredSection,
-      newArrivals: content.newArrivalsSection,
-      bestSellers: content.bestSellersSection,
-      order: content.formSubmit,
-      details: content.productDescriptionTitle,
-      close: content.staircaseCloseQuickShop,
-      previous: content.staircasePrevAria,
-      next: content.staircaseNextAria,
-      quantity: content.formDeliverySection,
-      options: content.productDescriptionTitle,
-      showroom: content.navProducts,
-    },
-  };
-} else if (isSolene && product) {
-  resolvedMotionTemplate = "solene";
-  const sizeOpt = product.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name));
-  const primarySolene = {
-    id: product.id,
-    name: product.name,
-    price: getProductView(product).basePrice,
-    image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-    sizes: sizeOpt?.values.slice(0, 5).map((v) => v.value),
-  };
-  const extraSolene = catalogProducts
-    .filter((p) => p.id !== product.id)
-    .map((p) => ({
-      id: p.id,
-      name: p.name,
-      price: getProductListView(p).basePrice,
-      image: p.coverImage ? imageSource(p.coverImage.url, config.media, 900) : null,
-      sizes: p.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name))?.values.slice(0, 5).map((v) => v.value),
-    }));
-  motionPayload = { products: [primarySolene, ...extraSolene] };
-} else if (isWatchBox && product) {
-  resolvedMotionTemplate = "watch_box";
-  motionPayload = {
-    products: [
-      {
-        id: product.id,
-        name: product.name,
-        price: getProductView(product).basePrice,
-        comparePrice: product.compareAtPrice ?? undefined,
-        image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-        images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-        variantId: getProductView(product).defaultVariant?.id ?? null,
-      },
-    ],
-  };
-} else if (isUrbanStudio && product) {
-  resolvedMotionTemplate = "urban_studio";
-  motionPayload = {
-    data: buildUrbanStudioShowcaseData(catalogProducts, config.media, product),
-  };
-} else if (isVelvetica && product) {
-  resolvedMotionTemplate = "velvetica";
-  motionPayload = {
-    data: buildVelveticaShowcaseData(catalogProducts, config.media, content, product),
-    storeName: config.name,
-    homeHref: Astro.locals.store.href("/"),
-    catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
-    searchHref: Astro.locals.store.href(storefrontPath("search")),
-  };
-} else if (isHale && product) {
-  resolvedMotionTemplate = "hale";
-  motionPayload = {
-    product: {
-      id: product.id,
-      name: product.name,
-      price: formatCurrency(getProductView(product).basePrice, config.currencySymbol, locale),
-      currency: config.currencySymbol,
-      images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean).slice(0, 8),
-    },
-  };
-} else if (isTrousseau && trousseauProducts.length > 0) {
-  resolvedMotionTemplate = "trousseau";
-  motionPayload = { products: trousseauProducts };
-} else if (isAppliances && appliancesProducts.length > 0) {
-  resolvedMotionTemplate = "appliances";
-  motionPayload = { products: appliancesProducts };
-} else if (isSkincare && skincareProducts.length > 0) {
-  resolvedMotionTemplate = "skincare";
-  motionPayload = { products: skincareProducts };
-} else if (isNails && nailsProducts.length > 0) {
-  resolvedMotionTemplate = "nails";
-  motionPayload = { products: nailsProducts };
-} else if (isDropso && product) {
-  resolvedMotionTemplate = "dropso";
-  const dropsoPrimary = {
-    id: product.id,
-    name: product.name,
-    price: getProductView(product).basePrice,
-    comparePrice: product.compareAtPrice ?? undefined,
-    image: product.images[0] ? imageSource(product.images[0].url, config.media, 900) : null,
-    description: product.description ?? null,
-    variantId: getProductView(product).defaultVariant?.id ?? null,
-  };
-  const socialConfig = (config as typeof config & {
-    social?: {
-      facebook?: string | null;
-      instagram?: string | null;
-      tiktok?: string | null;
-      snapchat?: string | null;
-      facebookUrl?: string | null;
-      instagramUrl?: string | null;
-      tiktokUrl?: string | null;
-      snapchatUrl?: string | null;
-    };
-  }).social;
-  motionPayload = {
-    products: [dropsoPrimary],
-    primaryProduct: dropsoPrimary,
-    storeName: config.name,
-    homeHref: Astro.locals.store.href("/"),
-    catalogHref: Astro.locals.store.href(storefrontPath("catalog")),
-    socialLinks: {
-      whatsapp: storeWhatsApp(Astro.locals.store, { kind: "product", product: product.name, url: Astro.url.href })?.href ?? null,
-      facebook: socialConfig?.facebookUrl ?? socialConfig?.facebook ?? null,
-      instagram: socialConfig?.instagramUrl ?? socialConfig?.instagram ?? null,
-      tiktok: socialConfig?.tiktokUrl ?? socialConfig?.tiktok ?? null,
-      snapchat: socialConfig?.snapchatUrl ?? socialConfig?.snapchat ?? null,
-    },
-  };
-} else if (product && !hasDirectShowcase) {
-  resolvedMotionTemplate = "editorial";
-  motionPayload = {
-    product: {
-      id: product.id,
-      name: product.name,
-      price: getProductView(product).basePrice,
-      comparePrice: product.compareAtPrice ?? undefined,
-      images: product.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean),
-      description: product.description ?? undefined,
-      variants: product.variants.map((v) => ({
-        id: v.id,
-        name: Object.values(v.variations).join(" / ") || v.sku || v.id,
-        options: v.variations,
-        price: v.price,
-        inventory: v.inventory,
-      })),
-      offers: product.offers.map((o) => ({
-        id: o.id,
-        quantity: o.triggerQuantity,
-        price: o.rewardUnitPrice ?? undefined,
-        label: o.name,
-      })),
-    },
-  };
-}
+const motionPayload =
+  resolvedMotionTemplate && product && !hasDirectShowcase
+    ? buildMotionPayload({
+        template: resolvedMotionTemplate,
+        config,
+        content,
+        locale,
+        url: Astro.url,
+        href,
+        products: catalogProducts,
+        primaryProduct: product,
+        productRoute: "product",
+      })
+    : {};
 ---
 
 <StoreLayout
@@ -466,7 +160,7 @@ if (isVitrine && product) {
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}
   >
-  {resolvedMotionTemplate && (
+  {resolvedMotionTemplate && !hasDirectShowcase && Object.keys(motionPayload).length > 0 && (
     <NicheMotionLoader
       client:visible
       template={resolvedMotionTemplate}

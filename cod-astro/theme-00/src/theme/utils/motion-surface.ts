@@ -1,0 +1,541 @@
+import type { Product, ProductDetail, ProductList, StoreConfig } from "@wocart/storefront";
+import { getProductListView, getProductView, storefrontPath } from "@wocart/storefront";
+import type { ReadCache } from "@wocart/theme";
+import type { StoreFrontContent } from "@/theme/content/types";
+import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
+import { CATALOG_READ } from "@/theme/catalog/shared";
+import { imageSource } from "@/theme/utils/images";
+import { formatCurrency } from "@/theme/utils/money";
+import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
+import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
+
+type ConfigWithTemplates = StoreConfig & {
+  storefront_template?: string;
+  storefrontTemplate?: string;
+  productShowcaseStyle?: string;
+  storeSector?: string;
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    tiktok?: string | null;
+    snapchat?: string | null;
+    facebookUrl?: string | null;
+    instagramUrl?: string | null;
+    tiktokUrl?: string | null;
+    snapchatUrl?: string | null;
+  };
+};
+
+export async function loadCatalogProductsForMotion(
+  client: { products: { list: (opts?: { limit?: number }) => Promise<ProductList[]> } },
+  reads?: ReadCache,
+  limit = 24,
+): Promise<ProductList[]> {
+  if (reads) {
+    return reads.get(CATALOG_READ, () => client.products.list({ limit }).catch(() => [])).catch(() => []);
+  }
+  return client.products.list({ limit }).catch(() => []);
+}
+
+export function resolveEffectiveTemplate(params: {
+  url: URL;
+  config: StoreConfig;
+  abTemplate?: string | null;
+  builderTemplateId?: string | null;
+}): string {
+  const templateParam = params.url.searchParams.get("template");
+  const cfg = params.config as ConfigWithTemplates;
+  const savedTemplate = params.builderTemplateId || cfg.storefront_template || cfg.storefrontTemplate;
+  return templateParam ?? params.abTemplate ?? savedTemplate ?? "cosmos_boutique";
+}
+
+function matchNicheFromValue(value: string): NicheMotionTemplate | null {
+  const v = value.trim().toLowerCase();
+  if (!v) return null;
+  if (
+    v === "vitrine" ||
+    v === "vitrine_360_showroom" ||
+    v === "vitrine-360-showroom" ||
+    v === "vitrine-360"
+  ) {
+    return "vitrine";
+  }
+  if (
+    v === "solene" ||
+    v === "solene_3d_ring" ||
+    v === "solene-3d-ring-lookbook" ||
+    v === "solene-3d-ring"
+  ) {
+    return "solene";
+  }
+  if (
+    v === "hale" ||
+    v === "hale_editorial_tryon" ||
+    v === "hale-editorial-tryon"
+  ) {
+    return "hale";
+  }
+  if (
+    v === "urban-studio" ||
+    v === "urban_studio_editorial" ||
+    v === "urban-studio-editorial"
+  ) {
+    return "urban_studio";
+  }
+  if (
+    v === "velvetica" ||
+    v === "velvetica_dark_lookbook" ||
+    v === "velvetica-dark-lookbook"
+  ) {
+    return "velvetica";
+  }
+  if (
+    v === "dropso" ||
+    v === "dropso_editorial_dtc" ||
+    v === "dropso-editorial-dtc"
+  ) {
+    return "dropso";
+  }
+  if (
+    v === "watch-box" ||
+    v === "luxury_velvet_box" ||
+    v === "luxury_velvet_box_motion" ||
+    v === "luxury_pedestal" ||
+    v === "luxury-watch-velvet-box" ||
+    v === "watches_accessories"
+  ) {
+    return "watch_box";
+  }
+  if (
+    v === "trousseau" ||
+    v === "trousseau_lingerie" ||
+    v === "trousseau_lingerie_motion" ||
+    v === "trousseau-bridal-pack" ||
+    v === "luxury-satin-pajamas" ||
+    v === "boutique-lingerie-set"
+  ) {
+    return "trousseau";
+  }
+  if (
+    v === "appliances" ||
+    v === "tech" ||
+    v === "appliances_tech" ||
+    v === "appliances_electronics" ||
+    v === "tech_showcase_motion" ||
+    v === "appliance-smart-airfryer" ||
+    v === "appliance-espresso-barista" ||
+    v === "electronics-anc-smartwatch" ||
+    v === "electronics-pro-device"
+  ) {
+    return "appliances";
+  }
+  if (
+    v === "skincare" ||
+    v === "skincare_ritual" ||
+    v === "skincare-glow-serum" ||
+    v === "skincare-clear-routine" ||
+    v === "skincare-spf-shield"
+  ) {
+    return "skincare";
+  }
+  if (
+    v === "nails" ||
+    v === "press_on_nails" ||
+    v === "press-on-nails" ||
+    v === "nails-classic-french" ||
+    v === "nails-glossy-almond" ||
+    v === "nails-3box-bundle"
+  ) {
+    return "nails";
+  }
+  if (
+    v === "apparel" ||
+    v === "apparel_rail" ||
+    v === "apparel_rail_motion" ||
+    v === "clothing_rail" ||
+    v === "rail"
+  ) {
+    return "apparel";
+  }
+  if (
+    v === "perfume" ||
+    v === "perfumes" ||
+    v === "perfume_atelier" ||
+    v === "perfume_atelier_motion"
+  ) {
+    return "perfumes";
+  }
+  if (
+    v === "footwear" ||
+    v === "diagonal_staircase" ||
+    v === "diagonal_staircase_motion" ||
+    v === "diagonal"
+  ) {
+    return "footwear";
+  }
+  if (
+    v === "kids" ||
+    v === "kids_baby" ||
+    v === "kids_playful_stage" ||
+    v === "kids_playful_stage_motion"
+  ) {
+    return "kids_baby";
+  }
+  if (
+    v === "bridal" ||
+    v === "robe_blanche" ||
+    v === "bridal_runway" ||
+    v === "bridal_runway_motion"
+  ) {
+    return "robe_blanche";
+  }
+  if (
+    v === "gifts" ||
+    v === "gifts_boxes" ||
+    v === "gift_box_unveil" ||
+    v === "gift_box_unveil_motion"
+  ) {
+    return "gifts_boxes";
+  }
+  if (
+    v === "cosmetics" ||
+    v === "cosmetics_makeup" ||
+    v === "cosmetics_swatch_studio" ||
+    v === "cosmetics_swatch_studio_motion"
+  ) {
+    return "cosmetics_makeup";
+  }
+  if (v === "editorial" || v === "editorial_showcase_motion" || v === "editorial_general") {
+    return "editorial";
+  }
+  return null;
+}
+
+function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
+  if (!text) return null;
+  if (/trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(text)) {
+    return "trousseau";
+  }
+  if (/appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(text)) {
+    return "appliances";
+  }
+  if (/watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(text)) {
+    return "watch_box";
+  }
+  if (/skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(text)) {
+    return "skincare";
+  }
+  if (/press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(text)) {
+    return "nails";
+  }
+  if (/perfume|parfum|عطر|عطور|برفان/i.test(text)) {
+    return "perfumes";
+  }
+  if (/footwear|chaussure|sneaker|boots|حذاء|أحذية|باسكات|سبادري/i.test(text)) {
+    return "footwear";
+  }
+  if (/kids|baby|enfant|bébé|أطفال|رضيع|بيبي/i.test(text)) {
+    return "kids_baby";
+  }
+  if (/bridal|wedding|mari|robe_blanche|زفاف|عروس/i.test(text)) {
+    return "robe_blanche";
+  }
+  if (/gift|cadeau|coffret|هدية|هدايا|بوكس/i.test(text)) {
+    return "gifts_boxes";
+  }
+  if (/cosmetic|makeup|maquill|مكياج|روج|تجميل/i.test(text)) {
+    return "cosmetics_makeup";
+  }
+  return null;
+}
+
+export function resolveMotionTemplateKey(params: {
+  url: URL;
+  config: StoreConfig;
+  effectiveTemplate: string;
+  categoryText?: string;
+}): NicheMotionTemplate | null {
+  const templateParam = params.url.searchParams.get("template");
+  const showcaseParam = params.url.searchParams.get("showcase");
+  const cfg = params.config as ConfigWithTemplates;
+
+  // 1. Explicit storefront template (if not cosmos_boutique or auto_motion)
+  const fromTemplate = matchNicheFromValue(params.effectiveTemplate);
+  if (fromTemplate && fromTemplate !== "editorial") {
+    return fromTemplate;
+  }
+
+  // 2. Explicit ?showcase= URL override
+  if (showcaseParam) {
+    const fromShowcase = matchNicheFromValue(showcaseParam);
+    if (fromShowcase) return fromShowcase;
+  }
+
+  // 3. Saved niche / showcase style when no ?template= override forces cosmos/auto
+  if (!templateParam) {
+    const styleCandidate =
+      cfg.productShowcaseStyle ||
+      (typeof cfg.themeSettings?.productShowcaseStyle === "string" ? cfg.themeSettings.productShowcaseStyle : undefined);
+    if (styleCandidate && styleCandidate !== "auto_motion" && styleCandidate !== "grid") {
+      const fromStyle = matchNicheFromValue(styleCandidate);
+      if (fromStyle) return fromStyle;
+    }
+
+    if (params.categoryText) {
+      const fromKeywords = matchNicheFromKeywords(params.categoryText);
+      if (fromKeywords) return fromKeywords;
+    }
+
+    if (cfg.storeSector && params.effectiveTemplate === "auto_motion") {
+      const fromSector = matchNicheFromValue(cfg.storeSector);
+      if (fromSector && fromSector !== "editorial") return fromSector;
+    }
+  }
+
+  return "editorial";
+}
+
+export function buildMotionPayload(params: {
+  template: NicheMotionTemplate;
+  config: StoreConfig;
+  content: StoreFrontContent;
+  locale: string;
+  url: URL;
+  href: (path: string) => string;
+  products: ProductList[];
+  primaryProduct?: ProductDetail | Product | null;
+  landingImages?: string[];
+  productRoute?: "landing" | "product";
+}): Record<string, unknown> {
+  const { template, config, content, locale, url, href, products, primaryProduct, landingImages = [], productRoute = "landing" } = params;
+  const cfg = config as ConfigWithTemplates;
+  const routeFor = (handle: string) =>
+    href(productRoute === "landing" ? storefrontPath("landing", { slug: handle }) : storefrontPath("product", { handle }));
+
+  if (template === "vitrine") {
+    const listForVitrine = products.length > 0
+      ? products
+      : primaryProduct
+        ? [primaryProduct as unknown as ProductList]
+        : [];
+    return {
+      products: listForVitrine.map((product) => ({ product, href: routeFor(product.handle) })),
+      labels: {
+        all: content.allProductsSection,
+        featured: content.featuredSection,
+        newArrivals: content.newArrivalsSection,
+        bestSellers: content.bestSellersSection,
+        order: content.formSubmit,
+        details: content.productDescriptionTitle,
+        close: content.staircaseCloseQuickShop,
+        previous: content.staircasePrevAria,
+        next: content.staircaseNextAria,
+        quantity: content.formDeliverySection,
+        options: content.productDescriptionTitle,
+        showroom: content.navProducts,
+      },
+    };
+  }
+
+  if (template === "solene") {
+    const primarySolene = primaryProduct
+      ? [{
+          id: primaryProduct.id,
+          name: primaryProduct.name,
+          price: getProductView(primaryProduct as ProductDetail).basePrice,
+          image: primaryProduct.images[0] ? imageSource(primaryProduct.images[0].url, config.media, 900) : null,
+          sizes: primaryProduct.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name))?.values.slice(0, 5).map((v) => v.value),
+        }]
+      : [];
+    const rest = products
+      .filter((p) => p.id !== primaryProduct?.id)
+      .map((product) => ({
+        id: product.id,
+        name: product.name,
+        price: getProductListView(product).basePrice,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+        sizes: product.variantOptions?.find((opt) => /size|taille|مقاس/i.test(opt.name))?.values.slice(0, 5).map((v) => v.value),
+      }));
+    return { products: [...primarySolene, ...rest] };
+  }
+
+  if (
+    template === "watch_box" ||
+    template === "trousseau" ||
+    template === "appliances" ||
+    template === "skincare" ||
+    template === "nails"
+  ) {
+    const primaryEntry = primaryProduct
+      ? [{
+          id: primaryProduct.id,
+          name: primaryProduct.name,
+          price: getProductView(primaryProduct as ProductDetail).basePrice,
+          comparePrice: primaryProduct.compareAtPrice ?? undefined,
+          image: landingImages[0] ?? (primaryProduct.images[0] ? imageSource(primaryProduct.images[0].url, config.media, 900) : null),
+          images: [
+            ...landingImages,
+            ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
+          ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx),
+          variantId: getProductView(primaryProduct as ProductDetail).defaultVariant?.id ?? null,
+          capacities: template === "appliances"
+            ? primaryProduct.variantOptions?.find((opt) => /size|capacity|storage|edition|سعة|حجم|ذاكرة/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
+            : undefined,
+        }]
+      : [];
+    const rest = products
+      .filter((p) => p.id !== primaryProduct?.id)
+      .map((product) => ({
+        id: product.id,
+        name: product.name,
+        price: getProductListView(product).basePrice,
+        comparePrice: product.compareAtPrice ?? undefined,
+        image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+        capacities: template === "appliances"
+          ? product.variantOptions?.find((opt) => /size|capacity|storage|edition|سعة|حجم|ذاكرة/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
+          : undefined,
+      }));
+    return { products: [...primaryEntry, ...rest] };
+  }
+
+  if (
+    template === "apparel" ||
+    template === "perfumes" ||
+    template === "footwear" ||
+    template === "kids_baby" ||
+    template === "robe_blanche" ||
+    template === "gifts_boxes" ||
+    template === "cosmetics_makeup"
+  ) {
+    const list = products.map((p) => ({
+      id: p.id,
+      name: p.name,
+      price: getProductListView(p).basePrice,
+      comparePrice: p.compareAtPrice ?? undefined,
+      images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)].filter(Boolean) as string[] : [],
+    }));
+    if (list.length === 0 && primaryProduct) {
+      list.push({
+        id: primaryProduct.id,
+        name: primaryProduct.name,
+        price: getProductView(primaryProduct as ProductDetail).basePrice,
+        comparePrice: primaryProduct.compareAtPrice ?? undefined,
+        images: primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean) as string[],
+      });
+    }
+    return { products: list };
+  }
+
+  if (template === "dropso") {
+    const dropsoProducts = products.map((product) => ({
+      id: product.id,
+      name: product.name,
+      price: getProductListView(product).basePrice,
+      comparePrice: product.compareAtPrice ?? undefined,
+      image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
+      href: routeFor(product.handle),
+    }));
+    const primaryView = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
+    const primaryPayload = primaryProduct && primaryView
+      ? {
+          id: primaryProduct.id,
+          name: primaryProduct.name,
+          price: primaryView.basePrice,
+          comparePrice: primaryProduct.compareAtPrice ?? undefined,
+          image: landingImages[0] ?? (primaryProduct.images[0] ? imageSource(primaryProduct.images[0].url, config.media, 900) : null),
+          description: primaryProduct.description ?? null,
+          variantId: primaryView.defaultVariant?.id ?? null,
+        }
+      : dropsoProducts[0] ?? null;
+    const social = cfg.social;
+    return {
+      products: dropsoProducts,
+      primaryProduct: primaryPayload,
+      crossSellProduct: dropsoProducts.find((p) => p.id !== primaryProduct?.id) ?? dropsoProducts[1] ?? null,
+      storeName: config.name,
+      homeHref: href("/"),
+      catalogHref: href(storefrontPath("catalog")),
+      socialLinks: {
+        whatsapp: storeWhatsApp({ config, content }, primaryProduct ? { kind: "product", product: primaryProduct.name, url: url.href } : { kind: "general", url: url.href })?.href ?? null,
+        facebook: social?.facebookUrl ?? social?.facebook ?? null,
+        instagram: social?.instagramUrl ?? social?.instagram ?? null,
+        tiktok: social?.tiktokUrl ?? social?.tiktok ?? null,
+        snapchat: social?.snapchatUrl ?? social?.snapchat ?? null,
+      },
+    };
+  }
+
+  if (template === "urban_studio") {
+    return {
+      data: buildUrbanStudioShowcaseData(products, config.media, primaryProduct ?? null, landingImages),
+    };
+  }
+
+  if (template === "velvetica") {
+    return {
+      data: buildVelveticaShowcaseData(products, config.media, content, primaryProduct ?? null, landingImages),
+      storeName: config.name,
+      homeHref: href("/"),
+      catalogHref: href(storefrontPath("catalog")),
+      searchHref: href(storefrontPath("search")),
+    };
+  }
+
+  if (template === "hale" && primaryProduct) {
+    const view = getProductView(primaryProduct as ProductDetail);
+    const images = [
+      ...landingImages,
+      ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
+    ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx).slice(0, 8);
+    return {
+      product: {
+        id: primaryProduct.id,
+        name: primaryProduct.name,
+        price: formatCurrency(view.basePrice, config.currencySymbol, locale),
+        currency: config.currencySymbol,
+        images,
+      },
+    };
+  }
+
+  // Editorial default
+  if (!primaryProduct) {
+    return {};
+  }
+  const view = getProductView(primaryProduct as ProductDetail);
+  const images = [
+    ...landingImages,
+    ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
+  ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx);
+  return {
+    product: {
+      id: primaryProduct.id,
+      name: primaryProduct.name,
+      price: view.basePrice,
+      comparePrice: primaryProduct.compareAtPrice ?? undefined,
+      images,
+      description: primaryProduct.description ?? undefined,
+      variants: primaryProduct.variants.map((v) => ({
+        id: v.id,
+        name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+        options: v.variations,
+        price: v.price,
+        inventory: v.inventory,
+      })),
+      offers: primaryProduct.offers.map((o) => ({
+        id: o.id,
+        quantity: o.triggerQuantity,
+        price: o.rewardUnitPrice ?? undefined,
+        label: o.name,
+      })),
+    },
+    products: products.slice(0, 6).map((p) => ({
+      id: p.id,
+      name: p.name,
+      price: getProductListView(p).basePrice,
+      comparePrice: p.compareAtPrice ?? undefined,
+      images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)] : [],
+    })),
+  };
+}

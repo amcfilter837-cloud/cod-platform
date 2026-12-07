@@ -14,6 +14,7 @@ const UrbanStudioStorefrontMotion = lazy(() => import("./UrbanStudioStorefrontMo
 const VelveticaDarkLookbookMotion = lazy(() => import("./VelveticaDarkLookbookMotion"));
 const HaleEditorialTryOnMotion = lazy(() => import("./HaleEditorialTryOnMotion"));
 const EditorialShowcaseMotion = lazy(() => import("./EditorialShowcaseMotion"));
+const MotionShowcase = lazy(() => import("./MotionShowcase"));
 
 export type NicheMotionTemplate =
   | "vitrine"
@@ -27,7 +28,14 @@ export type NicheMotionTemplate =
   | "urban_studio"
   | "velvetica"
   | "hale"
-  | "editorial";
+  | "editorial"
+  | "apparel"
+  | "perfumes"
+  | "footwear"
+  | "kids_baby"
+  | "robe_blanche"
+  | "gifts_boxes"
+  | "cosmetics_makeup";
 
 export interface NicheMotionLoaderProps {
   template: NicheMotionTemplate;
@@ -152,6 +160,69 @@ export default function NicheMotionLoader({
             currency={currency}
             product={payload.product as never}
             products={(payload.products as never[]) ?? undefined}
+          />
+        )}
+        {template === "apparel" && (
+          <MotionShowcase
+            mode="apparel_rail_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "perfumes" && (
+          <MotionShowcase
+            mode="perfume_atelier_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "footwear" && (
+          <MotionShowcase
+            mode="diagonal_staircase_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "kids_baby" && (
+          <MotionShowcase
+            mode="kids_playful_stage_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "robe_blanche" && (
+          <MotionShowcase
+            mode="bridal_runway_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "gifts_boxes" && (
+          <MotionShowcase
+            mode="gift_box_unveil_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "cosmetics_makeup" && (
+          <MotionShowcase
+            mode="cosmetics_swatch_studio_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
           />
         )}
       </Suspense>
