@@ -11,6 +11,16 @@ const hasFlag = (name) => args.includes(`--${name}`);
 const mode = getArg('mode') || process.env.SIM_MODE || 'live';
 const isLocal = mode === 'local';
 const dryRun = hasFlag('dry-run') || process.env.DRY_RUN === '1';
+const requestedTemplate = getArg('template') || process.env.SIM_TEMPLATE || '';
+const requestedShowcase = getArg('showcase') || process.env.SIM_SHOWCASE || '';
+const cycleShowcases = hasFlag('cycle-showcases') || process.env.SIM_CYCLE_SHOWCASES === '1';
+
+function withTemplateAndShowcase(rawUrl, template = requestedTemplate, showcase = requestedShowcase) {
+  const url = new URL(rawUrl);
+  if (template) url.searchParams.set('template', template);
+  if (showcase) url.searchParams.set('showcase', showcase);
+  return url.toString();
+}
 
 const STOREFRONT_URL =
   getArg('url') ||
@@ -216,6 +226,17 @@ try {
     } else {
       mountStopBar();
     }
+    document.addEventListener('astro:page-load', mountStopBar);
+    document.addEventListener('astro:after-swap', mountStopBar);
+    const ensureTimer = setInterval(() => {
+      if (window.__PARTIX_AGENT_STOP__) {
+        clearInterval(ensureTimer);
+        return;
+      }
+      if (!document.getElementById('partix-agent-stop-bar') && (document.body || document.documentElement)) {
+        mountStopBar();
+      }
+    }, 600);
   });
 
   const page = await context.newPage();
@@ -229,50 +250,148 @@ try {
     }, text).catch(() => {});
   };
 
+  const inspectMotionAndTemplate = async (label) => {
+    checkAborted();
+    const state = await page.evaluate(() => {
+      const islands = Array.from(document.querySelectorAll('astro-island'));
+      const motionNodes = Array.from(
+        document.querySelectorAll('[data-showcase], [data-motion-template], [data-template], [class*="motion"], [style*="transform"]')
+      );
+      const showcaseAttrs = Array.from(document.querySelectorAll('[data-showcase]'))
+        .map((el) => el.getAttribute('data-showcase'))
+        .filter(Boolean);
+      const templateAttrs = Array.from(document.querySelectorAll('[data-motion-template], [data-template]'))
+        .map((el) => el.getAttribute('data-motion-template') || el.getAttribute('data-template'))
+        .filter(Boolean);
+      const urlParams = new URLSearchParams(window.location.search);
+      return {
+        url: window.location.href,
+        astroIslands: islands.length,
+        hydratedIslands: islands.filter((el) => !el.hasAttribute('ssr') || el.childElementCount > 0).length,
+        motionNodeCount: motionNodes.length,
+        showcaseAttrs: [...new Set(showcaseAttrs)],
+        templateAttrs: [...new Set(templateAttrs)],
+        queryTemplate: urlParams.get('template'),
+        queryShowcase: urlParams.get('showcase'),
+      };
+    });
+    console.log(`[Motion/Template:${label}]`, state);
+    return state;
+  };
+
   checkAborted();
-  console.log(`[Step 1] Opening Storefront (${mode}${dryRun ? ', dry-run' : ''}):`, STOREFRONT_URL);
-  await page.goto(STOREFRONT_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await updateStatus('الخطوة 1 (المشتري): فحص الواجهة وشريط الرئيسية وتواصل معنا');
+  const entryStorefrontUrl = withTemplateAndShowcase(STOREFRONT_URL);
+  console.log(`[Step 1] Opening Storefront (${mode}${dryRun ? ', dry-run' : ''}):`, entryStorefrontUrl);
+  await page.goto(entryStorefrontUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.waitForTimeout(700);
+  await updateStatus('الخطوة 1 (المشتري): فحص الواجهة والأقسام وشريط الرئيسية وتواصل معنا');
   checkAborted();
 
   const homeInspect = await page.evaluate(() => {
     const bodyText = document.body?.innerText || '';
+    const header = document.querySelector('header');
+    const footer = document.querySelector('footer');
+    const sections = document.querySelectorAll('main section, section').length;
     const productCards = document.querySelectorAll('article, .product-card, a[href*="/lp/"], a[href*="/product"]').length;
+    const lpLinks = document.querySelectorAll('a[href*="/lp/"]').length;
+    const floatingBar = document.querySelector('.lp-floating-bar-root, [data-floating-bar]');
+    const homeLinks = Array.from(document.querySelectorAll('a, button')).filter((el) =>
+      /^(الرئيسية|Home|Accueil)$/i.test((el.textContent || '').trim())
+    );
+    const contactLinks = Array.from(document.querySelectorAll('a, button')).filter((el) =>
+      /^(تواصل معنا|Contact|Contacter|Contact us)$/i.test((el.textContent || '').trim())
+    );
+    const floatingRect = floatingBar ? floatingBar.getBoundingClientRect() : null;
+    const isBottomLeft = floatingRect
+      ? floatingRect.bottom > window.innerHeight * 0.5 && floatingRect.left < window.innerWidth * 0.5
+      : false;
     return {
-      hasHome: bodyText.includes('الرئيسية') || bodyText.includes('Home'),
-      hasContact: bodyText.includes('تواصل معنا') || bodyText.includes('Contact'),
+      hasHeader: Boolean(header),
+      hasFooter: Boolean(footer),
+      sections,
       productCards,
+      lpLinks,
+      hasFloatingBar: Boolean(floatingBar),
+      floatingBarBottomLeft: isBottomLeft,
+      hasHome: bodyText.includes('الرئيسية') || bodyText.includes('Home') || homeLinks.length > 0,
+      hasContact: bodyText.includes('تواصل معنا') || bodyText.includes('Contact') || contactLinks.length > 0,
     };
   });
   console.log('[Step 1] Storefront inspection:', homeInspect);
+  await inspectMotionAndTemplate('storefront-home');
 
-  const lpLink = page.locator('a[href*="/lp/"], a[href*="/product"], a[href*="/products"], a[href*="showcase="]').first();
-  if ((await lpLink.count()) > 0) {
-    await lpLink.click().catch(() => {});
+  const lpOnlyLink = page.locator('a[href*="/lp/"]').first();
+  const productFallbackLink = page.locator('a[href*="/product"], a[href*="/products"], a[href*="showcase="]').first();
+  let navigatedToProduct = false;
+
+  if ((await lpOnlyLink.count()) > 0) {
+    const href = await lpOnlyLink.getAttribute('href').catch(() => null);
+    console.log('[Step 1 -> 2] Clicking /lp/ product link:', href);
+    await lpOnlyLink.scrollIntoViewIfNeeded().catch(() => {});
+    await lpOnlyLink.click().catch(() => {});
     await page.waitForLoadState('domcontentloaded').catch(() => {});
+    navigatedToProduct = true;
+  } else if ((await productFallbackLink.count()) > 0) {
+    const href = await productFallbackLink.getAttribute('href').catch(() => null);
+    console.log('[Step 1 -> 2] No /lp/ link found; clicking fallback product link:', href);
+    await productFallbackLink.scrollIntoViewIfNeeded().catch(() => {});
+    await productFallbackLink.click().catch(() => {});
+    await page.waitForLoadState('domcontentloaded').catch(() => {});
+    navigatedToProduct = true;
   } else {
-    const fallbackUrl = new URL('?showcase=footwear', STOREFRONT_URL).toString();
+    const fallbackUrl = withTemplateAndShowcase(STOREFRONT_URL, requestedTemplate, requestedShowcase || 'footwear');
+    console.log('[Step 1 -> 2] No product link found; navigating to showcase fallback:', fallbackUrl);
     await page.goto(fallbackUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
   }
+
+  if (navigatedToProduct && (requestedTemplate || requestedShowcase)) {
+    const targetWithParams = withTemplateAndShowcase(page.url());
+    if (targetWithParams !== page.url()) {
+      await page.goto(targetWithParams, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    }
+  }
+  await page.waitForTimeout(700);
   checkAborted();
 
-  await updateStatus('الخطوة 2 (المشتري): التفاعل مع العرض ونموذج الطلب (69 ولاية)');
+  await updateStatus('الخطوة 2 (المشتري): فحص Framer Motion ونموذج الطلب (69 ولاية)');
   console.log('[Step 2] Interacting with showcase & 69-Wilaya COD form on:', page.url());
+  await inspectMotionAndTemplate('product-or-lp');
 
-  const showcaseCard = page.locator('[data-showcase], [class*="motion"], article, .product-card').first();
+  if (cycleShowcases) {
+    const samples = [
+      { template: requestedTemplate || 'solene', showcase: requestedShowcase || 'perfume' },
+      { template: requestedTemplate || 'velvetica', showcase: requestedShowcase || 'apparel' },
+    ];
+    for (const sample of samples) {
+      checkAborted();
+      const sampleUrl = withTemplateAndShowcase(page.url(), sample.template, sample.showcase);
+      console.log(`[Step 2] Cycling showcase/template check: ${sample.template} / ${sample.showcase}`);
+      await page.goto(sampleUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForTimeout(500);
+      await inspectMotionAndTemplate(`cycle-${sample.template}-${sample.showcase}`);
+    }
+  }
+
+  const showcaseCard = page.locator('[data-showcase], [data-motion-template], astro-island, [class*="motion"], article, .product-card').first();
   if ((await showcaseCard.count()) > 0) {
     await showcaseCard.scrollIntoViewIfNeeded().catch(() => {});
     await showcaseCard.hover().catch(() => {});
+    const swatchBtn = showcaseCard.locator('button[aria-label], [role="button"]').first();
+    if ((await swatchBtn.count()) > 0 && (await swatchBtn.isVisible().catch(() => false))) {
+      await swatchBtn.click().catch(() => {});
+    }
   }
   checkAborted();
 
   const stopDeskToggle = page.getByText(/Stop-Desk|مكتب|توصيل للمكتب/i).first();
   const domicileToggle = page.getByText(/À Domicile|للمنزل|توصيل للمنزل/i).first();
   if ((await stopDeskToggle.count()) > 0) {
+    await stopDeskToggle.scrollIntoViewIfNeeded().catch(() => {});
     await stopDeskToggle.click().catch(() => {});
     console.log('[Step 2] Toggled Stop-Desk option');
   }
   if ((await domicileToggle.count()) > 0) {
+    await domicileToggle.scrollIntoViewIfNeeded().catch(() => {});
     await domicileToggle.click().catch(() => {});
     console.log('[Step 2] Toggled À Domicile option');
   }
@@ -295,7 +414,17 @@ try {
     const options = await wilayaSelect.locator('option').count();
     if (options > 1) {
       await wilayaSelect.selectOption({ index: 1 }).catch(() => {});
-      console.log('[Step 2] Selected Wilaya option index 1');
+      console.log(`[Step 2] Selected Wilaya option index 1 (${options} total options)`);
+      await page.waitForTimeout(400);
+    }
+  }
+
+  const communeSelect = page.locator('select[name*="commune" i], select[id*="commune" i]').first();
+  if ((await communeSelect.count()) > 0 && (await communeSelect.isEnabled().catch(() => false))) {
+    const cOptions = await communeSelect.locator('option').count();
+    if (cOptions > 1) {
+      await communeSelect.selectOption({ index: 1 }).catch(() => {});
+      console.log('[Step 2] Selected Commune option index 1');
     }
   }
   checkAborted();
@@ -306,9 +435,17 @@ try {
     if (dryRun) {
       console.log('[Step 2] Dry-run enabled — COD Order submit button ready:', isEnabled);
     } else if (isEnabled) {
+      const beforeUrl = page.url();
       await submitBtn.click().catch(() => {});
-      await page.waitForTimeout(1200);
-      console.log('[Step 2] Submitted simulated COD order.');
+      await page.waitForTimeout(1500);
+      const confirmation = await page.evaluate(() => {
+        const text = document.body?.innerText || '';
+        return {
+          url: window.location.href,
+          isThankYou: /thank-you|merci|شكرا|شكراً/i.test(window.location.href + ' ' + text),
+        };
+      });
+      console.log('[Step 2] Submitted simulated COD order:', { beforeUrl, ...confirmation });
       await cleanupTestOrders();
     } else {
       console.log('[Step 2] COD Order submit button found but disabled.');
