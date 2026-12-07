@@ -1,5 +1,36 @@
-const STOREFRONT_URL = 'https://partix-storefront.amcfilter837.workers.dev/';
-const DASHBOARD_URL = 'https://partix-dashboard.amcfilter837.workers.dev/';
+const args = process.argv.slice(2);
+
+function getArg(name) {
+  const prefix = `--${name}=`;
+  const found = args.find((a) => a.startsWith(prefix));
+  return found ? found.slice(prefix.length) : null;
+}
+
+const hasFlag = (name) => args.includes(`--${name}`);
+
+const mode = getArg('mode') || process.env.SIM_MODE || 'live';
+const isLocal = mode === 'local';
+const dryRun = hasFlag('dry-run') || process.env.DRY_RUN === '1';
+
+const STOREFRONT_URL =
+  getArg('url') ||
+  process.env.STOREFRONT_URL ||
+  (isLocal ? 'http://localhost:4322/' : 'https://partix-storefront.amcfilter837.workers.dev/');
+
+const DASHBOARD_URL =
+  getArg('dashboard-url') ||
+  process.env.DASHBOARD_URL ||
+  (isLocal ? 'http://localhost:4321/' : 'https://partix-dashboard.amcfilter837.workers.dev/');
+
+const API_URL =
+  getArg('api-url') ||
+  process.env.COD_SERVER_URL ||
+  (isLocal ? 'http://localhost:8787' : 'https://partix-api.amcfilter837.workers.dev');
+
+const API_TOKEN = process.env.PARTIX_API_TOKEN || process.env.COD_API_TOKEN || '';
+
+const parsedSlowMo = Number(getArg('slow-mo') ?? process.env.SLOW_MO ?? 350);
+const slowMo = Number.isFinite(parsedSlowMo) && parsedSlowMo >= 0 ? parsedSlowMo : 350;
 
 let chromium;
 try {
@@ -43,6 +74,58 @@ function checkAborted() {
   }
 }
 
+async function launchVisibleBrowser() {
+  const attempts = [
+    { headless: false, channel: 'chrome', slowMo, args: ['--start-maximized'] },
+    { headless: false, slowMo, args: ['--start-maximized'] },
+    { headless: false, slowMo },
+  ];
+
+  let lastErr = null;
+  for (const opts of attempts) {
+    try {
+      return await chromium.launch(opts);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  const msg = String(lastErr?.message || lastErr);
+  if (msg.includes('Executable') || msg.includes('playwright install') || msg.includes('browserType.launch')) {
+    console.error('Chromium is not installed or failed to launch. Run:\nnpm i -D playwright && npx playwright install chromium');
+    process.exit(1);
+  }
+  throw lastErr;
+}
+
+async function cleanupTestOrders() {
+  if (!API_TOKEN) return;
+  try {
+    const res = await fetch(`${API_URL.replace(/\/$/, '')}/api/orders?search=${encodeURIComponent('[TEST-SIMULATION]')}`, {
+      headers: { Authorization: `Bearer ${API_TOKEN}` },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const orders = Array.isArray(data?.orders) ? data.orders : Array.isArray(data?.data) ? data.data : [];
+    let cleaned = 0;
+    for (const order of orders) {
+      const customerName = String(order?.customerName || order?.customer_name || '');
+      if (customerName.includes('[TEST-SIMULATION]') && order?.id) {
+        const del = await fetch(`${API_URL.replace(/\/$/, '')}/api/orders/${order.id}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${API_TOKEN}` },
+        });
+        if (del.ok) cleaned += 1;
+      }
+    }
+    if (cleaned > 0) {
+      console.log(`[CLEANUP] Removed ${cleaned} [TEST-SIMULATION] order(s) via API.`);
+    }
+  } catch (err) {
+    console.warn('[CLEANUP] Skipped API cleanup:', err?.message || err);
+  }
+}
+
 process.on('SIGINT', async () => {
   aborted = true;
   console.log('\n[STOP] Agent Browser stopped by user (SIGINT) / تم إيقاف Agent Browser بواسطة المستخدم');
@@ -51,31 +134,16 @@ process.on('SIGINT', async () => {
 });
 
 try {
-  try {
-    browser = await chromium.launch({
-      headless: false,
-      slowMo: 350,
-      args: ['--start-maximized'],
-    });
-  } catch (err) {
-    const msg = String(err?.message || err);
-    if (msg.includes('Executable') || msg.includes('playwright install') || msg.includes('browserType.launch')) {
-      console.error('Chromium is not installed or failed to launch. Run:\nnpm i -D playwright && npx playwright install chromium');
-      process.exit(1);
-    }
-    browser = await chromium.launch({ headless: false, slowMo: 350 });
-  }
-
+  browser = await launchVisibleBrowser();
   context = await browser.newContext({ viewport: null });
-  const page = await context.newPage();
 
-  await page.exposeFunction('__partixStopAgent', async () => {
+  await context.exposeFunction('__partixStopAgent', async () => {
     aborted = true;
     console.log('[STOP] Agent Browser stopped by user / تم إيقاف Agent Browser بواسطة المستخدم');
     await closeSafely();
   });
 
-  await page.addInitScript(() => {
+  await context.addInitScript(() => {
     const mountStopBar = () => {
       if (document.getElementById('partix-agent-stop-bar')) return;
       const bar = document.createElement('div');
@@ -150,6 +218,8 @@ try {
     }
   });
 
+  const page = await context.newPage();
+
   const updateStatus = async (text) => {
     checkAborted();
     await page.evaluate((msg) => {
@@ -160,31 +230,34 @@ try {
   };
 
   checkAborted();
-  console.log('[Step 1] Opening Storefront:', STOREFRONT_URL);
+  console.log(`[Step 1] Opening Storefront (${mode}${dryRun ? ', dry-run' : ''}):`, STOREFRONT_URL);
   await page.goto(STOREFRONT_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await updateStatus('الخطوة 1: فحص شريط الرئيسية وتواصل معنا');
+  await updateStatus('الخطوة 1 (المشتري): فحص الواجهة وشريط الرئيسية وتواصل معنا');
   checkAborted();
 
-  const navCheck = await page.evaluate(() => {
+  const homeInspect = await page.evaluate(() => {
     const bodyText = document.body?.innerText || '';
+    const productCards = document.querySelectorAll('article, .product-card, a[href*="/lp/"], a[href*="/product"]').length;
     return {
       hasHome: bodyText.includes('الرئيسية') || bodyText.includes('Home'),
       hasContact: bodyText.includes('تواصل معنا') || bodyText.includes('Contact'),
+      productCards,
     };
   });
-  console.log('[Step 1] Floating Home & Contact bar check:', navCheck);
+  console.log('[Step 1] Storefront inspection:', homeInspect);
 
-  const productLink = page.locator('a[href*="/product"], a[href*="/products"], a[href*="showcase="]').first();
-  if ((await productLink.count()) > 0) {
-    await productLink.click().catch(() => {});
+  const lpLink = page.locator('a[href*="/lp/"], a[href*="/product"], a[href*="/products"], a[href*="showcase="]').first();
+  if ((await lpLink.count()) > 0) {
+    await lpLink.click().catch(() => {});
     await page.waitForLoadState('domcontentloaded').catch(() => {});
   } else {
-    await page.goto(`${STOREFRONT_URL}?showcase=footwear`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    const fallbackUrl = new URL('?showcase=footwear', STOREFRONT_URL).toString();
+    await page.goto(fallbackUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
   }
   checkAborted();
 
-  await updateStatus('الخطوة 2: التفاعل مع العرض ونموذج الطلب (69 ولاية)');
-  console.log('[Step 2] Interacting with showcase & 69-Wilaya COD form...');
+  await updateStatus('الخطوة 2 (المشتري): التفاعل مع العرض ونموذج الطلب (69 ولاية)');
+  console.log('[Step 2] Interacting with showcase & 69-Wilaya COD form on:', page.url());
 
   const showcaseCard = page.locator('[data-showcase], [class*="motion"], article, .product-card').first();
   if ((await showcaseCard.count()) > 0) {
@@ -205,14 +278,14 @@ try {
   }
   checkAborted();
 
-  const nameInput = page.locator('input[name*="name" i], input[placeholder*="الاسم" i], input[placeholder*="name" i]').first();
-  if ((await nameInput.count()) > 0) {
+  const nameInput = page.locator('input:not([type="hidden"])[name*="name" i], input:not([type="hidden"])[placeholder*="الاسم" i], input:not([type="hidden"])[placeholder*="name" i]').first();
+  if (await nameInput.isVisible().catch(() => false)) {
     await nameInput.fill('[TEST-SIMULATION] Buyer');
     console.log('[Step 2] Filled Buyer name: [TEST-SIMULATION] Buyer');
   }
 
-  const phoneInput = page.locator('input[type="tel"], input[name*="phone" i], input[placeholder*="الهاتف" i], input[placeholder*="phone" i]').first();
-  if ((await phoneInput.count()) > 0) {
+  const phoneInput = page.locator('input[type="tel"], input:not([type="hidden"])[name*="phone" i], input:not([type="hidden"])[placeholder*="الهاتف" i], input:not([type="hidden"])[placeholder*="phone" i]').first();
+  if (await phoneInput.isVisible().catch(() => false)) {
     await phoneInput.fill('0550000000');
     console.log('[Step 2] Filled Buyer phone: 0550000000');
   }
@@ -230,12 +303,21 @@ try {
   const submitBtn = page.locator('button[type="submit"], button:has-text("تأكيد"), button:has-text("اطلب"), button:has-text("Order")').first();
   if ((await submitBtn.count()) > 0) {
     const isEnabled = await submitBtn.isEnabled().catch(() => false);
-    console.log('[Step 2] COD Order submit button ready:', isEnabled);
+    if (dryRun) {
+      console.log('[Step 2] Dry-run enabled — COD Order submit button ready:', isEnabled);
+    } else if (isEnabled) {
+      await submitBtn.click().catch(() => {});
+      await page.waitForTimeout(1200);
+      console.log('[Step 2] Submitted simulated COD order.');
+      await cleanupTestOrders();
+    } else {
+      console.log('[Step 2] COD Order submit button found but disabled.');
+    }
   } else {
     console.log('[Step 2] COD Order form submit button not found on current view');
   }
 
-  await updateStatus('الخطوة 3: فتح لوحة تحكم البائع والتحقق');
+  await updateStatus('الخطوة 3 (البائع): فتح لوحة تحكم البائع والتحقق');
   checkAborted();
   console.log('[Step 3] Opening Seller Dashboard:', DASHBOARD_URL);
   await page.goto(DASHBOARD_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -250,7 +332,7 @@ try {
   });
   console.log('[Step 3] Dashboard loaded:', dashboardInfo);
   if (dashboardInfo.hasTestArtifacts) {
-    console.log('[Step 3] Found [TEST-SIMULATION] artifacts in dashboard view (logged for cleanup).');
+    console.log('[Step 3] Found [TEST-SIMULATION] artifacts in dashboard view.');
   }
 
   await updateStatus('اكتملت محاكاة Seller ↔ Buyer بنجاح ✓');
