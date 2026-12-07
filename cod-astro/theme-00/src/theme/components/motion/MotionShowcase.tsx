@@ -20,6 +20,8 @@ export interface MotionShowcaseProduct {
   price: number;
   comparePrice?: number;
   images: string[];
+  href?: string;
+  colors?: Array<{ label: string; hex: string; image?: string }>;
 }
 
 interface Props {
@@ -107,7 +109,15 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
     );
   }
   if (mode === "apparel_rail_motion") {
-    return wrap(<ApparelRailMotion><ProductStrip products={products} title={title} /></ApparelRailMotion>);
+    return wrap(
+      <ApparelRailMotion
+        products={products}
+        content={content}
+        isRTL={isRTL}
+        currency={currency}
+        title={title}
+      />
+    );
   }
   if (mode === "perfume_atelier_motion") {
     return wrap(<PerfumeAtelierMotion><ProductStrip products={products} title={title} /></PerfumeAtelierMotion>);

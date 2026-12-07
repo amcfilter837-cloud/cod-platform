@@ -10,7 +10,7 @@ export const enHome: HomeStrings = {
   trust1Title: "Cash on delivery",
   trust2Title: "Delivery across Algeria",
   trust3Title: "We call to confirm your order",
-  heroCtaPrimary: "Shop now",
+  heroCtaPrimary: "Shop the Collection",
   heroCtaSecondary: "Best sellers",
   categoriesSection: "Shop by category",
   featuredSection: "Picked for you",

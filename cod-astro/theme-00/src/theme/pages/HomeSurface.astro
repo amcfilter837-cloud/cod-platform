@@ -76,6 +76,7 @@ const motionPayload = resolvedMotionTemplate
   <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) && (
     <div
+      class="page-wrap"
       data-ab-test-id={abAssignment?.abTestId}
       data-ab-variant={abAssignment?.variant}
       data-template-variant={abAssignment?.variant ?? effectiveTemplate}

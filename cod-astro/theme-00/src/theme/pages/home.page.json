@@ -3,7 +3,7 @@
   "surface": "home",
   "sections": [
     { "id": "cmp_h1hero", "type": "hero", "props": { "scheme": "scheme-3" } },
-    { "id": "cmp_h1strip", "type": "marquee", "props": {} },
+    { "id": "cmp_h1strip", "type": "marquee", "props": { "scheme": "scheme-2" } },
     { "id": "cmp_h2cats", "type": "category-cards", "props": { "scheme": "scheme-1" } },
     {
       "id": "cmp_h3picks",

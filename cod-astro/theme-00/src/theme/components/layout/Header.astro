@@ -75,14 +75,34 @@ const centered = logoPosition === "center";
     <div class="header-end">
       {showLanguage && <LanguageSwitcher />}
       {showSearch && (
-        <a href={store.href("/search")} class="icon-btn" aria-label={content.searchLabel}>
+        <button type="button" popovertarget="header-search-panel" class="icon-btn header-search-trigger" aria-label={content.searchLabel}>
           <Icon name="heroicons:magnifying-glass" aria-hidden="true" />
-        </a>
+        </button>
       )}
       {config.cartEnabled && <CartBadge content={content} />}
     </div>
   </div>
 </header>
+
+{showSearch && (
+  <div id="header-search-panel" popover class:list={["header-search-panel", schemeClass(scheme)]}>
+    <form action={store.href("/search")} method="get" class="header-search-form frame">
+      <Icon name="heroicons:magnifying-glass" class="header-search-icon" aria-hidden="true" />
+      <input
+        type="search"
+        name="q"
+        class="header-search-input"
+        placeholder={content.searchPlaceholder}
+        aria-label={content.searchLabel}
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-primary header-search-submit">{content.searchSubmit}</button>
+      <button type="button" popovertarget="header-search-panel" popovertargetaction="hide" class="icon-btn" aria-label={content.navMenuClose}>
+        <Icon name="heroicons:x-mark" aria-hidden="true" />
+      </button>
+    </form>
+  </div>
+)}
 
 {links.length > 0 && (
   <nav id="site-menu" popover class:list={["site-menu", schemeClass(scheme)]} aria-label={content.ariaMainNavigation}>
@@ -115,6 +135,9 @@ const centered = logoPosition === "center";
   .site-header {
     position: relative;
     z-index: 50;
+    background: var(--clr-nav-bg);
+    backdrop-filter: blur(12px) saturate(1.6);
+    -webkit-backdrop-filter: blur(12px) saturate(1.6);
     border-bottom: 1px solid var(--clr-border);
     transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
@@ -122,9 +145,58 @@ const centered = logoPosition === "center";
     position: sticky;
     top: 0;
     background: var(--clr-nav-bg);
-    backdrop-filter: saturate(1.8) blur(16px);
-    -webkit-backdrop-filter: saturate(1.8) blur(16px);
+    backdrop-filter: blur(12px) saturate(1.6);
+    -webkit-backdrop-filter: blur(12px) saturate(1.6);
     box-shadow: 0 1px 0 var(--clr-border), var(--shadow-sm);
+  }
+  .header-search-panel {
+    position: fixed;
+    inset: 0 0 auto 0;
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--clr-border);
+    background: var(--clr-nav-bg);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: var(--shadow-md);
+  }
+  .header-search-panel::backdrop {
+    background: var(--clr-overlay);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  .header-search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .header-search-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    color: var(--clr-muted);
+  }
+  .header-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    background: var(--clr-field);
+    color: var(--clr-ink);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-input);
+    font-size: var(--text-sm);
+  }
+  .header-search-input:focus {
+    outline: 2px solid var(--clr-ink);
+    outline-offset: -1px;
+  }
+  .header-search-submit {
+    flex: none;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
   }
   /* A phone: the menu, the logo in the middle, the icons. A wide screen: the
      logo, the menu in the middle, the icons — or the menu around a centered logo. */

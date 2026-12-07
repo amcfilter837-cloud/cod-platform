@@ -22,7 +22,7 @@ export const header = defineComponent({
       label: FIELD.logoPosition,
       options: ["start", "center"],
       optionLabels: { start: OPTION.start, center: OPTION.center },
-      default: "start",
+      default: "center",
       display: "segmented",
     },
     { key: "logoWidth", kind: "number", label: FIELD.logoWidth, min: 80, max: 240, step: 10, default: 140, display: "slider" },

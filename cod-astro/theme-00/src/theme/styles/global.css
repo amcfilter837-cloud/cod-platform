@@ -150,6 +150,13 @@
   --overlay-dark: color-mix(in oklab, #0b1220 72%, transparent);
 
   --header-h: 4rem;
+  --clr-announce-bg: #0F1115;
+  --clr-announce-ink: #FFFFFF;
+  --clr-announce-border: rgba(255, 255, 255, 0.08);
+  --clr-hero-vignette: linear-gradient(180deg, rgba(15, 17, 21, 0.04) 0%, rgba(15, 17, 21, 0.16) 100%);
+  --clr-hero-fallback-bg: linear-gradient(145deg, #FAF8F5 0%, #EFECE6 55%, #E5E0D8 100%);
+  --clr-hero-fallback-line: rgba(17, 19, 21, 0.12);
+  --shadow-editorial: 0 24px 48px -12px color-mix(in oklab, #111315 14%, transparent);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -414,7 +421,7 @@
   --clr-on-primary: var(--wc-color-button-text);
   --clr-accent: var(--wc-color-accent);
   --clr-on-accent: var(--wc-color-heading);
-  --clr-nav-bg: color-mix(in oklab, var(--wc-color-background) 94%, transparent);
+  --clr-nav-bg: color-mix(in oklab, var(--wc-color-background) 85%, transparent);
   /* A photo's ground while it loads, and behind a photo that does not fill. */
   --clr-photo: color-mix(in oklab, var(--wc-color-text) 6%, var(--wc-color-background));
 }

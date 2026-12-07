@@ -32,10 +32,20 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
         <a href={Astro.locals.store.href("/policies/terms")}>{content.footerTerms}</a>
         <a href={Astro.locals.store.href("/about")}>{content.footerAbout}</a>
       </nav>
-      <p class="footer-pay">
-        <Icon name="heroicons:banknotes" aria-hidden="true" />
-        <span>{content.trust1Title}</span>
-      </p>
+      <div class="footer-trust-strip">
+        <p class="footer-pay">
+          <Icon name="heroicons:banknotes" aria-hidden="true" />
+          <span>{content.trust1Title}</span>
+        </p>
+        <p class="footer-pay">
+          <Icon name="heroicons:truck" aria-hidden="true" />
+          <span>{content.trust2Title}</span>
+        </p>
+        <p class="footer-pay">
+          <Icon name="heroicons:chat-bubble-left-right" aria-hidden="true" />
+          <span>{content.trust3Title}</span>
+        </p>
+      </div>
     </div>
   </footer>
 </Section>
@@ -127,11 +137,18 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
     color: var(--clr-text);
     font-size: var(--text-xs);
   }
+  .footer-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
   .footer-pay {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.375rem 0.75rem;
+    background: var(--clr-surface);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius-tag);
     color: var(--clr-ink);

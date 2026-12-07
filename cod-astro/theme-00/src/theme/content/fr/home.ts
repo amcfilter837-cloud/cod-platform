@@ -10,7 +10,7 @@ export const frHome: HomeStrings = {
   trust1Title: "Paiement à la livraison",
   trust2Title: "Livraison partout en Algérie",
   trust3Title: "Confirmation par téléphone",
-  heroCtaPrimary: "Découvrir",
+  heroCtaPrimary: "Découvrir la collection",
   heroCtaSecondary: "Meilleures ventes",
   categoriesSection: "Acheter par catégorie",
   featuredSection: "Notre sélection",

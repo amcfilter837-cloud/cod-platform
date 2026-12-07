@@ -5,7 +5,7 @@
 import type { LayoutStrings } from "../types/layout";
 
 export const frLayout: LayoutStrings = {
-  announcementText: "Paiement à la livraison • Livraison 69 wilayas • Confirmation rapide",
+  announcementText: "Paiement à la livraison • Livraison rapide 69 wilayas • Échange possible",
   announcePrevious: "Annonce précédente",
   announceNext: "Annonce suivante",
 

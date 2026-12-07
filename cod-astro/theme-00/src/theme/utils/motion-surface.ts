@@ -9,6 +9,7 @@ import { formatCurrency } from "@/theme/utils/money";
 import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
+import { resolveColorHex } from "@/theme/utils/showcase-mode";
 
 type ConfigWithTemplates = StoreConfig & {
   storefront_template?: string;
@@ -408,20 +409,36 @@ export function buildMotionPayload(params: {
     template === "gifts_boxes" ||
     template === "cosmetics_makeup"
   ) {
-    const list = products.map((p) => ({
-      id: p.id,
-      name: p.name,
-      price: getProductListView(p).basePrice,
-      comparePrice: p.compareAtPrice ?? undefined,
-      images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)].filter(Boolean) as string[] : [],
-    }));
+    const list = products.map((p) => {
+      const colorOpt = p.variantOptions?.find((opt) => /color|colour|couleur|لون|اللون/i.test(opt.name));
+      const colors = colorOpt?.values.slice(0, 6).map((v) => ({
+        label: v.value,
+        hex: resolveColorHex(v.value, "var(--clr-primary)"),
+      }));
+      return {
+        id: p.id,
+        name: p.name,
+        price: getProductListView(p).basePrice,
+        comparePrice: p.compareAtPrice ?? undefined,
+        images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)].filter(Boolean) as string[] : [],
+        href: routeFor(p.handle),
+        colors: colors && colors.length > 0 ? colors : undefined,
+      };
+    });
     if (list.length === 0 && primaryProduct) {
+      const colorOpt = primaryProduct.variantOptions?.find((opt) => /color|colour|couleur|لون|اللون/i.test(opt.name));
+      const colors = colorOpt?.values.slice(0, 6).map((v) => ({
+        label: v.value,
+        hex: resolveColorHex(v.value, "var(--clr-primary)"),
+      }));
       list.push({
         id: primaryProduct.id,
         name: primaryProduct.name,
         price: getProductView(primaryProduct as ProductDetail).basePrice,
         comparePrice: primaryProduct.compareAtPrice ?? undefined,
         images: primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)).filter(Boolean) as string[],
+        href: routeFor(primaryProduct.handle),
+        colors: colors && colors.length > 0 ? colors : undefined,
       });
     }
     return { products: list };

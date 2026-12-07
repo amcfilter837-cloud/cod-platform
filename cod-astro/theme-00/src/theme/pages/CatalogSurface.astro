@@ -51,6 +51,7 @@ const motionPayload = resolvedMotionTemplate
 ---
 <SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)}>
   <div
+    class="page-wrap"
     data-ab-test-id={abAssignment?.abTestId}
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}
