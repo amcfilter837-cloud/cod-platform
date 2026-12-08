@@ -10,6 +10,7 @@ import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
+import { getNichePreset } from "@/theme/utils/niche-presets";
 
 type ConfigWithTemplates = StoreConfig & {
   storefront_template?: string;
@@ -257,6 +258,11 @@ export function resolveMotionTemplateKey(params: {
   effectiveTemplate: string;
   categoryText?: string;
 }): NicheMotionTemplate | null {
+  const nicheParam = params.url.searchParams.get("niche");
+  if (nicheParam) {
+    return getNichePreset(nicheParam).motionTemplate;
+  }
+
   const templateParam = params.url.searchParams.get("template");
   const showcaseParam = params.url.searchParams.get("showcase");
   const cfg = params.config as ConfigWithTemplates;
@@ -288,9 +294,10 @@ export function resolveMotionTemplateKey(params: {
       if (fromKeywords) return fromKeywords;
     }
 
-    if (cfg.storeSector && params.effectiveTemplate === "auto_motion") {
+    if (cfg.storeSector) {
       const fromSector = matchNicheFromValue(cfg.storeSector);
       if (fromSector && fromSector !== "editorial") return fromSector;
+      return getNichePreset(cfg.storeSector).motionTemplate;
     }
   }
 

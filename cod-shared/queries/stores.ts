@@ -3,10 +3,11 @@ import { storeContentOverrides, storeLocales, storeSettings, storeThemeSettings,
 import type { AppDb } from "../db/client";
 import type { LocaleRow } from "../stores/settings";
 import { normalizeStorefrontTemplate, type StorefrontTemplateKey } from "../templates/solene-3d-ring";
+import { resolveNichePresetKey, type NichePresetKey } from "../templates/niche-presets";
 
 type StoreUpdate = Partial<typeof stores.$inferInsert> & {
   storefrontTemplate?: StorefrontTemplateKey;
-  storeSector?: "apparel" | "general";
+  storeSector?: NichePresetKey | string;
 };
 type BatchStatement = Parameters<AppDb["batch"]>[0][number];
 
@@ -18,7 +19,7 @@ export async function getStore(db: AppDb) {
 export async function getStorePresentation(
   db: AppDb,
   storeId: string,
-): Promise<{ storefrontTemplate: StorefrontTemplateKey; storeSector: "apparel" | "general" } | undefined> {
+): Promise<{ storefrontTemplate: StorefrontTemplateKey; storeSector: NichePresetKey } | undefined> {
   const row = await db
     .select({
       storefrontTemplate: storeSettings.storefrontTemplate,
@@ -30,7 +31,7 @@ export async function getStorePresentation(
   if (!row) return undefined;
   return {
     storefrontTemplate: normalizeStorefrontTemplate(row.storefrontTemplate),
-    storeSector: row.storeSector === "general" ? "general" : "apparel",
+    storeSector: row.storeSector ? resolveNichePresetKey(row.storeSector) : "apparel",
   };
 }
 

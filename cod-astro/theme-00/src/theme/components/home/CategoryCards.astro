@@ -166,11 +166,11 @@ const tiles = shown.length + (showAll ? 1 : 0);
   .category-tile {
     display: block;
     position: relative;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: var(--niche-card-aspect, var(--card-aspect, 3 / 4));
     color: var(--clr-ink);
     text-decoration: none;
-    border: 1px solid var(--clr-hairline, var(--clr-border));
-    border-radius: var(--radius-media);
+    border: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
+    border-radius: var(--niche-radius, var(--radius-media));
     background: var(--clr-photo);
     overflow: hidden;
     box-shadow: var(--shadow-sm);

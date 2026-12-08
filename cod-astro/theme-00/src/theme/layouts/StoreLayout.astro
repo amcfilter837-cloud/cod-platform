@@ -14,6 +14,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import { schemeClass } from "@wocart/theme";
 import { settingsOf } from "@/theme/runtime/settings";
 import { BODY_FONT, HEADING_FONT, cardAspect, cornerRadii, schemeBackground, themeFont } from "@/theme/appearance";
+import { nichePresetStyleString, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   title?: string;
@@ -97,6 +98,9 @@ const pageOg = ogImage ?? config.ogImage?.url ?? "";
 // value it does not accept falls back to the theme's default.
 const settings = settingsOf(store);
 const fonts = { body: themeFont(settings.font, BODY_FONT), heading: themeFont(settings.headingFont, HEADING_FONT) };
+const nichePreset = resolveStoreNichePreset(Astro.url, config);
+const effectiveCardAspect = nichePreset.key !== "general" ? nichePreset.cardAspect : cardAspect(settings.cardImageRatio);
+const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleString(nichePreset)}`;
 ---
 
 <!doctype html>
@@ -125,7 +129,13 @@ const fonts = { body: themeFont(settings.font, BODY_FONT), heading: themeFont(se
     jsonLdBreadcrumbs={jsonLdBreadcrumbs}
   />
 
-  <body class:list={[schemeClass(settings.pageScheme), !hideMobileNav && "has-mobile-nav"]} style={`--card-aspect: ${cardAspect(settings.cardImageRatio)}`} data-card-button={settings.cardButton ? "" : undefined}>
+  <body
+    class:list={[schemeClass(settings.pageScheme), !hideMobileNav && "has-mobile-nav"]}
+    style={bodyStyle}
+    data-niche={nichePreset.key}
+    data-niche-hero={nichePreset.heroStyle}
+    data-card-button={settings.cardButton ? "" : undefined}
+  >
     {header && <Area area="header" />}
 
     <main transition:animate={pageMotion}>

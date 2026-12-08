@@ -295,9 +295,9 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
     color: var(--clr-ink);
     text-decoration: none;
     padding: 0.5rem;
-    border-radius: var(--radius-card);
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-hairline, var(--clr-border));
+    border-radius: var(--niche-radius, var(--radius-card));
+    background: var(--niche-surface, var(--clr-surface));
+    border: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
     box-shadow: var(--shadow-sm);
     transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo), border-color 0.25s ease;
   }
@@ -316,10 +316,10 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
   }
   .card-photo {
     position: relative;
-    aspect-ratio: var(--card-aspect, 3 / 4);
-    border-radius: var(--radius-media);
+    aspect-ratio: var(--niche-card-aspect, var(--card-aspect, 3 / 4));
+    border-radius: var(--niche-radius, var(--radius-media));
     background: var(--clr-photo);
-    border: 1px solid var(--clr-hairline, var(--clr-border));
+    border: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
     overflow: hidden;
   }
   .card-photo :global(img) {

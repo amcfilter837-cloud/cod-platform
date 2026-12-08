@@ -53,7 +53,9 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
 <style>
   .site-footer {
     font-size: var(--text-sm);
-    border-top: 1px solid var(--clr-hairline, var(--clr-border));
+    background: var(--niche-bg, var(--clr-bg));
+    color: var(--niche-muted, var(--clr-text));
+    border-top: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
     padding-top: clamp(2.5rem, 5vw, 4rem);
   }
   .footer-grid {

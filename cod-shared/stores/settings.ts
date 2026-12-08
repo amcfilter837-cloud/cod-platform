@@ -13,6 +13,7 @@ import { imageOf } from "../media/views";
 import type { stores } from "../db/schema";
 import { STORE_LOCALE_INFO, isStoreLocale, orderLocales, type StoreLocale, type StoreLocaleInfo } from "../i18n/locales";
 import { normalizeStorefrontTemplate, type StorefrontTemplateKey } from "../templates/solene-3d-ring";
+import { resolveNichePresetKey, type NichePresetKey } from "../templates/niche-presets";
 
 type StoreRow = typeof stores.$inferSelect;
 
@@ -46,7 +47,7 @@ export type StoreSettings = Omit<StoreRow, ThemePresentationColumns | ReviewColu
   ogImage: MediaImage | null;
   languages: StoreLanguage[];
   storefrontTemplate: StorefrontTemplateKey;
-  storeSector: "apparel" | "general";
+  storeSector: NichePresetKey;
 };
 
 /**
@@ -98,7 +99,7 @@ export function toStoreSettings(
   row: StoreRow,
   localeRows: readonly { locale: string; published: boolean }[],
   delivery: MediaDelivery,
-  presentation?: { storefrontTemplate?: StorefrontTemplateKey; storeSector?: "apparel" | "general" },
+  presentation?: { storefrontTemplate?: StorefrontTemplateKey; storeSector?: NichePresetKey | string },
 ): StoreSettings {
   const {
     reviewsEnabled: _reviewsEnabled,
@@ -115,7 +116,7 @@ export function toStoreSettings(
     ogImage: imageOf(ogImageKey, delivery),
     languages: storeLanguages(row.lang, localeRows),
     storefrontTemplate: normalizeStorefrontTemplate(presentation?.storefrontTemplate),
-    storeSector: presentation?.storeSector ?? "apparel",
+    storeSector: presentation?.storeSector ? resolveNichePresetKey(presentation.storeSector) : "apparel",
   };
 }
 

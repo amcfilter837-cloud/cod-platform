@@ -9,6 +9,7 @@ import { ProductCategoryRowSchema } from "./products";
 import { MediaDeliverySchema, MediaImageSchema } from "./media";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
 import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
+import { NICHE_PRESET_KEYS } from "../../../../cod-shared/templates/niche-presets";
 
 /** A store language (`cod-shared/i18n/locales.ts`). */
 export const StoreLocaleEnum = z.enum(STORE_LOCALES);
@@ -53,7 +54,7 @@ export const StoreSchema = z
       example: "theme-00",
      }),
       storefrontTemplate: z.enum(STOREFRONT_TEMPLATES).openapi({ description: "The storefront presentation mode", example: "auto_motion" }),
-     storeSector: z.enum(["apparel", "general"]).openapi({ description: "The store sector used for presentation recommendations", example: "apparel" }),
+     storeSector: z.enum(NICHE_PRESET_KEYS).openapi({ description: "The active niche design preset / store sector", example: "apparel" }),
     lang: StoreLocaleEnum.openapi({
       description: "The store's primary language: its storefront language and first fallback",
       example: "ar",
@@ -497,8 +498,8 @@ export const StoreConfigSchema = z
       description: "The storefront presentation mode",
       example: "auto_motion",
     }),
-    storeSector: z.enum(["apparel", "general"]).default("apparel").openapi({
-      description: "The store sector used for presentation recommendations",
+    storeSector: z.enum(NICHE_PRESET_KEYS).default("apparel").openapi({
+      description: "The active niche design preset / store sector",
       example: "apparel",
     }),
     whatsappNumber: z.string(),

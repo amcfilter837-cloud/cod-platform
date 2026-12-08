@@ -20,6 +20,7 @@ import {
   resolveEffectiveTemplate,
   resolveMotionTemplateKey,
 } from "@/theme/utils/motion-surface";
+import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   /** The document to render: what the store saved (`null` when absent), or a preview's draft. */
@@ -31,6 +32,7 @@ const { document, preview = false } = Astro.props;
 applyStorefrontEdgeCache(Astro.response, ["storefront-home"], preview);
 
 const { config, content, locale, client, isRTL, href } = Astro.locals.store;
+const nichePreset = resolveStoreNichePreset(Astro.url, config);
 const reads = createReadCache();
 const abAssignment = await resolveAbTestAssignment({
   cookies: Astro.cookies,
@@ -78,6 +80,7 @@ const motionPayload = resolvedMotionTemplate
     <section
       class="editorial-motion-frame"
       aria-label={content.featuredSection}
+      data-niche={nichePreset.key}
       data-ab-test-id={abAssignment?.abTestId}
       data-ab-variant={abAssignment?.variant}
       data-template-variant={abAssignment?.variant ?? effectiveTemplate}
@@ -102,14 +105,14 @@ const motionPayload = resolvedMotionTemplate
 <style>
   .editorial-motion-frame {
     padding-block: clamp(2rem, 4vw, 3.25rem);
-    border-top: 1px solid var(--clr-hairline, var(--clr-border));
-    border-bottom: 1px solid var(--clr-hairline, var(--clr-border));
-    background: var(--clr-bg);
+    border-top: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
+    border-bottom: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
+    background: var(--niche-bg, var(--clr-bg));
   }
   .editorial-motion-canvas {
-    border-radius: var(--radius-panel);
-    border: 1px solid var(--clr-hairline, var(--clr-border));
-    background: var(--clr-surface);
+    border-radius: var(--niche-radius, var(--radius-panel));
+    border: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
+    background: var(--niche-surface, var(--clr-surface));
     padding: clamp(0.75rem, 1.5vw, 1.25rem);
     box-shadow: var(--shadow-sm);
     overflow: hidden;

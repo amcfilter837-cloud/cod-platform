@@ -33,6 +33,7 @@ import {
   resolveEffectiveTemplate,
   resolveMotionTemplateKey,
 } from "@/theme/utils/motion-surface";
+import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   landing: LandingPage;
@@ -51,6 +52,7 @@ applyStorefrontEdgeCache(
   preview,
 );
 const { config, content, locale, client } = Astro.locals.store;
+const nichePreset = resolveStoreNichePreset(Astro.url, config);
 const reads = createReadCache();
 reads.get(landingRead(landing.slug), async () => landing);
 const surface = landingSurface(landing.id);
@@ -161,6 +163,7 @@ const motionPayload = resolvedMotionTemplate
 >
   {showStoreHeader && navMode !== "focused_funnel" && !isExpressMobile && <StoreLandingHeader />}
   <div
+    data-niche={nichePreset.key}
     data-ab-test-id={abAssignment?.abTestId}
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}

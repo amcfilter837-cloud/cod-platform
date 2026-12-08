@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
 import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
+import { NICHE_PRESET_KEYS, resolveNichePresetKey } from "../../../../cod-shared/templates/niche-presets";
 
 const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[number]> = {
   hale: "hale_editorial_tryon",
@@ -46,7 +47,12 @@ export const updateStoreSchema = z.object({
       z.enum(STOREFRONT_TEMPLATES),
     )
     .optional(),
-  storeSector: z.enum(["apparel", "general"]).optional(),
+  storeSector: z
+    .preprocess(
+      (v) => (typeof v === "string" ? resolveNichePresetKey(v) : v),
+      z.enum(NICHE_PRESET_KEYS),
+    )
+    .optional(),
   /** The logo's Media Key, from a completed upload; null removes it. */
   logoKey: MediaKeySchema.nullable().optional(),
   /**

@@ -2,6 +2,7 @@ import type { MediaImage } from "../../../../cod-shared/media/model";
 import type { StoreLocale } from "../../../../cod-shared/i18n/locales";
 import type { LocaleRow, StoreLanguage } from "../../../../cod-shared/stores/settings";
 import type { StorefrontTemplateKey } from "../../../../cod-shared/templates/vitrine-360";
+import type { NichePresetKey } from "../../../../cod-shared/templates/niche-presets";
 
 export type { StoreLanguage };
 
@@ -16,7 +17,7 @@ export interface StoreConfig {
   logo: MediaImage | null;
   themeId: string;
   storefrontTemplate: StorefrontTemplateKey;
-  storeSector: "apparel" | "general";
+  storeSector: NichePresetKey;
   /** The primary language: the storefront's language and first fallback. */
   lang: StoreLang;
   /** Every language the store has added, primary first, published or not. */

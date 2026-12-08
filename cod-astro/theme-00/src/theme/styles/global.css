@@ -1276,6 +1276,76 @@ select {
  * `richTextToHtml` emits a subset of these tags (p, h2–h4, ul/ol/li, strong,
  * em, u, s, a, br), escaped.
  */
+/* ── Niche-Adaptive Design Token Engine ──────────────────────────────────── */
+:root {
+  --niche-bg: #FFFFFF;
+  --niche-surface: #F8FAFC;
+  --niche-ink: #0D0F12;
+  --niche-muted: #374151;
+  --niche-accent: #0D0F12;
+  --niche-accent-fg: #FFFFFF;
+  --niche-border: #EAECEF;
+  --niche-radius: 0.875rem;
+  --niche-card-aspect: 3 / 4;
+  --niche-hero-style: editorial-split;
+}
+
+body[data-niche]:not([data-niche="general"]),
+body[data-niche]:not([data-niche="general"]) .wc-scheme {
+  --clr-bg: var(--niche-bg);
+  --clr-surface: var(--niche-surface);
+  --clr-ink: var(--niche-ink);
+  --clr-text: var(--niche-muted);
+  --clr-muted: var(--niche-muted);
+  --clr-plate: color-mix(in oklab, var(--niche-ink) 5%, var(--niche-bg));
+  --clr-photo: color-mix(in oklab, var(--niche-ink) 6%, var(--niche-bg));
+  --clr-field: color-mix(in oklab, var(--niche-surface) 92%, var(--niche-ink));
+  --clr-border: var(--niche-border);
+  --clr-border-strong: color-mix(in oklab, var(--niche-ink) 22%, var(--niche-bg));
+  --clr-primary: var(--niche-accent);
+  --clr-on-primary: var(--niche-accent-fg);
+  --clr-accent: var(--niche-accent);
+  --clr-on-accent: var(--niche-accent-fg);
+  --clr-nav-bg: color-mix(in oklab, var(--niche-bg) 82%, transparent);
+  --clr-hairline: var(--niche-border);
+  --clr-hairline-strong: color-mix(in oklab, var(--niche-ink) 18%, transparent);
+  --r-panel: var(--niche-radius);
+  --r-media: var(--niche-radius);
+  --r-button: var(--niche-radius);
+  --card-aspect: var(--niche-card-aspect);
+}
+
+body[data-niche-hero="velvet-atelier"] .hero-photo-frame,
+body[data-niche-hero="pedestal-dark"] .hero-photo-frame {
+  border-radius: var(--niche-radius);
+  box-shadow: 0 28px 64px -18px color-mix(in oklab, var(--niche-accent) 28%, transparent);
+}
+
+body[data-niche-hero="tech-spec"] .hero-grid,
+body[data-niche-hero="industrial-grid"] .hero-grid {
+  border-bottom: 2px solid var(--niche-border);
+}
+
+body[data-niche-hero="tech-spec"] .hero-photo-frame,
+body[data-niche-hero="industrial-grid"] .hero-photo-frame {
+  border: 1px solid var(--niche-border);
+  border-radius: var(--niche-radius);
+}
+
+body[data-niche-hero="kinetic-dark"] .hero-cta-primary,
+body[data-niche-hero="tech-spec"] .hero-cta-primary,
+body[data-niche-hero="industrial-grid"] .hero-cta-primary {
+  background: var(--niche-accent);
+  color: var(--niche-accent-fg);
+  border-radius: var(--niche-radius);
+}
+
+body[data-niche-hero="playful-stage"] .hero-photo-frame,
+body[data-niche-hero="swatch-studio"] .hero-photo-frame,
+body[data-niche-hero="warm-organic"] .hero-photo-frame {
+  border-radius: var(--niche-radius);
+}
+
 .rich-description > :first-child { margin-top: 0; }
 .rich-description > :last-child { margin-bottom: 0; }
 

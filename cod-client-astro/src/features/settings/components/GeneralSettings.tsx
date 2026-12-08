@@ -14,43 +14,30 @@ import {
   type StorefrontTemplateKey,
 } from "../../../../../cod-shared/templates/vitrine-360";
 import {
-  CATEGORY_MOTION_SHOWCASES,
-  CATEGORY_SHOWCASE_KEYS,
-  type CategoryShowcaseKey,
-} from "../../../../../cod-shared/templates/showcase-resolver";
+  NICHE_DESIGN_PRESETS,
+  NICHE_PRESET_KEYS,
+  resolveNichePresetKey,
+  type NichePresetKey,
+} from "../../../../../cod-shared/templates/niche-presets";
 
-const NICHE_TO_SECTOR: Record<CategoryShowcaseKey, "apparel" | "general"> = {
-  apparel: "apparel",
-  perfumes: "general",
-  footwear: "apparel",
-  watches_accessories: "general",
-  kids_baby: "apparel",
-  robe_blanche: "apparel",
-  trousseau_lingerie: "apparel",
-  gifts_boxes: "general",
-  cosmetics_makeup: "general",
-  skincare: "general",
-  press_on_nails: "general",
-  appliances_electronics: "general",
-  computers_tech: "general",
-  editorial_general: "general",
-};
-
-const NICHE_RECOMMENDED_TEMPLATES: Record<CategoryShowcaseKey, readonly StorefrontTemplateKey[]> = {
+const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
   apparel: ["hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
-  perfumes: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  footwear: ["urban_studio_editorial", "auto_motion"],
-  watches_accessories: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  kids_baby: ["auto_motion", "cosmos_boutique"],
-  robe_blanche: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
-  trousseau_lingerie: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
-  gifts_boxes: ["dropso_editorial_dtc", "auto_motion"],
-  cosmetics_makeup: ["dropso_editorial_dtc", "auto_motion"],
+  perfume: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
+  "auto-parts": ["vitrine_360_showroom", "dropso_editorial_dtc", "auto_motion"],
+  "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
+  fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
+  cosmetics: ["dropso_editorial_dtc", "auto_motion"],
+  watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  kids: ["auto_motion", "cosmos_boutique"],
+  food: ["dropso_editorial_dtc", "auto_motion"],
+  accessories: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  general: ["auto_motion", "cosmos_boutique"],
+  trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
+  bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
+  gifts: ["dropso_editorial_dtc", "auto_motion"],
   skincare: ["dropso_editorial_dtc", "auto_motion"],
-  press_on_nails: ["dropso_editorial_dtc", "auto_motion"],
-  appliances_electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
-  computers_tech: ["vitrine_360_showroom", "dropso_editorial_dtc", "auto_motion"],
-  editorial_general: ["auto_motion", "cosmos_boutique"],
+  nails: ["dropso_editorial_dtc", "auto_motion"],
 };
 
 const TEMPLATE_VISUALS: Record<
@@ -123,9 +110,9 @@ export function GeneralSettings({
   );
   const [activatingTemplate, setActivatingTemplate] = useState<StorefrontTemplateKey | null>(null);
   const [activatingTheme, setActivatingTheme] = useState<StorefrontThemeId | null>(null);
-  const [storeSector, setStoreSector] = useState(storeConfig.storeSector || "general");
-  const [selectedNiche, setSelectedNiche] = useState<CategoryShowcaseKey>(
-    storeConfig.storeSector === "apparel" ? "apparel" : "editorial_general",
+  const [activatingNiche, setActivatingNiche] = useState<NichePresetKey | null>(null);
+  const [storeSector, setStoreSector] = useState<NichePresetKey>(
+    resolveNichePresetKey(storeConfig.storeSector),
   );
   const [logo, setLogo] = useState<MediaImage | null>(storeConfig.logo);
   const [currencySymbol, setCurrencySymbol] = useState(storeConfig.currencySymbol);
@@ -177,8 +164,31 @@ export function GeneralSettings({
     }
   }
 
-  const recommendedForNiche = NICHE_RECOMMENDED_TEMPLATES[selectedNiche];
-  const activeMotionEngine = CATEGORY_MOTION_SHOWCASES[selectedNiche].component;
+  async function handleActivateNiche(niche: NichePresetKey) {
+    if (activatingNiche) return;
+    setActivatingNiche(niche);
+    setStoreSector(niche);
+    try {
+      await onSave({
+        name: name.trim() || storeConfig.name,
+        themeId,
+        storefrontTemplate,
+        storeSector: niche,
+        logoKey: logo?.key ?? null,
+        currencySymbol: currencySymbol.trim() || storeConfig.currencySymbol,
+        domain: domain.trim() === "" ? null : domain.trim(),
+      });
+      notify.success(t("store.niche_activated"));
+    } catch (cause) {
+      notify.error(cause instanceof Error ? cause.message : t("store.error_load"));
+    } finally {
+      setActivatingNiche(null);
+    }
+  }
+
+  const liveNiche = resolveNichePresetKey(storeConfig.storeSector);
+  const recommendedForNiche = NICHE_RECOMMENDED_TEMPLATES[storeSector];
+  const activeMotionEngine = NICHE_DESIGN_PRESETS[storeSector].motionComponent;
 
   return (
     <SettingsSection
@@ -306,26 +316,155 @@ export function GeneralSettings({
       </FieldRow>
       <FieldRow label={t("store.sector_label")} help={t("store.sector_hint")}>
         <div className="space-y-3">
-          <div className="flex flex-wrap gap-2">
-            {CATEGORY_SHOWCASE_KEYS.map((niche) => {
-              const isSelected = selectedNiche === niche;
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {NICHE_PRESET_KEYS.map((nicheKey) => {
+              const preset = NICHE_DESIGN_PRESETS[nicheKey];
+              const isLive = liveNiche === nicheKey;
+              const isSelected = storeSector === nicheKey;
+              const isActivating = activatingNiche === nicheKey;
+              const aspectBadge = preset.cardAspect.replace(/\s*\/\s*/g, ":");
+              const nichePreviewUrl = `${storefrontBaseUrl}/?niche=${encodeURIComponent(nicheKey)}`;
+              const swatches = [
+                { label: t("store.niche_swatch_bg"), color: preset.bg },
+                { label: t("store.niche_swatch_surface"), color: preset.surface },
+                { label: t("store.niche_swatch_ink"), color: preset.ink },
+                { label: t("store.niche_swatch_accent"), color: preset.accent },
+              ];
               return (
-                <button
-                  key={niche}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    setSelectedNiche(niche);
-                    setStoreSector(NICHE_TO_SECTOR[niche]);
+                <div
+                  key={nicheKey}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setStoreSector(nicheKey)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setStoreSector(nicheKey);
+                    }
                   }}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`group relative flex cursor-pointer flex-col justify-between rounded-xl border p-3 text-start transition-all ${
                     isSelected
-                      ? "border-primary bg-primary text-primary-foreground shadow-xs"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      ? "border-primary bg-primary/5 shadow-sm ring-1 ring-primary"
+                      : "border-border bg-card hover:border-foreground/30"
                   }`}
                 >
-                  {t(`store.niche_${niche}`)}
-                </button>
+                  <div>
+                    <div
+                      className="mb-2.5 flex h-24 flex-col justify-between overflow-hidden border p-2.5 transition-transform"
+                      style={{
+                        backgroundColor: preset.bg,
+                        color: preset.ink,
+                        borderColor: preset.border,
+                        borderRadius: preset.radius,
+                      }}
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold"
+                          style={{
+                            backgroundColor: preset.surface,
+                            color: preset.muted,
+                            border: `1px solid ${preset.border}`,
+                          }}
+                        >
+                          {preset.heroStyle}
+                        </span>
+                        {isLive && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                            <Check size={10} strokeWidth={3} aria-hidden="true" />
+                            {t("store.niche_active")}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-end justify-between gap-2">
+                        <div
+                          className="flex h-10 w-14 flex-col justify-between border p-1.5"
+                          style={{
+                            backgroundColor: preset.surface,
+                            borderColor: preset.border,
+                            borderRadius: preset.radius,
+                          }}
+                        >
+                          <span
+                            className="h-1.5 w-8 rounded-full opacity-80"
+                            style={{ backgroundColor: preset.ink }}
+                          />
+                          <span
+                            className="inline-block h-2 w-6 rounded-sm"
+                            style={{ backgroundColor: preset.accent }}
+                          />
+                        </div>
+                        <span
+                          className="rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide"
+                          style={{
+                            backgroundColor: preset.accent,
+                            color: preset.accentFg,
+                            borderRadius: preset.radius,
+                          }}
+                        >
+                          {aspectBadge}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-foreground">
+                        {t(`store.niche_preset_${nicheKey}`)}
+                      </span>
+                      <div className="flex items-center gap-1" aria-label={t("store.niche_swatches_label")}>
+                        {swatches.map((swatch, index) => (
+                          <span
+                            key={index}
+                            title={`${swatch.label}: ${swatch.color}`}
+                            className="h-3.5 w-3.5 rounded-full border border-border/80 shadow-2xs"
+                            style={{ backgroundColor: swatch.color }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
+                        {t("store.niche_aspect_label")}: {aspectBadge}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary">
+                        <Sparkles size={10} aria-hidden="true" />
+                        {preset.motionComponent}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={isLive ? "secondary" : "primary"}
+                      disabled={Boolean(activatingNiche)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        void handleActivateNiche(nicheKey);
+                      }}
+                    >
+                      {isActivating ? (
+                        <Loader2 size={13} className="animate-spin" />
+                      ) : isLive ? (
+                        <Check size={13} />
+                      ) : null}
+                      <span>{isLive ? t("store.niche_active") : t("store.niche_activate")}</span>
+                    </Button>
+                    <a
+                      href={nichePreviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(event) => event.stopPropagation()}
+                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                    >
+                      <span>{t("store.appearance_live_preview")}</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               );
             })}
           </div>

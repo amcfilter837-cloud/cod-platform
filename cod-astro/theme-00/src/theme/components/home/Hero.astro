@@ -10,6 +10,7 @@ import type { StoreFrontContent } from "@/theme/content";
 import type { hero } from "@/theme/catalog/home/hero.def";
 import Section from "@/theme/components/ui/Section.astro";
 import { pickedPicture } from "@/theme/utils/images";
+import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { Icon } from "astro-icon/components";
 
 type Props = InferProps<typeof hero> & {
@@ -22,10 +23,11 @@ const store = Astro.locals.store;
 const own = pickedPicture(image, store.config.media);
 const photo = own ? { src: own.src, alt: own.alt } : lead;
 const focus = own?.position ?? "50% 55%";
+const nichePreset = resolveStoreNichePreset(Astro.url, store.config);
 ---
 
 <Section scheme={scheme} style={style} bleed>
-  <div class:list={["hero-grid", "has-lookbook", photoSide === "start" && "photo-start"]}>
+  <div class:list={["hero-grid", "has-lookbook", photoSide === "start" && "photo-start"]} data-niche={nichePreset.key} data-niche-hero={nichePreset.heroStyle}>
     <div class:list={["hero-photo", !photo && "is-fallback"]}>
       {photo ? (
         <div class="hero-photo-frame">
@@ -82,6 +84,7 @@ const focus = own?.position ?? "50% 55%";
     width: 100%;
     height: 100%;
     overflow: hidden;
+    border-radius: var(--niche-radius, var(--radius-panel));
     box-shadow: var(--shadow-editorial);
   }
   .hero-trust-badge {

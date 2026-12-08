@@ -7,6 +7,7 @@
 
 import { servedCurrencySymbol } from "../i18n/currency";
 import { normalizeStorefrontTemplate } from "../templates/solene-3d-ring";
+import { resolveNichePresetKey } from "../templates/niche-presets";
 import { MAX_ORDER_NUMBER_DRAWS, drawOrderNumber, isOrderNumberCollision } from "../lib/order-number";
 import { safeLikeTerm } from "./search";
 import {
@@ -295,7 +296,7 @@ export async function getStoreConfig(
     snapchatUrl: settingsRow?.snapchatUrl ?? "",
      supportPhone: settingsRow?.supportPhone ?? "",
      storefrontTemplate: normalizeStorefrontTemplate(settingsRow?.storefrontTemplate),
-     storeSector: settingsRow?.storeSector ?? "apparel",
+     storeSector: settingsRow?.storeSector ? resolveNichePresetKey(settingsRow.storeSector) : "apparel",
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a
     // number that no longer normalises. The theme holds one rule about this

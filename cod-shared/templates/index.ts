@@ -4,6 +4,7 @@ export * from "./urban-studio-editorial";
 export * from "./velvetica-dark-lookbook";
 export * from "./dropso-editorial-dtc";
 export * from "./showcase-resolver";
+export * from "./niche-presets";
 export * from "./sectors-16";
 export * from "./niche-landing-themes-6";
 export * from "./catalog-50";
