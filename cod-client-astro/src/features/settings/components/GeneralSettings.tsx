@@ -5,6 +5,7 @@ import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import { STOREFRONT_THEME_OPTIONS, type StorefrontThemeId } from "@/theme/config";
 import { ImageUploader } from "@/features/uploads/components/ImageUploader";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import type { MediaImage } from "@/features/uploads/api";
 import type { StoreConfig, UpdateStoreData } from "@/features/settings/types";
 import { FieldRow, SettingsSection } from "@/features/settings/components/SettingsSection";
@@ -130,9 +131,7 @@ export function GeneralSettings({
   const [currencySymbol, setCurrencySymbol] = useState(storeConfig.currencySymbol);
   const [domain, setDomain] = useState(storeConfig.domain ?? "");
 
-  const storefrontBaseUrl = storeConfig.domain
-    ? `https://${storeConfig.domain.replace(/^https?:\/\//i, "").replace(/\/+$/, "")}`
-    : "http://localhost:4321";
+  const storefrontBaseUrl = resolveStorefrontBaseUrl(storeConfig.domain);
 
   async function handleActivateTemplate(template: StorefrontTemplateKey) {
     if (activatingTemplate) return;
@@ -261,14 +260,11 @@ export function GeneralSettings({
                     <span className="text-sm font-bold text-foreground">
                       {t(`store.appearance_${template}_name`)}
                     </span>
-                    <Badge tone="info" size="sm">
-                      {t("store.appearance_framer_motion_badge")}
-                    </Badge>
                     {recommendedForNiche.includes(template) && (
                       <Badge tone="success">{t("store.appearance_recommended_niche")}</Badge>
                     )}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                     {t(`store.appearance_${template}_desc`)}
                   </p>
                 </div>
@@ -296,7 +292,7 @@ export function GeneralSettings({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(event) => event.stopPropagation()}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline underline-offset-2"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                   >
                     <span>{t("store.appearance_live_preview")}</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -316,6 +312,7 @@ export function GeneralSettings({
                 <button
                   key={niche}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => {
                     setSelectedNiche(niche);
                     setStoreSector(NICHE_TO_SECTOR[niche]);
@@ -378,9 +375,6 @@ export function GeneralSettings({
                     <span className="text-xs font-bold text-foreground">
                       {t(`store.${theme.nameKey}`)}
                     </span>
-                    <Badge tone="info" size="sm">
-                      {t("store.appearance_framer_motion_badge")}
-                    </Badge>
                   </div>
                   <p className="mt-1 line-clamp-2 text-[0.75rem] leading-snug text-muted-foreground">
                     {t(`store.${theme.descKey}`)}
@@ -410,7 +404,7 @@ export function GeneralSettings({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(event) => event.stopPropagation()}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline underline-offset-2"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                   >
                     <span>{t("store.appearance_live_preview")}</span>
                     <ExternalLink size={12} aria-hidden="true" />

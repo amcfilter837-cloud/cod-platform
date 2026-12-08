@@ -11,8 +11,8 @@ export function OrderDelivery({ order }: { order: Pick<OrderListItem, "shipmentK
   if (!by) return <CellEmpty />;
   const Icon = by.kind === "carrier" ? Building2 : Truck;
   return (
-    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-sm text-muted-foreground">
-      <Icon size={14} aria-hidden="true" className="shrink-0" />
+    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md bg-muted/60 px-2 py-0.5 text-xs font-medium text-foreground/80">
+      <Icon size={13} aria-hidden="true" className="shrink-0 text-muted-foreground" />
       <span className="truncate">{by.name ?? t(by.kind === "carrier" ? "delivery.a_carrier" : "delivery.a_driver")}</span>
     </span>
   );

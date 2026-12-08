@@ -23,7 +23,11 @@ export function CodTrustScorePill({ codTrust }: { codTrust: CodTrustScore }) {
         title={title}
         className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
       >
-        {ordersT("cod_trust.trusted")}
+        <ShieldCheck size={11} aria-hidden="true" className="shrink-0" />
+        <span>{ordersT("cod_trust.trusted")}</span>
+        {codTrust.delivered_count > 0 && (
+          <span className="tabular-nums opacity-75">({codTrust.delivered_count})</span>
+        )}
       </span>
     );
   }
@@ -34,7 +38,11 @@ export function CodTrustScorePill({ codTrust }: { codTrust: CodTrustScore }) {
         title={title}
         className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
       >
-        {ordersT("cod_trust.high_return_risk")}
+        <AlertTriangle size={11} aria-hidden="true" className="shrink-0" />
+        <span>{ordersT("cod_trust.high_return_risk")}</span>
+        {codTrust.returned_count > 0 && (
+          <span className="tabular-nums opacity-75">({codTrust.returned_count})</span>
+        )}
       </span>
     );
   }
@@ -44,7 +52,8 @@ export function CodTrustScorePill({ codTrust }: { codTrust: CodTrustScore }) {
       title={title}
       className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300"
     >
-      {ordersT("cod_trust.new")}
+      <UserCheck size={11} aria-hidden="true" className="shrink-0" />
+      <span>{ordersT("cod_trust.new")}</span>
     </span>
   );
 }

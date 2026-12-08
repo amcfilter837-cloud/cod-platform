@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, LayoutTemplate, Loader2, Trash2, UploadCloud } from "lucide-react";
+import { Check, ExternalLink, LayoutTemplate, Loader2, Trash2, UploadCloud } from "lucide-react";
 import { Badge, Button, Dialog } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import {
   LANDING_TEMPLATES,
   cloneTemplateDocument,
@@ -39,6 +40,7 @@ export function TemplateGalleryModal({
   const [uploading, setUploading] = useState(false);
   const [subSectorFilter, setSubSectorFilter] = useState<"all" | "men" | "women" | "kids" | "footwear" | "kids_baby" | "robe_blanche" | "trousseau_lingerie" | "appliances_electronics" | "gifts_boxes" | "cosmetics_makeup" | "skincare" | "press_on_nails" | "jewelry_accessories">("all");
   const [policyFilter, setPolicyFilter] = useState<"all" | StockSyncPolicy>("all");
+  const storefrontBaseUrl = resolveStorefrontBaseUrl();
 
   const visibleSectors = policyFilter === "all"
     ? SECTORS_16
@@ -198,15 +200,18 @@ export function TemplateGalleryModal({
             }}
           />
 
-          <p className="text-xs text-muted-foreground">{t("builder.templates_subtitle")}</p>
-          <a
-            href="http://localhost:4321/?template=vitrine"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-xs font-semibold text-primary underline underline-offset-2"
-          >
-            {t("new.vitrine_preview")}
-          </a>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-muted-foreground">{t("builder.templates_subtitle")}</p>
+            <a
+              href={`${storefrontBaseUrl}/?template=vitrine`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+            >
+              <span>{t("new.vitrine_preview")}</span>
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
           <div className="flex flex-wrap gap-1.5">
             {(["all", "men", "women", "kids", "footwear", "kids_baby", "robe_blanche", "trousseau_lingerie", "appliances_electronics", "gifts_boxes", "cosmetics_makeup", "skincare", "press_on_nails", "jewelry_accessories"] as const).map((key) => (
               <button
@@ -282,49 +287,53 @@ export function TemplateGalleryModal({
                         {t("registry_gallery.framer_motion_badge")}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
+                    <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{desc}</p>
                     {(tpl.id === "solene_3d_ring" || tpl.id === "solene-3d-ring-lookbook") && (
                       <a
-                        href="http://localhost:4321/?template=solene"
+                        href={`${storefrontBaseUrl}/?template=solene`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                        className="mt-2 inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
-                        {t("solene.preview_link")}
+                        <span>{t("solene.preview_link")}</span>
+                        <ExternalLink size={10} aria-hidden="true" />
                       </a>
                     )}
                     {(tpl.id === "urban_studio_editorial" || tpl.id === "urban-studio-editorial") && (
                       <a
-                        href="http://localhost:4321/?template=urban-studio"
+                        href={`${storefrontBaseUrl}/?template=urban-studio`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                        className="mt-2 inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
-                        {t("new.urban_studio_preview")}
+                        <span>{t("new.urban_studio_preview")}</span>
+                        <ExternalLink size={10} aria-hidden="true" />
                       </a>
                     )}
                     {(tpl.id === "velvetica_dark_lookbook" || tpl.id === "velvetica-dark-lookbook") && (
                       <a
-                        href="http://localhost:4321/?template=velvetica"
+                        href={`${storefrontBaseUrl}/?template=velvetica`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                        className="mt-2 inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
-                        {t("new.velvetica_preview")}
+                        <span>{t("new.velvetica_preview")}</span>
+                        <ExternalLink size={10} aria-hidden="true" />
                       </a>
                     )}
                     {(tpl.id === "dropso_editorial_dtc" || tpl.id === "dropso-editorial-dtc") && (
                       <a
-                        href="http://localhost:4321/?template=dropso"
+                        href={`${storefrontBaseUrl}/?template=dropso`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2"
+                        className="mt-2 inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
-                        {t("new.dropso_preview")}
+                        <span>{t("new.dropso_preview")}</span>
+                        <ExternalLink size={10} aria-hidden="true" />
                       </a>
                     )}
                   </div>

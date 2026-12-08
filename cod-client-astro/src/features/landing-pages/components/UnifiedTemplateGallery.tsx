@@ -3,6 +3,8 @@ import { Check, ExternalLink, LayoutTemplate, Loader2, Sparkles } from "lucide-r
 import { Badge, Button, Card, LinkButton, SearchInput, Select } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
+import { getMyStore } from "@/features/settings/api";
 import { listProducts } from "@/features/products/api";
 import type { Product } from "@/features/products/types";
 import { createLandingPage, publishLandingPage } from "@/features/landing-pages/api";
@@ -31,8 +33,23 @@ export function UnifiedTemplateGallery({
   const [productsLoaded, setProductsLoaded] = useState(false);
   const [pickedProductId, setPickedProductId] = useState<string>(selectedProductId ?? "");
   const [activatingId, setActivatingId] = useState<string | null>(null);
+  const [storefrontBaseUrl, setStorefrontBaseUrl] = useState<string>(() => resolveStorefrontBaseUrl());
 
   const allTemplates = useMemo(() => getAllUnifiedTemplates(), []);
+
+  useEffect(() => {
+    let active = true;
+    void getMyStore()
+      .then((store) => {
+        if (active && store.domain) {
+          setStorefrontBaseUrl(resolveStorefrontBaseUrl(store.domain));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (onSelectDocument) {
@@ -173,6 +190,7 @@ export function UnifiedTemplateGallery({
             <button
               key={cat}
               type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveCategory(cat)}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 isActive
@@ -271,10 +289,10 @@ export function UnifiedTemplateGallery({
                     </Badge>
                     {entry.previewParam && (
                       <a
-                        href={`http://localhost:4321/?${entry.previewParam.includes("=") ? entry.previewParam : `template=${entry.previewParam}`}`}
+                        href={`${storefrontBaseUrl}/?${entry.previewParam.includes("=") ? entry.previewParam : `template=${entry.previewParam}`}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-primary hover:underline"
+                        className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
                         <span>{t("solene.preview_link")}</span>
                         <ExternalLink size={10} aria-hidden="true" />

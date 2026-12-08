@@ -62,7 +62,7 @@ const { product, basePrice, cur, offers, content } = Astro.props;
 </div>
 
 <style>
-  .summary { display: grid; gap: 0.625rem; padding-top: 1rem; border-top: 1px solid var(--clr-border); font-size: var(--text-sm); }
+  .summary { display: grid; gap: 0.625rem; padding-top: 1rem; border-top: 1px solid var(--clr-hairline, var(--clr-border)); font-size: var(--text-sm); }
   .summary-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; color: var(--clr-ink); }
   .summary-line.hidden { display: none; }
   .summary-line[hidden] { display: none; }

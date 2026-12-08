@@ -59,6 +59,7 @@ import {
 } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
+import { relativeTime } from "@/lib/relative-time";
 
 const STATUS_TONE: Record<
   AbandonedOrderStatus,
@@ -207,7 +208,12 @@ function AbandonedDesktopRow({
 
   return (
     <TableRow>
-      <TableCell className="max-w-56 truncate font-medium">{row.customerName}</TableCell>
+      <TableCell className="max-w-56">
+        <div className="truncate font-medium text-foreground">{row.customerName}</div>
+        {row.wilayaName && (
+          <div className="truncate text-xs text-muted-foreground">{row.wilayaName}</div>
+        )}
+      </TableCell>
       <TableCell className="whitespace-nowrap tabular-nums text-muted-foreground">
         <span dir="ltr">{row.phone}</span>
       </TableCell>
@@ -218,7 +224,11 @@ function AbandonedDesktopRow({
       <TableCell>
         <StatusControl row={row} busy={busy} onChange={(status) => onStatusChange(row, status)} />
       </TableCell>
-      <TableCell className="whitespace-nowrap text-muted-foreground">{formatDate(row.createdAt, locale)}</TableCell>
+      <TableCell className="whitespace-nowrap text-muted-foreground">
+        <time dateTime={row.createdAt} title={formatDate(row.createdAt, locale)}>
+          {relativeTime(row.createdAt, locale)}
+        </time>
+      </TableCell>
       <TableCell className="w-px">
         <RowActions>
           <Button
@@ -289,12 +299,12 @@ function AbandonedMobileCard({
           <p className="truncate text-sm font-medium text-foreground">
             {row.customerName}
           </p>
-          <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">
-            {row.phone}
-          </p>
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+            <span dir="ltr" className="tabular-nums">{row.phone}</span>
+            {row.wilayaName && <span className="truncate">· {row.wilayaName}</span>}
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <StatusControl row={row} busy={busy} onChange={(status) => onStatusChange(row, status)} />
           <IconButton
             type="button"
             onClick={recoverViaWhatsapp}
@@ -326,7 +336,12 @@ function AbandonedMobileCard({
         </span>
       </div>
 
-      <p className="mt-2 text-xs text-muted-foreground">{formatDate(row.createdAt, locale)}</p>
+      <div className="mt-2.5 flex items-center justify-between gap-2">
+        <StatusControl row={row} busy={busy} onChange={(status) => onStatusChange(row, status)} />
+        <time dateTime={row.createdAt} title={formatDate(row.createdAt, locale)} className="text-xs text-muted-foreground">
+          {relativeTime(row.createdAt, locale)}
+        </time>
+      </div>
     </article>
   );
 }

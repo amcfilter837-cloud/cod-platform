@@ -91,12 +91,12 @@ export function OrderDesktopRow({ order, selection, selectable = false, ...actio
           <StageBadge stage={order.stage} needsAttention={order.needsAttention} />
           {(order.isQuarantined || (order.riskScore ?? 0) > 0) && (
             <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
                 (order.riskScore ?? 0) >= 70
-                  ? "bg-red-100 text-red-700"
+                  ? "border-red-200 bg-red-100 text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
                   : (order.riskScore ?? 0) >= 40
-                    ? "bg-amber-100 text-amber-800"
-                    : "bg-emerald-100 text-emerald-700"
+                    ? "border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
+                    : "border-emerald-200 bg-emerald-100 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
               }`}
             >
               {order.riskScore ?? 0}/100
@@ -134,9 +134,9 @@ export function OrderMobileCard({ order, selection }: Pick<RowProps, "order" | "
           <OrderNumber order={order} className="text-sm" />
           <span className="shrink-0 text-sm font-medium tabular-nums text-foreground">{formatMoney(orderTotal(order), locale)}</span>
         </div>
-        <div className="mt-0.5 flex items-baseline justify-between gap-3 text-sm">
+        <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
           <span className="truncate text-foreground">{order.customerName}</span>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <span dir="ltr" className="tabular-nums text-muted-foreground">
               {order.phone}
             </span>
@@ -147,8 +147,21 @@ export function OrderMobileCard({ order, selection }: Pick<RowProps, "order" | "
             )}
           </div>
         </div>
-        <div className="mt-2 flex min-w-0 items-center gap-3">
+        <div className="mt-2 flex min-w-0 flex-wrap items-center gap-2">
           <StageBadge stage={order.stage} needsAttention={order.needsAttention} />
+          {(order.isQuarantined || (order.riskScore ?? 0) > 0) && (
+            <span
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                (order.riskScore ?? 0) >= 70
+                  ? "border-red-200 bg-red-100 text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
+                  : (order.riskScore ?? 0) >= 40
+                    ? "border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
+                    : "border-emerald-200 bg-emerald-100 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
+              }`}
+            >
+              {order.riskScore ?? 0}/100
+            </span>
+          )}
           {order.shipmentKind && <OrderDelivery order={order} />}
           <time dateTime={order.createdAt} className="ms-auto shrink-0 text-xs text-muted-foreground">
             {relativeTime(order.createdAt, locale)}

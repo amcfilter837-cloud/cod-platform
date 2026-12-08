@@ -71,8 +71,11 @@ const view = product ? getProductView(product) : null;
         )}
         <a href="#order-section" id="product-sticky-cta" class="sticky-pill-primary">
           <span class="sr-only">{content.orderCtaSubtext}</span>
-          <span>{content.orderCta}</span>
-          <span class="num" id="sticky-price">{formatAmount(view.basePrice)} {config.currencySymbol}</span>
+          <span class="sticky-pill-copy">
+            <span class="sticky-pill-title">{content.orderCta}</span>
+            <span class="sticky-pill-meta" data-sticky-delivery-summary>{content.orderCtaSubtext}</span>
+          </span>
+          <span class="num sticky-pill-price" dir="ltr" id="sticky-price">{formatAmount(view.basePrice)}<span class="price-cur">{config.currencySymbol}</span></span>
         </a>
       </div>
     )}

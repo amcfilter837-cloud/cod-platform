@@ -1,4 +1,5 @@
 ﻿import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { VIEWPORT_CONFIG } from "./MotionPrimitives";
 import React, { useMemo, useState } from "react";
 import type { StoreFrontContent } from "@/theme/content/types";
 import { formatAmount } from "@/theme/utils/money";
@@ -87,7 +88,7 @@ export const ApparelRailMotion = ({
       dir={isRTL ? "rtl" : "ltr"}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={VIEWPORT_CONFIG}
       transition={reduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       className="my-8 overflow-hidden p-5 sm:p-8"
       style={{

@@ -10,6 +10,7 @@ import {
   watchShippingRates,
   rateFor,
   paintDeliveryOptionPrices,
+  syncStickyDeliverySummary,
   selectedWilayaId,
   currentDeliveryType,
   deliveryDestination,
@@ -298,6 +299,11 @@ export function initProductPage(): () => void {
     if (stickyPrice && itemTotal !== null) {
       stickyPrice.innerHTML = `${formatAmount(itemTotal)}<span class="price-cur">${cur}</span>`;
     }
+    if (itemTotal !== null) {
+      document.querySelectorAll<HTMLElement>("[data-sticky-price]").forEach((el) => {
+        el.textContent = formatCurrency(itemTotal, cur);
+      });
+    }
 
     // 2. Update order summary rows
     const summaryItemPrice = document.getElementById("summary-item-price");
@@ -582,9 +588,13 @@ export function initProductPage(): () => void {
   }
 
   function syncDeliveryOptionPrices(): void {
-    paintDeliveryOptionPrices(rates, selectedWilayaId(), (fee) =>
-      fee === 0 ? shippingFree : formatCurrency(fee, cur),
+    paintDeliveryOptionPrices(
+      rates,
+      selectedWilayaId(),
+      (fee) => (fee === 0 ? shippingFree : formatCurrency(fee, cur)),
+      (diff) => `-${formatCurrency(diff, cur)}`,
     );
+    syncStickyDeliverySummary();
   }
 
   /** Shows the server's answer. Without a destination yet, the rate table prices delivery. */

@@ -150,7 +150,14 @@ export function paintDeliveryOptionPrices(
   rates: ShippingRates,
   wilayaId: string,
   formatFee: (fee: number) => string,
+  formatDiff?: (diff: number) => string,
 ): void {
+  const homeFee = rateFor(rates, wilayaId, "home");
+  const stopDeskFee = rateFor(rates, wilayaId, "stop_desk");
+  const hasBothFees = Number.isFinite(homeFee) && Number.isFinite(stopDeskFee);
+  const diff = hasBothFees ? Math.abs(homeFee - stopDeskFee) : 0;
+  const cheaperMode = hasBothFees && diff > 0 ? (stopDeskFee < homeFee ? "stop_desk" : "home") : null;
+
   document.querySelectorAll<HTMLElement>("[data-delivery-price]").forEach((el) => {
     const mode = el.dataset.deliveryPrice === "stop_desk" ? "stop_desk" : "home";
     const fee = rateFor(rates, wilayaId, mode);
@@ -161,6 +168,46 @@ export function paintDeliveryOptionPrices(
       el.textContent = "";
       el.hidden = true;
     }
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-delivery-diff]").forEach((el) => {
+    const mode = el.dataset.deliveryDiff === "stop_desk" ? "stop_desk" : "home";
+    if (cheaperMode === mode && diff > 0) {
+      el.textContent = formatDiff ? formatDiff(diff) : `-${formatFee(diff)}`;
+      el.hidden = false;
+    } else {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  });
+}
+
+export function syncStickyDeliverySummary(): void {
+  const targets = document.querySelectorAll<HTMLElement>("[data-sticky-delivery-summary]");
+  if (targets.length === 0) return;
+
+  const checkedRadio = document.querySelector<HTMLInputElement>('input[name="deliveryType"]:checked');
+  const deliveryLabel =
+    checkedRadio?.closest(".delivery-radio-label")?.querySelector(".delivery-label")?.textContent?.trim() ?? "";
+
+  const wilayaSelect = document.getElementById("f-wilaya") as HTMLInputElement | HTMLSelectElement | null;
+  const wilayaId = wilayaSelect?.value?.trim() ?? "";
+  let wilayaName = "";
+  if (wilayaId) {
+    const triggerText = document
+      .querySelector<HTMLElement>('[data-select-for="f-wilaya"] .select-trigger-text, #f-wilaya-trigger')
+      ?.textContent?.trim();
+    if (triggerText) {
+      wilayaName = triggerText.replace(/^\d+\s*·\s*/, "");
+    } else {
+      wilayaName = wilayaId;
+    }
+  }
+
+  const summary = [deliveryLabel, wilayaName].filter(Boolean).join(" · ");
+  if (!summary) return;
+  targets.forEach((el) => {
+    el.textContent = summary;
   });
 }
 
