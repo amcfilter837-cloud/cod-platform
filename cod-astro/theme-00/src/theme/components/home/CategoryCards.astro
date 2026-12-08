@@ -134,7 +134,7 @@ const tiles = shown.length + (showAll ? 1 : 0);
   .category-filter-pill {
     padding: 0.4375rem 0.9375rem;
     border-radius: var(--radius-round);
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
     background: var(--clr-surface);
     color: var(--clr-text);
     font-size: var(--text-xs);
@@ -143,7 +143,7 @@ const tiles = shown.length + (showAll ? 1 : 0);
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out-expo);
   }
   .category-filter-pill:hover {
-    border-color: var(--clr-border-strong);
+    border-color: var(--clr-hairline-strong, var(--clr-border-strong));
     color: var(--clr-ink);
   }
   .category-filter-pill.is-active {
@@ -165,12 +165,15 @@ const tiles = shown.length + (showAll ? 1 : 0);
   }
   .category-tile {
     display: block;
+    position: relative;
     aspect-ratio: 3 / 4;
     color: var(--clr-ink);
     text-decoration: none;
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
     border-radius: var(--radius-media);
+    background: var(--clr-photo);
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
     transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.25s ease;
   }
   .category-tile :global(img) {
@@ -178,19 +181,20 @@ const tiles = shown.length + (showAll ? 1 : 0);
     height: 100%;
     object-fit: cover;
     will-change: transform;
-    transition: transform 0.7s var(--ease-out-expo);
+    transition: transform 0.75s var(--ease-out-expo);
   }
   @media (hover: hover) {
     .category-tile:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: var(--clr-border-strong);
+      border-color: var(--clr-hairline-strong, var(--clr-border-strong));
     }
-    .category-tile:hover :global(img) { transform: scale(1.06); }
+    .category-tile:hover :global(img) { transform: scale(1.055); }
   }
   @media (prefers-reduced-motion: reduce) {
     .category-tile,
-    .category-tile :global(img) { transition: none; }
+    .category-tile :global(img),
+    .category-filter-pill { transition: none; }
     .category-tile:hover,
     .category-tile:hover :global(img) { transform: none; }
   }
@@ -211,9 +215,10 @@ const tiles = shown.length + (showAll ? 1 : 0);
     padding: 0.5rem 1rem;
     overflow: hidden;
     border-radius: var(--radius-tag);
-    background: color-mix(in oklab, var(--clr-bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--clr-border);
+    background: color-mix(in oklab, var(--clr-surface) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
     box-shadow: var(--shadow-sm);
     color: var(--clr-ink);
     font-size: var(--text-sm);

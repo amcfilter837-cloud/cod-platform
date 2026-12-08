@@ -75,21 +75,49 @@ const motionPayload = resolvedMotionTemplate
 <StoreLayout>
   <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) && (
-    <div
-      class="page-wrap"
+    <section
+      class="editorial-motion-frame"
+      aria-label={content.featuredSection}
       data-ab-test-id={abAssignment?.abTestId}
       data-ab-variant={abAssignment?.variant}
       data-template-variant={abAssignment?.variant ?? effectiveTemplate}
     >
-      <NicheMotionLoader
-        client:visible
-        template={resolvedMotionTemplate}
-        payload={motionPayload}
-        content={content}
-        isRTL={isRTL}
-        currency={config.currencySymbol}
-      />
-    </div>
+      <div class="page-wrap">
+        <div class="editorial-motion-canvas">
+          <NicheMotionLoader
+            client:visible
+            template={resolvedMotionTemplate}
+            payload={motionPayload}
+            content={content}
+            isRTL={isRTL}
+            currency={config.currencySymbol}
+          />
+        </div>
+      </div>
+    </section>
   )}
   <slot />
 </StoreLayout>
+
+<style>
+  .editorial-motion-frame {
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--clr-hairline, var(--clr-border));
+    border-bottom: 1px solid var(--clr-hairline, var(--clr-border));
+    background: var(--clr-bg);
+  }
+  .editorial-motion-canvas {
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
+    background: var(--clr-surface);
+    padding: clamp(0.75rem, 1.5vw, 1.25rem);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .editorial-motion-frame *,
+    .editorial-motion-canvas * {
+      scroll-behavior: auto;
+    }
+  }
+</style>

@@ -21,17 +21,17 @@ export const DEFAULT_SCHEMES = [
   {
     id: "scheme-1",
     name: SCHEME.light,
-    colors: { background: "#FFFFFF", text: "#5C636A", heading: "#111315", accent: "#008060", button: "#111315", buttonText: "#FFFFFF", border: "#E5E7EB" },
+    colors: { background: "#FFFFFF", text: "#4A5058", heading: "#0D0F12", accent: "#008060", button: "#0D0F12", buttonText: "#FFFFFF", border: "#EAECEF" },
   },
   {
     id: "scheme-2",
     name: SCHEME.stone,
-    colors: { background: "#F6F6F7", text: "#5C636A", heading: "#111315", accent: "#008060", button: "#111315", buttonText: "#FFFFFF", border: "#E5E7EB" },
+    colors: { background: "#FAFAFA", text: "#4A5058", heading: "#0D0F12", accent: "#008060", button: "#0D0F12", buttonText: "#FFFFFF", border: "#EAECEF" },
   },
   {
     id: "scheme-3",
     name: SCHEME.sand,
-    colors: { background: "#FAF8F5", text: "#5C636A", heading: "#111315", accent: "#008060", button: "#111315", buttonText: "#FFFFFF", border: "#E5E7EB" },
+    colors: { background: "#FAF8F5", text: "#4A5058", heading: "#0D0F12", accent: "#008060", button: "#0D0F12", buttonText: "#FFFFFF", border: "#EAE6DF" },
   },
   {
     id: "scheme-4",

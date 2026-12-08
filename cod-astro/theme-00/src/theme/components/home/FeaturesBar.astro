@@ -37,8 +37,20 @@ const iconOf = (name: string) => FEATURE_ICONS[name as keyof typeof FEATURE_ICON
 )}
 
 <style>
-  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  @media (min-width: 1024px) { .features { grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 1.5rem; } }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  @media (min-width: 1024px) {
+    .features {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
   .feature {
     display: flex;
     flex-direction: column;
@@ -47,34 +59,43 @@ const iconOf = (name: string) => FEATURE_ICONS[name as keyof typeof FEATURE_ICON
     text-align: center;
     padding: 1.75rem 1.25rem;
     border-radius: var(--radius-panel);
-    background: color-mix(in oklab, var(--clr-surface) 92%, var(--clr-bg));
-    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
     box-shadow: var(--shadow-sm);
     transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), border-color 0.2s ease;
   }
   @media (hover: hover) {
     .feature:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
-      border-color: var(--clr-border-strong);
+      border-color: var(--clr-hairline-strong, var(--clr-border-strong));
     }
   }
   .feature-icon-box {
     display: inline-grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
+    width: 2.875rem;
+    height: 2.875rem;
     border-radius: var(--radius-round);
-    background: color-mix(in oklab, var(--clr-accent) 12%, var(--clr-surface));
-    border: 1px solid color-mix(in oklab, var(--clr-accent) 22%, transparent);
-    color: var(--clr-accent);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
+    color: var(--clr-ink);
     margin-bottom: 0.375rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
-  .feature-icon-box :global(svg) { width: 1.375rem; height: 1.375rem; stroke-width: 1.5; }
-  .feature-title { color: var(--clr-ink); font-weight: 600; font-size: var(--text-sm); }
-  .feature-sub { color: var(--clr-muted); font-size: var(--text-xs); line-height: 1.55; }
+  @media (hover: hover) {
+    .feature:hover .feature-icon-box {
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+    }
+  }
+  .feature-icon-box :global(svg) { width: 1.25rem; height: 1.25rem; stroke-width: 1.5; }
+  .feature-title { color: var(--clr-ink); font-weight: 600; font-size: var(--text-sm); letter-spacing: -0.01em; }
+  :global([dir="rtl"]) .feature-title { letter-spacing: 0; }
+  .feature-sub { color: var(--clr-text); font-size: var(--text-xs); line-height: 1.6; max-width: 24ch; }
   @media (prefers-reduced-motion: reduce) {
-    .feature { transition: none; }
+    .feature,
+    .feature-icon-box { transition: none; }
     .feature:hover { transform: none; }
   }
 </style>

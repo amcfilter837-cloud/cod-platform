@@ -198,22 +198,32 @@ const socialLinks = [
     border-radius: var(--radius-round);
     background: color-mix(in oklab, var(--clr-ink) 88%, transparent);
     backdrop-filter: blur(16px);
-    border: 1px solid color-mix(in oklab, var(--clr-bg) 18%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in oklab, var(--clr-bg) 16%, transparent);
     box-shadow: var(--shadow-lg);
+    padding: 0.25rem;
   }
   .lp-floating-popover {
     width: 15.5rem;
     max-width: calc(100vw - 2rem);
     border-radius: var(--radius-card);
-    background: color-mix(in oklab, var(--clr-surface) 94%, transparent);
+    background: color-mix(in oklab, var(--clr-surface) 92%, transparent);
     backdrop-filter: blur(16px);
-    color: var(--clr-text);
-    border: 1px solid var(--clr-border);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--clr-ink);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
     box-shadow: var(--shadow-lg);
   }
   @media (prefers-reduced-motion: no-preference) {
     .lp-floating-popover:not(.hidden) {
       animation: lp-popover-in 220ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-floating-pill a,
+    .lp-floating-pill button,
+    .lp-floating-social-link {
+      transition: none;
     }
   }
   @keyframes lp-popover-in {
@@ -227,11 +237,12 @@ const socialLinks = [
     }
   }
   .lp-floating-social-link {
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-hairline, var(--clr-border));
     background: var(--clr-bg);
-    color: var(--clr-text);
+    color: var(--clr-ink);
   }
   .lp-floating-social-link:hover {
     background: var(--clr-surface);
+    border-color: var(--clr-hairline-strong, var(--clr-border-strong));
   }
 </style>
