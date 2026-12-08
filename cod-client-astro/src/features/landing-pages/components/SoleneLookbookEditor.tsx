@@ -3,6 +3,7 @@ import { ExternalLink, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Badge, Button, Field, Input } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { listProducts } from "@/features/products/api";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import type { Product } from "@/features/products/types";
 import {
   DEFAULT_SOLENE_LOOKBOOK,
@@ -176,7 +177,7 @@ export function SoleneLookbookEditor({
           <p className="text-[11px] text-muted-foreground">{t("solene.subtitle")}</p>
         </div>
         <a
-          href="http://localhost:4321/?template=solene"
+          href={`${resolveStorefrontBaseUrl()}/?template=solene`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-xs font-semibold text-primary underline underline-offset-2"

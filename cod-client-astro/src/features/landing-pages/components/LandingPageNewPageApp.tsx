@@ -16,6 +16,7 @@ import type { Product } from "@/features/products/types";
 import { createLandingPage } from "@/features/landing-pages/api";
 import { landingPageErrorMessage } from "@/features/landing-pages/model";
 import { notify } from "@/lib/notify";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import { AiLandingPageGeneratorModal } from "./AiLandingPageGeneratorModal";
 import type { GeneratedLandingPageDocument } from "@/features/landing-pages/types";
 
@@ -173,7 +174,7 @@ function Gated() {
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-4">
           <a
-            href="http://localhost:4321/?template=vitrine"
+            href={`${resolveStorefrontBaseUrl()}/?template=vitrine`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
@@ -181,7 +182,7 @@ function Gated() {
             {t("new.vitrine_preview")}
           </a>
           <a
-            href="http://localhost:4321/?template=solene"
+            href={`${resolveStorefrontBaseUrl()}/?template=solene`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
@@ -189,7 +190,7 @@ function Gated() {
             {t("new.solene_preview")}
           </a>
           <a
-            href="http://localhost:4321/?template=urban-studio"
+            href={`${resolveStorefrontBaseUrl()}/?template=urban-studio`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
@@ -197,7 +198,7 @@ function Gated() {
             {t("new.urban_studio_preview")}
           </a>
           <a
-            href="http://localhost:4321/?template=velvetica"
+            href={`${resolveStorefrontBaseUrl()}/?template=velvetica`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs font-semibold text-brand underline underline-offset-2"
@@ -205,7 +206,7 @@ function Gated() {
             {t("new.velvetica_preview")}
           </a>
           <a
-            href="http://localhost:4321/?template=dropso"
+            href={`${resolveStorefrontBaseUrl()}/?template=dropso`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs font-semibold text-brand underline underline-offset-2"

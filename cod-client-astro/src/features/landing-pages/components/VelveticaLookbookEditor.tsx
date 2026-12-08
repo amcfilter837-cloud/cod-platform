@@ -3,6 +3,7 @@ import { ExternalLink, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Badge, Button, Field, Input } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/react";
 import { listProducts } from "@/features/products/api";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import type { Product } from "@/features/products/types";
 import {
   DEFAULT_VELVETICA_LOOKBOOK,
@@ -151,7 +152,7 @@ export function VelveticaLookbookEditor({
           <p className="text-[11px] text-muted-foreground">{t("solene.subtitle")}</p>
         </div>
         <a
-          href="http://localhost:4321/?template=velvetica"
+          href={`${resolveStorefrontBaseUrl()}/?template=velvetica`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-primary hover:underline"

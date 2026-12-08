@@ -11,6 +11,7 @@ import {
 } from "../api";
 import { STOREFRONT_THEME_REGISTRY, DEFAULT_STOREFRONT_THEME, type StorefrontThemeId } from "@/theme/config";
 import { notify } from "@/lib/notify";
+import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import { useT } from "@/i18n/react";
 import { Loader2 } from "lucide-react";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
@@ -54,7 +55,7 @@ function WocartStudioContent() {
 
   // Storefront base URL for preview
   const meta = STOREFRONT_THEME_REGISTRY[themeId] || STOREFRONT_THEME_REGISTRY[DEFAULT_STOREFRONT_THEME];
-  const storefrontUrl = `http://localhost:${meta.defaultPort}`;
+  const storefrontUrl = resolveStorefrontBaseUrl(undefined, meta.defaultPort);
 
   // Initial data loading
   useEffect(() => {
