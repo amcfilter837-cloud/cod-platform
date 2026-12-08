@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import React, { useState, useCallback, useEffect } from "react";
 import { Gift, ChevronLeft, ChevronRight, Heart, MessageSquare, Palette, Sparkles, Check, X, Ribbon } from "lucide-react";
 import { formatAmount } from "../../utils/money";
@@ -49,6 +49,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
   content,
   onOrder,
 }) => {
+  const reduceMotion = Boolean(useReducedMotion());
   const [activeIndex, setActiveIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [exploded, setExploded] = useState(false);
@@ -360,10 +361,10 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
             {showMessageInput && (
               <motion.div
                 className="message-input-wrapper"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
+                initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.25 }}
               >
                 <label className="message-label">
                   اكتب رسالتك (ستُطبع على بطاقة أنيقة):
@@ -492,7 +493,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
           justify-content: center;
           color: var(--primary);
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
           flex-shrink: 0;
         }
         .nav-btn:hover {

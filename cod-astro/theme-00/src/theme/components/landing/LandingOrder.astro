@@ -85,19 +85,27 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
 )}
 
 <style>
+  :global(#order-section-wrapper) {
+    padding-bottom: calc(5.5rem + var(--safe-bottom, 0px));
+  }
+  @media (min-width: 768px) {
+    :global(#order-section-wrapper) {
+      padding-bottom: 0;
+    }
+  }
   .lp-sticky-cta {
     position: fixed;
     bottom: calc(var(--safe-bottom) + 0.75rem);
     inset-inline: 0;
     margin-inline: auto;
-    width: min(26rem, calc(100% - 1.5rem));
+    width: min(26rem, calc(100% - 1.25rem));
     min-height: 3.375rem;
     z-index: 45;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.5rem 1.125rem;
+    gap: 0.625rem;
+    padding: 0.5rem 0.875rem;
     border-radius: var(--radius-pill);
     box-shadow: var(--shadow-primary);
     font-weight: 800;
@@ -105,6 +113,7 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
   }
   .lp-sticky-copy {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
@@ -117,8 +126,8 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
   }
   .lp-sticky-meta {
     font-size: 0.6875rem;
-    font-weight: 500;
-    opacity: 0.88;
+    font-weight: 600;
+    opacity: 0.9;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -131,7 +140,7 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
     flex: none;
   }
   .lp-sticky-price {
-    font-size: var(--text-sm);
+    font-size: 0.9375rem;
     font-weight: 900;
     white-space: nowrap;
   }

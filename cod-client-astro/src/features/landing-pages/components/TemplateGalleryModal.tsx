@@ -194,6 +194,7 @@ export function TemplateGalleryModal({
           )}
 
           <UnifiedTemplateGallery
+            selectedTemplateId={selectedId}
             onSelectDocument={(doc) => {
               onSelect(doc);
               onClose();

@@ -223,6 +223,7 @@ const tiles = shown.length + (showAll ? 1 : 0);
     color: var(--clr-ink);
     font-size: var(--text-sm);
     font-weight: 600;
+    line-height: 1.4;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -238,6 +239,7 @@ const tiles = shown.length + (showAll ? 1 : 0);
   }
   .category-all:hover { background: var(--clr-ink); color: var(--clr-bg); }
   .category-all-name { font-family: var(--font-heading); font-size: var(--text-2xl); line-height: 1.35; }
+  :global([dir="rtl"]) .category-all-name { line-height: 1.45; }
   .category-all-go {
     display: inline-flex;
     width: 3.5rem;

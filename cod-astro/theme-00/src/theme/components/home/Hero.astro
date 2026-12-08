@@ -94,9 +94,9 @@ const focus = own?.position ?? "50% 55%";
     gap: 0.5rem;
     max-width: calc(100% - 2rem);
     padding: 0.5rem 0.875rem;
-    border: 1px solid var(--clr-hero-badge-border);
+    border: 1px solid var(--clr-hairline, var(--clr-hero-badge-border));
     border-radius: var(--radius-tag);
-    background: var(--clr-hero-badge-bg);
+    background: color-mix(in oklab, var(--clr-surface) 90%, transparent);
     backdrop-filter: blur(16px) saturate(1.6);
     -webkit-backdrop-filter: blur(16px) saturate(1.6);
     box-shadow: var(--shadow-md);
@@ -194,7 +194,7 @@ const focus = own?.position ?? "50% 55%";
     font-weight: 700;
     color: var(--clr-ink);
   }
-  :global([dir="rtl"]) .hero-title { letter-spacing: 0; }
+  :global([dir="rtl"]) .hero-title { letter-spacing: 0; line-height: 1.28; }
   .hero-sub {
     margin-top: 0.875rem;
     max-width: 34rem;
@@ -202,6 +202,7 @@ const focus = own?.position ?? "50% 55%";
     line-height: 1.7;
     color: var(--clr-text);
   }
+  :global([dir="rtl"]) .hero-sub { line-height: 1.8; }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -237,6 +238,7 @@ const focus = own?.position ?? "50% 55%";
       padding-inline: 4rem max(2.5rem, calc((100vw - 85rem) / 2 + 2.5rem));
     }
     .hero-title { font-size: var(--text-6xl); line-height: 1.16; }
+    :global([dir="rtl"]) .hero-title { line-height: 1.24; }
     .hero-sub { margin-top: 1.25rem; font-size: var(--text-lg); }
     .hero-actions { margin-top: 2.5rem; }
     .hero-actions > a { flex: none; min-width: 12rem; }

@@ -209,6 +209,7 @@ export function GeneralSettings({
       <FieldRow label={t("store.appearance_label")} help={t("store.appearance_hint")}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {STOREFRONT_TEMPLATES.map((template) => {
+            const isLive = (storeConfig.storefrontTemplate || "cosmos_boutique") === template;
             const selected = storefrontTemplate === template;
             const activating = activatingTemplate === template;
             const visual = TEMPLATE_VISUALS[template];
@@ -243,8 +244,8 @@ export function GeneralSettings({
                         <Sparkles size={10} aria-hidden="true" />
                         {visual.badgeText}
                       </span>
-                      {selected && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                      {isLive && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
                           <Check size={10} strokeWidth={3} aria-hidden="true" />
                           {t("store.appearance_active")}
                         </span>
@@ -328,16 +329,35 @@ export function GeneralSettings({
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs">
-            <Sparkles size={14} className="text-primary" aria-hidden="true" />
-            <span className="font-medium text-muted-foreground">{t("store.niche_engine_label")}</span>
-            <span className="font-mono font-bold text-primary">{activeMotionEngine}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <Sparkles size={14} className="text-primary" aria-hidden="true" />
+              <span className="font-medium text-muted-foreground">{t("store.niche_engine_label")}</span>
+              <span className="font-mono font-bold text-primary">{activeMotionEngine}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {recommendedForNiche.map((tpl) => (
+                <button
+                  key={tpl}
+                  type="button"
+                  onClick={() => setStorefrontTemplate(tpl)}
+                  className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                    storefrontTemplate === tpl
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-primary/25 bg-background text-foreground hover:border-primary/50"
+                  }`}
+                >
+                  {t(`store.appearance_${tpl}_name`)}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </FieldRow>
       <FieldRow label={t("store.theme_label")} help={t("store.theme_hint")}>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {STOREFRONT_THEME_OPTIONS.map((theme) => {
+            const isLive = (storeConfig.themeId || "theme-00") === theme.id;
             const isSelected = themeId === theme.id;
             const isActivating = activatingTheme === theme.id;
             const themePreviewUrl = `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}`;
@@ -365,11 +385,16 @@ export function GeneralSettings({
                       <Palette size={12} aria-hidden="true" />
                       {theme.id}
                     </span>
-                    {isSelected && (
+                    {isLive ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                        <Check size={10} strokeWidth={3} aria-hidden="true" />
+                        {t("store.appearance_active")}
+                      </span>
+                    ) : isSelected ? (
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
                         <Check size={12} strokeWidth={3} aria-hidden="true" />
                       </span>
-                    )}
+                    ) : null}
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     <span className="text-xs font-bold text-foreground">

@@ -122,7 +122,7 @@ export function OrderMobileCard({ order, selection }: Pick<RowProps, "order" | "
   return (
     <article
       onClick={openRowOnClick(`/orders/${order.id}`)}
-      className="flex cursor-pointer gap-3 px-4 py-3 transition-colors active:bg-subtle"
+      className="flex cursor-pointer gap-3 px-4 py-3.5 transition-colors active:bg-subtle"
     >
       {selection && (
         <div className="pt-0.5">
@@ -131,11 +131,11 @@ export function OrderMobileCard({ order, selection }: Pick<RowProps, "order" | "
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-3">
-          <OrderNumber order={order} className="text-sm" />
-          <span className="shrink-0 text-sm font-medium tabular-nums text-foreground">{formatMoney(orderTotal(order), locale)}</span>
+          <OrderNumber order={order} className="text-sm font-semibold" />
+          <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">{formatMoney(orderTotal(order), locale)}</span>
         </div>
-        <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-          <span className="truncate text-foreground">{order.customerName}</span>
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+          <span className="truncate font-medium text-foreground">{order.customerName}</span>
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <span dir="ltr" className="tabular-nums text-muted-foreground">
               {order.phone}

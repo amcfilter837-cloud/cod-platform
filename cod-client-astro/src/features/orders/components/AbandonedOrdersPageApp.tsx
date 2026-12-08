@@ -211,7 +211,9 @@ function AbandonedDesktopRow({
       <TableCell className="max-w-56">
         <div className="truncate font-medium text-foreground">{row.customerName}</div>
         {row.wilayaName && (
-          <div className="truncate text-xs text-muted-foreground">{row.wilayaName}</div>
+          <span className="mt-0.5 inline-flex max-w-full truncate rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+            {row.wilayaName}
+          </span>
         )}
       </TableCell>
       <TableCell className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -296,24 +298,19 @@ function AbandonedMobileCard({
     <article className="p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-foreground">
+          <p className="truncate text-sm font-semibold text-foreground">
             {row.customerName}
           </p>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-            <span dir="ltr" className="tabular-nums">{row.phone}</span>
-            {row.wilayaName && <span className="truncate">· {row.wilayaName}</span>}
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+            <span dir="ltr" className="tabular-nums font-medium">{row.phone}</span>
+            {row.wilayaName && (
+              <span className="inline-flex max-w-full truncate rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                {row.wilayaName}
+              </span>
+            )}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <IconButton
-            type="button"
-            onClick={recoverViaWhatsapp}
-            disabled={busy || !row.phone}
-            aria-label={t("abandoned.whatsapp_recover_btn")}
-            title={t("abandoned.whatsapp_recover_btn")}
-          >
-            <MessageCircle size={16} className="text-emerald-600" />
-          </IconButton>
           {canManage && (
             <IconButton
               type="button"
@@ -331,13 +328,26 @@ function AbandonedMobileCard({
 
       <div className="mt-3 flex items-end justify-between gap-3">
         <AbandonedBasket row={row} />
-        <span className="shrink-0 text-sm font-medium tabular-nums text-foreground">
+        <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">
           {formatMoney(row.price, locale)}
         </span>
       </div>
 
-      <div className="mt-2.5 flex items-center justify-between gap-2">
-        <StatusControl row={row} busy={busy} onChange={(status) => onStatusChange(row, status)} />
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
+        <div className="flex items-center gap-2">
+          <StatusControl row={row} busy={busy} onChange={(status) => onStatusChange(row, status)} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={recoverViaWhatsapp}
+            disabled={busy || !row.phone}
+            className="whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+          >
+            <MessageCircle size={13} className="text-emerald-600" />
+            <span>{t("abandoned.whatsapp_recover_btn")}</span>
+          </Button>
+        </div>
         <time dateTime={row.createdAt} title={formatDate(row.createdAt, locale)} className="text-xs text-muted-foreground">
           {relativeTime(row.createdAt, locale)}
         </time>

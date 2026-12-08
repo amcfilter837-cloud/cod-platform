@@ -20,10 +20,12 @@ import type { LandingBuilderDocument } from "../../../../../cod-shared/landing-p
 export function UnifiedTemplateGallery({
   onSelectDocument,
   selectedProductId,
+  selectedTemplateId,
 }: {
   /** When provided (e.g. inside Studio), clicking Activate applies the document directly instead of creating a new page. */
   onSelectDocument?: (doc: LandingBuilderDocument) => void;
   selectedProductId?: string;
+  selectedTemplateId?: string;
 }) {
   const t = useT("landing-pages");
   const locale = useLocale();
@@ -216,11 +218,16 @@ export function UnifiedTemplateGallery({
             const desc =
               locale === "ar" ? entry.descAr : locale === "fr" ? entry.descFr : entry.descEn;
             const isActivating = activatingId === entry.id;
+            const isSelected = Boolean(selectedTemplateId && entry.id === selectedTemplateId);
 
             return (
               <div
                 key={entry.id}
-                className="flex flex-col justify-between rounded-xl border border-border bg-card p-3 transition-all hover:border-primary/40 hover:shadow-sm"
+                className={`flex flex-col justify-between rounded-xl border p-3 transition-all ${
+                  isSelected
+                    ? "border-primary bg-primary/5 ring-2 ring-primary/20"
+                    : "border-border bg-card hover:border-primary/40 hover:shadow-sm"
+                }`}
               >
                 <div>
                   <div

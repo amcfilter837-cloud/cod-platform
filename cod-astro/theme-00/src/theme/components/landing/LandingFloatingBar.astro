@@ -181,16 +181,22 @@ const socialLinks = [
 <style>
   .lp-floating-bar-root {
     position: fixed;
-    left: 1rem;
+    left: 0.75rem;
     bottom: calc(var(--safe-bottom, 0px) + 4.75rem);
     z-index: 50;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+    pointer-events: none;
+  }
+  .lp-floating-pill,
+  .lp-floating-popover {
+    pointer-events: auto;
   }
   @media (min-width: 768px) {
     .lp-floating-bar-root {
+      left: 1rem;
       bottom: calc(var(--safe-bottom, 0px) + 1rem);
     }
   }

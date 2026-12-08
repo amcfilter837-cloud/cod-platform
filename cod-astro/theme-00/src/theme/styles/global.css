@@ -487,7 +487,7 @@ h1, h2, h3, h4, .display {
 }
 [dir="rtl"] :is(h1, h2, h3, h4, .display) {
   letter-spacing: 0;
-  line-height: 1.28;
+  line-height: 1.3;
 }
 p { text-wrap: pretty; }
 
@@ -712,6 +712,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .price-cur { font-size: 0.8em; font-weight: 500; margin-inline-start: 0.2em; }
 .price-was {
   font-variant-numeric: tabular-nums lining-nums;
+  direction: ltr;
   color: var(--clr-muted);
   font-weight: 400;
   text-decoration: line-through;
