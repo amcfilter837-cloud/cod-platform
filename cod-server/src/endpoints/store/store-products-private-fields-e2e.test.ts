@@ -14,6 +14,7 @@ const NOW = "2026-10-01T10:00:00.000Z";
 
 const PRODUCT_FIELDS = [
   "auraColorHex",
+  "bundleMode",
   "categoryId",
   "compareAtPrice",
   "currency",
@@ -30,6 +31,7 @@ const PRODUCT_FIELDS = [
   "metaTitle",
   "name",
   "price",
+  "quantityBundles",
   "sku",
   "tags",
   "trackInventory",

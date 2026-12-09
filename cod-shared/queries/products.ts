@@ -8,6 +8,13 @@ import { mediaKeysIn, storedRichText } from "../media/rich-text";
 import { categoryView, firstImage, productImageViews, servedDescription } from "../media/views";
 import type { VariantOption } from "../i18n/translations";
 import { pruneOptionTranslations } from "./translations";
+import {
+  normalizeProductBundleMode,
+  normalizeQuantityBundlesConfig,
+  parseQuantityBundlesJson,
+  type ProductBundleMode,
+  type QuantityBundlesConfig,
+} from "../landing-pages/builder";
 
 type BatchStatement = Parameters<AppDb["batch"]>[0][number];
 
@@ -54,6 +61,8 @@ export interface CreateProductData {
   estimatedAdCostDzd?: number;
   auraColorHex?: string | null;
   cutoutImageUrl?: string | null;
+  bundleMode?: ProductBundleMode;
+  quantityBundles?: QuantityBundlesConfig | null;
 }
 
 export interface UpdateProductData {
@@ -69,6 +78,8 @@ export interface UpdateProductData {
   estimatedAdCostDzd?: number;
   auraColorHex?: string | null;
   cutoutImageUrl?: string | null;
+  bundleMode?: ProductBundleMode;
+  quantityBundles?: QuantityBundlesConfig | null;
   type?: "PHYSICAL" | "DIGITAL";
   hasVariants?: boolean;
   variantOptions?: VariantOption[] | null;
@@ -148,8 +159,12 @@ async function buildProductDetail(db: AppDb, productId: string, delivery: MediaD
     ? Number(totalInventoryRow?.total ?? 0)
     : product.inventory;
 
+  const { quantityBundlesJson, ...productFields } = product;
+
   return {
-    ...product,
+    ...productFields,
+    bundleMode: normalizeProductBundleMode(product.bundleMode),
+    quantityBundles: parseQuantityBundlesJson(quantityBundlesJson),
     variantOptions,
     tags,
     description: servedDescription(product.description, product.descriptionFormat, delivery),
@@ -224,7 +239,7 @@ export async function getAllProducts(db: AppDb, delivery: MediaDelivery, filters
   }
 
   return Promise.all(rows.map(async (p) => {
-    const { reviewCount, avgRating, primaryImageJson, ...productData } = p;
+    const { reviewCount, avgRating, primaryImageJson, quantityBundlesJson, ...productData } = p;
     const variants = variantsByProduct.get(p.id) ?? [];
     const totalInventory =
       variants.length > 0
@@ -233,6 +248,8 @@ export async function getAllProducts(db: AppDb, delivery: MediaDelivery, filters
 
     return {
       ...productData,
+      bundleMode: normalizeProductBundleMode(p.bundleMode),
+      quantityBundles: parseQuantityBundlesJson(quantityBundlesJson),
       variantOptions: p.variantOptions ? JSON.parse(p.variantOptions) : null,
       tags: p.tags ? JSON.parse(p.tags) : [],
       description: servedDescription(p.description, p.descriptionFormat, delivery),
@@ -289,6 +306,10 @@ export async function createProduct(db: AppDb, data: CreateProductData, delivery
     estimatedAdCostDzd: data.estimatedAdCostDzd ?? 0,
     auraColorHex: data.auraColorHex ?? null,
     cutoutImageUrl: data.cutoutImageUrl ?? null,
+    bundleMode: normalizeProductBundleMode(data.bundleMode),
+    quantityBundlesJson: data.quantityBundles
+      ? JSON.stringify(normalizeQuantityBundlesConfig(data.quantityBundles) ?? data.quantityBundles)
+      : null,
     publishedAt: data.status === "ACTIVE" ? now : null,
     createdAt: now,
     updatedAt: now,
@@ -349,6 +370,12 @@ export async function updateProduct(db: AppDb, productId: string, data: UpdatePr
   if (data.estimatedAdCostDzd !== undefined) updates.estimatedAdCostDzd = data.estimatedAdCostDzd;
   if (data.auraColorHex !== undefined) updates.auraColorHex = data.auraColorHex ?? null;
   if (data.cutoutImageUrl !== undefined) updates.cutoutImageUrl = data.cutoutImageUrl ?? null;
+  if (data.bundleMode !== undefined) updates.bundleMode = normalizeProductBundleMode(data.bundleMode);
+  if (data.quantityBundles !== undefined) {
+    updates.quantityBundlesJson = data.quantityBundles
+      ? JSON.stringify(normalizeQuantityBundlesConfig(data.quantityBundles) ?? data.quantityBundles)
+      : null;
+  }
 
   const statements: BatchStatement[] = [
     db.update(products).set(updates).where(eq(products.id, productId)),

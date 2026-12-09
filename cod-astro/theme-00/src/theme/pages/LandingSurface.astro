@@ -34,6 +34,8 @@ import {
   resolveMotionTemplateKey,
 } from "@/theme/utils/motion-surface";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import type { ProductBundleFields, StoreBundleFields } from "@/theme/types";
+import { extractLandingQuantityBundles, extractStoreQuantityBundles, resolveEffectiveQuantityBundles, type LandingBundleSource } from "@/theme/utils/quantity-bundles";
 
 interface Props {
   landing: LandingPage;
@@ -119,6 +121,11 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
 const hasBuilderOrderForm = Boolean(
   hasBuilderBlocks && builderConfig?.blocks.some((block) => block.type === "CodOrderForm" && block.visible),
 );
+const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
+  landing.product as ProductBundleFields | null,
+  extractLandingQuantityBundles(landing as LandingBundleSource),
+  extractStoreQuantityBundles(config as StoreBundleFields),
+);
 const needsCatalogList = Boolean(
   resolvedMotionTemplate &&
   resolvedMotionTemplate !== "hale" &&
@@ -198,7 +205,7 @@ const motionPayload = resolvedMotionTemplate
     <div style={lpStyleVars}>
       <LandingBuilderView landing={landing} content={content} builder={builderConfig} preview={preview} />
       <NicheLandingBlocks blocks={builderConfig.blocks} />
-      {!hasBuilderOrderForm && <LandingOrder landing={landing} content={content} />}
+      {!hasBuilderOrderForm && <LandingOrder landing={landing} content={content} quantityBundles={effectiveQuantityBundles} />}
     </div>
   ) : (
     <Sections theme={landingCatalog} surface={surface} document={page} preview={preview} params={{ slug: landing.slug, surface: "landing", preview: preview ? "true" : undefined }} reads={reads} />

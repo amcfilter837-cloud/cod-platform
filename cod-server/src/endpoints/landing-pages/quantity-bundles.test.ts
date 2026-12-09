@@ -165,4 +165,58 @@ describe("quantityBundles validation & pricing", () => {
     expect(basket.freeShippingByBundle).toBeUndefined();
     expect(settleDelivery(basket, 600).fee).toBe(600);
   });
+
+  it("enforces disabled -> custom -> inherit (landing -> store) priority", () => {
+    const landingCfg = {
+      enabled: true,
+      tiers: [{ qty: 2, discountType: "percent" as const, discountValue: 20, freeShipping: false }],
+    };
+    const storeCfg = {
+      enabled: true,
+      tiers: [{ qty: 2, discountType: "percent" as const, discountValue: 10, freeShipping: true }],
+    };
+    const customCfg = {
+      enabled: true,
+      tiers: [{ qty: 2, discountType: "fixed" as const, discountValue: 500, freeShipping: true }],
+    };
+
+    const disabledSnap: CatalogSnapshot = {
+      ...snapshot,
+      products: new Map([
+        ["prod_1", { ...snapshot.products.get("prod_1")!, bundleMode: "disabled", quantityBundles: customCfg }],
+      ]),
+    };
+    const disabledBasket = priceCartLines(
+      disabledSnap,
+      [{ productId: "prod_1", variantId: null, variantLabel: null, productName: "Serum", quantity: 2 }],
+      null,
+      { landingBundle: { productId: "prod_1", config: landingCfg }, storeBundle: storeCfg },
+    );
+    expect(disabledBasket.subtotal).toBe(6000);
+    expect(disabledBasket.freeShippingByBundle).toBeUndefined();
+
+    const customSnap: CatalogSnapshot = {
+      ...snapshot,
+      products: new Map([
+        ["prod_1", { ...snapshot.products.get("prod_1")!, bundleMode: "custom", quantityBundles: customCfg }],
+      ]),
+    };
+    const customBasket = priceCartLines(
+      customSnap,
+      [{ productId: "prod_1", variantId: null, variantLabel: null, productName: "Serum", quantity: 2 }],
+      null,
+      { landingBundle: { productId: "prod_1", config: landingCfg }, storeBundle: storeCfg },
+    );
+    expect(customBasket.subtotal).toBe(5500);
+    expect(customBasket.freeShippingByBundle).toBe(true);
+
+    const inheritStoreBasket = priceCartLines(
+      snapshot,
+      [{ productId: "prod_1", variantId: null, variantLabel: null, productName: "Serum", quantity: 2 }],
+      null,
+      { storeBundle: storeCfg },
+    );
+    expect(inheritStoreBasket.subtotal).toBe(5400);
+    expect(inheritStoreBasket.freeShippingByBundle).toBe(true);
+  });
 });

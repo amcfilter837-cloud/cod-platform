@@ -429,5 +429,30 @@
     "it_equipment": "أجهزة إعلام آلي",
     "store_niche_title": "مخطط خيارات مجال المتجر",
     "apply_store_niche": "تطبيق خيارات المجال"
+  },
+  "bundles": {
+    "title": "عروض الكميات (Bundles)",
+    "description": "تحكم في عروض الشراء بالكمية لهذا المنتج في صفحة المنتج وصفحات الهبوط.",
+    "mode_inherit": "افتراضي المتجر",
+    "mode_inherit_hint": "استخدام إعدادات صفحة الهبوط أو المتجر",
+    "mode_custom": "مخصص لهذا المنتج",
+    "mode_custom_hint": "تحديد مستويات خصم مخصصة بالأسفل",
+    "mode_disabled": "ملغى لهذا المنتج",
+    "mode_disabled_hint": "إخفاء جميع عروض الكميات لهذا المنتج",
+    "tier_number": "المستوى #{n}",
+    "empty_tiers": "لا توجد مستويات مخصصة بعد. أضف مستوى بالأسفل.",
+    "add_tier": "إضافة مستوى",
+    "remove_tier": "حذف المستوى",
+    "qty": "الكمية",
+    "discount_type": "نوع الخصم",
+    "discount_value": "القيمة",
+    "type_percent": "نسبة مئوية (%)",
+    "type_fixed": "تخفيض (دج)",
+    "type_price": "سعر إجمالي ثابت (دج)",
+    "free_shipping": "توصيل مجاني",
+    "label": "العنوان",
+    "label_placeholder": "مثال: اشتري 2 ووفر",
+    "badge": "الشارة",
+    "badge_placeholder": "مثال: الأكثر طلباً"
   }
 }

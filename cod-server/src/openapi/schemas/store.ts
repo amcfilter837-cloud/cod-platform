@@ -199,6 +199,29 @@ const storeBaseFields = {
     description: "Dominant product aura color hex for cinematic showcase",
     example: "#D97706",
   }),
+  bundleMode: z.enum(["inherit", "custom", "disabled"]).openapi({
+    description: "Per-product quantity bundle mode",
+    example: "inherit",
+  }),
+  quantityBundles: z
+    .object({
+      enabled: z.boolean(),
+      tiers: z.array(
+        z.object({
+          qty: z.number().int().min(1),
+          label: z.string().optional(),
+          badge: z.string().optional(),
+          discountType: z.enum(["percent", "fixed", "price"]).optional(),
+          discountValue: z.number().min(0).optional(),
+          freeShipping: z.boolean().optional(),
+        }),
+      ),
+    })
+    .nullable()
+    .openapi({
+      description: "Custom per-product quantity bundle tiers when bundleMode is custom",
+      example: null,
+    }),
   cutoutImageUrl: z.string().nullable().openapi({
     description: "Optional auto-isolated studio cutout image URL",
     example: null,

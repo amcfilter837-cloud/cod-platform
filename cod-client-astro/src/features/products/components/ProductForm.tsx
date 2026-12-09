@@ -27,7 +27,13 @@ import {
   publishLandingPage,
 } from "@/features/landing-pages/api";
 import { withFallbackDemoVisuals } from "@/features/landing-pages/template-registry";
-import { cloneTemplateDocument } from "../../../../../cod-shared/landing-pages/builder";
+import {
+  cloneTemplateDocument,
+  normalizeProductBundleMode,
+  normalizeQuantityBundlesConfig,
+  type ProductBundleMode,
+  type QuantityBundlesConfig,
+} from "../../../../../cod-shared/landing-pages/builder";
 import { resolveCategoryShowcaseType } from "../../../../../cod-shared/templates/showcase-resolver";
 import {
   apiVariantOptions,
@@ -54,6 +60,7 @@ import {
 } from "@/features/products/components/ProductImageUploader";
 import { ProductBasicInfoCard } from "@/features/products/components/ProductBasicInfoCard";
 import { ProductPricingCard } from "@/features/products/components/ProductPricingCard";
+import { ProductBundleCard } from "@/features/products/components/ProductBundleCard";
 import {
   ProductVariantsCard,
   type VariantRow,
@@ -115,6 +122,8 @@ export function ProductForm({ productId }: { productId?: string }) {
   const [images, setImages] = useState<FormImage[]>([]);
   const [auraColorHex, setAuraColorHex] = useState("#D97706");
   const [cutoutImageUrl, setCutoutImageUrl] = useState<string | null>(null);
+  const [bundleMode, setBundleMode] = useState<ProductBundleMode>("inherit");
+  const [quantityBundles, setQuantityBundles] = useState<QuantityBundlesConfig | null>(null);
   const shownSavedImages = images.flatMap((img) => (img.kind === "saved" ? [img.image] : []));
 
   const [hasVariantsSwitch, setHasVariantsSwitch] = useState(false);
@@ -225,6 +234,8 @@ export function ProductForm({ productId }: { productId?: string }) {
         setLowStockThreshold(String(product.lowStockThreshold ?? 5));
         if (product.auraColorHex) setAuraColorHex(product.auraColorHex);
         setCutoutImageUrl(product.cutoutImageUrl ?? null);
+        setBundleMode(normalizeProductBundleMode(product.bundleMode));
+        setQuantityBundles(product.quantityBundles ?? null);
         if (product.hasVariants) {
           setHasVariantsSwitch(true);
           if (product.variantOptions) {
@@ -410,6 +421,11 @@ export function ProductForm({ productId }: { productId?: string }) {
         variantOptions: hasVariants ? apiOptions : null,
         auraColorHex: /^#[0-9a-fA-F]{6}$/.test(auraColorHex) ? auraColorHex : null,
         cutoutImageUrl: cutoutImageUrl || null,
+        bundleMode,
+        quantityBundles:
+          bundleMode === "custom"
+            ? normalizeQuantityBundlesConfig({ enabled: true, tiers: quantityBundles?.tiers ?? [] })
+            : null,
       };
 
       // Track how far the multi-step save got so the failure message can say
@@ -691,6 +707,14 @@ export function ProductForm({ productId }: { productId?: string }) {
           margin={margin}
           hasVariantsSwitch={hasVariantsSwitch}
           errors={errors}
+          busy={busy}
+        />
+
+        <ProductBundleCard
+          bundleMode={bundleMode}
+          setBundleMode={setBundleMode}
+          quantityBundles={quantityBundles}
+          setQuantityBundles={setQuantityBundles}
           busy={busy}
         />
 

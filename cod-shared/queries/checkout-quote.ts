@@ -15,7 +15,9 @@ import type { CartLine } from "./cart";
 import { priceCartLines, settleDelivery, type CatalogSnapshot, type CouponOutcome, type LandingBundlePricing, type PricedBasket } from "./catalog-snapshot";
 import { findCheckoutCoupon, type CheckoutCoupon } from "./checkout-coupon";
 import { resolveDeliveryFee } from "./shipping-resolution";
+import { getStoreQuantityBundles } from "./store";
 import { normalizeCouponCode } from "../coupons/model";
+import type { QuantityBundlesConfig } from "../landing-pages/builder";
 
 export interface CheckoutDestination {
   wilayaId: number;
@@ -47,13 +49,22 @@ export async function quoteCheckout(
     phone?: string | null;
     /** Optional landing page quantity bundle pricing (server-resolved). */
     landingBundle?: LandingBundlePricing | null;
+    /** Optional store-level quantity bundle pricing (server-resolved from store theme settings). */
+    storeBundle?: QuantityBundlesConfig | null;
   },
 ): Promise<CheckoutQuote> {
   const code = input.couponCode ?? null;
   const lookup = code === null ? null : await findCheckoutCoupon(db, { code, phone: input.phone ?? null, now: input.now });
   const coupon = lookup?.ok ? lookup.coupon : null;
+  const storeBundle =
+    input.storeBundle !== undefined
+      ? input.storeBundle
+      : input.storeId
+        ? await getStoreQuantityBundles(db, input.storeId)
+        : null;
   const basket = priceCartLines(input.snapshot, input.lines, coupon, {
     landingBundle: input.landingBundle,
+    storeBundle,
   });
   // A code the lookup refused stays refused; one it found is judged by pricing, then by delivery.
   // Named in its stored form when it is one, as an applied code is.

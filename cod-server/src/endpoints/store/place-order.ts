@@ -58,10 +58,9 @@ async function resolvePublishedLandingBundle(
     if (typeof queries.findPublishedLandingPageBundleBySlug === "function") {
       const lp = await queries.findPublishedLandingPageBundleBySlug(db, slug);
       if (!lp) return { landingPageId: null, landingBundle: null };
-      const landingBundle =
-        lp.quantityBundles?.enabled === true
-          ? { productId: lp.productId, config: lp.quantityBundles }
-          : null;
+      const landingBundle = lp.quantityBundles
+        ? { productId: lp.productId, config: lp.quantityBundles }
+        : null;
       return { landingPageId: lp.id, landingBundle };
     }
     const landingPageId = await queries.findPublishedLandingPageIdBySlug(db, slug);

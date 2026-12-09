@@ -2,7 +2,8 @@
 import { Image } from "astro:assets";
 import { getOfferTierView, getProductView, getQuantityTierViews, optionStates, productImageSource, type Offer, type OptionSelection, type ProductDetail } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import type { QuantityBundlesConfig } from "@/theme/types";
+import type { ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
+import { extractStoreQuantityBundles, resolveEffectiveQuantityBundles } from "@/theme/utils/quantity-bundles";
 import { formatAmount, formatCurrency } from "@/theme/utils/money";
 import { safeHex } from "@/theme/utils/brand";
 import { message } from "@/theme/content/messages";
@@ -50,10 +51,15 @@ const bestId = tiers.reduce<{ id: string | null; saved: number }>(
   { id: null, saved: 0 },
 ).id;
 
-const bundleDisabled = quantityBundles?.enabled === false;
+const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
+  product as ProductBundleFields,
+  quantityBundles,
+  extractStoreQuantityBundles(config as StoreBundleFields),
+);
+const bundleDisabled = effectiveQuantityBundles?.enabled === false;
 const rawBundleTiers =
-  quantityBundles?.enabled === true && Array.isArray(quantityBundles.tiers)
-    ? quantityBundles.tiers.filter((t) => Number.isFinite(t.qty) && t.qty >= 1)
+  effectiveQuantityBundles?.enabled === true && Array.isArray(effectiveQuantityBundles.tiers)
+    ? effectiveQuantityBundles.tiers.filter((t) => Number.isFinite(t.qty) && t.qty >= 1)
     : [];
 const normalizedBundleInputs =
   rawBundleTiers.length > 0 && !rawBundleTiers.some((t) => Math.floor(t.qty) === 1)

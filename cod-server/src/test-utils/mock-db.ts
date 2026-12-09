@@ -269,6 +269,8 @@ export function productRow(overrides: Record<string, unknown> = {}): Record<stri
     reserved_quantity: 0,
     aura_color_hex: null,
     cutout_image_url: null,
+    bundle_mode: "inherit",
+    quantity_bundles_json: null,
     ...overrides,
   };
 }

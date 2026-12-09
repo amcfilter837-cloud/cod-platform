@@ -396,5 +396,30 @@
     "it_equipment": "Matériel Informatique",
     "store_niche_title": "Schéma d'options de la niche",
     "apply_store_niche": "Appliquer les options"
+  },
+  "bundles": {
+    "title": "Offres par quantité (Bundles)",
+    "description": "Contrôlez les paliers de remise par quantité pour ce produit sur sa fiche et ses pages d'atterrissage.",
+    "mode_inherit": "Par défaut (boutique)",
+    "mode_inherit_hint": "Utiliser les réglages de la page ou de la boutique",
+    "mode_custom": "Personnalisé pour ce produit",
+    "mode_custom_hint": "Définir des paliers personnalisés ci-dessous",
+    "mode_disabled": "Désactivé pour ce produit",
+    "mode_disabled_hint": "Masquer toutes les offres par quantité pour ce produit",
+    "tier_number": "Palier #{n}",
+    "empty_tiers": "Aucun palier personnalisé. Ajoutez un palier ci-dessous.",
+    "add_tier": "Ajouter un palier",
+    "remove_tier": "Supprimer le palier",
+    "qty": "Quantité",
+    "discount_type": "Type de remise",
+    "discount_value": "Valeur",
+    "type_percent": "Pourcentage (%)",
+    "type_fixed": "Remise (DZD)",
+    "type_price": "Prix total fixe (DZD)",
+    "free_shipping": "Livraison gratuite",
+    "label": "Libellé",
+    "label_placeholder": "ex. Achetez 2 et économisez",
+    "badge": "Badge",
+    "badge_placeholder": "ex. Le plus populaire"
   }
 }

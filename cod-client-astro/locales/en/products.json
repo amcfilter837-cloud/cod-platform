@@ -385,5 +385,30 @@
     "it_equipment": "IT Equipment",
     "store_niche_title": "Store Niche Option Schema",
     "apply_store_niche": "Apply niche options"
+  },
+  "bundles": {
+    "title": "Quantity Bundles",
+    "description": "Control multi-unit offer tiers for this product on its product page and landing pages.",
+    "mode_inherit": "Store default",
+    "mode_inherit_hint": "Use landing page or store bundle settings",
+    "mode_custom": "Custom for this product",
+    "mode_custom_hint": "Define custom quantity tiers below",
+    "mode_disabled": "Disabled for this product",
+    "mode_disabled_hint": "Hide all quantity bundles for this product",
+    "tier_number": "Tier #{n}",
+    "empty_tiers": "No custom tiers yet. Add a tier below.",
+    "add_tier": "Add tier",
+    "remove_tier": "Remove tier",
+    "qty": "Quantity",
+    "discount_type": "Discount type",
+    "discount_value": "Value",
+    "type_percent": "Percentage (%)",
+    "type_fixed": "Discount (DZD)",
+    "type_price": "Fixed total price (DZD)",
+    "free_shipping": "Free shipping",
+    "label": "Label",
+    "label_placeholder": "e.g. Buy 2 and save",
+    "badge": "Badge",
+    "badge_placeholder": "e.g. Most popular"
   }
 }

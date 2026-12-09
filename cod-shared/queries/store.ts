@@ -37,6 +37,12 @@ import { servedLanguageInfo, servedLocale, servedLocales, storeLanguages } from 
 import { getThemeSettings, listContentOverrides, listStoreLocales } from "./stores";
 import { listTranslations } from "./translations";
 import {
+  normalizeProductBundleMode,
+  normalizeQuantityBundlesConfig,
+  parseQuantityBundlesJson,
+  type QuantityBundlesConfig,
+} from "../landing-pages/builder";
+import {
   products,
   productCategories,
   productVariants,
@@ -177,6 +183,19 @@ export async function orderPlacedWith(db: AppDb, checkoutKey: string) {
  * and footer links come in it when the store publishes it, and in the primary
  * otherwise. `locale` in the result says which one was served.
  */
+export async function getStoreQuantityBundles(
+  db: AppDb,
+  storeId: string,
+  themeKey = "theme-00",
+): Promise<QuantityBundlesConfig | null> {
+  try {
+    const settings = await getThemeSettings(db, storeId, themeKey);
+    return normalizeQuantityBundlesConfig(settings?.quantityBundles);
+  } catch {
+    return null;
+  }
+}
+
 export async function getStoreConfig(
   db: AppDb,
   storeId: string,
@@ -435,15 +454,24 @@ const STOREFRONT_PRODUCT_COLUMNS = {
   metaDescription: products.metaDescription,
   auraColorHex: products.auraColorHex,
   cutoutImageUrl: products.cutoutImageUrl,
+  bundleMode: products.bundleMode,
+  quantityBundlesJson: products.quantityBundlesJson,
 };
 
 /** The served product's own fields: its JSON columns parsed, its description in both renderings. */
-async function storefrontProduct<T extends { variantOptions: string | null; tags: string | null; description: string | null; descriptionFormat: "text" | "html" }>(
+async function storefrontProduct<T extends { variantOptions: string | null; tags: string | null; description: string | null; descriptionFormat: "text" | "html"; bundleMode?: string | null; quantityBundlesJson?: string | null }>(
   product: T,
   delivery: MediaDelivery,
 ) {
   return {
-    ...product,
+    ...((): Omit<T, "quantityBundlesJson"> & { bundleMode: ReturnType<typeof normalizeProductBundleMode>; quantityBundles: QuantityBundlesConfig | null } => {
+      const { quantityBundlesJson, ...rest } = product;
+      return {
+        ...rest,
+        bundleMode: normalizeProductBundleMode(product.bundleMode),
+        quantityBundles: parseQuantityBundlesJson(quantityBundlesJson),
+      };
+    })(),
     variantOptions: product.variantOptions ? (JSON.parse(product.variantOptions) as unknown) : null,
     tags: product.tags ? (JSON.parse(product.tags) as string[]) : [],
     description: servedDescription(product.description, product.descriptionFormat, delivery),

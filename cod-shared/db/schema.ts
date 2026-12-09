@@ -660,6 +660,8 @@ export const products = sqliteTable("products", {
   reservedQuantity: integer("reserved_quantity").notNull().default(0),
   auraColorHex: text("aura_color_hex"),
   cutoutImageUrl: text("cutout_image_url"),
+  bundleMode: text("bundle_mode", { enum: ["inherit", "custom", "disabled"] }).notNull().default("inherit"),
+  quantityBundlesJson: text("quantity_bundles_json"),
 });
 
 export const productVariants = sqliteTable("product_variants", {

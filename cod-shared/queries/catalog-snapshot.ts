@@ -20,7 +20,11 @@ import { allocate } from "../pricing/allocate";
 import {
   computeQuantityBundleTierPrice,
   matchQuantityBundleTier,
+  normalizeProductBundleMode,
+  parseQuantityBundlesJson,
+  type ProductBundleMode,
   type QuantityBundlesConfig,
+  type QuantityBundleTier,
 } from "../landing-pages/builder";
 import type { CheckoutCoupon, CouponRefusal } from "./checkout-coupon";
 import type { AppDb } from "../db/client";
@@ -42,6 +46,9 @@ export interface CatalogProduct {
   variantOptions: string | null;
   purchasePriceDzd?: number;
   packagingCostDzd?: number;
+  bundleMode?: ProductBundleMode | null;
+  quantityBundlesJson?: string | null;
+  quantityBundles?: QuantityBundlesConfig | null;
 }
 
 export interface CatalogVariant {
@@ -81,6 +88,8 @@ const PRODUCT_COLUMNS = {
   variantOptions: products.variantOptions,
   purchasePriceDzd: products.purchasePriceDzd,
   packagingCostDzd: products.packagingCostDzd,
+  bundleMode: products.bundleMode,
+  quantityBundlesJson: products.quantityBundlesJson,
 } as const;
 
 const VARIANT_COLUMNS = {
@@ -479,6 +488,23 @@ export interface LandingBundlePricing {
 
 export interface PriceCartLinesOptions {
   landingBundle?: LandingBundlePricing | null;
+  storeBundle?: QuantityBundlesConfig | null;
+}
+
+function resolveEffectiveProductBundle(
+  product: CatalogProduct | undefined,
+  productId: string,
+  options?: PriceCartLinesOptions,
+): QuantityBundlesConfig | null {
+  const mode = normalizeProductBundleMode(product?.bundleMode);
+  if (mode === "disabled") return null;
+  if (mode === "custom") {
+    return product?.quantityBundles ?? parseQuantityBundlesJson(product?.quantityBundlesJson);
+  }
+  if (options?.landingBundle && options.landingBundle.productId === productId) {
+    return options.landingBundle.config;
+  }
+  return options?.storeBundle ?? null;
 }
 
 /**
@@ -502,20 +528,28 @@ export function priceCartLines(
   options?: PriceCartLinesOptions,
 ): PricedBasket {
   const atCatalog = catalogPrices(snapshot, lines);
-  const bundle = options?.landingBundle;
-  const bundleProductId = bundle?.config?.enabled ? bundle.productId : null;
-  const bundleIndices = bundleProductId
-    ? atCatalog.flatMap((entry, index) => (entry.line.productId === bundleProductId ? [index] : []))
-    : [];
-  const bundleUnits = bundleIndices.reduce((sum, index) => sum + atCatalog[index]!.line.quantity, 0);
-  const matchedTier =
-    bundle?.config?.enabled && bundleIndices.length > 0
-      ? matchQuantityBundleTier(bundle.config, bundleUnits)
-      : null;
+  const indicesByProduct = new Map<string, number[]>();
+  atCatalog.forEach((entry, index) => {
+    const list = indicesByProduct.get(entry.line.productId);
+    if (list) list.push(index);
+    else indicesByProduct.set(entry.line.productId, [index]);
+  });
+
+  const matchedProductBundles = new Map<string, { indices: number[]; units: number; tier: QuantityBundleTier }>();
+  for (const [productId, indices] of indicesByProduct) {
+    const product = snapshot.products.get(productId);
+    const effectiveBundle = resolveEffectiveProductBundle(product, productId, options);
+    if (!effectiveBundle?.enabled) continue;
+    const units = indices.reduce((sum, index) => sum + atCatalog[index]!.line.quantity, 0);
+    const tier = matchQuantityBundleTier(effectiveBundle, units);
+    if (tier) {
+      matchedProductBundles.set(productId, { indices, units, tier });
+    }
+  }
 
   const candidateOffers =
-    matchedTier && bundleProductId
-      ? snapshot.offers.filter((offer) => offer.triggerProductId !== bundleProductId)
+    matchedProductBundles.size > 0
+      ? snapshot.offers.filter((offer) => !matchedProductBundles.has(offer.triggerProductId))
       : snapshot.offers;
 
   const applied = applyOffers(
@@ -526,30 +560,31 @@ export function priceCartLines(
   const offered = atCatalog.map((entry, index) => ({ ...entry, ...applied.lines[index]! }));
 
   let freeShippingByBundle = false;
-  if (matchedTier && bundleIndices.length > 0 && bundleUnits > 0) {
-    const atCatalogTotal = bundleIndices.reduce(
+  const singleProductBasket = indicesByProduct.size === 1;
+  for (const match of matchedProductBundles.values()) {
+    if (match.units <= 0) continue;
+    const atCatalogTotal = match.indices.reduce(
       (sum, index) => sum + atCatalog[index]!.unitPrice * atCatalog[index]!.line.quantity,
       0,
     );
-    const avgUnitPrice = atCatalogTotal / bundleUnits;
-    const tierTotal = computeQuantityBundleTierPrice(avgUnitPrice, matchedTier.qty, matchedTier);
+    const avgUnitPrice = atCatalogTotal / match.units;
+    const tierTotal = computeQuantityBundleTierPrice(avgUnitPrice, match.tier.qty, match.tier);
     const targetTotal =
-      bundleUnits > matchedTier.qty
-        ? Math.max(0, Math.round((tierTotal * bundleUnits) / matchedTier.qty))
+      match.units > match.tier.qty
+        ? Math.max(0, Math.round((tierTotal * match.units) / match.tier.qty))
         : tierTotal;
     const shares = allocate(
       targetTotal,
-      bundleIndices.map((index) => atCatalog[index]!.line.quantity),
+      match.indices.map((index) => atCatalog[index]!.line.quantity),
     );
-    bundleIndices.forEach((index, at) => {
+    match.indices.forEach((index, at) => {
       offered[index] = {
         ...offered[index]!,
         lineTotal: shares[at]!,
         offerId: null,
       };
     });
-    const singleProductBasket = new Set(lines.map((line) => line.productId)).size === 1;
-    if (matchedTier.freeShipping && singleProductBasket) {
+    if (match.tier.freeShipping && singleProductBasket) {
       freeShippingByBundle = true;
     }
   }

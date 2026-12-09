@@ -1,6 +1,11 @@
 import type { MediaImage } from "../../../../cod-shared/media/model";
 
 export type ProductType = "PHYSICAL" | "DIGITAL";
+import type {
+  ProductBundleMode,
+  QuantityBundlesConfig,
+} from "../../../../cod-shared/landing-pages/builder";
+
 export type ProductStatus = "DRAFT" | "ACTIVE" | "ARCHIVED";
 /** How a product description is stored. Mirrors the API enum — see ADR 0002. */
 export type DescriptionFormat = "text" | "html";
@@ -95,6 +100,8 @@ export interface Product {
   primaryImage?: MediaImage | null;
   auraColorHex?: string | null;
   cutoutImageUrl?: string | null;
+  bundleMode?: ProductBundleMode;
+  quantityBundles?: QuantityBundlesConfig | null;
   reviewCount?: number;
   avgRating?: number | null;
   createdAt: string;

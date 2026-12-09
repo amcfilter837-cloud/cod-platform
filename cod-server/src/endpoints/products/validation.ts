@@ -2,6 +2,8 @@ import { z } from "zod";
 import { RICH_TEXT_MAX_CHARS } from "../../../../cod-shared/lib/rich-text";
 import { OPTION_TEXT } from "../../../../cod-shared/i18n/translations";
 import { SEO_TEXT } from "../../../../cod-shared/lib/seo";
+import { PRODUCT_BUNDLE_MODES } from "../../../../cod-shared/landing-pages/builder";
+import { quantityBundlesConfigSchema } from "../landing-pages/validation";
 
 /** A search-engine title or description; empty clears it, so the product's own name or description shows. */
 const seoText = (max: number) =>
@@ -50,6 +52,8 @@ export const createProductSchema = z.object({
   metaDescription: seoText(SEO_TEXT.descriptionMax),
   auraColorHex: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
   cutoutImageUrl: z.string().trim().max(2000).nullable().optional(),
+  bundleMode: z.enum(PRODUCT_BUNDLE_MODES).optional(),
+  quantityBundles: quantityBundlesConfigSchema.nullable().optional(),
 }).superRefine((data, ctx) => {
   if (!data.hasVariants && !data.sku) {
     ctx.addIssue({
@@ -90,6 +94,8 @@ export const updateProductSchema = z.object({
   metaDescription: seoText(SEO_TEXT.descriptionMax),
   auraColorHex: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
   cutoutImageUrl: z.string().trim().max(2000).nullable().optional(),
+  bundleMode: z.enum(PRODUCT_BUNDLE_MODES).optional(),
+  quantityBundles: quantityBundlesConfigSchema.nullable().optional(),
 });
 
 export const updateStatusSchema = z.object({

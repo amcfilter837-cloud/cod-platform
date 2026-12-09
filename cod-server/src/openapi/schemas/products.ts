@@ -156,6 +156,26 @@ export const ProductSchema = z
     estimatedAdCostDzd: z.number().int().min(0).openapi({ description: "Estimated ad cost in DZD", example: 800 }),
     auraColorHex: z.string().nullable().openapi({ description: "Dominant product aura color hex", example: "#D97706" }),
     cutoutImageUrl: z.string().nullable().openapi({ description: "Auto-extracted transparent studio cutout URL", example: null }),
+    bundleMode: z.enum(["inherit", "custom", "disabled"]).openapi({
+      description: "Per-product quantity bundle mode: inherit (store/landing), custom (product tiers), or disabled",
+      example: "inherit",
+    }),
+    quantityBundles: z
+      .object({
+        enabled: z.boolean(),
+        tiers: z.array(
+          z.object({
+            qty: z.number().int().min(1),
+            label: z.string().optional(),
+            badge: z.string().optional(),
+            discountType: z.enum(["percent", "fixed", "price"]).optional(),
+            discountValue: z.number().min(0).optional(),
+            freeShipping: z.boolean().optional(),
+          }),
+        ),
+      })
+      .nullable()
+      .openapi({ description: "Custom per-product quantity bundle tiers when bundleMode is custom", example: null }),
     type: z.enum(["PHYSICAL", "DIGITAL"]).openapi({ example: "PHYSICAL" }),
     hasVariants: z.boolean().openapi({ example: true }),
     variantOptions: z.array(ProductVariantOptionSchema).nullable().openapi({

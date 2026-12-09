@@ -22,3 +22,15 @@ export interface QuantityBundlesConfig {
   enabled: boolean;
   tiers: QuantityBundleTier[];
 }
+
+export type ProductBundleMode = "inherit" | "custom" | "disabled";
+
+export interface ProductBundleFields {
+  bundleMode?: ProductBundleMode | null;
+  quantityBundles?: QuantityBundlesConfig | null;
+}
+
+export interface StoreBundleFields {
+  quantityBundles?: QuantityBundlesConfig | null;
+  themeSettings?: Record<string, unknown> | null;
+}

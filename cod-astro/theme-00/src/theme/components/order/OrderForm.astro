@@ -8,7 +8,8 @@ import type {
 } from "@wocart/storefront";
 import { getProductView, type CouponRefusal } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import type { FieldErrors, QuantityBundlesConfig } from "@/theme/types";
+import type { FieldErrors, ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
+import { extractStoreQuantityBundles, resolveEffectiveQuantityBundles } from "@/theme/utils/quantity-bundles";
 import { Icon } from "astro-icon/components";
 import { schemeClass } from "@wocart/theme";
 import { publicApiBaseUrl } from "@/theme/sdk";
@@ -77,6 +78,11 @@ const showAppliancesCod =
   /appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(product.name);
 
 const comparePrice = getProductView(product).comparePrice;
+const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
+  product as ProductBundleFields,
+  quantityBundles,
+  extractStoreQuantityBundles(Astro.locals.store.config as StoreBundleFields),
+);
 ---
 
 <!-- The order form: the product's options and offers, then the checkout panel. -->
@@ -137,7 +143,7 @@ const comparePrice = getProductView(product).comparePrice;
         isRTL={isRTL}
         content={content}
         defaultVariantId={defaultVariantId}
-        quantityBundles={quantityBundles}
+        quantityBundles={effectiveQuantityBundles}
       />
     </div>
 

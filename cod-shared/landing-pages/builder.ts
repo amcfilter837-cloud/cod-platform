@@ -200,6 +200,13 @@ export interface ConversionOptions {
   clothingRailTitle?: string;
 }
 
+export const PRODUCT_BUNDLE_MODES = ["inherit", "custom", "disabled"] as const;
+export type ProductBundleMode = (typeof PRODUCT_BUNDLE_MODES)[number];
+
+export function normalizeProductBundleMode(value: unknown): ProductBundleMode {
+  return value === "custom" || value === "disabled" ? value : "inherit";
+}
+
 export const QUANTITY_BUNDLE_DISCOUNT_TYPES = ["percent", "fixed", "price"] as const;
 export type QuantityBundleDiscountType = (typeof QUANTITY_BUNDLE_DISCOUNT_TYPES)[number];
 
@@ -3475,4 +3482,13 @@ export function normalizeQuantityBundlesConfig(raw: unknown): QuantityBundlesCon
     });
   }
   return { enabled, tiers };
+}
+
+export function parseQuantityBundlesJson(raw: string | null | undefined): QuantityBundlesConfig | null {
+  if (!raw) return null;
+  try {
+    return normalizeQuantityBundlesConfig(JSON.parse(raw));
+  } catch {
+    return null;
+  }
 }

@@ -1,7 +1,8 @@
 ---
 import type { LandingPage } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import type { QuantityBundlesConfig } from "@/theme/types";
+import type { ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
+import { extractLandingQuantityBundles, extractStoreQuantityBundles, resolveEffectiveQuantityBundles, type LandingBundleSource } from "@/theme/utils/quantity-bundles";
 import LandingImages from "./LandingImages.astro";
 import LandingOrder from "./LandingOrder.astro";
 import LandingConversionHero from "./LandingConversionHero.astro";
@@ -163,9 +164,17 @@ const btnAnimClass =
       : "";
 const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-btn-solid";
 const archetype = design.archetype ?? "shopify";
+const { config } = Astro.locals.store;
 const convOpts = builder.conversionOptions ?? {};
-const resolvedBundles = builder.quantityBundles ?? convOpts.quantityBundles ?? null;
-const bundlesDisabled = resolvedBundles?.enabled === false || convOpts.showBundleTiers === false;
+const effectiveBundles = resolveEffectiveQuantityBundles(
+  landing.product as ProductBundleFields | null,
+  extractLandingQuantityBundles({
+    quantityBundles: (landing as LandingBundleSource).quantityBundles,
+    builderConfig: builder,
+  }),
+  extractStoreQuantityBundles(config as StoreBundleFields),
+);
+const bundlesDisabled = effectiveBundles?.enabled === false;
 ---
 
 <div class="lp-builder-root" data-archetype={archetype} style={rootStyle}>
@@ -187,6 +196,7 @@ const bundlesDisabled = resolvedBundles?.enabled === false || convOpts.showBundl
           stickyCta={true}
           scheme="default"
           style={{}}
+          quantityBundles={effectiveBundles}
         />
       );
     }
