@@ -14,6 +14,11 @@ export const arLayout: LayoutStrings = {
   navMenu: "القائمة",
   navMenuClose: "إغلاق القائمة",
 
+  perfumeNavIcons: "الأيقونات",
+  perfumeNavWomen: "نسائي",
+  perfumeNavMen: "رجالي",
+  perfumeNavGifts: "مجموعات الهدايا",
+
   footerAbout: "متجرك الموثوق عبر الإنترنت في الجزائر مع الدفع عند الاستلام",
   footerQuickLinks: "روابط سريعة",
   footerSupport: "خدمة العملاء",

@@ -135,6 +135,14 @@ const SHARED_UI_LABELS = new Set([
   "countdownHours",
   "countdownMinutes",
   "countdownSeconds",
+  // Haute Parfumerie maison navigation and campaign hero labels.
+  "perfumeNavIcons",
+  "perfumeNavWomen",
+  "perfumeNavMen",
+  "perfumeNavGifts",
+  "perfumeHeroKicker",
+  "perfumeHeroPoetic",
+  "perfumeHeroCta",
 ]);
 
 const CATALOG_DIR = path.resolve(process.cwd(), "src/theme/catalog");

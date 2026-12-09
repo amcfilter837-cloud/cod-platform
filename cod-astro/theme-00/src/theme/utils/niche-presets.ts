@@ -30,6 +30,7 @@ export type NichePresetKey = (typeof NICHE_PRESET_KEYS)[number];
 
 export type NicheHeroStyle =
   | "editorial-split"
+  | "haute-parfumerie"
   | "velvet-atelier"
   | "tech-spec"
   | "warm-organic"
@@ -413,18 +414,18 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
   },
   perfume: {
     key: "perfume",
-    isDark: true,
-    bg: "#0D0C0A",
-    surface: "#171512",
-    ink: "#F7F3EA",
-    muted: "#D6CBB8",
-    accent: "#C8A45D",
-    accentFg: "#0D0C0A",
-    accentSecondary: "#E7D5AE",
-    border: "#2E2A23",
-    radius: "1.25rem",
-    cardAspect: "4 / 5",
-    heroStyle: "velvet-atelier",
+    isDark: false,
+    bg: "#FFFFFF",
+    surface: "#F8F7F4",
+    ink: "#111111",
+    muted: "#525252",
+    accent: "#B89653",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#8C6D32",
+    border: "rgba(17, 17, 17, 0.08)",
+    radius: "2px",
+    cardAspect: "3 / 4",
+    heroStyle: "haute-parfumerie",
     motionTemplate: "perfumes",
   },
   electronics: {

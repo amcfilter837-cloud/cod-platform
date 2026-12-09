@@ -24,4 +24,5 @@ export const frProduct: ProductStrings = {
   giftMessageLabel: "Message cadeau",
   giftMessagePlaceholder: "Écrivez votre message à imprimer avec le cadeau...",
   giftHidePriceLabel: "Envoyer comme cadeau sans afficher le prix",
+  perfumeNoteSubtitle: "Eau de Parfum · Notes Florales & Boisées",
 };

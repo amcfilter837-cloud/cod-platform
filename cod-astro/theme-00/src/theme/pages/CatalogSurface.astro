@@ -1,7 +1,9 @@
 ---
 import type { ProductDetail, ProductList } from "@wocart/storefront";
+import { storefrontPath } from "@wocart/storefront";
 import SurfacePage from "./SurfacePage.astro";
 import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
+import PerfumeEditorialSplit from "@/theme/components/home/PerfumeEditorialSplit";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import {
   buildMotionPayload,
@@ -52,6 +54,22 @@ const motionPayload = resolvedMotionTemplate
   : {};
 ---
 <SurfacePage theme={listingCatalog} surface="catalog" document={document} params={{ page: Astro.url.searchParams.get("page") ?? undefined, sort: Astro.url.searchParams.get("sort") ?? undefined }} title={message(content, "documentTitle", { title: content.allProductsSection, storeName: config.name }, locale)}>
+  {nichePreset.key === "perfume" && (
+    <PerfumeEditorialSplit
+      client:visible
+      storyKicker={content.perfumeStoryKicker}
+      storyTitle={content.perfumeStoryTitle}
+      storyBody={content.perfumeStoryBody}
+      storyCta={content.perfumeStoryCta}
+      storyHref={href(storefrontPath("catalog"))}
+      giftKicker={content.perfumeGiftKicker}
+      giftTitle={content.perfumeGiftTitle}
+      giftBody={content.perfumeGiftBody}
+      giftCta={content.perfumeGiftCta}
+      giftHref={href(`${storefrontPath("catalog")}?q=coffret`)}
+      isRTL={isRTL}
+    />
+  )}
   {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) && (
     <section
       class="editorial-motion-frame"

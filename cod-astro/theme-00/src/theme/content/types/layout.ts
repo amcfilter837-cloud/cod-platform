@@ -17,6 +17,11 @@ export type LayoutStrings = {
   /** The phone menu's close button. */
   navMenuClose: string;
 
+  perfumeNavIcons: string;
+  perfumeNavWomen: string;
+  perfumeNavMen: string;
+  perfumeNavGifts: string;
+
   footerAbout: string;
   footerQuickLinks: string;
   footerSupport: string;

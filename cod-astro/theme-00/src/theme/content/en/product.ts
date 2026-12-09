@@ -23,4 +23,5 @@ export const enProduct: ProductStrings = {
   giftMessageLabel: "Gift Card Message",
   giftMessagePlaceholder: "Write your message to print on the gift card...",
   giftHidePriceLabel: "Send as a gift without showing price on parcel",
+  perfumeNoteSubtitle: "Eau de Parfum · Floral & Woody Notes",
 };

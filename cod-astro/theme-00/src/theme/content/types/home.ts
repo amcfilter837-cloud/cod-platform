@@ -66,4 +66,15 @@ export type HomeStrings = {
   faqTitle: string;
   featuredProductTitle: string;
   featuredProductCta: string;
+  perfumeHeroKicker: string;
+  perfumeHeroPoetic: string;
+  perfumeHeroCta: string;
+  perfumeStoryKicker: string;
+  perfumeStoryTitle: string;
+  perfumeStoryBody: string;
+  perfumeStoryCta: string;
+  perfumeGiftKicker: string;
+  perfumeGiftTitle: string;
+  perfumeGiftBody: string;
+  perfumeGiftCta: string;
 };

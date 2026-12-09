@@ -14,6 +14,11 @@ export const enLayout: LayoutStrings = {
   navMenu: "Menu",
   navMenuClose: "Close menu",
 
+  perfumeNavIcons: "Icons",
+  perfumeNavWomen: "Women",
+  perfumeNavMen: "Men",
+  perfumeNavGifts: "Gift Sets",
+
   footerAbout: "Your trusted online store in Algeria with cash on delivery",
   footerQuickLinks: "Quick Links",
   footerSupport: "Customer Support",

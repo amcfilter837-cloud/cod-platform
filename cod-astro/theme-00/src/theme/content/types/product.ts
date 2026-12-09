@@ -25,4 +25,5 @@ export type ProductStrings = Plural<"productReviewCount"> & {
   giftMessageLabel: string;
   giftMessagePlaceholder: string;
   giftHidePriceLabel: string;
+  perfumeNoteSubtitle: string;
 };

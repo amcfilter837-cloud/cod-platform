@@ -11,6 +11,8 @@ import { createReadCache } from "@wocart/theme/astro";
 import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
+import PerfumeEditorialSplit from "@/theme/components/home/PerfumeEditorialSplit";
+import { storefrontPath } from "@wocart/storefront";
 import { homeCatalog } from "@/theme/catalog/families/home";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
@@ -76,6 +78,22 @@ const motionPayload = resolvedMotionTemplate
 
 <StoreLayout>
   <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
+  {nichePreset.key === "perfume" && (
+    <PerfumeEditorialSplit
+      client:visible
+      storyKicker={content.perfumeStoryKicker}
+      storyTitle={content.perfumeStoryTitle}
+      storyBody={content.perfumeStoryBody}
+      storyCta={content.perfumeStoryCta}
+      storyHref={href(storefrontPath("catalog"))}
+      giftKicker={content.perfumeGiftKicker}
+      giftTitle={content.perfumeGiftTitle}
+      giftBody={content.perfumeGiftBody}
+      giftCta={content.perfumeGiftCta}
+      giftHref={href(`${storefrontPath("catalog")}?q=coffret`)}
+      isRTL={isRTL}
+    />
+  )}
   {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) && (
     <section
       class="editorial-motion-frame"

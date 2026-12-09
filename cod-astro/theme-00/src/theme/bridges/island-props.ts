@@ -43,6 +43,7 @@ export const PRODUCT_CARD_KEYS = [
   ...pluralKeys("lowStock"),
   "ariaProductCard",
   "ariaProductCardAction",
+  "perfumeNoteSubtitle",
 ] as const;
 
 export type ProductCardCopy = Pick<StoreFrontContent, (typeof PRODUCT_CARD_KEYS)[number]>;

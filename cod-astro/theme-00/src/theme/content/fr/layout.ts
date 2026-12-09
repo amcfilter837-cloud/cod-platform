@@ -14,6 +14,11 @@ export const frLayout: LayoutStrings = {
   navMenu: "Menu",
   navMenuClose: "Fermer le menu",
 
+  perfumeNavIcons: "Les Iconiques",
+  perfumeNavWomen: "Femme",
+  perfumeNavMen: "Homme",
+  perfumeNavGifts: "Coffrets Cadeaux",
+
   footerAbout: "Votre boutique en ligne de confiance en Algérie avec paiement à la livraison",
   footerQuickLinks: "Liens rapides",
   footerSupport: "Support client",

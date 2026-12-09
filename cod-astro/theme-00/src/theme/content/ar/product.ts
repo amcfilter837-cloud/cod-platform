@@ -27,4 +27,5 @@ export const arProduct: ProductStrings = {
   giftMessageLabel: "رسالة الإهداء",
   giftMessagePlaceholder: "اكتب رسالتك هنا لتُطبع مع الهدية...",
   giftHidePriceLabel: "إرسال كهدية بدون إظهار الفاتورة داخل الطرد",
+  perfumeNoteSubtitle: "ماء عطر مركز · نفحات زهرية وخشبية",
 };

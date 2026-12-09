@@ -149,8 +149,11 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
       </p>
     )}
     <p class="card-name">{product.name}</p>
+    {nichePreset.key === "perfume" && (
+      <p class="card-fragrance-note">{copy.perfumeNoteSubtitle}</p>
+    )}
 
-    {variantsList.length > 0 && optionSchema.showQuickSelectOnCard && (
+    {variantsList.length > 0 && optionSchema.showQuickSelectOnCard ? (
       <div class="card-variants" aria-hidden="true" data-niche-options={optionSchema.relevantKinds.join(",")}>
         {variantsList.slice(0, 5).map((variant, idx) => {
           const entries = Object.entries(variant.variations ?? {});
@@ -204,7 +207,22 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
           <span class="card-var-more num" dir="ltr">+{variantsList.length - 5}</span>
         )}
       </div>
-    )}
+    ) : nichePreset.key === "perfume" ? (
+      <div class="card-variants" aria-hidden="true" data-niche-options="volume">
+        {optionSchema.primary.defaultValues.map((vol, idx) => (
+          <button
+            type="button"
+            class:list={["card-var-pill", idx === 1 && "is-active"]}
+            data-card-var-btn
+            data-variant-id=""
+            data-variant-label={vol}
+            aria-pressed={idx === 1 ? "true" : "false"}
+          >
+            <span>{vol}</span>
+          </button>
+        ))}
+      </div>
+    ) : null}
 
     <p class="card-price" dir="ltr">
       <span class:list={["price", hasDiscount && "is-sale"]}>{formatAmount(basePrice)}<span class="price-cur">{currencySymbol}</span></span>
@@ -559,4 +577,31 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
     border-color: var(--clr-ink);
   }
   .card-cart-btn :global(svg) { width: 1rem; height: 1rem; }
+  .card-fragrance-note {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--niche-muted, var(--clr-muted));
+  }
+  .product-card[data-niche-preset="perfume"] {
+    background: var(--niche-bg, var(--clr-bg));
+    border-color: var(--niche-border, var(--clr-hairline));
+    border-radius: var(--niche-radius, var(--radius-card));
+    box-shadow: none;
+  }
+  .product-card[data-niche-preset="perfume"] .card-photo {
+    background: var(--niche-surface, var(--clr-photo));
+    border-radius: var(--niche-radius, var(--radius-media));
+  }
+  .product-card[data-niche-preset="perfume"] .card-var-pill {
+    border-radius: var(--niche-radius, var(--radius-tag));
+  }
+  .product-card[data-niche-preset="perfume"] .card-var-pill.is-active {
+    background: var(--niche-ink, var(--clr-ink));
+    border-color: var(--niche-ink, var(--clr-ink));
+    color: var(--niche-bg, var(--clr-bg));
+  }
+  .product-card[data-niche-preset="perfume"] .card-cod-btn,
+  .product-card[data-niche-preset="perfume"] .card-cart-btn {
+    border-radius: var(--niche-radius, var(--radius-btn));
+  }
 </style>

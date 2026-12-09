@@ -6,6 +6,7 @@ import Blocks from "@wocart/theme/astro/Blocks.astro";
 import { hasBlocks, isPreview, type BlocksHandle } from "@wocart/theme/astro";
 import { schemeClass } from "@wocart/theme";
 import { Icon } from "astro-icon/components";
+import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   blocks: BlocksHandle;
@@ -14,12 +15,14 @@ interface Props {
 }
 
 const { blocks, scheme, autoplay = true } = Astro.props;
-const content = Astro.locals.store.content;
+const store = Astro.locals.store;
+const content = store.content;
+const nichePreset = resolveStoreNichePreset(Astro.url, store.config);
 const shown = hasBlocks(blocks, "default") || isPreview(blocks);
 ---
 
 {shown && (
-  <div class:list={["announce", schemeClass(scheme)]} data-announce data-autoplay={autoplay ? "" : undefined} style="padding-top: var(--safe-top)">
+  <div class:list={["announce", schemeClass(scheme)]} data-announce data-niche={nichePreset.key} data-autoplay={autoplay ? "" : undefined} style="padding-top: var(--safe-top)">
     <div class="announce-inner frame">
       <button type="button" class="announce-turn" data-announce-step="-1" aria-label={content.announcePrevious} hidden>
         <Icon name="heroicons:chevron-left" class="flip-rtl" aria-hidden="true" />
@@ -143,4 +146,14 @@ const shown = hasBlocks(blocks, "default") || isPreview(blocks);
   }
   .announce-turn:hover { opacity: 1; background: color-mix(in oklab, currentColor 10%, transparent); }
   .announce-turn :global(svg) { width: 1rem; height: 1rem; }
+  .announce[data-niche="perfume"] {
+    background-color: var(--niche-surface, var(--clr-surface));
+    color: var(--niche-ink, var(--clr-ink));
+    border-bottom: 1px solid var(--niche-border, var(--clr-hairline));
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+  .announce[data-niche="perfume"] .announce-inner {
+    min-height: 2rem;
+  }
 </style>
