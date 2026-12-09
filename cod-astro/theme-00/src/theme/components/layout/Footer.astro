@@ -162,12 +162,12 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.375rem 0.75rem;
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-hairline, var(--clr-border));
-    border-radius: var(--radius-tag);
-    color: var(--clr-ink);
-    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    background: var(--niche-surface, var(--clr-surface));
+    border: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
+    border-radius: var(--niche-radius, var(--radius-tag));
+    color: var(--niche-ink, var(--clr-ink));
+    font-weight: 700;
   }
   .footer-legal { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
   .footer-legal a { color: var(--clr-text); text-decoration: none; transition: color 0.2s ease; }

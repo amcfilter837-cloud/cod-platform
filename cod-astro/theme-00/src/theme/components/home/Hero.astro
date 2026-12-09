@@ -106,10 +106,19 @@ const isPerfumeMaison = nichePreset.key === "perfume";
       </div>
     </div>
     <div class="hero-copy">
+      <div class="hero-retail-badge">
+        <Icon name="heroicons:truck" class="hero-trust-icon flip-rtl" aria-hidden="true" />
+        <span>{content.trust1Title}</span>
+      </div>
       <h1 class="hero-title">{content.heroTitle}</h1>
       {content.heroSubtitle && <p class="hero-sub">{content.heroSubtitle}</p>}
       <div class="hero-actions">
-        {content.heroCtaPrimary && <a href={store.href(ctaPrimaryHref)} class="btn-primary hero-cta-primary">{content.heroCtaPrimary}</a>}
+        {content.heroCtaPrimary && (
+          <a href={store.href(ctaPrimaryHref)} class="btn-primary hero-cta-primary">
+            <span>{content.heroCtaPrimary}</span>
+            <Icon name="heroicons:arrow-right" class="hero-cta-arrow flip-rtl" aria-hidden="true" />
+          </a>
+        )}
         {content.heroCtaSecondary && <a href={store.href(ctaSecondaryHref)} class="btn-secondary hero-cta-secondary">{content.heroCtaSecondary}</a>}
       </div>
     </div>
@@ -223,6 +232,28 @@ const isPerfumeMaison = nichePreset.key === "perfume";
     flex-direction: column;
     padding: 2rem 1rem 2.75rem;
   }
+  .hero-retail-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--niche-radius, var(--radius-tag));
+    border: 1px solid var(--niche-border, var(--clr-border));
+    background: var(--niche-surface, var(--clr-surface));
+    color: var(--niche-ink, var(--clr-ink));
+    font-size: var(--text-2xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  :global([dir="rtl"]) .hero-retail-badge { letter-spacing: 0; text-transform: none; }
+  .hero-cta-arrow {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
   .hero-eyebrow {
     display: inline-flex;
     align-self: flex-start;
@@ -241,12 +272,13 @@ const isPerfumeMaison = nichePreset.key === "perfume";
   .hero-title {
     font-family: var(--font-heading);
     font-size: var(--text-3xl);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-    color: var(--clr-ink);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--niche-ink, var(--clr-ink));
   }
-  :global([dir="rtl"]) .hero-title { letter-spacing: 0; line-height: 1.28; }
+  :global([dir="rtl"]) .hero-title { letter-spacing: 0; text-transform: none; line-height: 1.24; }
   .hero-sub {
     margin-top: 0.875rem;
     max-width: 34rem;

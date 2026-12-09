@@ -92,10 +92,10 @@ const iconOf = (name: string) => FEATURE_ICONS[name as keyof typeof FEATURE_ICON
       color: var(--clr-accent);
     }
   }
-  .feature-icon-box :global(svg) { width: 1.25rem; height: 1.25rem; stroke-width: 1.5; }
-  .feature-title { color: var(--clr-ink); font-weight: 600; font-size: var(--text-sm); letter-spacing: -0.01em; }
-  :global([dir="rtl"]) .feature-title { letter-spacing: 0; line-height: 1.45; }
-  .feature-sub { color: var(--clr-text); font-size: var(--text-xs); line-height: 1.6; max-width: 24ch; }
+  .feature-icon-box :global(svg) { width: 1.25rem; height: 1.25rem; stroke-width: 1.75; }
+  .feature-title { color: var(--niche-ink, var(--clr-ink)); font-weight: 700; font-size: var(--text-sm); letter-spacing: -0.01em; text-transform: uppercase; }
+  :global([dir="rtl"]) .feature-title { letter-spacing: 0; text-transform: none; line-height: 1.45; }
+  .feature-sub { color: var(--niche-muted, var(--clr-text)); font-size: var(--text-xs); line-height: 1.6; max-width: 24ch; }
   :global([dir="rtl"]) .feature-sub { line-height: 1.7; }
   @media (prefers-reduced-motion: reduce) {
     .feature,

@@ -87,6 +87,19 @@ const centered = isPerfumeMaison || logoPosition === "center";
       </nav>
     )}
     <div class="header-end">
+      {showSearch && (
+        <form action={store.href("/search")} method="get" class="header-inline-search">
+          <Icon name="heroicons:magnifying-glass" class="header-inline-search-icon" aria-hidden="true" />
+          <input
+            type="search"
+            name="q"
+            class="header-inline-search-input"
+            placeholder={content.searchPlaceholder}
+            aria-label={content.searchLabel}
+            autocomplete="off"
+          />
+        </form>
+      )}
       {showLanguage && <LanguageSwitcher />}
       {showSearch && (
         <button type="button" popovertarget="header-search-panel" class="icon-btn header-search-trigger" aria-label={content.searchLabel}>
@@ -96,6 +109,16 @@ const centered = isPerfumeMaison || logoPosition === "center";
       {config.cartEnabled && <CartBadge content={content} />}
     </div>
   </div>
+  {!isPerfumeMaison && links.length > 0 && (
+    <nav class="retail-quick-strip frame" aria-label={content.ariaMainNavigation}>
+      <a href={store.href(catalogBase)} class="retail-quick-link is-all">{content.allProductsSection}</a>
+      {links.slice(0, 6).map((item) => (
+        <a href={item.href} aria-current={item.active ? "page" : undefined} class="retail-quick-link" rel={item.external ? "noopener" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  )}
   {isPerfumeMaison && maisonLinks.length > 0 && (
     <nav class="maison-nav frame" aria-label={content.ariaMainNavigation}>
       {maisonLinks.map((item) => (
@@ -247,7 +270,84 @@ const centered = isPerfumeMaison || logoPosition === "center";
   .header-menu-button { grid-area: menu; justify-self: start; }
   .header-logo { grid-area: logo; }
   .header-nav { grid-area: nav; display: none; }
-  .header-end { grid-area: end; display: flex; align-items: center; justify-content: flex-end; gap: 0.125rem; }
+  .header-end { grid-area: end; display: flex; align-items: center; justify-content: flex-end; gap: 0.375rem; }
+  .header-inline-search {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--niche-radius, var(--radius-input));
+    border: 1px solid var(--niche-border, var(--clr-border));
+    background: var(--niche-surface, var(--clr-field));
+    color: var(--niche-ink, var(--clr-ink));
+    min-width: 13.5rem;
+  }
+  .header-inline-search-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--niche-muted, var(--clr-muted));
+  }
+  .header-inline-search-input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--niche-ink, var(--clr-ink));
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+  .header-inline-search-input:focus { outline: none; }
+  .header-inline-search:focus-within {
+    border-color: var(--niche-accent, var(--clr-ink));
+  }
+  @media (min-width: 1024px) {
+    .header-inline-search { display: inline-flex; }
+    .header-search-trigger { display: none; }
+  }
+  .retail-quick-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 0.4375rem;
+    border-top: 1px solid var(--niche-border, var(--clr-hairline));
+  }
+  .retail-quick-strip::-webkit-scrollbar { display: none; }
+  .retail-quick-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.875rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--niche-radius, var(--radius-tag));
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--niche-ink, var(--clr-ink));
+    background: var(--niche-surface, var(--clr-surface));
+    border: 1px solid var(--niche-border, var(--clr-border));
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  :global([dir="rtl"]) .retail-quick-link { letter-spacing: 0; text-transform: none; }
+  .retail-quick-link:hover,
+  .retail-quick-link[aria-current="page"] {
+    background: var(--niche-ink, var(--clr-ink));
+    color: var(--niche-bg, var(--clr-bg));
+    border-color: var(--niche-ink, var(--clr-ink));
+  }
+  .retail-quick-link.is-all {
+    background: var(--niche-accent, var(--clr-accent));
+    color: var(--niche-accent-fg, var(--clr-on-accent));
+    border-color: var(--niche-accent, var(--clr-accent));
+  }
+  @media (min-width: 1024px) {
+    .retail-quick-strip { display: none; }
+  }
   @media (min-width: 1024px) {
     .header-menu-button { display: none; }
     .header-nav { display: flex; }

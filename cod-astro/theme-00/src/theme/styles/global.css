@@ -1495,6 +1495,18 @@ body[data-niche="wellness"] .hero-photo-frame {
   border: 1px solid color-mix(in oklab, var(--niche-accent-secondary) 35%, var(--niche-border));
 }
 
+/* Foot Locker-inspired commercial retail rhythm across niches */
+body[data-niche] .btn-primary,
+body[data-niche] .btn-secondary {
+  border-radius: var(--niche-radius, var(--radius-btn));
+  font-weight: 700;
+}
+
+body[data-niche] .badge-sale {
+  background: var(--niche-accent, var(--clr-accent));
+  color: var(--niche-accent-fg, var(--clr-on-accent));
+}
+
 .rich-description > :first-child { margin-top: 0; }
 .rich-description > :last-child { margin-bottom: 0; }
 
