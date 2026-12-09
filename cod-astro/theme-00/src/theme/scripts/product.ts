@@ -11,6 +11,7 @@ import {
   rateFor,
   paintDeliveryOptionPrices,
   syncStickyDeliverySummary,
+  syncOrderSummaryDelivery,
   selectedWilayaId,
   currentDeliveryType,
   deliveryDestination,
@@ -160,6 +161,7 @@ export function initProductPage(): () => void {
     // 5. The delivery for the new tier is the server's to answer.
     if (currentOfferId) paintUnits(currentOfferId);
     updateVariantSelectionsInput();
+    syncSummaryOptions();
     refreshShipping();
   }
 
@@ -248,6 +250,54 @@ export function initProductPage(): () => void {
     setVariantOosState(mainOos || (trackInventory && units.some((variant) => variant.inventory === 0)));
   }
 
+  /** Surfaces selected per-niche options right above the submit CTA. */
+  function syncSummaryOptions() {
+    const row = document.getElementById("summary-variant-row");
+    const pills = document.getElementById("summary-variant-pills");
+    if (!row || !pills) return;
+
+    const units = currentOfferId ? unitVariants(currentOfferId) : [];
+    const activeMatch = variants.length > 0 ? variantFor(variants, selection) : null;
+    const nodes: HTMLElement[] = [];
+
+    const makePill = (label: string, value: string) => {
+      const pill = document.createElement("span");
+      pill.className = "summary-opt-pill";
+      const keySpan = document.createElement("span");
+      keySpan.className = "summary-opt-key";
+      keySpan.textContent = `${label}:`;
+      const valStrong = document.createElement("strong");
+      valStrong.textContent = value;
+      pill.append(keySpan, valStrong);
+      return pill;
+    };
+
+    if (units.length > 1) {
+      const allSame = units.every((u) => u.id === units[0]?.id);
+      if (allSame && units[0]) {
+        for (const [k, v] of Object.entries(units[0].variations)) {
+          nodes.push(makePill(k, v));
+        }
+      } else {
+        units.forEach((u, idx) => {
+          const val = Object.values(u.variations).join(" / ");
+          if (val) nodes.push(makePill(`#${idx + 1}`, val));
+        });
+      }
+    } else if (units.length === 1 && units[0]) {
+      for (const [k, v] of Object.entries(units[0].variations)) {
+        nodes.push(makePill(k, v));
+      }
+    } else if (activeMatch) {
+      for (const [k, v] of Object.entries(activeMatch.variations)) {
+        nodes.push(makePill(k, v));
+      }
+    }
+
+    pills.replaceChildren(...nodes);
+    row.hidden = nodes.length === 0;
+  }
+
   function unitVariants(offerId: string) {
     const out: (typeof variants)[number][] = [];
     for (let unit = 0; unit < unitCount(offerId); unit++) {
@@ -267,6 +317,7 @@ export function initProductPage(): () => void {
       unitSelections.set(`${offerId}:${unit}`, picked.selection);
       paintUnits(offerId);
       updateVariantSelectionsInput();
+      syncSummaryOptions();
       refreshShipping();
     });
   });
@@ -463,6 +514,7 @@ export function initProductPage(): () => void {
     }
     if (currentOfferId) paintUnits(currentOfferId);
     updateVariantSelectionsInput();
+    syncSummaryOptions();
     updatePriceUI();
     // The threshold and the offers read the price, so the delivery moves with it.
     refreshShipping();
@@ -588,13 +640,15 @@ export function initProductPage(): () => void {
   }
 
   function syncDeliveryOptionPrices(): void {
+    const formatFee = (fee: number) => (fee === 0 ? shippingFree : formatCurrency(fee, cur));
     paintDeliveryOptionPrices(
       rates,
       selectedWilayaId(),
-      (fee) => (fee === 0 ? shippingFree : formatCurrency(fee, cur)),
+      formatFee,
       (diff) => `-${formatCurrency(diff, cur)}`,
     );
     syncStickyDeliverySummary();
+    syncOrderSummaryDelivery(rates, formatFee);
   }
 
   /** Shows the server's answer. Without a destination yet, the rate table prices delivery. */

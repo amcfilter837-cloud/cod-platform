@@ -1,7 +1,7 @@
 ---
-import type { Offer, ProductDetail } from "@wocart/storefront";
+import { getProductView, type Offer, type ProductDetail } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import { formatAmount, formatCurrency } from "@/theme/utils/money";
+import { formatCurrency } from "@/theme/utils/money";
 
 interface Props {
   product: ProductDetail;
@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { product, basePrice, cur, offers, content } = Astro.props;
+const defaultVariations = product.hasVariants ? (getProductView(product).defaultVariant?.variations ?? {}) : {};
+const optionEntries = Object.entries(defaultVariations);
 ---
 
 <div class="summary">
@@ -23,6 +25,18 @@ const { product, basePrice, cur, offers, content } = Astro.props;
     <span id="summary-item-price" class="num summary-amount" dir="ltr">{formatCurrency(basePrice, cur)}</span>
   </p>
 
+  <div id="summary-variant-row" class="summary-options-row" hidden={optionEntries.length === 0}>
+    <span class="summary-options-label">{content.summaryOptionsLabel}</span>
+    <div id="summary-variant-pills" class="summary-options-pills" data-summary-options>
+      {optionEntries.map(([optName, optVal]) => (
+        <span class="summary-opt-pill">
+          <span class="summary-opt-key">{optName}:</span>
+          <strong>{optVal}</strong>
+        </span>
+      ))}
+    </div>
+  </div>
+
   <!-- Coupon line: filled by the product script from the server's quote -->
   <p id="summary-coupon-row" class="summary-line is-good" data-label-template={content.couponSummaryLabel} hidden>
     <span data-coupon-label></span>
@@ -33,6 +47,20 @@ const { product, basePrice, cur, offers, content } = Astro.props;
     <span>{content.shippingLabel}</span>
     <span id="summary-shipping" class="num summary-amount is-quiet" dir="ltr">{content.shippingCalculated}</span>
   </p>
+
+  <div id="summary-delivery-meta" class="summary-delivery-meta" data-summary-delivery-meta hidden>
+    <span class="summary-delivery-wilaya" data-summary-wilaya-mode></span>
+    <div class="summary-delivery-compare" data-summary-delivery-compare hidden>
+      <span class="summary-compare-chip" data-summary-compare-mode="home">
+        <span>{content.formHomeDelivery}:</span>
+        <strong class="num" dir="ltr" data-summary-compare-fee="home"></strong>
+      </span>
+      <span class="summary-compare-chip" data-summary-compare-mode="stop_desk">
+        <span>{content.formStopDesk}:</span>
+        <strong class="num" dir="ltr" data-summary-compare-fee="stop_desk"></strong>
+      </span>
+    </div>
+  </div>
 
   {offers.map((offer) => {
     const isFreeShipping = offer.discountType === "free_shipping";
@@ -70,6 +98,47 @@ const { product, basePrice, cur, offers, content } = Astro.props;
   .summary-amount { flex: none; font-weight: 600; white-space: nowrap; }
   .summary-amount.is-quiet { color: var(--clr-text); font-weight: 500; }
   .summary-line.is-good { color: var(--clr-success); }
+  .summary-options-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 0.625rem; }
+  .summary-options-row[hidden] { display: none; }
+  .summary-options-label { color: var(--clr-muted); font-size: var(--text-xs); font-weight: 500; }
+  .summary-options-pills { display: flex; flex-wrap: wrap; gap: 0.3125rem; }
+  .summary-opt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-plate);
+    color: var(--clr-ink);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+  .summary-opt-key { color: var(--clr-muted); font-weight: 500; }
+  .summary-delivery-meta { display: flex; flex-direction: column; gap: 0.375rem; }
+  .summary-delivery-meta[hidden] { display: none; }
+  .summary-delivery-wilaya { color: var(--clr-muted); font-size: var(--text-xs); font-weight: 600; }
+  .summary-delivery-compare { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .summary-delivery-compare[hidden] { display: none; }
+  .summary-compare-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-plate);
+    color: var(--clr-muted);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+  .summary-compare-chip[hidden] { display: none; }
+  .summary-compare-chip.is-active {
+    border-color: var(--clr-ink);
+    background: var(--clr-surface);
+    color: var(--clr-ink);
+    font-weight: 700;
+  }
   .cod-total { align-items: center; gap: 0.5rem 0.75rem; }
   .cod-total-label { font-size: var(--text-sm); font-weight: 700; color: var(--clr-ink); }
   .cod-total .price { font-size: clamp(1.25rem, 5vw, 1.625rem); font-weight: 800; white-space: nowrap; }

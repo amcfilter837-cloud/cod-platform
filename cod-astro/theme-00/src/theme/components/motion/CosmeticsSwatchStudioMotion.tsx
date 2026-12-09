@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { Sparkles, Palette, Layers, Check, ShoppingBag, Eye, Wand2 } from "lucide-react";
 import { formatAmount } from "../../utils/money";
@@ -58,6 +58,7 @@ export const CosmeticsSwatchStudioMotion: React.FC<CosmeticsSwatchStudioMotionPr
   content,
   onOrder,
 }) => {
+  const reduceMotion = Boolean(useReducedMotion());
   const [activeProductIndex, setActiveProductIndex] = useState(0);
   const [selectedShadeIndex, setSelectedShadeIndex] = useState(0);
   const [activeSkinTone, setActiveSkinTone] = useState<"light" | "medium" | "dark">("medium");
@@ -92,7 +93,8 @@ export const CosmeticsSwatchStudioMotion: React.FC<CosmeticsSwatchStudioMotionPr
   const varFinishColor = FINISH_BADGES[currentShade.finish].color;
 
   return (
-     <div className="cosmetics-swatch-studio">
+     <MotionConfig reducedMotion="user">
+     <div className="cosmetics-swatch-studio" data-reduced-motion={reduceMotion ? "true" : undefined}>
       <div className="studio-header">
         <div className="header-titles">
           <h2 className="studio-title">{title || content?.cosmeticsTitle || ""}</h2>
@@ -596,6 +598,7 @@ export const CosmeticsSwatchStudioMotion: React.FC<CosmeticsSwatchStudioMotionPr
         }
       `}</style>
     </div>
+    </MotionConfig>
   );
 };
 

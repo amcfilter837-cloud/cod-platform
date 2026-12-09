@@ -376,7 +376,7 @@ export const PressOnNailsStudioMotion: React.FC<PressOnNailsStudioMotionProps> =
                             aria-hidden="true"
                             initial={{ x: "-120%", opacity: 0.85 }}
                             animate={{ x: "140%", opacity: 0 }}
-                            transition={{ duration: 0.65, ease: "easeOut", delay: idx * 0.04 }}
+                            transition={{ duration: 0.65, ease: "easeOut", delay: Math.min(idx * 0.03, 0.12) }}
                             className="pointer-events-none absolute inset-y-0 w-1/2 skew-x-12"
                             style={{ background: "var(--clr-motion-nails-surface)" }}
                           />

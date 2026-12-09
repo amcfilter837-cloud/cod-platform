@@ -211,6 +211,60 @@ export function syncStickyDeliverySummary(): void {
   });
 }
 
+export function syncOrderSummaryDelivery(
+  rates: ShippingRates,
+  formatFee: (fee: number) => string,
+): void {
+  const meta = document.querySelector<HTMLElement>("[data-summary-delivery-meta]");
+  if (!meta) return;
+
+  const wilayaId = selectedWilayaId().trim();
+  const mode = currentDeliveryType();
+  const checkedRadio = document.querySelector<HTMLInputElement>('input[name="deliveryType"]:checked');
+  const deliveryLabel =
+    checkedRadio?.closest(".delivery-radio-label")?.querySelector(".delivery-label")?.textContent?.trim() ?? "";
+
+  let wilayaName = "";
+  if (wilayaId) {
+    const triggerText = document
+      .querySelector<HTMLElement>('[data-select-for="f-wilaya"] .select-trigger-text, #f-wilaya-trigger')
+      ?.textContent?.trim();
+    wilayaName = triggerText || wilayaId;
+  }
+
+  const wilayaModeEl = meta.querySelector<HTMLElement>("[data-summary-wilaya-mode]");
+  const contextText = wilayaName ? [wilayaName, deliveryLabel].filter(Boolean).join(" — ") : "";
+  if (wilayaModeEl) {
+    wilayaModeEl.textContent = contextText;
+    wilayaModeEl.hidden = !contextText;
+  }
+
+  const compareWrap = meta.querySelector<HTMLElement>("[data-summary-delivery-compare]");
+  const homeFee = rateFor(rates, wilayaId, "home");
+  const stopDeskFee = rateFor(rates, wilayaId, "stop_desk");
+  const hasAnyRate = Boolean(wilayaId) && (Number.isFinite(homeFee) || Number.isFinite(stopDeskFee));
+
+  if (compareWrap) {
+    compareWrap.hidden = !hasAnyRate;
+    compareWrap.querySelectorAll<HTMLElement>("[data-summary-compare-mode]").forEach((chip) => {
+      const chipMode = chip.dataset.summaryCompareMode === "stop_desk" ? "stop_desk" : "home";
+      const fee = chipMode === "stop_desk" ? stopDeskFee : homeFee;
+      const feeEl = chip.querySelector<HTMLElement>("[data-summary-compare-fee]");
+      if (Number.isFinite(fee)) {
+        if (feeEl) feeEl.textContent = formatFee(fee);
+        chip.hidden = false;
+        chip.classList.toggle("is-active", chipMode === mode);
+      } else {
+        if (feeEl) feeEl.textContent = "";
+        chip.hidden = true;
+        chip.classList.remove("is-active");
+      }
+    });
+  }
+
+  meta.hidden = !contextText && !hasAnyRate;
+}
+
 /** Home delivery needs a street address; a stop desk does not. */
 export function toggleAddressFields(): void {
   const container = document.getElementById("address-field-container");

@@ -117,6 +117,7 @@ export function GeneralSettings({
   const [activatingTemplate, setActivatingTemplate] = useState<StorefrontTemplateKey | null>(null);
   const [activatingTheme, setActivatingTheme] = useState<StorefrontThemeId | null>(null);
   const [activatingNiche, setActivatingNiche] = useState<NichePresetKey | null>(null);
+  const [previewOptionIndex, setPreviewOptionIndex] = useState(0);
   const [storeSector, setStoreSector] = useState<NichePresetKey>(
     resolveNichePresetKey(storeConfig.storeSector),
   );
@@ -197,6 +198,13 @@ export function GeneralSettings({
   const activePreset = NICHE_DESIGN_PRESETS[storeSector];
   const activeMotionEngine = activePreset.motionComponent;
   const optionLang = locale === "ar" || locale === "fr" ? locale : "en";
+  const activeAspectBadge = activePreset.cardAspect.replace(/\s*\/\s*/g, ":");
+  const activePrimaryOptions = activePreset.optionSchema.primary.defaultValues;
+  const selectedPreviewOptionIdx =
+    activePrimaryOptions.length > 0 ? previewOptionIndex % activePrimaryOptions.length : 0;
+  const isSelectedNicheLive = liveNiche === storeSector;
+  const isTemplateOptimalForNiche = recommendedForNiche.includes(storefrontTemplate);
+  const activeNichePreviewUrl = `${storefrontBaseUrl}/?niche=${encodeURIComponent(storeSector)}`;
 
   return (
     <SettingsSection
@@ -324,6 +332,188 @@ export function GeneralSettings({
       </FieldRow>
       <FieldRow label={t("store.sector_label")} help={t("store.sector_hint")}>
         <div className="space-y-3">
+          <div
+            data-testid="live-niche-preview-bar"
+            className="overflow-hidden rounded-xl border border-primary/30 bg-card shadow-xs"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/40 px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
+                  <Sparkles size={14} className="text-primary" aria-hidden="true" />
+                  {t("store.niche_preview_bar_title")}:
+                </span>
+                <span className="text-xs font-bold text-primary">
+                  {t(`store.niche_preset_${storeSector}`)}
+                </span>
+                <Badge tone={isSelectedNicheLive ? "success" : "warning"}>
+                  {isSelectedNicheLive ? t("store.niche_status_live") : t("store.niche_status_pending")}
+                </Badge>
+                <Badge tone={isTemplateOptimalForNiche ? "success" : "neutral"}>
+                  {isTemplateOptimalForNiche ? t("store.niche_compat_optimal") : t("store.niche_compat_ready")}
+                </Badge>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {!isSelectedNicheLive && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="primary"
+                    disabled={Boolean(activatingNiche)}
+                    onClick={() => void handleActivateNiche(storeSector)}
+                  >
+                    {activatingNiche === storeSector ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : (
+                      <Check size={13} />
+                    )}
+                    <span>{t("store.niche_activate")}</span>
+                  </Button>
+                )}
+                <a
+                  href={activeNichePreviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                >
+                  <span>{t("store.appearance_live_preview")}</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 p-3.5 lg:grid-cols-[auto_1fr]">
+              <div
+                className="flex flex-col justify-between border p-2.5 shadow-2xs"
+                style={{
+                  backgroundColor: activePreset.bg,
+                  color: activePreset.ink,
+                  borderColor: activePreset.border,
+                  borderRadius: activePreset.radius,
+                  width: "84px",
+                  aspectRatio: activePreset.cardAspect,
+                }}
+              >
+                <span
+                  className="self-start rounded-full px-1.5 py-0.5 font-mono text-[9px] font-bold"
+                  style={{
+                    backgroundColor: activePreset.surface,
+                    color: activePreset.muted,
+                    border: `1px solid ${activePreset.border}`,
+                  }}
+                >
+                  {activeAspectBadge}
+                </span>
+                <div className="space-y-1">
+                  <div
+                    className="h-2 w-10 rounded-full"
+                    style={{ backgroundColor: activePreset.ink }}
+                  />
+                  <div
+                    className="h-2.5 w-12 rounded-sm"
+                    style={{ backgroundColor: activePreset.accent }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-semibold text-muted-foreground">
+                    {t("store.niche_colors_label")}:
+                  </span>
+                  {[
+                    { label: t("store.niche_swatch_bg"), color: activePreset.bg },
+                    { label: t("store.niche_swatch_surface"), color: activePreset.surface },
+                    { label: t("store.niche_swatch_ink"), color: activePreset.ink },
+                    { label: t("store.niche_swatch_accent"), color: activePreset.accent },
+                  ].map((swatch) => (
+                    <span
+                      key={swatch.label}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-0.5 text-[11px]"
+                    >
+                      <span
+                        className="h-3 w-3 rounded-full border border-border/80"
+                        style={{ backgroundColor: swatch.color }}
+                      />
+                      <span className="font-medium text-foreground">{swatch.label}</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">{swatch.color}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-semibold text-muted-foreground">
+                    {t("store.niche_options_label")} ({activePreset.optionSchema.primary.labels[optionLang]}):
+                  </span>
+                  {activePrimaryOptions.slice(0, 5).map((opt, idx) => {
+                    const isOptSelected = idx === selectedPreviewOptionIdx;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setPreviewOptionIndex(idx)}
+                        className="rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-all"
+                        style={
+                          isOptSelected
+                            ? {
+                                backgroundColor: activePreset.accent,
+                                color: activePreset.accentFg,
+                                borderColor: activePreset.accent,
+                                borderRadius: activePreset.radius,
+                              }
+                            : {
+                                backgroundColor: activePreset.surface,
+                                color: activePreset.ink,
+                                borderColor: activePreset.border,
+                                borderRadius: activePreset.radius,
+                              }
+                        }
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                  {activePreset.optionSchema.secondary && (
+                    <span className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-[11px] text-muted-foreground">
+                      + {activePreset.optionSchema.secondary.labels[optionLang]}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium text-muted-foreground">{t("store.niche_motion_preset_label")}:</span>
+                    <span className="font-mono font-bold text-primary">{activeMotionEngine}</span>
+                    <span className="rounded-md border border-primary/20 bg-primary/5 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                      {activePreset.motionTemplate}
+                    </span>
+                    <span className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
+                      {t("store.niche_aspect_label")}: {activeAspectBadge}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-medium text-muted-foreground">
+                      {t("store.niche_recommended_templates_label")}:
+                    </span>
+                    {recommendedForNiche.map((tpl) => (
+                      <button
+                        key={tpl}
+                        type="button"
+                        onClick={() => setStorefrontTemplate(tpl)}
+                        className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                          storefrontTemplate === tpl
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-primary/25 bg-background text-foreground hover:border-primary/50"
+                        }`}
+                      >
+                        {t(`store.appearance_${tpl}_name`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {NICHE_PRESET_KEYS.map((nicheKey) => {
               const preset = NICHE_DESIGN_PRESETS[nicheKey];

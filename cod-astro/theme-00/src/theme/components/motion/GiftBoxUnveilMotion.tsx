@@ -159,12 +159,12 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
                     className="tap-hint"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.5 }}
+                    transition={{ delay: reduceMotion ? 0 : 0.12, duration: reduceMotion ? 0 : 0.35 }}
                   >
                     اضغط لفتح الصندوق
                     <motion.span
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 1, repeat: Infinity }}
+                      animate={reduceMotion ? undefined : { scale: [1, 1.2, 1] }}
+                      transition={reduceMotion ? { duration: 0 } : { duration: 1, repeat: Infinity }}
                     >
                       🎁
                     </motion.span>
@@ -214,7 +214,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
                         initial={{ opacity: 0, scale: 0.5, rotate: -15, y: 100 }}
                         animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
                         exit={{ opacity: 0, scale: 0.5, rotate: 15, y: -100 }}
-                        transition={{ delay: i * 0.08, type: "spring", stiffness: 300, damping: 22 }}
+                        transition={{ delay: reduceMotion ? 0 : Math.min(i * 0.03, 0.12), ...(reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 22 }) }}
                       >
                         <div className="content-image-wrapper">
                           <img src={item.image} alt={item.name} className="content-image" loading="lazy" />
@@ -234,7 +234,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
                     className="box-base-remains"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: product.contents.length * 0.08 + 0.2 }}
+                    transition={{ delay: reduceMotion ? 0 : 0.12 }}
                   >
                     <img src={product.images.boxOpen} alt="" className="box-image" />
                     <div
@@ -254,7 +254,7 @@ export const GiftBoxUnveilMotion: React.FC<GiftBoxUnveilMotionProps> = ({
                     whileTap={{ scale: 0.95 }}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: product.contents.length * 0.08 + 0.3 }}
+                    transition={{ delay: reduceMotion ? 0 : 0.15 }}
                   >
                     إعادة تجميع الصندوق
                   </motion.button>

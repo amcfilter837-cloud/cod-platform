@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Sparkles, Eye, Ruler, Calendar, MessageSquare } from "lucide-react";
 import { formatAmount } from "../../utils/money";
@@ -53,6 +53,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
   content,
   onOrder,
 }) => {
+  const reduceMotion = Boolean(useReducedMotion());
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeView, setActiveView] = useState<"front" | "back" | "train">("front");
   const [focused, setFocused] = useState(false);
@@ -85,6 +86,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
   if (!product) return null;
 
   return (
+     <MotionConfig reducedMotion="user">
      <div className="bridal-runway">
       <div className="runway-header">
         <h2 className="runway-title">{title || content?.bridalTitle || ""}</h2>
@@ -332,7 +334,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
               </div>
             </div>
 
-            <motion.p className="runway-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
+            <motion.p className="runway-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduceMotion ? 0 : 0.12 }}>
               اضغط على الفستان لعرض التفاصيل، تدوير الزوايا، واختيار القياسات
             </motion.p>
           </motion.div>
@@ -776,6 +778,7 @@ export const BridalRunwayMotion: React.FC<BridalRunwayMotionProps> = ({
         }
       `}</style>
     </div>
+    </MotionConfig>
   );
 };
 

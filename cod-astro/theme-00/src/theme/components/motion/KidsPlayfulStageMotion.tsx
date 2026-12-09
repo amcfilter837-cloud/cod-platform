@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Palette, Ruler, Baby } from "lucide-react";
 import { formatAmount } from "../../utils/money";
@@ -36,6 +36,7 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
   content,
   onOrder,
 }) => {
+  const reduceMotion = Boolean(useReducedMotion());
   const [activeAgeGroup, setActiveAgeGroup] = useState<"0-12m" | "1-3y" | "4-7y" | "8-12y">("0-12m");
   const [focusedProduct, setFocusedProduct] = useState<ProductForShowcase | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>("");
@@ -75,6 +76,7 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
   const viewLabel = viewMode === "front" ? content?.frontViewLabel : content?.backViewLabel;
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="kids-playful-stage" style={{ "--age-color": AGE_GROUPS.find(g => g.key === activeAgeGroup)?.color } as React.CSSProperties}>
       <div className="stage-header">
         <h2 className="stage-title">{title || content?.kidsTitle || ""}</h2>
@@ -240,7 +242,7 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
                   className="rail-card"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.08, ...springConfig }}
+                  transition={{ delay: reduceMotion ? 0 : Math.min(index * 0.03, 0.12), ...(reduceMotion ? { duration: 0 } : springConfig) }}
                   whileHover={{ y: -8, scale: 1.02 }}
                   onClick={() => {
                     setSelectedColor(product.colors[0]?.name || "");
@@ -270,7 +272,7 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
               ))}
             </div>
 
-            <motion.p className="rail-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+            <motion.p className="rail-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduceMotion ? 0 : 0.12 }}>
               اضغط على أي منتج لعرض التفاصيل والمقاسات
             </motion.p>
           </motion.div>
@@ -651,6 +653,7 @@ export const KidsPlayfulStageMotion: React.FC<KidsPlayfulStageMotionProps> = ({
         }
       `}</style>
     </div>
+    </MotionConfig>
   );
 };
 

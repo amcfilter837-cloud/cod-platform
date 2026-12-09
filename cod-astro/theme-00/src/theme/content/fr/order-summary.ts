@@ -13,4 +13,5 @@ export const frOrderSummary: OrderSummaryStrings = {
   shippingUnavailable: "Livraison indisponible à cette adresse",
   totalLabel: "Total général",
   itemsLabel: "Produits",
+  summaryOptionsLabel: "Options choisies",
 };

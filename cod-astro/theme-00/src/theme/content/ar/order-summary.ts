@@ -13,4 +13,5 @@ export const arOrderSummary: OrderSummaryStrings = {
   shippingUnavailable: "التوصيل غير متوفر لهذا العنوان",
   totalLabel: "المجموع الكلي",
   itemsLabel: "المنتجات",
+  summaryOptionsLabel: "الخيارات المختارة",
 };

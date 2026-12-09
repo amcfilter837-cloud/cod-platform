@@ -14,4 +14,5 @@ export type OrderSummaryStrings = {
   shippingUnavailable: string;
   totalLabel: string;
   itemsLabel: string;
+  summaryOptionsLabel: string;
 };

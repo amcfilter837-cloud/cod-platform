@@ -13,4 +13,5 @@ export const enOrderSummary: OrderSummaryStrings = {
   shippingUnavailable: "Not delivered to this address",
   totalLabel: "Total",
   itemsLabel: "Items",
+  summaryOptionsLabel: "Selected options",
 };
