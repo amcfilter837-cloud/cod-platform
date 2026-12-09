@@ -10,6 +10,7 @@ import { actions } from "astro:actions";
 import { Icon } from "astro-icon/components";
 import OrderForm from "@/theme/components/order/OrderForm.astro";
 import ShippingIsland from "@/theme/components/product/ShippingIsland.astro";
+import ScarcityOfferBadge from "@/theme/components/landing/ScarcityOfferBadge.astro";
 import Section from "@/theme/components/ui/Section.astro";
 import { pageDataCopy } from "@/theme/bridges/island-props";
 import { formatCurrency } from "@/theme/utils/money";
@@ -17,7 +18,7 @@ import { PRODUCT_PAGE_DATA_ID, buildProductPageData } from "@/theme/bridges/prod
 import { orderOutcome } from "@/theme/pages/order-outcome";
 import type { StoreFrontContent } from "@/theme/content";
 import type { landingOrder } from "@/theme/catalog/landing/landing.def";
-import type { ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
+import type { PlacedCodOrder, ProductBundleFields, QuantityBundlesConfig, ScarcityOfferConfig, StoreBundleFields } from "@/theme/types";
 import { extractLandingQuantityBundles, extractStoreQuantityBundles, resolveEffectiveQuantityBundles, type LandingBundleSource } from "@/theme/utils/quantity-bundles";
 
 type Props = Partial<Pick<InferProps<typeof landingOrder>, "showAssurance" | "stickyCta" | "scheme" | "style">> & {
@@ -26,8 +27,10 @@ type Props = Partial<Pick<InferProps<typeof landingOrder>, "showAssurance" | "st
   /** In the editor's preview the delivery island renders inline, where it is placed. */
   inline?: boolean;
   quantityBundles?: QuantityBundlesConfig | null;
+  scarcityOffer?: ScarcityOfferConfig | null;
+  placedOrder?: PlacedCodOrder | null;
 };
-const { landing, content, showAssurance = true, stickyCta = true, scheme, style, inline = false, quantityBundles: propBundles = null } = Astro.props;
+const { landing, content, showAssurance = true, stickyCta = true, scheme, style, inline = false, quantityBundles: propBundles = null, scarcityOffer: propScarcityOffer = null, placedOrder = null } = Astro.props;
 const { config, isRTL } = Astro.locals.store;
 const product = landing?.product ?? null;
 const view = product ? getProductView(product) : null;
@@ -39,6 +42,15 @@ const resolvedQuantityBundles = resolveEffectiveQuantityBundles(
   extractLandingQuantityBundles(landingExt, propBundles),
   extractStoreQuantityBundles(config as StoreBundleFields),
 );
+const landingScarcitySource = landing as (LandingPage & {
+  scarcityOffer?: ScarcityOfferConfig | null;
+  builderConfig?: { scarcityOffer?: ScarcityOfferConfig | null } | null;
+}) | null;
+const resolvedScarcityOffer: ScarcityOfferConfig | null =
+  propScarcityOffer ??
+  landingScarcitySource?.builderConfig?.scarcityOffer ??
+  landingScarcitySource?.scarcityOffer ??
+  null;
 ---
 
 {landing && product && view && (
@@ -49,6 +61,13 @@ const resolvedQuantityBundles = resolveEffectiveQuantityBundles(
       {...buildProductPageData({ product, currencySymbol: config.currencySymbol, isRTL, basePrice: view.basePrice, copy: pageDataCopy(content) })}
     />
     {inline ? <ShippingIsland /> : <ShippingIsland server:defer />}
+    {!placedOrder && resolvedScarcityOffer?.enabled === true && (
+      <ScarcityOfferBadge
+        scarcityOffer={resolvedScarcityOffer}
+        content={content}
+        locale={Astro.locals.store.locale}
+      />
+    )}
     <OrderForm
       product={product}
       content={content}
@@ -70,8 +89,9 @@ const resolvedQuantityBundles = resolveEffectiveQuantityBundles(
       showAssurance={showAssurance}
       scheme={scheme}
       quantityBundles={resolvedQuantityBundles}
+      placedOrder={placedOrder}
     />
-    {stickyCta && !view.isOutOfStock && (
+    {stickyCta && !view.isOutOfStock && !placedOrder && (
       <a href="#order-section" id="lp-sticky-cta" class="btn-primary lp-sticky-cta">
         <span class="lp-sticky-copy">
           <span class="lp-sticky-label">{content.orderCta}</span>

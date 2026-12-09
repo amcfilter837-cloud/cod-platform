@@ -1,0 +1,276 @@
+---
+import { Icon } from "astro-icon/components";
+import { storefrontPath } from "@wocart/storefront";
+import { schemeClass } from "@wocart/theme";
+import type { StoreFrontContent } from "@/theme/content";
+import type { PlacedCodOrder } from "@/theme/types";
+import { formatAmount } from "@/theme/utils/money";
+
+interface Props {
+  order: PlacedCodOrder;
+  content: StoreFrontContent;
+  landingPageSlug?: string | null;
+  scheme?: string | undefined;
+}
+
+const { order, content, landingPageSlug = null, scheme } = Astro.props;
+const orderAnotherHref = Astro.locals.store.href(
+  landingPageSlug ? storefrontPath("landing", { slug: landingPageSlug }) : "/",
+);
+const storeHomeHref = Astro.locals.store.href("/");
+const totalFormatted = formatAmount(order.total);
+---
+
+<div
+  class:list={["cod-confirm-card", schemeClass(scheme)]}
+  id="cod-confirmation-card"
+  data-cod-confirm-card
+  data-home-label={content.formHomeDelivery}
+  data-stop-desk-label={content.formStopDesk}
+>
+  <div class="cod-confirm-head">
+    <div class="cod-confirm-icon" aria-hidden="true">
+      <Icon name="heroicons:check-circle" class="w-8 h-8" />
+    </div>
+    <h2 class="cod-confirm-title">{content.codConfirmTitle}</h2>
+    <p class="cod-confirm-sub">{content.codConfirmSubtitle}</p>
+  </div>
+
+  <dl class="cod-confirm-rows">
+    <div class="cod-confirm-row">
+      <dt>{content.codConfirmOrderRef}</dt>
+      <dd class="cod-confirm-ref num" dir="ltr">{order.orderNumber}</dd>
+    </div>
+
+    <div class="cod-confirm-row" data-cod-confirm-wilaya-row hidden>
+      <dt>{content.codConfirmWilaya}</dt>
+      <dd data-cod-confirm-wilaya-val></dd>
+    </div>
+
+    <div class="cod-confirm-row" data-cod-confirm-delivery-row hidden>
+      <dt>{content.codConfirmDeliveryMode}</dt>
+      <dd data-cod-confirm-delivery-val></dd>
+    </div>
+
+    <div class="cod-confirm-row" data-cod-confirm-options-row hidden>
+      <dt>{content.codConfirmOptions}</dt>
+      <dd data-cod-confirm-options-val></dd>
+    </div>
+
+    <div class="cod-confirm-row cod-confirm-total-row">
+      <dt>{content.codConfirmTotal}</dt>
+      <dd class="cod-confirm-total num" dir="ltr">{`${totalFormatted} DZD`}</dd>
+    </div>
+  </dl>
+
+  <div class="cod-confirm-actions">
+    <a href={orderAnotherHref} class="btn-primary cod-confirm-btn">
+      <Icon name="heroicons:arrow-path" class="w-4 h-4 shrink-0" aria-hidden="true" />
+      <span>{content.codConfirmOrderAnother}</span>
+    </a>
+    <a href={storeHomeHref} class="btn-secondary cod-confirm-btn">
+      <Icon name="heroicons:shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true" />
+      <span>{content.codConfirmBackToStore}</span>
+    </a>
+  </div>
+
+  <div
+    data-order-placed
+    data-order-id={order.orderId ?? ""}
+    data-order-number={order.orderNumber}
+    hidden
+  ></div>
+</div>
+
+<script>
+  import { bindEach } from "@wocart/theme/lifecycle";
+  import { convertAbandonedCheckout, STOREFRONT_API_PATHS } from "@wocart/storefront";
+
+  bindEach("[data-cod-confirm-card]", (card) => {
+    try {
+      const raw = window.sessionStorage.getItem("wocart_last_cod_summary");
+      if (raw) {
+        const summary = JSON.parse(raw) as {
+          wilayaLabel?: string;
+          deliveryType?: string;
+          optionLabel?: string;
+        };
+
+        const wilayaRow = card.querySelector<HTMLElement>("[data-cod-confirm-wilaya-row]");
+        const wilayaVal = card.querySelector<HTMLElement>("[data-cod-confirm-wilaya-val]");
+        if (wilayaRow && wilayaVal && summary.wilayaLabel) {
+          wilayaVal.textContent = summary.wilayaLabel;
+          wilayaRow.hidden = false;
+        }
+
+        const deliveryRow = card.querySelector<HTMLElement>("[data-cod-confirm-delivery-row]");
+        const deliveryVal = card.querySelector<HTMLElement>("[data-cod-confirm-delivery-val]");
+        if (deliveryRow && deliveryVal && summary.deliveryType) {
+          const homeLabel = card.getAttribute("data-home-label") || "";
+          const stopDeskLabel = card.getAttribute("data-stop-desk-label") || "";
+          const label = summary.deliveryType === "stop_desk" ? stopDeskLabel : homeLabel;
+          if (label) {
+            deliveryVal.textContent = label;
+            deliveryRow.hidden = false;
+          }
+        }
+
+        const optionsRow = card.querySelector<HTMLElement>("[data-cod-confirm-options-row]");
+        const optionsVal = card.querySelector<HTMLElement>("[data-cod-confirm-options-val]");
+        if (optionsRow && optionsVal && summary.optionLabel) {
+          optionsVal.textContent = summary.optionLabel;
+          optionsRow.hidden = false;
+        }
+
+        window.sessionStorage.removeItem("wocart_last_cod_summary");
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+
+    const placed = card.querySelector<HTMLElement>("[data-order-placed]");
+    if (placed) {
+      convertAbandonedCheckout({
+        endpoint: STOREFRONT_API_PATHS.abandonedConvert,
+        orderId: placed.dataset.orderId ?? "",
+        orderNumber: placed.dataset.orderNumber ?? "",
+      });
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  });
+</script>
+
+<style>
+  .cod-confirm-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--niche-border, var(--clr-border));
+    border-radius: var(--niche-radius, var(--radius-panel));
+    background: var(--niche-surface, var(--clr-surface));
+    color: var(--niche-ink, var(--clr-ink));
+    box-shadow: var(--shadow-md);
+    animation: cod-confirm-in 280ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cod-confirm-card {
+      animation: none;
+    }
+  }
+
+  @keyframes cod-confirm-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cod-confirm-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .cod-confirm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--niche-bg, var(--clr-plate));
+    color: var(--clr-success);
+    border: 1px solid var(--niche-border, var(--clr-border));
+  }
+
+  .cod-confirm-title {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--niche-ink, var(--clr-ink));
+  }
+
+  .cod-confirm-sub {
+    font-size: var(--text-sm);
+    color: var(--niche-muted, var(--clr-text));
+    max-width: 28rem;
+  }
+
+  .cod-confirm-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1rem;
+    border-radius: var(--niche-radius, var(--radius-input));
+    background: var(--niche-bg, var(--clr-plate));
+    border: 1px solid var(--niche-border, var(--clr-border));
+  }
+
+  .cod-confirm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .cod-confirm-row dt {
+    color: var(--niche-muted, var(--clr-text));
+    font-weight: 600;
+  }
+
+  .cod-confirm-row dd {
+    color: var(--niche-ink, var(--clr-ink));
+    font-weight: 700;
+    text-align: end;
+  }
+
+  .cod-confirm-ref {
+    color: var(--niche-accent, var(--clr-primary));
+    font-weight: 800;
+  }
+
+  .cod-confirm-total-row {
+    padding-top: 0.625rem;
+    margin-top: 0.25rem;
+    border-top: 1px dashed var(--niche-border, var(--clr-border));
+  }
+
+  .cod-confirm-total {
+    font-size: var(--text-lg);
+    font-weight: 900;
+    color: var(--niche-accent, var(--clr-primary));
+  }
+
+  .cod-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+  }
+
+  @media (min-width: 480px) {
+    .cod-confirm-actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cod-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    border-radius: var(--niche-radius, var(--radius-btn));
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

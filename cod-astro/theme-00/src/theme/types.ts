@@ -34,3 +34,19 @@ export interface StoreBundleFields {
   quantityBundles?: QuantityBundlesConfig | null;
   themeSettings?: Record<string, unknown> | null;
 }
+
+export interface ScarcityOfferConfig {
+  enabled: boolean;
+  stockLeft?: number;
+  countdownMinutes?: number;
+  label?: string;
+}
+
+export interface PlacedCodOrder {
+  orderId?: string | null;
+  orderNumber: string;
+  total: number;
+  price?: number;
+  deliveryFee?: number;
+  couponDiscount?: number;
+}

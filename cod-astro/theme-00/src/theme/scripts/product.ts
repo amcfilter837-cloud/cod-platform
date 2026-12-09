@@ -994,10 +994,31 @@ export function initProductPage(): () => void {
   const orderForm = document.querySelector<HTMLFormElement>("form[method=POST]");
   const fbcInput = document.getElementById("fbc-input") as HTMLInputElement | null;
   const fbpInput = document.getElementById("fbp-input") as HTMLInputElement | null;
-  if (orderForm && (fbcInput || fbpInput)) {
+  if (orderForm) {
     orderForm.addEventListener("submit", () => {
       if (fbcInput) fbcInput.value = getCookie("_fbc") ?? "";
       if (fbpInput) fbpInput.value = getCookie("_fbp") ?? "";
+      try {
+        const wilayaLabel =
+          document.querySelector<HTMLElement>("#f-wilaya-trigger")?.textContent?.trim() ?? "";
+        const deliveryType =
+          document.querySelector<HTMLInputElement>('input[name="deliveryType"]:checked')?.value ?? "home";
+        const variantLabel =
+          (document.getElementById("variant-label-input") as HTMLInputElement | null)?.value?.trim() ?? "";
+        const bundleLabel =
+          document.querySelector<HTMLElement>("[data-quantity-bundle-tier].is-on [data-bundle-label], .offer-card.is-on .offer-title")?.textContent?.trim() ?? "";
+        const optionLabel = [variantLabel, bundleLabel].filter(Boolean).join(" · ");
+        window.sessionStorage.setItem(
+          "wocart_last_cod_summary",
+          JSON.stringify({
+            wilayaLabel,
+            deliveryType,
+            optionLabel,
+          }),
+        );
+      } catch {
+        // sessionStorage unavailable
+      }
     });
   }
 

@@ -8,7 +8,7 @@ import type {
 } from "@wocart/storefront";
 import { getProductView, type CouponRefusal } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import type { FieldErrors, ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
+import type { FieldErrors, PlacedCodOrder, ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
 import { extractStoreQuantityBundles, resolveEffectiveQuantityBundles } from "@/theme/utils/quantity-bundles";
 import { Icon } from "astro-icon/components";
 import { schemeClass } from "@wocart/theme";
@@ -21,6 +21,7 @@ import OrderSummary from "./OrderSummary.astro";
 import CouponField from "./CouponField.astro";
 import OtpStep from "./OtpStep.astro";
 import TurnstileField from "./TurnstileField.astro";
+import CodConfirmationCard from "./CodConfirmationCard.astro";
 
 interface Props {
   product: ProductDetail;
@@ -60,9 +61,11 @@ interface Props {
   appliancesCod?: boolean;
   /** Merchant-configured, toggleable quantity bundle tiers (primarily on /lp/<slug>). */
   quantityBundles?: QuantityBundlesConfig | null;
+  /** Placed order summary when rendered in-place on /lp/<slug>. */
+  placedOrder?: PlacedCodOrder | null;
 }
 
-const { product, content, fieldErrors, notice, couponRefusal = null, basePrice, defaultVariant, cur, isRTL, offers, defaultVariantId, isOutOfStock = false, otpEnabled = false, turnstileEnabled = false, turnstileSiteKey = null, landingPageSlug = null, formPolicy, buttonOrder = "order-first", showAssurance = true, scheme, discreetCod = false, appliancesCod = false, quantityBundles = null } = Astro.props;
+const { product, content, fieldErrors, notice, couponRefusal = null, basePrice, defaultVariant, cur, isRTL, offers, defaultVariantId, isOutOfStock = false, otpEnabled = false, turnstileEnabled = false, turnstileSiteKey = null, landingPageSlug = null, formPolicy, buttonOrder = "order-first", showAssurance = true, scheme, discreetCod = false, appliancesCod = false, quantityBundles = null, placedOrder = null } = Astro.props;
 const showcaseOverride = Astro.url.searchParams.get("showcase");
 const showDiscreetCod =
   discreetCod ||
@@ -87,6 +90,15 @@ const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
 
 <!-- The order form: the product's options and offers, then the checkout panel. -->
 <div class="order" id="order-section" data-hale-order-target data-watch-box-order-target data-velvetica-order-target data-trousseau-order-target data-dropso-order-target data-appliances-order-target data-editorial-order-target>
+  {placedOrder ? (
+    <CodConfirmationCard
+      order={placedOrder}
+      content={content}
+      landingPageSlug={landingPageSlug}
+      scheme={scheme}
+    />
+  ) : (
+  <>
   {showDiscreetCod && (
     <div
       class="mb-3 flex items-start gap-2.5 rounded-2xl border p-3 text-xs font-semibold leading-relaxed"
@@ -283,6 +295,8 @@ const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
       />
     </div>
   </form>
+  </>
+  )}
 </div>
 
 <style>

@@ -394,7 +394,7 @@ export const StoreLandingPageSchema = z
         "This page's own composition (its `lp:<id>` page document) for the requesting `theme`, written by Wocart Cloud's editor; null when it has none or no `theme` is named — the theme then renders its `landing` default.",
     }),
     builderConfig: z.record(z.string(), z.unknown()).nullable().optional().openapi({
-      description: "Visual builder configuration for this landing page, including quantityBundles when configured.",
+      description: "Visual builder configuration for this landing page, including quantityBundles and scarcityOffer when configured.",
     }),
     quantityBundles: z
       .object({
@@ -414,6 +414,18 @@ export const StoreLandingPageSchema = z
       .optional()
       .openapi({
         description: "Quantity bundle tiers configured for this landing page, or null when not set.",
+      }),
+    scarcityOffer: z
+      .object({
+        enabled: z.boolean(),
+        stockLeft: z.number().int().min(0).optional(),
+        countdownMinutes: z.number().int().min(0).optional(),
+        label: z.string().optional(),
+      })
+      .nullable()
+      .optional()
+      .openapi({
+        description: "Toggleable scarcity/urgency offer indicator configured for this landing page, or null when not set.",
       }),
     tracking: StorePublicTrackingSchema.openapi({
       description:

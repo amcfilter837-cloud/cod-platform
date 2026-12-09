@@ -1,7 +1,7 @@
 ---
 import type { LandingPage } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import type { ProductBundleFields, QuantityBundlesConfig, StoreBundleFields } from "@/theme/types";
+import type { PlacedCodOrder, ProductBundleFields, QuantityBundlesConfig, ScarcityOfferConfig, StoreBundleFields } from "@/theme/types";
 import { extractLandingQuantityBundles, extractStoreQuantityBundles, resolveEffectiveQuantityBundles, type LandingBundleSource } from "@/theme/utils/quantity-bundles";
 import LandingImages from "./LandingImages.astro";
 import LandingOrder from "./LandingOrder.astro";
@@ -63,9 +63,11 @@ export interface BuilderDocument {
   templateId?: string;
   pageDesign?: PageDesign;
   quantityBundles?: QuantityBundlesConfig | null;
+  scarcityOffer?: ScarcityOfferConfig | null;
   conversionOptions?: {
     showBundleTiers?: boolean;
     quantityBundles?: QuantityBundlesConfig | null;
+  scarcityOffer?: ScarcityOfferConfig | null;
     showScarcityMeter?: boolean;
     remainingStock?: number;
     showComparisonTable?: boolean;
@@ -82,9 +84,10 @@ interface Props {
   content: StoreFrontContent;
   builder: BuilderDocument;
   preview?: boolean;
+  placedOrder?: PlacedCodOrder | null;
 }
 
-const { landing, content, builder, preview = false } = Astro.props;
+const { landing, content, builder, preview = false, placedOrder = null } = Astro.props;
 const design = builder.pageDesign ?? {};
 const colors = design.colors ?? {};
 const shape = design.shape ?? {};
@@ -197,6 +200,8 @@ const bundlesDisabled = effectiveBundles?.enabled === false;
           scheme="default"
           style={{}}
           quantityBundles={effectiveBundles}
+          scarcityOffer={builder.scarcityOffer ?? null}
+          placedOrder={placedOrder}
         />
       );
     }

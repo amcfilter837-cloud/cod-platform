@@ -34,7 +34,7 @@ import {
   resolveMotionTemplateKey,
 } from "@/theme/utils/motion-surface";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
-import type { ProductBundleFields, StoreBundleFields } from "@/theme/types";
+import type { PlacedCodOrder, ProductBundleFields, ScarcityOfferConfig, StoreBundleFields } from "@/theme/types";
 import { extractLandingQuantityBundles, extractStoreQuantityBundles, resolveEffectiveQuantityBundles, type LandingBundleSource } from "@/theme/utils/quantity-bundles";
 
 interface Props {
@@ -45,9 +45,11 @@ interface Props {
   /** The area an editor is editing over this page; it always shows. */
   area?: string | null;
   softNavigation?: boolean;
+  placedOrder?: PlacedCodOrder | null;
+  placedOrderConversionTag?: string | null;
 }
 
-const { landing, document, preview = false, area = null, softNavigation = true } = Astro.props;
+const { landing, document, preview = false, area = null, softNavigation = true, placedOrder = null, placedOrderConversionTag = null } = Astro.props;
 applyStorefrontEdgeCache(
   Astro.response,
   [`landing-${landing.id}`, `landing-slug-${landing.slug}`],
@@ -203,9 +205,17 @@ const motionPayload = resolvedMotionTemplate
     <LandingExpressFunnelView landing={landing} content={content} builder={builderConfig} preview={preview} />
   ) : hasBuilderBlocks && builderConfig ? (
     <div style={lpStyleVars}>
-      <LandingBuilderView landing={landing} content={content} builder={builderConfig} preview={preview} />
+      <LandingBuilderView landing={landing} content={content} builder={builderConfig} preview={preview} placedOrder={placedOrder} />
       <NicheLandingBlocks blocks={builderConfig.blocks} />
-      {!hasBuilderOrderForm && <LandingOrder landing={landing} content={content} quantityBundles={effectiveQuantityBundles} />}
+      {!hasBuilderOrderForm && (
+        <LandingOrder
+          landing={landing}
+          content={content}
+          quantityBundles={effectiveQuantityBundles}
+          scarcityOffer={(builderConfig as { scarcityOffer?: ScarcityOfferConfig | null }).scarcityOffer ?? null}
+          placedOrder={placedOrder}
+        />
+      )}
     </div>
   ) : (
     <Sections theme={landingCatalog} surface={surface} document={page} preview={preview} params={{ slug: landing.slug, surface: "landing", preview: preview ? "true" : undefined }} reads={reads} />
@@ -218,6 +228,7 @@ const motionPayload = resolvedMotionTemplate
     />
   )}
   <slot />
+  {placedOrderConversionTag && <Fragment set:html={placedOrderConversionTag} />}
 </StoreLayout>
 
   {/* Floating Bottom-Left Corner Bar: Home + Contact Popover */}

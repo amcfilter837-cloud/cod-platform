@@ -26,9 +26,17 @@ export const quantityBundlesConfigSchema = z.object({
   tiers: z.array(quantityBundleTierSchema).max(20),
 });
 
+export const scarcityOfferConfigSchema = z.object({
+  enabled: z.boolean(),
+  stockLeft: z.number().int().min(0).max(10000).optional(),
+  countdownMinutes: z.number().int().min(0).max(10080).optional(),
+  label: z.string().max(200).optional(),
+});
+
 export const landingBuilderConfigSchema = z
   .object({
     quantityBundles: quantityBundlesConfigSchema.nullable().optional(),
+    scarcityOffer: scarcityOfferConfigSchema.nullable().optional(),
   })
   .passthrough()
   .transform((v) => v as unknown as LandingBuilderDocument);

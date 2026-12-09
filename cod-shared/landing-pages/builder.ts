@@ -224,6 +224,13 @@ export interface QuantityBundlesConfig {
   tiers: QuantityBundleTier[];
 }
 
+export interface ScarcityOfferConfig {
+  enabled: boolean;
+  stockLeft?: number;
+  countdownMinutes?: number;
+  label?: string;
+}
+
 export interface LandingBuilderDocument {
   templateId: LandingTemplateId;
   mode?: LandingPageMode;
@@ -231,6 +238,7 @@ export interface LandingBuilderDocument {
   expressOptions?: ExpressFunnelOptions;
   conversionOptions?: ConversionOptions;
   quantityBundles?: QuantityBundlesConfig | null;
+  scarcityOffer?: ScarcityOfferConfig | null;
   soleneLookbook?: SoleneLookbookConfig;
   velveticaLookbook?: VelveticaLookbookConfig;
   dropsoEditorial?: DropsoEditorialConfig;

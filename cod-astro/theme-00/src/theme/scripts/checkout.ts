@@ -365,6 +365,21 @@ export function initCheckout(): () => void {
       setHiddenInput("utm_content", utmContentValue);
       setHiddenInput("submissionElapsedMs", String(Math.max(0, Date.now() - formLoadedAt)));
       setHiddenInput("interactionCount", String(interactionCount));
+      try {
+        const wilayaBtnText =
+          document.querySelector<HTMLElement>("#f-wilaya-trigger")?.textContent?.trim() ?? "";
+        const deliveryType = currentDeliveryType();
+        window.sessionStorage.setItem(
+          "wocart_last_cod_summary",
+          JSON.stringify({
+            wilayaLabel: wilayaBtnText,
+            deliveryType,
+            optionLabel: "",
+          }),
+        );
+      } catch {
+        // sessionStorage unavailable
+      }
     },
     { signal },
   );

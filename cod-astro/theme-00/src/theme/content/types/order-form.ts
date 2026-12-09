@@ -126,4 +126,15 @@ export type OrderFormStrings = {
   staircaseSizeLabel: string;
   staircaseSpecsToggle: string;
   staircaseOrderCta: string;
+  lpScarcityDefaultLabel: string;
+  lpScarcityEndsIn: string;
+  codConfirmTitle: string;
+  codConfirmSubtitle: string;
+  codConfirmOrderRef: string;
+  codConfirmWilaya: string;
+  codConfirmDeliveryMode: string;
+  codConfirmOptions: string;
+  codConfirmTotal: string;
+  codConfirmOrderAnother: string;
+  codConfirmBackToStore: string;
 };

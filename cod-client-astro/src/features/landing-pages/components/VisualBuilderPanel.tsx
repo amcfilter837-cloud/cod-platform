@@ -43,6 +43,7 @@ import {
   type BuilderButtonAnimation,
   type BuilderButtonStyle,
   type BuilderCardShadow,
+  type ScarcityOfferConfig,
   type DesignArchetype,
   type LandingBuilderDocument,
   type LatinFontFamily,
@@ -1074,6 +1075,95 @@ export function VisualBuilderPanel({
                             <Plus className="mr-1 h-3.5 w-3.5" />
                             {t("builder.bundles_add_tier")}
                           </Button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
+                {(() => {
+                  const scarcity: ScarcityOfferConfig = doc.scarcityOffer ?? {
+                    enabled: false,
+                    stockLeft: 7,
+                    countdownMinutes: 15,
+                    label: "",
+                  };
+                  const updateScarcity = (patch: Partial<ScarcityOfferConfig>) => {
+                    commit({
+                      ...doc,
+                      scarcityOffer: {
+                        ...scarcity,
+                        ...patch,
+                      },
+                    });
+                  };
+                  return (
+                    <div className="space-y-2 border-t border-border pt-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-bold text-foreground">
+                          {t("builder.scarcity_offer_title")}
+                        </p>
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs">
+                          <input
+                            type="checkbox"
+                            checked={scarcity.enabled === true}
+                            onChange={(e) =>
+                              updateScarcity({ enabled: e.currentTarget.checked })
+                            }
+                          />
+                          <span>{t("builder.scarcity_offer_enable")}</span>
+                        </label>
+                      </div>
+                      {scarcity.enabled && (
+                        <div className="space-y-1.5 rounded-md border border-border bg-card p-2 text-xs">
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <Field label={t("builder.scarcity_offer_stock_left")}>
+                              <Input
+                                type="number"
+                                min={0}
+                                max={10000}
+                                value={scarcity.stockLeft ?? ""}
+                                onChange={(e) => {
+                                  const raw = e.currentTarget.value.trim();
+                                  const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
+                                  updateScarcity({
+                                    stockLeft:
+                                      parsed !== undefined && Number.isFinite(parsed) && parsed >= 0
+                                        ? parsed
+                                        : undefined,
+                                  });
+                                }}
+                              />
+                            </Field>
+                            <Field label={t("builder.scarcity_offer_countdown_minutes")}>
+                              <Input
+                                type="number"
+                                min={0}
+                                max={10080}
+                                value={scarcity.countdownMinutes ?? ""}
+                                onChange={(e) => {
+                                  const raw = e.currentTarget.value.trim();
+                                  const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
+                                  updateScarcity({
+                                    countdownMinutes:
+                                      parsed !== undefined && Number.isFinite(parsed) && parsed >= 0
+                                        ? parsed
+                                        : undefined,
+                                  });
+                                }}
+                              />
+                            </Field>
+                          </div>
+                          <Field label={t("builder.scarcity_offer_label")}>
+                            <Input
+                              type="text"
+                              maxLength={200}
+                              placeholder={t("builder.scarcity_offer_label_placeholder")}
+                              value={scarcity.label ?? ""}
+                              onChange={(e) =>
+                                updateScarcity({ label: e.currentTarget.value })
+                              }
+                            />
+                          </Field>
                         </div>
                       )}
                     </div>

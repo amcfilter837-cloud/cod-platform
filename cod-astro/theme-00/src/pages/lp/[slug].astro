@@ -3,17 +3,26 @@
 // rendered by the landing surface. A placed order redirects to the thank-you
 // page once (the abandonment conversion fires there); a draft, archived or
 // unknown slug is a real 404, never cached.
-import { actions } from "astro:actions";
-import { notFound } from "@wocart/storefront/astro";
+import { actions, isInputError } from "astro:actions";
+import { orderPlacementOf } from "@wocart/storefront";
+import { conversionTag, notFound } from "@wocart/storefront/astro";
 import LandingSurface from "@/theme/pages/LandingSurface.astro";
-import { orderOutcome } from "@/theme/pages/order-outcome";
+import type { PlacedCodOrder } from "@/theme/types";
 
-const { config, content, client, href } = Astro.locals.store;
+const { config, client } = Astro.locals.store;
 const slug = Astro.params.slug ?? "";
 let landing = await client.pages.landing(slug);
 
-const outcome = orderOutcome(Astro.getActionResult(actions.placeOrder), content, Astro.locals.store.locale);
-if (outcome.redirect) return Astro.redirect(href(outcome.redirect), 303);
+const placement = orderPlacementOf(Astro.getActionResult(actions.placeOrder), isInputError);
+let placedOrder: PlacedCodOrder | null = null;
+let placedOrderConversionTag: string | null = null;
+if (placement?.status === "placed") {
+  placedOrder = placement.order;
+  const tracking = await client.orders.tracking(placement.order.orderId ?? "").catch(() => null);
+  if (tracking) {
+    placedOrderConversionTag = conversionTag(tracking, placement.order.total);
+  }
+}
 
 if (!landing && slug) {
   const product = await client.products.get(slug).catch(() => null);
@@ -43,4 +52,10 @@ if (!landing) return notFound(Astro);
 const turnstileOn = config.turnstileEnabled === true && Boolean(config.turnstileSiteKey);
 ---
 
-<LandingSurface landing={landing} document={landing.document} softNavigation={!turnstileOn} />
+<LandingSurface
+  landing={landing}
+  document={landing.document}
+  softNavigation={!turnstileOn}
+  placedOrder={placedOrder}
+  placedOrderConversionTag={placedOrderConversionTag}
+/>
