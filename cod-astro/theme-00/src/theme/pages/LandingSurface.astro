@@ -164,6 +164,8 @@ const motionPayload = resolvedMotionTemplate
   {showStoreHeader && navMode !== "focused_funnel" && !isExpressMobile && <StoreLandingHeader />}
   <div
     data-niche={nichePreset.key}
+    data-niche-hero={nichePreset.heroStyle}
+    data-niche-motion={nichePreset.motionTemplate}
     data-ab-test-id={abAssignment?.abTestId}
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}

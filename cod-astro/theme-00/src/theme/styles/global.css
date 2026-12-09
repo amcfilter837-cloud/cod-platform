@@ -1289,20 +1289,22 @@ select {
  */
 /* ── Niche-Adaptive Design Token Engine ──────────────────────────────────── */
 :root {
-  --niche-bg: #FFFFFF;
-  --niche-surface: #F8FAFC;
+  --niche-bg: #FAFAFA;
+  --niche-surface: #FFFFFF;
   --niche-ink: #0D0F12;
   --niche-muted: #374151;
-  --niche-accent: #0D0F12;
+  --niche-accent: #1E3A8A;
   --niche-accent-fg: #FFFFFF;
-  --niche-border: #EAECEF;
+  --niche-border: #E5E7EB;
   --niche-radius: 0.875rem;
   --niche-card-aspect: 3 / 4;
   --niche-hero-style: editorial-split;
+  --niche-hero-variant: editorial-split;
+  --niche-motion-preset: editorial;
 }
 
-body[data-niche]:not([data-niche="general"]),
-body[data-niche]:not([data-niche="general"]) .wc-scheme {
+body[data-niche],
+body[data-niche] .wc-scheme {
   --clr-bg: var(--niche-bg);
   --clr-surface: var(--niche-surface);
   --clr-ink: var(--niche-ink);
@@ -1332,20 +1334,18 @@ body[data-niche-hero="pedestal-dark"] .hero-photo-frame {
   box-shadow: 0 28px 64px -18px color-mix(in oklab, var(--niche-accent) 28%, transparent);
 }
 
-body[data-niche-hero="tech-spec"] .hero-grid,
-body[data-niche-hero="industrial-grid"] .hero-grid {
+body[data-niche-hero="tech-spec"] .hero-grid {
   border-bottom: 2px solid var(--niche-border);
 }
 
-body[data-niche-hero="tech-spec"] .hero-photo-frame,
-body[data-niche-hero="industrial-grid"] .hero-photo-frame {
+body[data-niche-hero="tech-spec"] .hero-photo-frame {
   border: 1px solid var(--niche-border);
   border-radius: var(--niche-radius);
 }
 
 body[data-niche-hero="kinetic-dark"] .hero-cta-primary,
 body[data-niche-hero="tech-spec"] .hero-cta-primary,
-body[data-niche-hero="industrial-grid"] .hero-cta-primary {
+body[data-niche-hero="editorial-split"] .hero-cta-primary {
   background: var(--niche-accent);
   color: var(--niche-accent-fg);
   border-radius: var(--niche-radius);
