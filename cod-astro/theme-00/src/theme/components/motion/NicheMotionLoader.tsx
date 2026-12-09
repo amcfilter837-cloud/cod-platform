@@ -37,7 +37,8 @@ export type NicheMotionTemplate =
   | "kids_baby"
   | "robe_blanche"
   | "gifts_boxes"
-  | "cosmetics_makeup";
+  | "cosmetics_makeup"
+  | "tech_showcase";
 
 export interface NicheMotionLoaderProps {
   template: NicheMotionTemplate;
@@ -229,6 +230,15 @@ export default function NicheMotionLoader({
         {template === "cosmetics_makeup" && (
           <MotionShowcase
             mode="cosmetics_swatch_studio_motion"
+            products={(payload.products as never[]) ?? []}
+            content={content}
+            isRTL={isRTL}
+            currency={currency}
+          />
+        )}
+        {template === "tech_showcase" && (
+          <MotionShowcase
+            mode="tech_showcase_motion"
             products={(payload.products as never[]) ?? []}
             content={content}
             isRTL={isRTL}

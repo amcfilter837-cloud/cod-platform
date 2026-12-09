@@ -13,6 +13,7 @@ import type { StoreFrontContent } from "@/theme/content";
 import type { categoryCards } from "@/theme/catalog/home/category-cards.def";
 import Section from "@/theme/components/ui/Section.astro";
 import SectionHead from "@/theme/components/ui/SectionHead.astro";
+import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 type Props = InferProps<typeof categoryCards> & {
   blocks: BlocksHandle;
@@ -24,6 +25,7 @@ type Props = InferProps<typeof categoryCards> & {
 
 const { blocks, categories, products = [], content, limit, showAll, headingAlign, scheme, style } = Astro.props;
 const store = Astro.locals.store;
+const nichePreset = resolveStoreNichePreset(Astro.url, store.config);
 
 const photoFor = (category: Category) =>
   category.image?.url ?? products.find((product) => product.categoryId === category.id && product.coverImage)?.coverImage?.url ?? null;
@@ -49,7 +51,7 @@ const tiles = shown.length + (showAll ? 1 : 0);
         ))}
       </div>
     )}
-    <ul class="category-tiles swipe-row" style={`--tiles: ${Math.min(tiles, 5)}`}>
+    <ul class="category-tiles swipe-row" style={`--tiles: ${Math.min(tiles, 5)}`} data-niche={nichePreset.key}>
       {shown.map((category) => {
         const photo = photoFor(category);
         return (

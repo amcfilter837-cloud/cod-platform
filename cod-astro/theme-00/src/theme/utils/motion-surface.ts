@@ -101,6 +101,7 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   }
   if (
     v === "watch-box" ||
+    v === "eyewear" ||
     v === "luxury_velvet_box" ||
     v === "luxury_velvet_box_motion" ||
     v === "luxury_pedestal" ||
@@ -121,10 +122,11 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   }
   if (
     v === "appliances" ||
+    v === "home-appliances" ||
+    v === "home_appliances" ||
     v === "tech" ||
     v === "appliances_tech" ||
     v === "appliances_electronics" ||
-    v === "tech_showcase_motion" ||
     v === "appliance-smart-airfryer" ||
     v === "appliance-espresso-barista" ||
     v === "electronics-anc-smartwatch" ||
@@ -133,7 +135,17 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
     return "appliances";
   }
   if (
+    v === "gaming" ||
+    v === "audio_gaming" ||
+    v === "tech_showcase" ||
+    v === "tech_showcase_motion"
+  ) {
+    return "tech_showcase";
+  }
+  if (
     v === "skincare" ||
+    v === "wellness" ||
+    v === "fitness_wellness" ||
     v === "skincare_ritual" ||
     v === "skincare-glow-serum" ||
     v === "skincare-clear-routine" ||
@@ -153,6 +165,8 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   }
   if (
     v === "apparel" ||
+    v === "traditional-wear" ||
+    v === "traditional_wear" ||
     v === "apparel_rail" ||
     v === "apparel_rail_motion" ||
     v === "clothing_rail" ||
@@ -228,13 +242,19 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   if (/trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(text)) {
     return "trousseau";
   }
-  if (/appliances|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager/i.test(text)) {
+  if (/traditional|caftan|abaya|karakou|gandoura|jebba|عباية|قفطان|قندورة|كاراكو|جبة|تقليدي/i.test(text)) {
+    return "apparel";
+  }
+  if (/gaming|playstation|xbox|manette|console|esports|ألعاب|بلايستيشن|جيمنج|جيمينج/i.test(text)) {
+    return "tech_showcase";
+  }
+  if (/appliances|home[-_\s]?appliance|air fryer|espresso|barista|smartwatch|anc|earbuds|headphones|coffee|blender|vacuum|laptop|smartphone|كهرومنزلية|أجهزة منزلية|مقلاة هوائية|آلة قهوة|إسبريسو|خلاط|مكنسة|مكيف|فرن|ميكروويف|إلكترونيات|ساعة ذكية|سماعات|باور بانك|هاتف|حاسوب|لابتوب|شاشة|cafetière|aspirateur|électroménager|electromenager/i.test(text)) {
     return "appliances";
   }
-  if (/watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|حقيبة|إكسسوار/i.test(text)) {
+  if (/eyewear|glasses|sunglasses|watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|نظارة|حقيبة|إكسسوار/i.test(text)) {
     return "watch_box";
   }
-  if (/skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(text)) {
+  if (/wellness|bien[-_\s]?[eê]tre|massage|relaxation|spa|تدليك|استرخاء|عافية|مساج|skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(text)) {
     return "skincare";
   }
   if (/press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(text)) {
@@ -435,7 +455,8 @@ export function buildMotionPayload(params: {
     template === "kids_baby" ||
     template === "robe_blanche" ||
     template === "gifts_boxes" ||
-    template === "cosmetics_makeup"
+    template === "cosmetics_makeup" ||
+    template === "tech_showcase"
   ) {
     const list = products.map((p) => {
       const colorOpt = p.variantOptions?.find((opt) => /color|colour|couleur|لون|اللون/i.test(opt.name));

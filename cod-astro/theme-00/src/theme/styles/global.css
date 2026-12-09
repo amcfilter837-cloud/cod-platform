@@ -1295,6 +1295,7 @@ select {
   --niche-muted: #374151;
   --niche-accent: #1E3A8A;
   --niche-accent-fg: #FFFFFF;
+  --niche-accent-secondary: #3B82F6;
   --niche-border: #E5E7EB;
   --niche-radius: 0.875rem;
   --niche-card-aspect: 3 / 4;
@@ -1392,6 +1393,25 @@ body[data-niche-hero="playful-stage"] .hero-photo-frame,
 body[data-niche-hero="swatch-studio"] .hero-photo-frame,
 body[data-niche-hero="warm-organic"] .hero-photo-frame {
   border-radius: var(--niche-radius);
+}
+
+body[data-niche="traditional-wear"] .hero-photo-frame,
+body[data-niche="gifts"] .hero-photo-frame {
+  border: 1px solid color-mix(in oklab, var(--niche-accent-secondary) 45%, var(--niche-border));
+}
+
+body[data-niche="gaming"] .hero-photo-frame {
+  border: 1px solid color-mix(in oklab, var(--niche-accent-secondary) 40%, var(--niche-border));
+  box-shadow: 0 24px 60px -18px color-mix(in oklab, var(--niche-accent) 32%, transparent);
+}
+
+body[data-niche="home-appliances"] .hero-photo-frame,
+body[data-niche="eyewear"] .hero-photo-frame {
+  border: 1px solid var(--niche-border);
+}
+
+body[data-niche="wellness"] .hero-photo-frame {
+  border: 1px solid color-mix(in oklab, var(--niche-accent-secondary) 35%, var(--niche-border));
 }
 
 .rich-description > :first-child { margin-top: 0; }

@@ -224,6 +224,15 @@ export function resolveCategoryShowcaseType(
     return "press_on_nails";
   }
   if (
+    c.includes("wellness") ||
+    c.includes("bien-être") ||
+    c.includes("bien-etre") ||
+    c.includes("massage") ||
+    c.includes("relaxation") ||
+    c.includes("تدليك") ||
+    c.includes("استرخاء") ||
+    c.includes("عافية") ||
+    c.includes("مساج") ||
     c.includes("skincare") ||
     c.includes("soin visage") ||
     c.includes("sérum") ||
@@ -255,10 +264,38 @@ export function resolveCategoryShowcaseType(
   if (c.includes("staircase") || c.includes("footwear") || c.includes("chaussure") || c.includes("shoes") || c.includes("sneaker") || c.includes("boots") || c.includes("حذاء") || c.includes("أحذية") || c.includes("صباط") || c.includes("باسكات") || c.includes("سبادري")) {
     return "diagonal_staircase";
   }
-  if (c.includes("apparel") || c.includes("clothing") || c.includes("fashion") || c.includes("vêtement") || c.includes("vetement") || c.includes("t-shirt") || c.includes("hoodie") || c.includes("veste") || c.includes("pantalon") || c.includes("abaya") || c.includes("قميص") || c.includes("سروال") || c.includes("هودي") || c.includes("جاكيت") || c.includes("ملابس") || c.includes("فستان") || c.includes("عباية") || c.includes("قندورة")) {
+  if (
+    c.includes("traditional-wear") ||
+    c.includes("traditional_wear") ||
+    c.includes("caftan") ||
+    c.includes("karakou") ||
+    c.includes("gandoura") ||
+    c.includes("قفطان") ||
+    c.includes("كاراكو") ||
+    c.includes("apparel") ||
+    c.includes("clothing") ||
+    c.includes("fashion") ||
+    c.includes("vêtement") ||
+    c.includes("vetement") ||
+    c.includes("t-shirt") ||
+    c.includes("hoodie") ||
+    c.includes("veste") ||
+    c.includes("pantalon") ||
+    c.includes("abaya") ||
+    c.includes("قميص") ||
+    c.includes("سروال") ||
+    c.includes("هودي") ||
+    c.includes("جاكيت") ||
+    c.includes("ملابس") ||
+    c.includes("فستان") ||
+    c.includes("عباية") ||
+    c.includes("قندورة")
+  ) {
     return "apparel_rail";
   }
   if (
+    c.includes("home-appliances") ||
+    c.includes("home_appliances") ||
     c.includes("appliances_electronics") ||
     c.includes("appliances-electronics") ||
     c.includes("appliances_tech") ||
@@ -271,6 +308,7 @@ export function resolveCategoryShowcaseType(
     c.includes("blender") ||
     c.includes("micro-ondes") ||
     c.includes("climatiseur") ||
+    c.includes("أجهزة منزلية") ||
     c.includes("كهرومنزلية") ||
     c.includes("مقلاة هوائية") ||
     c.includes("آلة قهوة") ||
@@ -307,7 +345,15 @@ export function resolveCategoryShowcaseType(
     c.includes("keyboard") ||
     c.includes("mouse") ||
     c.includes("gaming") ||
+    c.includes("manette") ||
+    c.includes("playstation") ||
+    c.includes("xbox") ||
+    c.includes("console") ||
     c.includes("tech") ||
+    c.includes("ألعاب") ||
+    c.includes("بلايستيشن") ||
+    c.includes("جيمنج") ||
+    c.includes("جيمينج") ||
     c.includes("حاسوب") ||
     c.includes("لابتوب") ||
     c.includes("كمبيوتر") ||
@@ -341,7 +387,27 @@ export function resolveCategoryShowcaseType(
   ) {
     return "fitness";
   }
-  if (c.includes("watches_accessories") || c.includes("watches-accessories") || c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) {
+  if (
+    c.includes("eyewear") ||
+    c.includes("sunglasses") ||
+    c.includes("glasses") ||
+    c.includes("نظارة") ||
+    c.includes("watches_accessories") ||
+    c.includes("watches-accessories") ||
+    c.includes("watch") ||
+    c.includes("jewelry") ||
+    c.includes("bijoux") ||
+    c.includes("accessoire") ||
+    c.includes("montre") ||
+    c.includes("lunettes") ||
+    c.includes("sac") ||
+    c.includes("ساعة") ||
+    c.includes("ساعات") ||
+    c.includes("مجوهرات") ||
+    c.includes("نظارات") ||
+    c.includes("حقيبة") ||
+    c.includes("إكسسوار")
+  ) {
     return "luxury_pedestal";
   }
   return "editorial_showcase";

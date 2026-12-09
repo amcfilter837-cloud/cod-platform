@@ -10,6 +10,7 @@ import type { ProductCardCopy } from "@/theme/bridges/island-props";
 import { Icon } from "astro-icon/components";
 import { formatAmount, formatCurrency } from "@/theme/utils/money";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
+import { classifyOptionKind, isOptionRelevantForNiche, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { storefrontPath } from "@wocart/storefront";
 
 interface Props {
@@ -30,6 +31,8 @@ const {
   sizes = "(min-width: 1280px) 300px, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 46vw",
 } = Astro.props;
 const locale = Astro.locals.store.locale;
+const nichePreset = resolveStoreNichePreset(Astro.url, Astro.locals.store.config);
+const optionSchema = nichePreset.optionSchema;
 
 const image = ("coverImage" in product ? product.coverImage : product.images[0]) ?? null;
 const productImages = "images" in product && Array.isArray(product.images) ? product.images : [];
@@ -67,6 +70,8 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
   data-card-product-image={image?.url ?? ""}
   data-card-selected-variant-id={defaultVariant?.id ?? ""}
   data-card-selected-variant-label={defaultVariant ? Object.values(defaultVariant.variations ?? {}).join(" / ") : ""}
+  data-niche-preset={nichePreset.key}
+  data-niche-option-primary={optionSchema.primary.kind}
 >
   <div class:list={["plate card-photo", hoverImage && "has-hover-img"]}>
     {image ? (
@@ -145,15 +150,23 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
     )}
     <p class="card-name">{product.name}</p>
 
-    {variantsList.length > 0 && (
-      <div class="card-variants" aria-hidden="true">
+    {variantsList.length > 0 && optionSchema.showQuickSelectOnCard && (
+      <div class="card-variants" aria-hidden="true" data-niche-options={optionSchema.relevantKinds.join(",")}>
         {variantsList.slice(0, 5).map((variant, idx) => {
           const entries = Object.entries(variant.variations ?? {});
-          const colorEntry = entries.find(([k]) => /color|colour|couleur|لون|اللون/i.test(k));
-          const vLabel = entries.map(([, v]) => v).join(" · ");
+          const relevantEntries = entries.filter(([k]) => isOptionRelevantForNiche(k, optionSchema));
+          const displayEntries = relevantEntries.length > 0 ? relevantEntries : entries;
+          const allowSwatch = Boolean(optionSchema.primary.isSwatch || optionSchema.secondary?.isSwatch);
+          const swatchEntry = allowSwatch
+            ? displayEntries.find(([k]) => {
+                const kind = classifyOptionKind(k);
+                return kind === "color" || kind === "shade" || kind === "finish";
+              })
+            : undefined;
+          const vLabel = displayEntries.map(([, v]) => v).join(" · ");
           const vImg = variant.imageId ? imageMap.get(variant.imageId) : undefined;
           const vOos = product.trackInventory && variant.inventory <= 0;
-          const colorHex = colorEntry ? resolveColorHex(colorEntry[1], "var(--clr-primary)") : null;
+          const colorHex = swatchEntry ? resolveColorHex(swatchEntry[1], "var(--clr-primary)") : null;
           if (colorHex) {
             return (
               <button

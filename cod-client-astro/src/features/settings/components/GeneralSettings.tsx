@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, ExternalLink, Loader2, Palette, Sparkles, Store } from "lucide-react";
 import { Badge, Button, Input } from "@/components/ui";
-import { useT } from "@/i18n/react";
+import { useLocale, useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import { STOREFRONT_THEME_OPTIONS, type StorefrontThemeId } from "@/theme/config";
 import { ImageUploader } from "@/features/uploads/components/ImageUploader";
@@ -22,12 +22,17 @@ import {
 
 const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
   apparel: ["hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
   perfume: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
+  "home-appliances": ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
+  gaming: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
   "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
   fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
+  wellness: ["dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
   cosmetics: ["dropso_editorial_dtc", "auto_motion"],
   watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  eyewear: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
   food: ["dropso_editorial_dtc", "auto_motion"],
   footwear: ["urban_studio_editorial", "auto_motion", "cosmos_boutique"],
@@ -103,6 +108,7 @@ export function GeneralSettings({
   onSave: (payload: Pick<UpdateStoreData, "name" | "themeId" | "storefrontTemplate" | "storeSector" | "logoKey" | "currencySymbol" | "domain">) => Promise<void>;
 }) {
   const t = useT("settings");
+  const locale = useLocale();
   const [name, setName] = useState(storeConfig.name);
   const [themeId, setThemeId] = useState(storeConfig.themeId || "theme-00");
   const [storefrontTemplate, setStorefrontTemplate] = useState<StorefrontTemplateKey>(
@@ -188,7 +194,9 @@ export function GeneralSettings({
 
   const liveNiche = resolveNichePresetKey(storeConfig.storeSector);
   const recommendedForNiche = NICHE_RECOMMENDED_TEMPLATES[storeSector];
-  const activeMotionEngine = NICHE_DESIGN_PRESETS[storeSector].motionComponent;
+  const activePreset = NICHE_DESIGN_PRESETS[storeSector];
+  const activeMotionEngine = activePreset.motionComponent;
+  const optionLang = locale === "ar" || locale === "fr" ? locale : "en";
 
   return (
     <SettingsSection
@@ -379,7 +387,7 @@ export function GeneralSettings({
 
                       <div className="flex items-end justify-between gap-2">
                         <div
-                          className="flex h-10 w-14 flex-col justify-between border p-1.5"
+                          className="flex h-10 w-14 flex-col justify-between border p-1.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
                           style={{
                             backgroundColor: preset.surface,
                             borderColor: preset.border,
@@ -387,16 +395,16 @@ export function GeneralSettings({
                           }}
                         >
                           <span
-                            className="h-1.5 w-8 rounded-full opacity-80"
+                            className="h-1.5 w-8 rounded-full opacity-80 transition-all duration-300 group-hover:w-10"
                             style={{ backgroundColor: preset.ink }}
                           />
                           <span
-                            className="inline-block h-2 w-6 rounded-sm"
+                            className="inline-block h-2 w-6 rounded-sm transition-transform duration-300 group-hover:translate-x-0.5"
                             style={{ backgroundColor: preset.accent }}
                           />
                         </div>
                         <span
-                          className="rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide"
+                          className="rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide transition-transform duration-300 group-hover:scale-105"
                           style={{
                             backgroundColor: preset.accent,
                             color: preset.accentFg,
@@ -431,6 +439,10 @@ export function GeneralSettings({
                       <span className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary">
                         <Sparkles size={10} aria-hidden="true" />
                         {preset.motionComponent}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                        {t("store.niche_options_label")}: {preset.optionSchema.primary.labels[optionLang]}
+                        {preset.optionSchema.secondary ? ` • ${preset.optionSchema.secondary.labels[optionLang]}` : ""}
                       </span>
                     </div>
                   </div>
@@ -473,6 +485,13 @@ export function GeneralSettings({
               <Sparkles size={14} className="text-primary" aria-hidden="true" />
               <span className="font-medium text-muted-foreground">{t("store.niche_engine_label")}</span>
               <span className="font-mono font-bold text-primary">{activeMotionEngine}</span>
+              <span className="rounded-md border border-primary/20 bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                {t("store.niche_motion_preview_label")}: {activePreset.motionTemplate}
+              </span>
+              <span className="rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium text-foreground">
+                {t("store.niche_options_label")}: {activePreset.optionSchema.primary.labels[optionLang]}
+                {activePreset.optionSchema.secondary ? ` / ${activePreset.optionSchema.secondary.labels[optionLang]}` : ""}
+              </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               {recommendedForNiche.map((tpl) => (

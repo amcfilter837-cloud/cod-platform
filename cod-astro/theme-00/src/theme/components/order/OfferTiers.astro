@@ -6,6 +6,7 @@ import { formatAmount, formatCurrency } from "@/theme/utils/money";
 import { safeHex } from "@/theme/utils/brand";
 import { message } from "@/theme/content/messages";
 import { Icon } from "astro-icon/components";
+import { filterOptionsForNiche, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   product: ProductDetail;
@@ -19,8 +20,10 @@ interface Props {
 }
 
 const { product, offers, basePrice, comparePrice, cur, isRTL, content, defaultVariantId } = Astro.props;
-const locale = Astro.locals.store.locale;
-const hasVariants = product.hasVariants && product.variantOptions && product.variantOptions.length > 0;
+const { locale, config } = Astro.locals.store;
+const nichePreset = resolveStoreNichePreset(Astro.url, config);
+const visibleVariantOptions = filterOptionsForNiche(product.variantOptions ?? [], nichePreset.optionSchema);
+const hasVariants = product.hasVariants && visibleVariantOptions.length > 0;
 const photo = productImageSource(product);
 
 // The buttons open on the SDK's default variant — one that exists and can be
@@ -101,7 +104,7 @@ const bestId = tiers.reduce<{ id: string | null; saved: number }>(
     <!-- The options for the selected tier, shown once below the tiles. -->
     <div class="tier-panels">
       <div id="tier-variants-base" class="tier-panel">
-        {hasVariants && product.variantOptions!.map((opt) => (
+        {hasVariants && visibleVariantOptions.map((opt) => (
           <div class="tier-option">
             <p class="tier-option-label">{opt.name}</p>
             <div class="tier-pills">
@@ -137,7 +140,7 @@ const bestId = tiers.reduce<{ id: string | null; saved: number }>(
                   <span class="tier-unit-num">{unitIndex + 1}</span>
                   {message(content, "offerUnitLabel", { n: unitIndex + 1 }, locale)}
                 </p>
-                {product.variantOptions!.map((opt) => {
+                {visibleVariantOptions.map((opt) => {
                   const lockedValue = lockedVariant?.variations[opt.name] ?? null;
                   return (
                     <div class="tier-option">

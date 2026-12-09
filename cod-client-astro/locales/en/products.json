@@ -382,6 +382,8 @@
     "cosmetics": "Cosmetics",
     "accessories": "Accessories",
     "phones_computers": "Phones & PCs",
-    "it_equipment": "IT Equipment"
+    "it_equipment": "IT Equipment",
+    "store_niche_title": "Store Niche Option Schema",
+    "apply_store_niche": "Apply niche options"
   }
 }

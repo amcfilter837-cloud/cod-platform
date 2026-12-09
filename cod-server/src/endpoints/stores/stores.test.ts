@@ -10,6 +10,11 @@
 
 import { describe, it, expect } from "vitest";
 import { getStore, updateStore } from "./queries";
+import { updateStoreSchema } from "./validation";
+import {
+  NICHE_OPTION_SCHEMAS,
+  NICHE_PRESET_KEYS,
+} from "../../../../cod-shared/templates/niche-presets";
 import { makeMockDb, f } from "@/test-utils/mock-db";
 import { NotFoundError } from "@/lib/errors/classes";
 import { ERROR_CODES } from "../../../../cod-shared/errors/codes";
@@ -186,5 +191,33 @@ describe("Error response structure", () => {
         id: undefined,
       },
     });
+  });
+});
+
+describe("storeSector niche presets & option schemas", () => {
+  it("accepts all 22 active niches and keeps auto-parts normalized to general", () => {
+    expect(NICHE_PRESET_KEYS).toHaveLength(22);
+    expect((NICHE_PRESET_KEYS as readonly string[]).includes("auto-parts")).toBe(false);
+    for (const niche of [
+      "traditional-wear",
+      "eyewear",
+      "gifts",
+      "home-appliances",
+      "gaming",
+      "wellness",
+    ] as const) {
+      expect(NICHE_PRESET_KEYS).toContain(niche);
+    }
+    for (const niche of NICHE_PRESET_KEYS) {
+      const parsed = updateStoreSchema.parse({ storeSector: niche });
+      expect(parsed.storeSector).toBe(niche);
+      const schema = NICHE_OPTION_SCHEMAS[niche];
+      expect(schema.primary.labels.ar.length).toBeGreaterThan(0);
+      expect(schema.primary.labels.en.length).toBeGreaterThan(0);
+      expect(schema.primary.labels.fr.length).toBeGreaterThan(0);
+      expect(schema.primary.defaultValues.length).toBeGreaterThan(0);
+    }
+    const legacy = updateStoreSchema.parse({ storeSector: "auto-parts" });
+    expect(legacy.storeSector).toBe("general");
   });
 });

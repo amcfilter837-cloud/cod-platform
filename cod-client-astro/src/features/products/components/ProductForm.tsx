@@ -63,6 +63,8 @@ import { ProductCollectionsCard } from "@/features/products/components/ProductCo
 import { ProductSeoCard } from "@/features/products/components/ProductSeoCard";
 import { SeoAnalyzerCard } from "@/features/seo/components/SeoAnalyzerCard";
 import type { SeoFaqItem } from "../../../../../cod-shared/seo/analyzer";
+import { resolveNichePresetKey, type NichePresetKey } from "../../../../../cod-shared/templates/niche-presets";
+import { getMyStore } from "@/features/settings/api";
 import { listCollections } from "@/features/collections/api";
 import type { CollectionSummary } from "@/features/collections/types";
 
@@ -118,6 +120,7 @@ export function ProductForm({ productId }: { productId?: string }) {
   const [hasVariantsSwitch, setHasVariantsSwitch] = useState(false);
   const [variantOptions, setVariantOptions] = useState<VariantOptionFormState[]>([]);
   const [variantRows, setVariantRows] = useState<VariantRow[]>([]);
+  const [storeSector, setStoreSector] = useState<NichePresetKey | undefined>(undefined);
 
   const canManage = canScope(identity, SCOPES.PRODUCTS_MANAGE);
   const canSave = editing
@@ -150,12 +153,16 @@ export function ProductForm({ productId }: { productId?: string }) {
       listProductGroups().catch(() => []),
       listShippingProfiles().catch(() => []),
       canScope(identity, SCOPES.COLLECTIONS_READ) ? listCollections().catch(() => null) : Promise.resolve(null),
+      getMyStore().catch(() => undefined),
     ])
-      .then(([nextGroups, nextProfiles, nextCollections]) => {
+      .then(([nextGroups, nextProfiles, nextCollections, nextStore]) => {
         if (alive) {
           setGroups(nextGroups);
           setShippingProfiles(nextProfiles);
           setCollections(nextCollections);
+          if (nextStore?.storeSector) {
+            setStoreSector(resolveNichePresetKey(nextStore.storeSector));
+          }
         }
       })
       .catch(() => undefined);
@@ -699,6 +706,7 @@ export function ProductForm({ productId }: { productId?: string }) {
           setErrors={setErrors}
           busy={busy}
           showImageCol={showImageCol}
+          storeSector={storeSector}
         />
 
         <ProductSeoCard

@@ -8,6 +8,7 @@
  */
 import { getProductView, optionStates, type ProductDetail } from "@wocart/storefront";
 import { safeHex } from "@/theme/utils/brand";
+import { classifyOptionKind, filterOptionsForNiche, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   product: ProductDetail;
@@ -15,7 +16,9 @@ interface Props {
 }
 
 const { product, variantMode } = Astro.props;
-const content = Astro.locals.store.content;
+const { content, config } = Astro.locals.store;
+const nichePreset = resolveStoreNichePreset(Astro.url, config);
+const optionSchema = nichePreset.optionSchema;
 const selection = getProductView(product).defaultVariant?.variations ?? {};
 const states = optionStates(product, selection);
 const effectiveMode =
@@ -24,25 +27,28 @@ const effectiveMode =
   (product.hasVariants ? "colors_and_sizes" : "none");
 const isColorOption = (name: string) => /color|colour|couleur|لون|اللون/i.test(name);
 const isSizeOption = (name: string) => /size|taille|مقاس|pointure|age|سن/i.test(name);
-const visibleOptions = (product.variantOptions ?? []).filter((opt) => {
+const modeFilteredOptions = (product.variantOptions ?? []).filter((opt) => {
   if (effectiveMode === "none") return false;
   if (effectiveMode === "colors_only") return isColorOption(opt.name) || !isSizeOption(opt.name);
   if (effectiveMode === "sizes_only") return isSizeOption(opt.name) || !isColorOption(opt.name);
   return true;
 });
+const visibleOptions = effectiveMode === "none" ? [] : filterOptionsForNiche(modeFilteredOptions, optionSchema);
 const hasSizeOption = Boolean(
-  effectiveMode !== "none" &&
+  optionSchema.primary.hasSizeGuide &&
+    effectiveMode !== "none" &&
     effectiveMode !== "colors_only" &&
-    visibleOptions.some((opt) => isSizeOption(opt.name)),
+    visibleOptions.some((opt) => classifyOptionKind(opt.name) === "size"),
 );
 ---
 
 {effectiveMode !== "none" && product.hasVariants && visibleOptions.length > 0 && product.variants.length > 0 && (
-  <div class="space-y-4">
+  <div class="space-y-4" data-niche-preset={nichePreset.key}>
     {visibleOptions.map((opt) => {
-      const isSize = isSizeOption(opt.name);
+      const optKind = classifyOptionKind(opt.name);
+      const isSize = optKind === "size" && Boolean(optionSchema.primary.hasSizeGuide);
       return (
-      <div class="space-y-2">
+      <div class="space-y-2" data-option-kind={optKind}>
         <div class="option-head">
           <span class="option-name">{opt.name}</span>
           {isSize && (

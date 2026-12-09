@@ -26,6 +26,7 @@ import { productCatalog } from "@/theme/catalog/families/product";
 import { productRead } from "@/theme/catalog/product/shared";
 import { message } from "@/theme/content/messages";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
+import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 
 interface Props {
   product: Product | null;
@@ -42,6 +43,7 @@ applyStorefrontEdgeCache(
   preview,
 );
 const { config, content, locale, isRTL, href } = Astro.locals.store;
+const nichePreset = resolveStoreNichePreset(Astro.url, config);
 const showcaseParam = Astro.url.searchParams.get("showcase");
 const abAssignment = await resolveAbTestAssignment({
   cookies: Astro.cookies,
@@ -157,6 +159,9 @@ const motionPayload =
   whatsapp={product ? { kind: "product", product: product.name } : undefined}
 >
   <div
+    data-niche={nichePreset.key}
+    data-niche-hero={nichePreset.heroStyle}
+    data-niche-motion={nichePreset.motionTemplate}
     data-ab-test-id={abAssignment?.abTestId}
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}

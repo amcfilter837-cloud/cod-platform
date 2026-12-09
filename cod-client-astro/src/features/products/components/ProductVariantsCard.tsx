@@ -11,6 +11,10 @@ import {
   type ProductNicheType,
 } from "../../../../../cod-shared/products/niches-6";
 import {
+  NICHE_OPTION_SCHEMAS,
+  type NichePresetKey,
+} from "../../../../../cod-shared/templates/niche-presets";
+import {
   Button,
   Card,
   Table,
@@ -21,7 +25,7 @@ import {
   TableRow,
   SwitchField,
 } from "@/components/ui";
-import { useT } from "@/i18n/react";
+import { useLocale, useT } from "@/i18n/react";
 import { ProductOptionsManager } from "@/features/products/components/ProductOptionsManager";
 import { VariantImagePicker } from "@/features/products/components/VariantImagePicker";
 import type {
@@ -53,6 +57,7 @@ interface ProductVariantsCardProps {
   setErrors: Dispatch<SetStateAction<Record<string, string>>>;
   busy: boolean;
   showImageCol: boolean;
+  storeSector?: NichePresetKey;
 }
 
 export function ProductVariantsCard({
@@ -67,9 +72,13 @@ export function ProductVariantsCard({
   setErrors,
   busy,
   showImageCol,
+  storeSector,
 }: ProductVariantsCardProps) {
   const t = useT("products");
   const common = useT("common");
+  const locale = useLocale();
+  const optionLang = locale === "ar" || locale === "fr" ? locale : "en";
+  const activeOptionSchema = storeSector ? NICHE_OPTION_SCHEMAS[storeSector] : undefined;
 
   const [bulkPrice, setBulkPrice] = useState("");
   const [bulkSkuPrefix, setBulkSkuPrefix] = useState("");
@@ -172,9 +181,70 @@ export function ProductVariantsCard({
 
   const hasVariants = variantRows.length > 0;
 
+  function handleApplyStoreNicheSchema() {
+    if (!activeOptionSchema) return;
+    if (!hasVariantsSwitch) {
+      void onToggleVariants(true);
+    }
+    const nextOptions: VariantOptionFormState[] = [
+      {
+        id: crypto.randomUUID(),
+        name: activeOptionSchema.primary.labels[optionLang],
+        values: activeOptionSchema.primary.defaultValues.map((v) => ({
+          id: crypto.randomUUID(),
+          value: v,
+          hexColor: "",
+        })),
+      },
+    ];
+    if (activeOptionSchema.secondary) {
+      nextOptions.push({
+        id: crypto.randomUUID(),
+        name: activeOptionSchema.secondary.labels[optionLang],
+        values: activeOptionSchema.secondary.defaultValues.map((v) => ({
+          id: crypto.randomUUID(),
+          value: v,
+          hexColor: "",
+        })),
+      });
+    }
+    setSelectedMode(
+      activeOptionSchema.secondary
+        ? "colors_and_sizes"
+        : activeOptionSchema.primary.isSwatch
+          ? "colors_only"
+          : "sizes_only",
+    );
+    setVariantOptions(nextOptions);
+  }
+
   return (
     <>
       <Card title={t("form.section_options")}>
+        {activeOptionSchema && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-foreground">{t("niche_packs.store_niche_title")}:</span>
+              <span className="rounded-md border border-border bg-background px-2 py-0.5 font-medium text-foreground">
+                {activeOptionSchema.primary.labels[optionLang]}
+              </span>
+              {activeOptionSchema.secondary && (
+                <span className="rounded-md border border-border bg-background px-2 py-0.5 font-medium text-foreground">
+                  {activeOptionSchema.secondary.labels[optionLang]}
+                </span>
+              )}
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              disabled={busy}
+              onClick={handleApplyStoreNicheSchema}
+            >
+              {t("niche_packs.apply_store_niche")}
+            </Button>
+          </div>
+        )}
         <div className="mb-4 space-y-2">
           <p className="text-sm font-semibold">{t("niche_packs.title")}</p>
           <div className="flex flex-wrap gap-1.5">
