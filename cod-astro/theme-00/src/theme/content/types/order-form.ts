@@ -81,6 +81,11 @@ export type OrderFormStrings = {
   lpVerifiedBuyer: string;
   lpShareLabel: string;
   lpStickyOrderNow: string;
+  lpTrustCod: string;
+  lpTrustInspect: string;
+  lpTrustConfirm24h: string;
+  summaryUnitPriceLabel: string;
+  summaryOfferDiscountLabel: string;
   railEyebrow: string;
   railHeadline: string;
   railFabricDefault: string;

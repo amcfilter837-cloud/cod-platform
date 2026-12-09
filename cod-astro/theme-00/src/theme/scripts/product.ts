@@ -350,15 +350,32 @@ export function initProductPage(): () => void {
     if (stickyPrice && itemTotal !== null) {
       stickyPrice.innerHTML = `${formatAmount(itemTotal)}<span class="price-cur">${cur}</span>`;
     }
-    if (itemTotal !== null) {
+    const liveTotal =
+      itemTotal === null
+        ? null
+        : !undeliverable && !isNaN(currentShipping)
+          ? itemTotal + currentShipping
+          : itemTotal;
+    if (liveTotal !== null) {
       document.querySelectorAll<HTMLElement>("[data-sticky-price]").forEach((el) => {
-        el.textContent = formatCurrency(itemTotal, cur);
+        el.textContent = formatCurrency(liveTotal, cur);
       });
     }
 
     // 2. Update order summary rows
     const summaryItemPrice = document.getElementById("summary-item-price");
     if (summaryItemPrice) summaryItemPrice.textContent = itemTotal === null ? "…" : formatCurrency(itemTotal + couponOff, cur);
+
+    const summaryUnitPriceEl = document.getElementById("summary-unit-price");
+    if (summaryUnitPriceEl) summaryUnitPriceEl.textContent = formatCurrency(currentPrice, cur);
+
+    const offerDiscountRow = document.getElementById("summary-offer-discount-row");
+    const offerDiscountAmount = document.getElementById("summary-offer-discount-amount");
+    const offerDiscount = itemTotal !== null ? Math.max(0, currentPrice * qty - (itemTotal + couponOff)) : 0;
+    if (offerDiscountRow && offerDiscountAmount) {
+      offerDiscountRow.hidden = offerDiscount <= 0;
+      if (offerDiscount > 0) offerDiscountAmount.textContent = `−${formatCurrency(offerDiscount, cur)}`;
+    }
     
     const summaryQtyLabel = document.getElementById("summary-qty-label");
     if (summaryQtyLabel) summaryQtyLabel.textContent = `${qty} ×`;
@@ -778,14 +795,43 @@ export function initProductPage(): () => void {
   // mobile. The server re-validates (storeOrderSchema) — this is UX, not the
   // enforcement point.
   const phoneInput = document.getElementById("f-phone") as HTMLInputElement | null;
+  const phoneLiveError = document.getElementById("f-phone-live-error") as HTMLElement | null;
   // A missing label still marks the field invalid: a single space keeps the
   // constraint broken and lets the browser show its own localized message.
-  const phoneInvalidMsg = data.phoneInvalid ?? " ";
+  const phoneInvalidMsg = data.phoneInvalid ?? phoneLiveError?.dataset.phoneErrorMsg ?? " ";
+
+  function paintPhoneFeedback(state: "idle" | "valid" | "invalid") {
+    if (!phoneInput) return;
+    if (state === "idle") {
+      delete phoneInput.dataset.phoneState;
+      phoneInput.removeAttribute("aria-invalid");
+      if (phoneLiveError) {
+        phoneLiveError.textContent = "";
+        phoneLiveError.hidden = true;
+      }
+      return;
+    }
+    phoneInput.dataset.phoneState = state;
+    if (state === "invalid") {
+      phoneInput.setAttribute("aria-invalid", "true");
+      if (phoneLiveError && phoneInvalidMsg.trim()) {
+        phoneLiveError.textContent = phoneInvalidMsg;
+        phoneLiveError.hidden = false;
+      }
+    } else {
+      phoneInput.removeAttribute("aria-invalid");
+      if (phoneLiveError) {
+        phoneLiveError.textContent = "";
+        phoneLiveError.hidden = true;
+      }
+    }
+  }
 
   if (phoneInput) {
     phoneInput.addEventListener("blur", () => {
       if (!phoneInput.value.trim()) {
         phoneInput.setCustomValidity("");
+        paintPhoneFeedback("idle");
         return;
       }
       // The normalization/validation rule is the SDK's — one phone rule for the
@@ -794,13 +840,28 @@ export function initProductPage(): () => void {
       if (normalized) {
         phoneInput.value = normalized;
         phoneInput.setCustomValidity("");
+        paintPhoneFeedback("valid");
       } else {
         phoneInput.setCustomValidity(phoneInvalidMsg);
+        paintPhoneFeedback("invalid");
         phoneInput.reportValidity();
       }
     });
     phoneInput.addEventListener("input", () => {
       phoneInput.setCustomValidity("");
+      const raw = phoneInput.value.trim();
+      if (!raw) {
+        paintPhoneFeedback("idle");
+        return;
+      }
+      const normalized = toLocalAlgerianMobile(raw);
+      if (normalized) {
+        paintPhoneFeedback("valid");
+      } else if (raw.replace(/\D/g, "").length >= 10) {
+        paintPhoneFeedback("invalid");
+      } else {
+        paintPhoneFeedback("idle");
+      }
     });
     // A code may depend on who the shopper is: ask again once the phone is known.
     phoneInput.addEventListener("change", () => {

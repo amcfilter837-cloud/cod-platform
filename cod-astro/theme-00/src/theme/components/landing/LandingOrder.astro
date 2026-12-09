@@ -73,12 +73,17 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
       </a>
     )}
     <script>
-      document.getElementById("lp-sticky-cta")?.addEventListener("click", (e) => {
-        const target = document.getElementById("order-section");
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(() => document.getElementById("f-name")?.focus(), 400);
+      import { bindEach } from "@wocart/theme/lifecycle";
+
+      bindEach("#lp-sticky-cta", (cta) => {
+        cta.addEventListener("click", (e) => {
+          const target = document.getElementById("order-section");
+          if (!target) return;
+          e.preventDefault();
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          window.setTimeout(() => document.getElementById("f-name")?.focus(), reduceMotion ? 0 : 400);
+        });
       });
     </script>
   </Section>
@@ -95,10 +100,11 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
   }
   .lp-sticky-cta {
     position: fixed;
-    bottom: calc(var(--safe-bottom) + 0.75rem);
+    bottom: calc(var(--safe-bottom, 0px) + 0.75rem);
     inset-inline: 0;
     margin-inline: auto;
     width: min(26rem, calc(100% - 1.25rem));
+    max-width: calc(100vw - 1.25rem);
     min-height: 3.375rem;
     z-index: 45;
     display: flex;
@@ -106,7 +112,10 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
     justify-content: space-between;
     gap: 0.625rem;
     padding: 0.5rem 0.875rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--niche-radius, var(--radius-pill));
+    background: var(--niche-accent, var(--clr-primary));
+    color: var(--niche-accent-fg, var(--clr-on-primary));
+    border: 1px solid color-mix(in oklab, var(--niche-border, var(--clr-border)) 35%, transparent);
     box-shadow: var(--shadow-primary);
     font-weight: 800;
     transition: transform 0.25s var(--ease-out-expo), opacity 0.25s ease;
@@ -123,6 +132,9 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
     font-size: var(--text-sm);
     font-weight: 800;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
   .lp-sticky-meta {
     font-size: 0.6875rem;

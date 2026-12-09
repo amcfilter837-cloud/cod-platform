@@ -255,7 +255,7 @@ const motionPayload = resolvedMotionTemplate
   }
   @media (max-width: 47.999rem) {
     :global(body[data-sticky-cta="visible"] .lp-floating-bar-root) {
-      bottom: calc(var(--safe-bottom) + 8.25rem);
+      bottom: calc(var(--safe-bottom, 0px) + 5.25rem);
     }
   }
   @media (prefers-reduced-motion: reduce) {
