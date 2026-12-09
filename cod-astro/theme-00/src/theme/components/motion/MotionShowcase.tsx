@@ -13,6 +13,7 @@ const LuxuryPedestalMotion = lazy(() => import("./LuxuryPedestalMotion").then((m
 const TechShowcaseMotion = lazy(() => import("./TechShowcaseMotion").then((m) => ({ default: m.TechShowcaseMotion })));
 const EditorialShowcaseMotion = lazy(() => import("./EditorialShowcaseMotion").then((m) => ({ default: m.EditorialShowcaseMotion })));
 const TrousseauSilkAtelierMotion = lazy(() => import("./TrousseauSilkAtelierMotion").then((m) => ({ default: m.TrousseauSilkAtelierMotion })));
+const FitnessMotion = lazy(() => import("./FitnessMotion").then((m) => ({ default: m.FitnessMotion })));
 
 export interface MotionShowcaseProduct {
   id: string;
@@ -36,7 +37,8 @@ interface Props {
     | "luxury_velvet_box_motion"
     | "tech_showcase_motion"
     | "editorial_showcase_motion"
-    | "trousseau_lingerie_motion";
+    | "trousseau_lingerie_motion"
+    | "fitness_motion";
   products: MotionShowcaseProduct[];
   title?: string;
   content?: StoreFrontContent;
@@ -69,6 +71,25 @@ export default function MotionShowcase({ mode, products, title, content, isRTL, 
         onOrder={() => {
           document.getElementById("order-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }}
+      />
+    );
+  }
+  if (mode === "fitness_motion") {
+    return wrap(
+      <FitnessMotion
+        products={products.map((p) => ({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          comparePrice: p.comparePrice,
+          image: image(p),
+          images: p.images,
+          href: p.href,
+        }))}
+        content={content}
+        isRTL={isRTL}
+        currency={currency}
+        title={title}
       />
     );
   }

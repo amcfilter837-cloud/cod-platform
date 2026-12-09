@@ -1,0 +1,28 @@
+import type { FitnessMotionStrings } from "../types/fitness-motion";
+
+export const frFitnessMotion: FitnessMotionStrings = {
+  fitnessBadge: "Labo Performance & Nutrition",
+  fitnessTitle: "Carburant Force & Récupération",
+  fitnessSubtitle: "Suppléments authentiques testés en laboratoire pour maximiser puissance et prise de masse",
+  fitnessGoalLabel: "Objectif d'entraînement",
+  fitnessGoalMass: "Prise de Masse",
+  fitnessGoalEnergy: "Énergie & Puissance",
+  fitnessGoalRecovery: "Sèche & Récupération",
+  fitnessMetricProteinLabel: "Dosage actif",
+  fitnessMetricProteinValue: "24g Protéine / dose",
+  fitnessMetricPurityLabel: "Assimilation",
+  fitnessMetricPurityValue: "Absorption rapide",
+  fitnessMetricAbsorptionLabel: "Garantie",
+  fitnessMetricAbsorptionValue: "100% Authentique",
+  fitnessVariantLabel: "Format / Poids",
+  fitnessFlavorLabel: "Saveur disponible",
+  fitnessFlavorChocolate: "Chocolat Noir",
+  fitnessFlavorVanilla: "Vanille Crème",
+  fitnessFlavorBerry: "Fruits Rouges",
+  fitnessFlavorUnflavored: "Nature (Pur)",
+  fitnessSavingsLabel: "Économie",
+  fitnessOrderCta: "Commander · Paiement à la livraison",
+  fitnessTrustStrip: "✓ Produits scellés authentiques · Livraison rapide 69 wilayas paiement à la livraison",
+  fitnessPrevAria: "Produit précédent",
+  fitnessNextAria: "Produit suivant",
+};

@@ -208,6 +208,15 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "cosmetics_makeup";
   }
+  if (
+    v === "fitness" ||
+    v === "fitness_motion" ||
+    v === "fitness-motion" ||
+    v === "fitness_performance" ||
+    v === "fitness-wellness"
+  ) {
+    return "fitness";
+  }
   if (v === "editorial" || v === "editorial_showcase_motion" || v === "editorial_general") {
     return "editorial";
   }
@@ -245,6 +254,9 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   }
   if (/gift|cadeau|coffret|هدية|هدايا|بوكس/i.test(text)) {
     return "gifts_boxes";
+  }
+  if (/مكملات|بروتين|كرياتين|رياضة|رياضي|لياقة|فيتنس|whey|creatine|fitness|nutrition|sport|gym|protein|pre-?workout|bcaa|protéine|créatine|musculation/i.test(text)) {
+    return "fitness";
   }
   if (/cosmetic|makeup|maquill|مكياج|روج|تجميل/i.test(text)) {
     return "cosmetics_makeup";
@@ -373,7 +385,8 @@ export function buildMotionPayload(params: {
     template === "trousseau" ||
     template === "appliances" ||
     template === "skincare" ||
-    template === "nails"
+    template === "nails" ||
+    template === "fitness"
   ) {
     const primaryEntry = primaryProduct
       ? [{
@@ -387,8 +400,12 @@ export function buildMotionPayload(params: {
             ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
           ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx),
           variantId: getProductView(primaryProduct as ProductDetail).defaultVariant?.id ?? null,
-          capacities: template === "appliances"
-            ? primaryProduct.variantOptions?.find((opt) => /size|capacity|storage|edition|سعة|حجم|ذاكرة/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
+          href: routeFor(primaryProduct.handle),
+          capacities: template === "appliances" || template === "fitness"
+            ? primaryProduct.variantOptions?.find((opt) => /size|weight|pack|serving|capacity|storage|edition|سعة|حجم|وزن|نكهة|ذاكرة/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
+            : undefined,
+          flavors: template === "fitness"
+            ? primaryProduct.variantOptions?.find((opt) => /flavor|flavour|taste|saveur|نكهة|طعم/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
             : undefined,
         }]
       : [];
@@ -400,8 +417,12 @@ export function buildMotionPayload(params: {
         price: getProductListView(product).basePrice,
         comparePrice: product.compareAtPrice ?? undefined,
         image: product.coverImage ? imageSource(product.coverImage.url, config.media, 900) : null,
-        capacities: template === "appliances"
-          ? product.variantOptions?.find((opt) => /size|capacity|storage|edition|سعة|حجم|ذاكرة/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
+        href: routeFor(product.handle),
+        capacities: template === "appliances" || template === "fitness"
+          ? product.variantOptions?.find((opt) => /size|weight|pack|serving|capacity|storage|edition|سعة|حجم|وزن|نكهة|ذاكرة/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
+          : undefined,
+        flavors: template === "fitness"
+          ? product.variantOptions?.find((opt) => /flavor|flavour|taste|saveur|نكهة|طعم/i.test(opt.name))?.values.slice(0, 4).map((v) => v.value)
           : undefined,
       }));
     return { products: [...primaryEntry, ...rest] };

@@ -13,6 +13,7 @@ const DropsoEditorialDtcMotion = lazy(() => import("./DropsoEditorialDtcMotion")
 const UrbanStudioStorefrontMotion = lazy(() => import("./UrbanStudioStorefrontMotion"));
 const VelveticaDarkLookbookMotion = lazy(() => import("./VelveticaDarkLookbookMotion"));
 const HaleEditorialTryOnMotion = lazy(() => import("./HaleEditorialTryOnMotion"));
+const FitnessMotion = lazy(() => import("./FitnessMotion"));
 const EditorialShowcaseMotion = lazy(() => import("./EditorialShowcaseMotion"));
 const MotionShowcase = lazy(() => import("./MotionShowcase"));
 
@@ -28,6 +29,7 @@ export type NicheMotionTemplate =
   | "urban_studio"
   | "velvetica"
   | "hale"
+  | "fitness"
   | "editorial"
   | "apparel"
   | "perfumes"
@@ -106,6 +108,14 @@ export default function NicheMotionLoader({
         )}
         {template === "nails" && (
           <PressOnNailsStudioMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
+            products={(payload.products as never[]) ?? []}
+          />
+        )}
+        {template === "fitness" && (
+          <FitnessMotion
             isRTL={isRTL}
             content={content}
             currency={currency}

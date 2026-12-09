@@ -405,6 +405,17 @@
   --clr-motion-nails-shade-burgundy: #6D1232;
   --clr-motion-nails-trust-bg: #FDF2F8;
   --clr-motion-nails-trust-border: #FBCFE8;
+  --clr-motion-fitness-bg: linear-gradient(160deg, #0A0D12 0%, #11161F 100%);
+  --clr-motion-fitness-surface: #11161F;
+  --clr-motion-fitness-surface-alt: #161D29;
+  --clr-motion-fitness-ink: #F8FAFC;
+  --clr-motion-fitness-muted: #CBD5E1;
+  --clr-motion-fitness-accent: #10B981;
+  --clr-motion-fitness-accent-fg: #052E16;
+  --clr-motion-fitness-accent-soft: rgba(16, 185, 129, 0.14);
+  --clr-motion-fitness-border: #1E293B;
+  --clr-motion-fitness-glow: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.18) 0%, transparent 68%);
+  --clr-motion-fitness-grid: rgba(248, 250, 252, 0.045);
   --shadow-motion-dropso-card: 0 12px 32px rgba(10, 10, 10, 0.08);
   --shadow-motion-dropso-sticky: 0 -8px 28px rgba(10, 10, 10, 0.1);
 }
@@ -1338,6 +1349,43 @@ body[data-niche-hero="industrial-grid"] .hero-cta-primary {
   background: var(--niche-accent);
   color: var(--niche-accent-fg);
   border-radius: var(--niche-radius);
+}
+
+body[data-niche="fitness"] .hero-photo-frame,
+body[data-niche-hero="kinetic-dark"] .hero-photo-frame {
+  border: 1px solid var(--niche-border);
+  border-radius: var(--niche-radius);
+  box-shadow: 0 24px 56px -18px color-mix(in oklab, var(--niche-accent) 22%, transparent);
+}
+
+.fitness-goal-btn {
+  border-color: var(--clr-motion-fitness-border);
+  color: var(--clr-motion-fitness-ink);
+  background: var(--clr-motion-fitness-surface-alt);
+}
+.fitness-goal-btn[data-active="true"] {
+  border-color: var(--clr-motion-fitness-accent);
+  color: var(--clr-motion-fitness-accent-fg);
+}
+.fitness-pack-btn {
+  border-color: var(--clr-motion-fitness-border);
+  color: var(--clr-motion-fitness-ink);
+  background: var(--clr-motion-fitness-surface-alt);
+}
+.fitness-pack-btn[data-active="true"] {
+  border-color: var(--clr-motion-fitness-accent);
+  color: var(--clr-motion-fitness-accent-fg);
+  background: var(--clr-motion-fitness-accent);
+}
+.fitness-flavor-btn {
+  border-color: var(--clr-motion-fitness-border);
+  color: var(--clr-motion-fitness-ink);
+  background: var(--clr-motion-fitness-surface-alt);
+}
+.fitness-flavor-btn[data-active="true"] {
+  border-color: var(--clr-motion-fitness-accent);
+  color: var(--clr-motion-fitness-accent);
+  background: var(--clr-motion-fitness-accent-soft);
 }
 
 body[data-niche-hero="playful-stage"] .hero-photo-frame,

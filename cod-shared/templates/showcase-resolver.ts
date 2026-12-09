@@ -20,6 +20,7 @@ export type ShowcaseType =
   | "urban_studio_editorial"
   | "velvetica_dark_lookbook"
   | "dropso_editorial_dtc"
+  | "fitness"
   | "grid";
 
 export type MotionShowcaseComponentName =
@@ -42,7 +43,8 @@ export type MotionShowcaseComponentName =
   | "Solene3DRingLookbookMotion"
   | "UrbanStudioStorefrontMotion"
   | "VelveticaDarkLookbookMotion"
-  | "DropsoEditorialDtcMotion";
+  | "DropsoEditorialDtcMotion"
+  | "FitnessMotion";
 
 export interface MotionBadgeLabel {
   ar: string;
@@ -70,6 +72,7 @@ export const CATEGORY_SHOWCASE_KEYS = [
   "press_on_nails",
   "appliances_electronics",
   "computers_tech",
+  "fitness",
   "editorial_general",
 ] as const;
 
@@ -92,6 +95,7 @@ export const CATEGORY_MOTION_SHOWCASES: Record<
   press_on_nails: { showcaseType: "press_on_nails", component: "PressOnNailsStudioMotion" },
   appliances_electronics: { showcaseType: "appliances_tech", component: "AppliancesTechAtelierMotion" },
   computers_tech: { showcaseType: "tech_showcase", component: "TechShowcaseMotion" },
+  fitness: { showcaseType: "fitness", component: "FitnessMotion" },
   editorial_general: { showcaseType: "editorial_showcase", component: "EditorialShowcaseMotion" },
 };
 
@@ -121,6 +125,7 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   urban_studio_editorial: "UrbanStudioStorefrontMotion",
   velvetica_dark_lookbook: "VelveticaDarkLookbookMotion",
   dropso_editorial_dtc: "DropsoEditorialDtcMotion",
+  fitness: "FitnessMotion",
   grid: "EditorialShowcaseMotion",
 };
 
@@ -315,6 +320,26 @@ export function resolveCategoryShowcaseType(
     c.includes("كيبورد")
   ) {
     return "tech_showcase";
+  }
+  if (
+    c.includes("fitness") ||
+    c.includes("nutrition") ||
+    c.includes("sport") ||
+    c.includes("gym") ||
+    c.includes("whey") ||
+    c.includes("creatine") ||
+    c.includes("protein") ||
+    c.includes("protéine") ||
+    c.includes("créatine") ||
+    c.includes("musculation") ||
+    c.includes("مكملات") ||
+    c.includes("بروتين") ||
+    c.includes("كرياتين") ||
+    c.includes("رياضة") ||
+    c.includes("لياقة") ||
+    c.includes("فيتنس")
+  ) {
+    return "fitness";
   }
   if (c.includes("watches_accessories") || c.includes("watches-accessories") || c.includes("watch") || c.includes("jewelry") || c.includes("bijoux") || c.includes("accessoire") || c.includes("montre") || c.includes("lunettes") || c.includes("sac") || c.includes("ساعة") || c.includes("ساعات") || c.includes("مجوهرات") || c.includes("نظارات") || c.includes("حقيبة") || c.includes("إكسسوار")) {
     return "luxury_pedestal";

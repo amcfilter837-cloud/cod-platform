@@ -1,0 +1,28 @@
+import type { FitnessMotionStrings } from "../types/fitness-motion";
+
+export const arFitnessMotion: FitnessMotionStrings = {
+  fitnessBadge: "مختبر الأداء الرياضي والتغذية",
+  fitnessTitle: "وقود القوة والاستشفاء العضلي",
+  fitnessSubtitle: "مكملات أصلية ومختبرة مخبرياً لرفع الأداء البدني وتسريع البناء العضلي",
+  fitnessGoalLabel: "حدد هدفك التدريبي",
+  fitnessGoalMass: "ضخامة عضلية",
+  fitnessGoalEnergy: "طاقة وأداء",
+  fitnessGoalRecovery: "تنشيف واستشفاء",
+  fitnessMetricProteinLabel: "نقاء التركيبة",
+  fitnessMetricProteinValue: "24g بروتين / حصة",
+  fitnessMetricPurityLabel: "الامتصاص",
+  fitnessMetricPurityValue: "فائق السرعة BCAA",
+  fitnessMetricAbsorptionLabel: "الاعتماد",
+  fitnessMetricAbsorptionValue: "أصلي 100% مختوم",
+  fitnessVariantLabel: "اختر الحجم / العبوة",
+  fitnessFlavorLabel: "النكهة المتوفرة",
+  fitnessFlavorChocolate: "شوكولاتة داكنة",
+  fitnessFlavorVanilla: "فانيليا كريمية",
+  fitnessFlavorBerry: "توت منعش",
+  fitnessFlavorUnflavored: "بدون نكهة (نقي)",
+  fitnessSavingsLabel: "توفير",
+  fitnessOrderCta: "اطلب الآن · الدفع عند الاستلام",
+  fitnessTrustStrip: "✓ مكملات أصلية مختومة · توصيل سريع لـ 69 ولاية مع الدفع عند الاستلام",
+  fitnessPrevAria: "المنتج السابق",
+  fitnessNextAria: "المنتج التالي",
+};

@@ -118,7 +118,8 @@ const needsCatalogList = Boolean(
     resolvedMotionTemplate === "kids_baby" ||
     resolvedMotionTemplate === "robe_blanche" ||
     resolvedMotionTemplate === "gifts_boxes" ||
-    resolvedMotionTemplate === "cosmetics_makeup"),
+    resolvedMotionTemplate === "cosmetics_makeup" ||
+    resolvedMotionTemplate === "fitness"),
 );
 const catalogProducts: ProductList[] = needsCatalogList
   ? await Astro.locals.store.client.products.list({ limit: 12 }).catch(() => [] as ProductList[])

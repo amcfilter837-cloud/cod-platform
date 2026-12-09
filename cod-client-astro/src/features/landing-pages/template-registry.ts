@@ -28,6 +28,7 @@ export const UNIFIED_TEMPLATE_CATEGORIES = [
   "cosmetics",
   "skincare",
   "press_on_nails",
+  "fitness",
   "electronics",
   "general",
 ] as const;
@@ -149,6 +150,8 @@ function mapBuilderSubSector(subSector?: string, id?: string): UnifiedTemplateCa
       return ["skincare"];
     case "press_on_nails":
       return ["press_on_nails"];
+    case "fitness":
+      return ["fitness"];
     case "jewelry_accessories":
       return ["watches_accessories"];
     default:
@@ -176,6 +179,8 @@ function mapSectorCategories(key: SectorKey): UnifiedTemplateCategory[] {
       return ["skincare"];
     case "press_on_nails":
       return ["press_on_nails"];
+    case "fitness":
+      return ["fitness"];
     case "beauty_perfumes_salons":
       return ["perfumes", "cosmetics"];
     case "audio_gaming":
@@ -203,8 +208,9 @@ function mapCatalog50Category(cat: TemplateCategoryId): UnifiedTemplateCategory[
       return ["electronics"];
     case "kids-baby-care":
       return ["kids"];
-    case "home-kitchen":
     case "fitness-wellness":
+      return ["fitness"];
+    case "home-kitchen":
     case "auto-parts-accessories":
     case "direct-cod-flash-deals":
     default:
@@ -307,7 +313,9 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
               ? "showcase=skincare"
               : sector.key === "press_on_nails"
                 ? "showcase=nails"
-                : undefined,
+                : sector.key === "fitness"
+                  ? "niche=fitness"
+                  : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           {

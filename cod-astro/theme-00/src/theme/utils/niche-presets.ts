@@ -129,17 +129,17 @@ export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = {
   fitness: {
     key: "fitness",
     isDark: true,
-    bg: "#0D1117",
-    surface: "#161B22",
-    ink: "#F0F6FC",
-    muted: "#C9D1D9",
+    bg: "#0A0D12",
+    surface: "#11161F",
+    ink: "#F8FAFC",
+    muted: "#CBD5E1",
     accent: "#10B981",
     accentFg: "#052E16",
-    border: "#30363D",
+    border: "#1E293B",
     radius: "0.5rem",
     cardAspect: "4 / 5",
     heroStyle: "kinetic-dark",
-    motionTemplate: "editorial",
+    motionTemplate: "fitness",
   },
   cosmetics: {
     key: "cosmetics",
@@ -319,6 +319,9 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "home-decor": "home-decor",
   home_decor: "home-decor",
   fitness: "fitness",
+  fitness_motion: "fitness",
+  fitness_performance: "fitness",
+  fitness_wellness: "fitness",
   cosmetics: "cosmetics",
   watches: "watches",
   kids: "kids",
@@ -416,7 +419,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/electron|tech|appliance|gaming|audio|smart|هاتف|حاسوب|إلكترونيات/.test(normalized)) return "electronics";
   if (/auto|car|moto|truck|tool|obd|سيار|قطع غيار/.test(normalized)) return "auto-parts";
   if (/home|decor|furniture|lighting|textile|أثاث|ديكور|منزل/.test(normalized)) return "home-decor";
-  if (/fitness|gym|sport|nutrition|protein|رياض|لياق/.test(normalized)) return "fitness";
+  if (/fitness|gym|sport|nutrition|protein|whey|creatine|رياض|لياق|فيتنس|مكملات|بروتين|كرياتين/.test(normalized)) return "fitness";
   if (/cosmetic|makeup|مكياج|تجميل/.test(normalized)) return "cosmetics";
   if (/watch|jewelry|ساع|مجوهرات/.test(normalized)) return "watches";
   if (/kid|baby|طفل|أطفال/.test(normalized)) return "kids";

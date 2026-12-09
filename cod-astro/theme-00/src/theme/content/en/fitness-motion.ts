@@ -1,0 +1,28 @@
+import type { FitnessMotionStrings } from "../types/fitness-motion";
+
+export const enFitnessMotion: FitnessMotionStrings = {
+  fitnessBadge: "Athletic Performance & Nutrition Lab",
+  fitnessTitle: "Fuel Strength & Muscle Recovery",
+  fitnessSubtitle: "Lab-tested authentic supplements engineered for peak output, lean mass, and rapid recovery",
+  fitnessGoalLabel: "Select training goal",
+  fitnessGoalMass: "Muscle Mass",
+  fitnessGoalEnergy: "Energy & Power",
+  fitnessGoalRecovery: "Cut & Recovery",
+  fitnessMetricProteinLabel: "Formula potency",
+  fitnessMetricProteinValue: "24g Protein / serving",
+  fitnessMetricPurityLabel: "Bioavailability",
+  fitnessMetricPurityValue: "Fast-acting BCAA",
+  fitnessMetricAbsorptionLabel: "Verification",
+  fitnessMetricAbsorptionValue: "100% Sealed Original",
+  fitnessVariantLabel: "Select Size / Pack",
+  fitnessFlavorLabel: "Flavor Profile",
+  fitnessFlavorChocolate: "Dark Chocolate",
+  fitnessFlavorVanilla: "Creamy Vanilla",
+  fitnessFlavorBerry: "Wild Berry",
+  fitnessFlavorUnflavored: "Unflavored Pure",
+  fitnessSavingsLabel: "Save",
+  fitnessOrderCta: "Order Now · Cash on Delivery",
+  fitnessTrustStrip: "✓ Sealed authentic supplements · Fast 69-Wilaya Cash on Delivery",
+  fitnessPrevAria: "Previous product",
+  fitnessNextAria: "Next product",
+};

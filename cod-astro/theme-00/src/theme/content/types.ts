@@ -35,6 +35,7 @@ import type { AppliancesMotionStrings } from "./types/appliances-motion";
 import type { EditorialMotionStrings } from "./types/editorial-motion";
 import type { SkincareMotionStrings } from "./types/skincare-motion";
 import type { NailsMotionStrings } from "./types/nails-motion";
+import type { FitnessMotionStrings } from "./types/fitness-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -63,4 +64,5 @@ export type StoreFrontContent = HomeStrings &
   AppliancesMotionStrings &
   EditorialMotionStrings &
   SkincareMotionStrings &
-  NailsMotionStrings;
+  NailsMotionStrings &
+  FitnessMotionStrings;

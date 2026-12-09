@@ -33,6 +33,7 @@ import { arAppliancesMotion } from "./ar/appliances-motion";
 import { arEditorialMotion } from "./ar/editorial-motion";
 import { arSkincareMotion } from "./ar/skincare-motion";
 import { arNailsMotion } from "./ar/nails-motion";
+import { arFitnessMotion } from "./ar/fitness-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -61,6 +62,7 @@ import { enAppliancesMotion } from "./en/appliances-motion";
 import { enEditorialMotion } from "./en/editorial-motion";
 import { enSkincareMotion } from "./en/skincare-motion";
 import { enNailsMotion } from "./en/nails-motion";
+import { enFitnessMotion } from "./en/fitness-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -89,6 +91,7 @@ import { frAppliancesMotion } from "./fr/appliances-motion";
 import { frEditorialMotion } from "./fr/editorial-motion";
 import { frSkincareMotion } from "./fr/skincare-motion";
 import { frNailsMotion } from "./fr/nails-motion";
+import { frFitnessMotion } from "./fr/fitness-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -125,6 +128,7 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["editorial-motion", "العرض التفاعلي الشامل", "Présentation Éditoriale", "Editorial Showcase", [arEditorialMotion, frEditorialMotion, enEditorialMotion]],
   ["skincare-motion", "مختبر العناية بالبشرة", "Studio Soins Visage", "Skincare Clinical Studio", [arSkincareMotion, frSkincareMotion, enSkincareMotion]],
   ["nails-motion", "أتيليه الأظافر الفاخرة", "Atelier Ongles Press-On", "Press-On Nails Atelier", [arNailsMotion, frNailsMotion, enNailsMotion]],
+  ["fitness-motion", "المكملات والرياضة", "Studio Fitness & Nutrition", "Fitness & Nutrition Studio", [arFitnessMotion, frFitnessMotion, enFitnessMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

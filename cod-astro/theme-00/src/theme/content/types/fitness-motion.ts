@@ -1,0 +1,26 @@
+export type FitnessMotionStrings = {
+  fitnessBadge: string;
+  fitnessTitle: string;
+  fitnessSubtitle: string;
+  fitnessGoalLabel: string;
+  fitnessGoalMass: string;
+  fitnessGoalEnergy: string;
+  fitnessGoalRecovery: string;
+  fitnessMetricProteinLabel: string;
+  fitnessMetricProteinValue: string;
+  fitnessMetricPurityLabel: string;
+  fitnessMetricPurityValue: string;
+  fitnessMetricAbsorptionLabel: string;
+  fitnessMetricAbsorptionValue: string;
+  fitnessVariantLabel: string;
+  fitnessFlavorLabel: string;
+  fitnessFlavorChocolate: string;
+  fitnessFlavorVanilla: string;
+  fitnessFlavorBerry: string;
+  fitnessFlavorUnflavored: string;
+  fitnessSavingsLabel: string;
+  fitnessOrderCta: string;
+  fitnessTrustStrip: string;
+  fitnessPrevAria: string;
+  fitnessNextAria: string;
+};

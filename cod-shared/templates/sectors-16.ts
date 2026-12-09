@@ -35,6 +35,7 @@ export const SECTOR_KEYS = [
   "appliances_electronics",
   "skincare",
   "press_on_nails",
+  "fitness",
 ] as const;
 
 export type SectorKey = (typeof SECTOR_KEYS)[number];
@@ -95,6 +96,8 @@ function resolveSectorMotionComponent(key: SectorKey): MotionShowcaseComponentNa
       return "SkincareRitualMotion";
     case "press_on_nails":
       return "PressOnNailsStudioMotion";
+    case "fitness":
+      return "FitnessMotion";
     case "appliances_electronics":
     case "home_electronics":
     case "large_home_appliances":
@@ -510,6 +513,28 @@ const RAW_SECTORS_16: readonly RawSectorThemeMeta[] = [
     defaultStockSyncPolicy: "realtime_variant",
     minOrderQtyDefault: 1,
     pageDesign: makeDesign("#BE185D", "#F472B6", "#FFFDFC", "#FDF2F8", "#1F1218", "#6B4F5B"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("TrustBadges"),
+      createDefaultBlock("OfferTiers"),
+      createDefaultBlock("ComparisonTable"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("ReviewsVoiceNotes"),
+    ],
+  },
+  {
+    number: 25,
+    key: "fitness",
+    nameAr: "اللياقة البدنية والمكملات الغذائية",
+    nameFr: "Fitness & Nutrition Sportive",
+    nameEn: "Fitness & Sports Nutrition",
+    descAr: "مكملات البروتين، الكرياتين، الطاقة ومعدات التدريب مع اختيار الوزن والهدف الرياضي وتوصيل لـ 69 ولاية.",
+    descFr: "Protéines whey, créatine, pré-workout et équipement fitness avec sélection format/saveur et paiement à la livraison 69 wilayas.",
+    descEn: "Whey protein, creatine, pre-workout & training gear with serving/weight selector & 69-Wilaya COD.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#10B981", "#34D399", "#0A0D12", "#11161F", "#F8FAFC", "#CBD5E1", "#052E16"),
     blocks: () => [
       createDefaultBlock("HeroBanner"),
       createDefaultBlock("TrustBadges"),
