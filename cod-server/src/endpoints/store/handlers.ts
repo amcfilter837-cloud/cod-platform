@@ -172,6 +172,8 @@ export async function getStoreLandingPage(c: Context<AppContext>) {
         images: lp.images,
         product,
         document,
+        builderConfig: lp.builderConfig ?? null,
+        quantityBundles: lp.builderConfig?.quantityBundles ?? null,
         // Which pixel this page loads and fires at — resolved server-side,
         // inside the batch above, so the browser never works it out for
         // itself and cannot disagree with the Conversions API mirror.

@@ -370,6 +370,28 @@ export const StoreLandingPageSchema = z
       description:
         "This page's own composition (its `lp:<id>` page document) for the requesting `theme`, written by Wocart Cloud's editor; null when it has none or no `theme` is named — the theme then renders its `landing` default.",
     }),
+    builderConfig: z.record(z.string(), z.unknown()).nullable().optional().openapi({
+      description: "Visual builder configuration for this landing page, including quantityBundles when configured.",
+    }),
+    quantityBundles: z
+      .object({
+        enabled: z.boolean(),
+        tiers: z.array(
+          z.object({
+            qty: z.number().int().min(1),
+            label: z.string().optional(),
+            badge: z.string().optional(),
+            discountType: z.enum(["percent", "fixed", "price"]).optional(),
+            discountValue: z.number().min(0).optional(),
+            freeShipping: z.boolean().optional(),
+          }),
+        ),
+      })
+      .nullable()
+      .optional()
+      .openapi({
+        description: "Quantity bundle tiers configured for this landing page, or null when not set.",
+      }),
     tracking: StorePublicTrackingSchema.openapi({
       description:
         "Which Meta pixel THIS page loads and fires at, already resolved server-side: the page's own pixel when it has one in force, otherwise the store's. The browser never works this out for itself, so it cannot disagree with the Conversions API mirror.",

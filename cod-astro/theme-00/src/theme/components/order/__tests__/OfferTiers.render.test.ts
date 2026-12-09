@@ -106,3 +106,44 @@ describe("the same tiles in Arabic", () => {
     expect(text(doc.querySelector("#tier-card-offer_2 .tier-qty"))).toBe("3 قطع");
   });
 });
+
+describe("controllable quantity bundles", () => {
+  it("renders percent, fixed DZD, custom price, badge/label, and freeShipping when enabled", async () => {
+    const doc = await render({
+      basePrice: 2000,
+      quantityBundles: {
+        enabled: true,
+        tiers: [
+          { qty: 1, label: "Single" },
+          { qty: 2, label: "Duo Pack", badge: "Popular", discountType: "percent", discountValue: 10 },
+          { qty: 3, label: "Family Pack", discountType: "fixed", discountValue: 1000, freeShipping: true },
+          { qty: 4, label: "Wholesale", discountType: "price", discountValue: 6500, freeShipping: true },
+        ],
+      },
+    });
+    const tiles = [...doc.querySelectorAll('.qty-tier[data-bundle-tier="1"]')];
+    expect(tiles).toHaveLength(4);
+    expect(text(tiles[1]!.querySelector(".tier-best"))).toBe("Popular");
+    expect(text(tiles[1]!.querySelector(".tier-price"))).toContain("3");
+    expect(text(tiles[2]!.querySelector(".tier-name"))).toBe("Family Pack");
+    expect(tiles[2]!.getAttribute("data-free-shipping")).toBe("1");
+    expect(tiles[2]!.textContent).toContain("Free Shipping");
+    expect(text(tiles[3]!.querySelector(".tier-price"))).toContain("6");
+  });
+
+  it("hides bundle UI and falls back to standalone quantity stepper when enabled is false", async () => {
+    const doc = await render({
+      basePrice: 2000,
+      quantityBundles: {
+        enabled: false,
+        tiers: [
+          { qty: 2, label: "Duo Pack", discountType: "percent", discountValue: 10, freeShipping: true },
+        ],
+      },
+    });
+    expect(doc.querySelectorAll(".qty-tier")).toHaveLength(0);
+    expect(doc.querySelector("#offer-bundle-section")).toBeNull();
+    expect(doc.querySelector("#qty-minus")).not.toBeNull();
+    expect(doc.querySelector("#qty-plus")).not.toBeNull();
+  });
+});

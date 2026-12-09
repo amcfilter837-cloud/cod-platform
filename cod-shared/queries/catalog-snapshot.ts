@@ -16,6 +16,12 @@ import { products, productVariants, offers, offerPriceTiers } from "../db/schema
 import { applyOffers, type EarnedReward, type EngineOffer, type PlaceReward } from "../offers/engine";
 import type { PriceTier } from "../offers/model";
 import { priceCoupon } from "../coupons/engine";
+import { allocate } from "../pricing/allocate";
+import {
+  computeQuantityBundleTierPrice,
+  matchQuantityBundleTier,
+  type QuantityBundlesConfig,
+} from "../landing-pages/builder";
 import type { CheckoutCoupon, CouponRefusal } from "./checkout-coupon";
 import type { AppDb } from "../db/client";
 import { chunkIds } from "./d1-limits";
@@ -460,8 +466,19 @@ export interface PricedBasket {
   rewards: EarnedReward<OfferedLine>[];
   /** The offer that made delivery free, or null. */
   freeShippingOfferId: string | null;
+  /** Whether an enabled landing-page quantity bundle tier granted free shipping. */
+  freeShippingByBundle?: boolean;
   /** The coupon priced with the basket; null without one. Before delivery: `settleDelivery` may still refuse a free-delivery coupon. */
   coupon: CouponOutcome | null;
+}
+
+export interface LandingBundlePricing {
+  productId: string;
+  config: QuantityBundlesConfig;
+}
+
+export interface PriceCartLinesOptions {
+  landingBundle?: LandingBundlePricing | null;
 }
 
 /**
@@ -478,14 +495,65 @@ export interface PricedBasket {
  * A soft-deleted product prices at 0 rather than throwing — the order engine
  * refuses it separately, and pricing is not the place to decide sellability.
  */
-export function priceCartLines(snapshot: CatalogSnapshot, lines: CartLine[], coupon: CheckoutCoupon | null = null): PricedBasket {
+export function priceCartLines(
+  snapshot: CatalogSnapshot,
+  lines: CartLine[],
+  coupon: CheckoutCoupon | null = null,
+  options?: PriceCartLinesOptions,
+): PricedBasket {
   const atCatalog = catalogPrices(snapshot, lines);
+  const bundle = options?.landingBundle;
+  const bundleProductId = bundle?.config?.enabled ? bundle.productId : null;
+  const bundleIndices = bundleProductId
+    ? atCatalog.flatMap((entry, index) => (entry.line.productId === bundleProductId ? [index] : []))
+    : [];
+  const bundleUnits = bundleIndices.reduce((sum, index) => sum + atCatalog[index]!.line.quantity, 0);
+  const matchedTier =
+    bundle?.config?.enabled && bundleIndices.length > 0
+      ? matchQuantityBundleTier(bundle.config, bundleUnits)
+      : null;
+
+  const candidateOffers =
+    matchedTier && bundleProductId
+      ? snapshot.offers.filter((offer) => offer.triggerProductId !== bundleProductId)
+      : snapshot.offers;
+
   const applied = applyOffers(
     atCatalog.map((entry) => ({ ...entry.line, unitPrice: entry.unitPrice })),
-    snapshot.offers,
+    candidateOffers,
     rewardPlacer(snapshot, lines),
   );
   const offered = atCatalog.map((entry, index) => ({ ...entry, ...applied.lines[index]! }));
+
+  let freeShippingByBundle = false;
+  if (matchedTier && bundleIndices.length > 0 && bundleUnits > 0) {
+    const atCatalogTotal = bundleIndices.reduce(
+      (sum, index) => sum + atCatalog[index]!.unitPrice * atCatalog[index]!.line.quantity,
+      0,
+    );
+    const avgUnitPrice = atCatalogTotal / bundleUnits;
+    const tierTotal = computeQuantityBundleTierPrice(avgUnitPrice, matchedTier.qty, matchedTier);
+    const targetTotal =
+      bundleUnits > matchedTier.qty
+        ? Math.max(0, Math.round((tierTotal * bundleUnits) / matchedTier.qty))
+        : tierTotal;
+    const shares = allocate(
+      targetTotal,
+      bundleIndices.map((index) => atCatalog[index]!.line.quantity),
+    );
+    bundleIndices.forEach((index, at) => {
+      offered[index] = {
+        ...offered[index]!,
+        lineTotal: shares[at]!,
+        offerId: null,
+      };
+    });
+    const singleProductBasket = new Set(lines.map((line) => line.productId)).size === 1;
+    if (matchedTier.freeShipping && singleProductBasket) {
+      freeShippingByBundle = true;
+    }
+  }
+
   const pricing = coupon && priceCoupon(offered.map((entry) => ({ productId: entry.line.productId, quantity: entry.line.quantity, lineTotal: entry.lineTotal, offerId: entry.offerId })), coupon);
 
   let outcome: CouponOutcome | null = null;
@@ -504,6 +572,7 @@ export function priceCartLines(snapshot: CatalogSnapshot, lines: CartLine[], cou
     subtotal: priced.reduce((sum, entry) => sum + entry.lineTotal, 0),
     rewards: applied.rewards,
     freeShippingOfferId: applied.freeShippingOfferId,
+    ...(freeShippingByBundle ? { freeShippingByBundle: true } : {}),
     coupon: outcome,
   };
 }
@@ -521,7 +590,7 @@ export function settleDelivery(basket: PricedBasket, rate: number): { fee: numbe
     return rate > 0 ? { fee: 0, coupon } : { fee: 0, coupon: { code: coupon.code, applied: false, refusal: { reason: "delivery_already_free" } } };
   }
   // An offer's free delivery covers a basket of its product alone, whose lines it names: no coupon applies beside it.
-  return { fee: basket.freeShippingOfferId ? 0 : rate, coupon };
+  return { fee: basket.freeShippingOfferId || basket.freeShippingByBundle ? 0 : rate, coupon };
 }
 
 /**

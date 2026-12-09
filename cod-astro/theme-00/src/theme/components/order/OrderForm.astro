@@ -8,7 +8,7 @@ import type {
 } from "@wocart/storefront";
 import { getProductView, type CouponRefusal } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
-import type { FieldErrors } from "@/theme/types";
+import type { FieldErrors, QuantityBundlesConfig } from "@/theme/types";
 import { Icon } from "astro-icon/components";
 import { schemeClass } from "@wocart/theme";
 import { publicApiBaseUrl } from "@/theme/sdk";
@@ -57,9 +57,11 @@ interface Props {
   discreetCod?: boolean;
   /** Shows the Algerian electronics & appliance warranty/COD trust strip above the form. */
   appliancesCod?: boolean;
+  /** Merchant-configured, toggleable quantity bundle tiers (primarily on /lp/<slug>). */
+  quantityBundles?: QuantityBundlesConfig | null;
 }
 
-const { product, content, fieldErrors, notice, couponRefusal = null, basePrice, defaultVariant, cur, isRTL, offers, defaultVariantId, isOutOfStock = false, otpEnabled = false, turnstileEnabled = false, turnstileSiteKey = null, landingPageSlug = null, formPolicy, buttonOrder = "order-first", showAssurance = true, scheme, discreetCod = false, appliancesCod = false } = Astro.props;
+const { product, content, fieldErrors, notice, couponRefusal = null, basePrice, defaultVariant, cur, isRTL, offers, defaultVariantId, isOutOfStock = false, otpEnabled = false, turnstileEnabled = false, turnstileSiteKey = null, landingPageSlug = null, formPolicy, buttonOrder = "order-first", showAssurance = true, scheme, discreetCod = false, appliancesCod = false, quantityBundles = null } = Astro.props;
 const showcaseOverride = Astro.url.searchParams.get("showcase");
 const showDiscreetCod =
   discreetCod ||
@@ -135,6 +137,7 @@ const comparePrice = getProductView(product).comparePrice;
         isRTL={isRTL}
         content={content}
         defaultVariantId={defaultVariantId}
+        quantityBundles={quantityBundles}
       />
     </div>
 

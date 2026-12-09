@@ -12,7 +12,7 @@
  */
 import type { AppDb } from "../db/client";
 import type { CartLine } from "./cart";
-import { priceCartLines, settleDelivery, type CatalogSnapshot, type CouponOutcome, type PricedBasket } from "./catalog-snapshot";
+import { priceCartLines, settleDelivery, type CatalogSnapshot, type CouponOutcome, type LandingBundlePricing, type PricedBasket } from "./catalog-snapshot";
 import { findCheckoutCoupon, type CheckoutCoupon } from "./checkout-coupon";
 import { resolveDeliveryFee } from "./shipping-resolution";
 import { normalizeCouponCode } from "../coupons/model";
@@ -45,12 +45,16 @@ export async function quoteCheckout(
     couponCode?: string | null;
     /** The order's phone; null before the shopper has typed one. */
     phone?: string | null;
+    /** Optional landing page quantity bundle pricing (server-resolved). */
+    landingBundle?: LandingBundlePricing | null;
   },
 ): Promise<CheckoutQuote> {
   const code = input.couponCode ?? null;
   const lookup = code === null ? null : await findCheckoutCoupon(db, { code, phone: input.phone ?? null, now: input.now });
   const coupon = lookup?.ok ? lookup.coupon : null;
-  const basket = priceCartLines(input.snapshot, input.lines, coupon);
+  const basket = priceCartLines(input.snapshot, input.lines, coupon, {
+    landingBundle: input.landingBundle,
+  });
   // A code the lookup refused stays refused; one it found is judged by pricing, then by delivery.
   // Named in its stored form when it is one, as an applied code is.
   const refused: CouponOutcome | null = lookup && !lookup.ok ? { code: normalizeCouponCode(code!) ?? code!.trim(), applied: false, refusal: lookup.refusal } : null;

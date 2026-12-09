@@ -46,11 +46,39 @@ export function couponNotApplicable(refusal: queries.CouponRefusal) {
 }
 
 /**
+ * Resolve published landing page attribution + enabled quantity bundle config.
+ * Draft/archived/unknown slugs return null so unpublished rules never discount live orders.
+ */
+async function resolvePublishedLandingBundle(
+  db: AppDb,
+  slug: string | null | undefined,
+): Promise<{ landingPageId: string | null; landingBundle: queries.LandingBundlePricing | null }> {
+  if (!slug) return { landingPageId: null, landingBundle: null };
+  try {
+    if (typeof queries.findPublishedLandingPageBundleBySlug === "function") {
+      const lp = await queries.findPublishedLandingPageBundleBySlug(db, slug);
+      if (!lp) return { landingPageId: null, landingBundle: null };
+      const landingBundle =
+        lp.quantityBundles?.enabled === true
+          ? { productId: lp.productId, config: lp.quantityBundles }
+          : null;
+      return { landingPageId: lp.id, landingBundle };
+    }
+    const landingPageId = await queries.findPublishedLandingPageIdBySlug(db, slug);
+    return { landingPageId, landingBundle: null };
+  } catch (err) {
+    console.error("[store] landing page attribution lookup failed:", err);
+    return { landingPageId: null, landingBundle: null };
+  }
+}
+
+/**
  * The quote the order is charged: what the shopper was shown. Refused before
  * the customer is created, so a refusal leaves no orphan rows.
  */
 export async function quoteOrder(db: AppDb, input: { storeId: string | undefined; now: string; snapshot: queries.CatalogSnapshot; lines: CartLine[]; data: StoreOrderInput }) {
   const { data } = input;
+  const { landingBundle } = await resolvePublishedLandingBundle(db, data.landingPageSlug);
   const quote = await queries.quoteCheckout(db, {
     storeId: input.storeId,
     now: input.now,
@@ -59,6 +87,7 @@ export async function quoteOrder(db: AppDb, input: { storeId: string | undefined
     destination: { wilayaId: data.wilayaId, communeId: data.communeId, deliveryType: data.deliveryType },
     couponCode: data.couponCode,
     phone: data.phone,
+    landingBundle,
   });
   if (!quote.delivery) {
     throw new BusinessLogicError(
@@ -96,14 +125,7 @@ export async function commitOrder(db: AppDb, input: OrderToCommit) {
   });
 
   // Best-effort: a bad slug never blocks the order; it just leaves it unattributed.
-  let landingPageId: string | null = null;
-  if (data.landingPageSlug) {
-    try {
-      landingPageId = await queries.findPublishedLandingPageIdBySlug(db, data.landingPageSlug);
-    } catch (err) {
-      console.error("[store] landing page attribution lookup failed:", err);
-    }
-  }
+  const { landingPageId, landingBundle } = await resolvePublishedLandingBundle(db, data.landingPageSlug);
 
   return queries
     .createStoreOrder(
@@ -115,6 +137,7 @@ export async function commitOrder(db: AppDb, input: OrderToCommit) {
         deliveryFee: input.rate,
         coupon: input.coupon,
         landingPageId,
+        landingBundle,
         ipAddress: input.ipAddress,
         userAgent: input.userAgent,
         customerEmail: data.email,

@@ -8,3 +8,17 @@
  * the form contract visible to the compiler.
  */
 export type FieldErrors = Record<string, string[] | undefined>;
+
+export interface QuantityBundleTier {
+  qty: number;
+  label?: string;
+  badge?: string;
+  discountType?: "percent" | "fixed" | "price";
+  discountValue?: number;
+  freeShipping?: boolean;
+}
+
+export interface QuantityBundlesConfig {
+  enabled: boolean;
+  tiers: QuantityBundleTier[];
+}

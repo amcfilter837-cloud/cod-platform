@@ -17,18 +17,43 @@ import { PRODUCT_PAGE_DATA_ID, buildProductPageData } from "@/theme/bridges/prod
 import { orderOutcome } from "@/theme/pages/order-outcome";
 import type { StoreFrontContent } from "@/theme/content";
 import type { landingOrder } from "@/theme/catalog/landing/landing.def";
+import type { QuantityBundlesConfig } from "@/theme/types";
 
 type Props = Partial<Pick<InferProps<typeof landingOrder>, "showAssurance" | "stickyCta" | "scheme" | "style">> & {
   landing: LandingPage | null;
   content: StoreFrontContent;
   /** In the editor's preview the delivery island renders inline, where it is placed. */
   inline?: boolean;
+  quantityBundles?: QuantityBundlesConfig | null;
 };
-const { landing, content, showAssurance = true, stickyCta = true, scheme, style, inline = false } = Astro.props;
+const { landing, content, showAssurance = true, stickyCta = true, scheme, style, inline = false, quantityBundles: propBundles = null } = Astro.props;
 const { config, isRTL } = Astro.locals.store;
 const product = landing?.product ?? null;
 const view = product ? getProductView(product) : null;
 const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResult(actions.placeOrder), content, Astro.locals.store.locale);
+
+type LandingWithBundles = LandingPage & {
+  quantityBundles?: QuantityBundlesConfig | null;
+  builderConfig?: {
+    quantityBundles?: QuantityBundlesConfig | null;
+    conversionOptions?: {
+      showBundleTiers?: boolean;
+      quantityBundles?: QuantityBundlesConfig | null;
+    } | null;
+  } | null;
+};
+const landingExt = landing as LandingWithBundles | null;
+const rawBundles =
+  propBundles ??
+  landingExt?.quantityBundles ??
+  landingExt?.builderConfig?.quantityBundles ??
+  landingExt?.builderConfig?.conversionOptions?.quantityBundles ??
+  null;
+const resolvedQuantityBundles: QuantityBundlesConfig | null =
+  rawBundles ??
+  (landingExt?.builderConfig?.conversionOptions?.showBundleTiers === false
+    ? { enabled: false, tiers: [] }
+    : null);
 ---
 
 {landing && product && view && (
@@ -59,6 +84,7 @@ const { fieldErrors, notice, couponRefusal } = orderOutcome(Astro.getActionResul
       landingPageSlug={landing.slug}
       showAssurance={showAssurance}
       scheme={scheme}
+      quantityBundles={resolvedQuantityBundles}
     />
     {stickyCta && !view.isOutOfStock && (
       <a href="#order-section" id="lp-sticky-cta" class="btn-primary lp-sticky-cta">

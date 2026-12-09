@@ -16,6 +16,7 @@ export {
   resolveCartLines,
   type CatalogSnapshot,
   type CouponOutcome,
+  type LandingBundlePricing,
   type ResolvedLine,
 } from "../../../../cod-shared/queries/catalog-snapshot";
 export {
@@ -29,6 +30,7 @@ export {
   getLandingPageBySlug,
   getLandingPageDetailBySlug,
   findPublishedLandingPageIdBySlug,
+  findPublishedLandingPageBundleBySlug,
 } from "../../../../cod-shared/queries/landing-pages";
 export { resolvePublishedPage } from "../../../../cod-shared/queries/store-pages";
 export { getCheckoutFormPolicy } from "../../../../cod-shared/queries/checkout-form";

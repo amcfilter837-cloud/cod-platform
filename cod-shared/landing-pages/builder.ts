@@ -200,12 +200,30 @@ export interface ConversionOptions {
   clothingRailTitle?: string;
 }
 
+export const QUANTITY_BUNDLE_DISCOUNT_TYPES = ["percent", "fixed", "price"] as const;
+export type QuantityBundleDiscountType = (typeof QUANTITY_BUNDLE_DISCOUNT_TYPES)[number];
+
+export interface QuantityBundleTier {
+  qty: number;
+  label?: string;
+  badge?: string;
+  discountType?: QuantityBundleDiscountType;
+  discountValue?: number;
+  freeShipping?: boolean;
+}
+
+export interface QuantityBundlesConfig {
+  enabled: boolean;
+  tiers: QuantityBundleTier[];
+}
+
 export interface LandingBuilderDocument {
   templateId: LandingTemplateId;
   mode?: LandingPageMode;
   customHtml?: CustomHtmlTemplatePayload;
   expressOptions?: ExpressFunnelOptions;
   conversionOptions?: ConversionOptions;
+  quantityBundles?: QuantityBundlesConfig | null;
   soleneLookbook?: SoleneLookbookConfig;
   velveticaLookbook?: VelveticaLookbookConfig;
   dropsoEditorial?: DropsoEditorialConfig;
@@ -3380,4 +3398,81 @@ export interface LandingTemplateRecord {
   templatePayloadJson: string;
   isBuiltIn: boolean;
   createdAt: string;
+}
+
+export const DEFAULT_QUANTITY_BUNDLE_TIERS: QuantityBundleTier[] = [
+  { qty: 1, discountType: "fixed", discountValue: 0, freeShipping: false },
+  { qty: 2, discountType: "percent", discountValue: 10, freeShipping: false },
+  { qty: 3, discountType: "percent", discountValue: 20, freeShipping: true },
+];
+
+export function computeQuantityBundleTierPrice(
+  unitPrice: number,
+  qty: number,
+  tier: QuantityBundleTier,
+): number {
+  const safeQty = Math.max(1, Math.floor(qty));
+  const rawTotal = Math.max(0, Math.round(unitPrice * safeQty));
+  const discountValue =
+    typeof tier.discountValue === "number" && Number.isFinite(tier.discountValue)
+      ? Math.max(0, tier.discountValue)
+      : 0;
+  if (tier.discountType === "percent" && discountValue > 0) {
+    const pct = Math.min(100, discountValue);
+    return Math.max(0, Math.round(rawTotal * (1 - pct / 100)));
+  }
+  if (tier.discountType === "fixed" && discountValue > 0) {
+    return Math.max(0, rawTotal - Math.round(discountValue));
+  }
+  if (tier.discountType === "price" && tier.discountValue !== undefined) {
+    return Math.max(0, Math.round(discountValue));
+  }
+  return rawTotal;
+}
+
+export function matchQuantityBundleTier(
+  config: QuantityBundlesConfig | null | undefined,
+  units: number,
+): QuantityBundleTier | null {
+  if (!config?.enabled || !Array.isArray(config.tiers) || units < 1) return null;
+  const valid = config.tiers
+    .filter((t) => Number.isFinite(t.qty) && Math.floor(t.qty) >= 1 && Math.floor(t.qty) <= units)
+    .sort((a, b) => Math.floor(b.qty) - Math.floor(a.qty));
+  return valid[0] ?? null;
+}
+
+export function normalizeQuantityBundlesConfig(raw: unknown): QuantityBundlesConfig | null {
+  if (!raw || typeof raw !== "object") return null;
+  const candidate = raw as { enabled?: unknown; tiers?: unknown };
+  const enabled = Boolean(candidate.enabled);
+  const rawTiers = Array.isArray(candidate.tiers) ? candidate.tiers : [];
+  const tiers: QuantityBundleTier[] = [];
+  for (const item of rawTiers) {
+    if (!item || typeof item !== "object") continue;
+    const t = item as Record<string, unknown>;
+    const qty = typeof t.qty === "number" && Number.isFinite(t.qty) ? Math.floor(t.qty) : NaN;
+    if (!Number.isFinite(qty) || qty < 1) continue;
+    const discountType =
+      t.discountType === "percent" || t.discountType === "fixed" || t.discountType === "price"
+        ? t.discountType
+        : undefined;
+    const rawVal = typeof t.discountValue === "number" && Number.isFinite(t.discountValue) ? Math.max(0, t.discountValue) : undefined;
+    const discountValue =
+      rawVal === undefined
+        ? undefined
+        : discountType === "percent"
+          ? Math.min(100, rawVal)
+          : rawVal;
+    const label = typeof t.label === "string" ? t.label.trim() : undefined;
+    const badge = typeof t.badge === "string" ? t.badge.trim() : undefined;
+    tiers.push({
+      qty,
+      ...(label ? { label } : {}),
+      ...(badge ? { badge } : {}),
+      ...(discountType ? { discountType } : {}),
+      ...(discountValue !== undefined ? { discountValue } : {}),
+      ...(t.freeShipping !== undefined ? { freeShipping: Boolean(t.freeShipping) } : {}),
+    });
+  }
+  return { enabled, tiers };
 }

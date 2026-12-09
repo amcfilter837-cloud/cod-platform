@@ -1,6 +1,7 @@
 ---
 import type { LandingPage } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
+import type { QuantityBundlesConfig } from "@/theme/types";
 import LandingImages from "./LandingImages.astro";
 import LandingOrder from "./LandingOrder.astro";
 import LandingConversionHero from "./LandingConversionHero.astro";
@@ -60,8 +61,10 @@ interface PageDesign {
 export interface BuilderDocument {
   templateId?: string;
   pageDesign?: PageDesign;
+  quantityBundles?: QuantityBundlesConfig | null;
   conversionOptions?: {
     showBundleTiers?: boolean;
+    quantityBundles?: QuantityBundlesConfig | null;
     showScarcityMeter?: boolean;
     remainingStock?: number;
     showComparisonTable?: boolean;
@@ -161,6 +164,8 @@ const btnAnimClass =
 const btnStyleClass = shape.buttonStyle === "outline" ? "lp-btn-outline" : "lp-btn-solid";
 const archetype = design.archetype ?? "shopify";
 const convOpts = builder.conversionOptions ?? {};
+const resolvedBundles = builder.quantityBundles ?? convOpts.quantityBundles ?? null;
+const bundlesDisabled = resolvedBundles?.enabled === false || convOpts.showBundleTiers === false;
 ---
 
 <div class="lp-builder-root" data-archetype={archetype} style={rootStyle}>
@@ -208,7 +213,7 @@ const convOpts = builder.conversionOptions ?? {};
             badgeText={asStr(c.badge) || undefined}
             headline={asStr(c.title) || undefined}
             subtitle={asStr(c.subtitle) || undefined}
-            showBundleTiers={convOpts.showBundleTiers !== false}
+            showBundleTiers={!bundlesDisabled}
             showScarcityMeter={convOpts.showScarcityMeter !== false}
             remainingStock={typeof convOpts.remainingStock === "number" ? convOpts.remainingStock : 7}
           />
@@ -299,6 +304,7 @@ const convOpts = builder.conversionOptions ?? {};
     }
 
     if (block.type === "OfferTiers") {
+      if (bundlesDisabled) return null;
       const tiers = asList(c.tiers);
       return (
         <section class="lp-block" style={bStyle}>

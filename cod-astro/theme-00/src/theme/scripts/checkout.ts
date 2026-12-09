@@ -141,13 +141,17 @@ export function initCheckout(): () => void {
    */
   function deliveryFee(): number | null {
     const quote = validated?.delivery;
-    if (quote && quotedFor === destinationKey()) return quote.available ? quote.fee : null;
+    if (quote && quotedFor === destinationKey()) {
+      if (!quote.available) return null;
+      return validated?.freeDelivery.qualified ? 0 : quote.fee;
+    }
     if (validated?.freeDelivery.qualified) return 0;
     return rateFor(rates, selectedWilayaId(), currentDeliveryType());
   }
 
   function render(): void {
-    const fmtFee = (fee: number) => (fee === 0 ? copy.shippingFree : money(fee));
+    const freeQualified = validated?.freeDelivery.qualified === true;
+    const fmtFee = (fee: number) => (freeQualified || fee === 0 ? copy.shippingFree : money(fee));
     paintDeliveryOptionPrices(rates, selectedWilayaId(), fmtFee);
     syncOrderSummaryDelivery(rates, fmtFee);
     const lines = getCart();

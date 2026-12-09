@@ -182,6 +182,23 @@ export function initProductPage(): () => void {
         priceEl.innerHTML = `${formatAmount(getOfferTierView(offer, currentPrice, null).price)}&nbsp;<span style="font-size:.5625rem;font-weight:900">${cur}</span>`;
       }
     }
+    quantityTierTiles.forEach((tile) => {
+      if (tile.dataset.bundleTier !== "1") return;
+      const qty = Math.max(1, Number(tile.dataset.qty) || 1);
+      const dType = tile.dataset.discountType ?? "";
+      const dVal = Number(tile.dataset.discountValue ?? "0") || 0;
+      const price = computeBundlePrice(currentPrice, qty, dType, dVal);
+      const raw = currentPrice * qty;
+      const priceEl = tile.querySelector<HTMLElement>(".tier-price");
+      if (priceEl) {
+        priceEl.innerHTML = `${formatAmount(price)}<span class="price-cur">${cur}</span>`;
+      }
+      const wasEl = tile.querySelector<HTMLElement>(".tier-was");
+      if (wasEl) {
+        wasEl.textContent = formatCurrency(raw, cur);
+        wasEl.hidden = price >= raw;
+      }
+    });
   }
 
   /**
@@ -335,7 +352,22 @@ export function initProductPage(): () => void {
     // of the coupon: the item row shows it before, the coupon row what came off.
     const answer = quote?.key === shippingKey() ? quote.answer : undefined;
     const couponOff = answer?.coupon?.applied ? answer.coupon.discount : 0;
-    const itemTotal: number | null = answer?.subtotal ?? (quantityPriced ? null : currentPrice * qty);
+    const bundleTile = activeBundleTile(qty);
+    const bundleTotal = bundleTile
+      ? computeBundlePrice(
+          currentPrice,
+          qty,
+          bundleTile.dataset.discountType ?? "",
+          Number(bundleTile.dataset.discountValue ?? "0") || 0,
+        )
+      : null;
+    const serverItemTotal = answer?.subtotal ?? null;
+    const itemTotal: number | null =
+      bundleTotal !== null
+        ? serverItemTotal !== null && serverItemTotal < bundleTotal
+          ? serverItemTotal
+          : Math.max(0, bundleTotal - couponOff)
+        : serverItemTotal ?? (quantityPriced ? null : currentPrice * qty);
     syncQuantityTiers(qty);
     syncCouponRow(answer?.coupon?.applied ? answer.coupon : null);
 
@@ -384,6 +416,9 @@ export function initProductPage(): () => void {
     const totalEl    = document.getElementById("summary-total");
 
     // 3. Handle shipping logic in summary
+    if (shippingEl) {
+      shippingEl.classList.toggle("is-good", !undeliverable && currentShipping === 0);
+    }
     if (shippingEl && totalEl && itemTotal === null) {
       totalEl.textContent = "…";
     } else if (shippingEl && totalEl && itemTotal !== null) {
@@ -525,9 +560,9 @@ export function initProductPage(): () => void {
     }
 
     // Refresh dependent UI
-    if (tierLabels.length > 0) {
+    if (tierLabels.length > 0 || quantityTierTiles.length > 0) {
       updateTierPrices();
-      updateTierVisibility();
+      if (tierLabels.length > 0) updateTierVisibility();
     }
     if (currentOfferId) paintUnits(currentOfferId);
     updateVariantSelectionsInput();
@@ -540,6 +575,31 @@ export function initProductPage(): () => void {
   // ── QUANTITY TIERS ─────────────────────────────────────────────────────────
 
   const quantityTierTiles = document.querySelectorAll<HTMLButtonElement>(".qty-tier");
+
+  function computeBundlePrice(unitPrice: number, qty: number, discountType: string, discountValue: number): number {
+    const raw = unitPrice * qty;
+    if (discountType === "percent" && discountValue > 0) {
+      return Math.max(0, Math.round(raw * (1 - discountValue / 100)));
+    }
+    if (discountType === "fixed" && discountValue > 0) {
+      return Math.max(0, raw - discountValue);
+    }
+    if (discountType === "price" && discountValue >= 0) {
+      return Math.max(0, discountValue);
+    }
+    return raw;
+  }
+
+  function activeBundleTile(qty: number): HTMLButtonElement | null {
+    for (const tile of quantityTierTiles) {
+      if (tile.dataset.bundleTier === "1" && Number(tile.dataset.qty) === qty) return tile;
+    }
+    return null;
+  }
+
+  function isTierFreeShipping(qty: number): boolean {
+    return activeBundleTile(qty)?.dataset.freeShipping === "1";
+  }
 
   /** The most the stock allows: where tiles choose the quantity, the largest tile it can fill. */
   function fittingQuantity(max: number): number {
@@ -657,12 +717,14 @@ export function initProductPage(): () => void {
   }
 
   function syncDeliveryOptionPrices(): void {
-    const formatFee = (fee: number) => (fee === 0 ? shippingFree : formatCurrency(fee, cur));
+    const qty = Math.max(1, parseInt(qtyInput?.value || "1") || 1);
+    const freeByTier = isTierFreeShipping(qty);
+    const formatFee = (fee: number) => (freeByTier || fee === 0 ? shippingFree : formatCurrency(fee, cur));
     paintDeliveryOptionPrices(
       rates,
       selectedWilayaId(),
       formatFee,
-      (diff) => `-${formatCurrency(diff, cur)}`,
+      (diff) => (freeByTier ? shippingFree : `-${formatCurrency(diff, cur)}`),
     );
     syncStickyDeliverySummary();
     syncOrderSummaryDelivery(rates, formatFee);
@@ -672,13 +734,15 @@ export function initProductPage(): () => void {
   function applyQuote(answer: CartValidation): void {
     coupon?.show(answer.coupon);
     syncDeliveryOptionPrices();
+    const qty = Math.max(1, parseInt(qtyInput?.value || "1") || 1);
+    const freeByTier = isTierFreeShipping(qty);
     const delivery = answer.delivery;
     if (delivery === undefined) {
       undeliverable = false;
-      currentShipping = rateFor(rates, selectedWilayaId(), currentDeliveryType());
+      currentShipping = freeByTier ? 0 : rateFor(rates, selectedWilayaId(), currentDeliveryType());
     } else {
       undeliverable = delivery.available === false;
-      currentShipping = delivery.available === true ? delivery.fee : NaN;
+      currentShipping = delivery.available === true ? (freeByTier ? 0 : delivery.fee) : NaN;
     }
     syncSubmit();
     updatePriceUI();
@@ -709,7 +773,8 @@ export function initProductPage(): () => void {
     // 2. Until it answers, the merchant's rate table stands in.
     undeliverable = false;
     syncDeliveryOptionPrices();
-    currentShipping = rateFor(rates, selectedWilayaId(), currentDeliveryType());
+    const qty = Math.max(1, parseInt(qtyInput?.value || "1") || 1);
+    currentShipping = isTierFreeShipping(qty) ? 0 : rateFor(rates, selectedWilayaId(), currentDeliveryType());
     syncSubmit();
     updatePriceUI();
     void requestQuote(key);

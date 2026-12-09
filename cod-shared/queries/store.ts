@@ -74,6 +74,7 @@ import { getFooterPages, getPublicContact } from "./store-pages";
 import {
   loadCatalogSnapshot,
   priceCartLines,
+  type LandingBundlePricing,
   earnableOffers,
   settleDelivery,
   variantSelection,
@@ -1055,6 +1056,7 @@ export async function createStoreOrder(
     deliveryFee: number;
     /** The coupon the order's code named (`findCheckoutCoupon`); it must apply, or the order is refused. */
     coupon?: CheckoutCoupon | null;
+    landingBundle?: LandingBundlePricing | null;
     /** The number to try first, when the shopper already holds one. */
     orderNumber?: string;
   },
@@ -1079,7 +1081,9 @@ export async function createStoreOrder(
   // Server-authoritative pricing: the catalog row is the ONLY source of a unit
   // price. The client's pricePerUnit is display-only and NEVER trusted — it
   // arrives over plain HTTP and is trivially editable.
-  const basket = priceCartLines(snapshot, lines, data.coupon ?? null);
+  const basket = priceCartLines(snapshot, lines, data.coupon ?? null, {
+    landingBundle: data.landingBundle,
+  });
   const { priced, subtotal: price, rewards, freeShippingOfferId } = basket;
   const delivery = settleDelivery(basket, data.deliveryFee);
   const coupon = delivery.coupon;

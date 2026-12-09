@@ -27,8 +27,10 @@ import {
   BUTTON_ANIMATIONS,
   BUTTON_STYLES,
   CARD_SHADOWS,
+  DEFAULT_QUANTITY_BUNDLE_TIERS,
   DESIGN_ARCHETYPES,
   LATIN_FONTS,
+  QUANTITY_BUNDLE_DISCOUNT_TYPES,
   SAVED_SECTION_CATEGORIES,
   cloneSavedSectionAsBlock,
   cloneTemplateDocument,
@@ -45,6 +47,9 @@ import {
   type LandingBuilderDocument,
   type LatinFontFamily,
   type PageDesign,
+  type QuantityBundleDiscountType,
+  type QuantityBundlesConfig,
+  type QuantityBundleTier,
   type SavedLandingSection,
   type SavedSectionCategory,
 } from "../../../../../cod-shared/landing-pages/builder";
@@ -857,22 +862,6 @@ export function VisualBuilderPanel({
                 </div>
                 <div className="space-y-1.5 pt-1 text-xs">
                   <label className="flex items-center justify-between gap-2">
-                    <span>{t("builder.conversion_bundles")}</span>
-                    <input
-                      type="checkbox"
-                      checked={doc.conversionOptions?.showBundleTiers !== false}
-                      onChange={(e) =>
-                        commit({
-                          ...doc,
-                          conversionOptions: {
-                            ...doc.conversionOptions,
-                            showBundleTiers: e.currentTarget.checked,
-                          },
-                        })
-                      }
-                    />
-                  </label>
-                  <label className="flex items-center justify-between gap-2">
                     <span>{t("builder.conversion_scarcity")}</span>
                     <input
                       type="checkbox"
@@ -905,6 +894,191 @@ export function VisualBuilderPanel({
                     />
                   </label>
                 </div>
+
+                {(() => {
+                  const bundles: QuantityBundlesConfig = doc.quantityBundles ?? {
+                    enabled: doc.conversionOptions?.showBundleTiers === true,
+                    tiers: [],
+                  };
+                  const updateBundles = (next: QuantityBundlesConfig) => {
+                    commit({
+                      ...doc,
+                      quantityBundles: next,
+                      conversionOptions: {
+                        ...doc.conversionOptions,
+                        showBundleTiers: next.enabled,
+                      },
+                    });
+                  };
+                  const updateTier = (idx: number, patch: Partial<QuantityBundleTier>) => {
+                    const nextTiers = bundles.tiers.map((tier, i) =>
+                      i === idx ? { ...tier, ...patch } : tier,
+                    );
+                    updateBundles({ ...bundles, tiers: nextTiers });
+                  };
+                  const removeTier = (idx: number) => {
+                    updateBundles({
+                      ...bundles,
+                      tiers: bundles.tiers.filter((_, i) => i !== idx),
+                    });
+                  };
+                  const addTier = () => {
+                    const maxQty = bundles.tiers.reduce((m, item) => Math.max(m, item.qty), 0);
+                    updateBundles({
+                      ...bundles,
+                      tiers: [
+                        ...bundles.tiers,
+                        {
+                          qty: maxQty + 1,
+                          discountType: "percent",
+                          discountValue: 10,
+                          freeShipping: false,
+                        },
+                      ],
+                    });
+                  };
+                  return (
+                    <div className="space-y-2 border-t border-border pt-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-foreground">
+                          {t("builder.bundles_title")}
+                        </span>
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs">
+                          <span>{t("builder.bundles_toggle")}</span>
+                          <input
+                            type="checkbox"
+                            checked={bundles.enabled}
+                            onChange={(e) => {
+                              const enabled = e.currentTarget.checked;
+                              updateBundles({
+                                enabled,
+                                tiers:
+                                  enabled && bundles.tiers.length === 0
+                                    ? DEFAULT_QUANTITY_BUNDLE_TIERS.map((item) => ({ ...item }))
+                                    : bundles.tiers,
+                              });
+                            }}
+                          />
+                        </label>
+                      </div>
+                      {bundles.enabled && (
+                        <div className="space-y-2">
+                          {bundles.tiers.map((tier, idx) => (
+                            <div
+                              key={idx}
+                              className="space-y-1.5 rounded-md border border-border bg-card p-2 text-xs"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold text-muted-foreground">
+                                  #{idx + 1}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => removeTier(idx)}
+                                  title={t("builder.bundles_remove_tier")}
+                                  aria-label={t("builder.bundles_remove_tier")}
+                                  className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <Field label={t("builder.bundles_qty")}>
+                                  <Input
+                                    type="number"
+                                    min={1}
+                                    value={tier.qty}
+                                    onChange={(e) => {
+                                      const parsed = Number.parseInt(e.currentTarget.value, 10);
+                                      updateTier(idx, {
+                                        qty: Number.isFinite(parsed) && parsed >= 1 ? parsed : 1,
+                                      });
+                                    }}
+                                  />
+                                </Field>
+                                <div className="flex items-end pb-1.5">
+                                  <label className="flex cursor-pointer items-center gap-1.5 text-[11px] font-medium">
+                                    <input
+                                      type="checkbox"
+                                      checked={Boolean(tier.freeShipping)}
+                                      onChange={(e) =>
+                                        updateTier(idx, { freeShipping: e.currentTarget.checked })
+                                      }
+                                    />
+                                    <span>{t("builder.bundles_free_shipping")}</span>
+                                  </label>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <Field label={t("builder.bundles_discount_type")}>
+                                  <Select
+                                    value={tier.discountType ?? "percent"}
+                                    onChange={(e) =>
+                                      updateTier(idx, {
+                                        discountType: e.target.value as QuantityBundleDiscountType,
+                                      })
+                                    }
+                                  >
+                                    {QUANTITY_BUNDLE_DISCOUNT_TYPES.map((dt) => (
+                                      <option key={dt} value={dt}>
+                                        {t(`builder.bundles_type_${dt}`)}
+                                      </option>
+                                    ))}
+                                  </Select>
+                                </Field>
+                                <Field label={t("builder.bundles_discount_value")}>
+                                  <Input
+                                    type="number"
+                                    min={0}
+                                    max={tier.discountType === "percent" ? 100 : undefined}
+                                    value={tier.discountValue ?? 0}
+                                    onChange={(e) => {
+                                      const parsed = Number.parseFloat(e.currentTarget.value);
+                                      updateTier(idx, {
+                                        discountValue:
+                                          Number.isFinite(parsed) && parsed >= 0 ? parsed : 0,
+                                      });
+                                    }}
+                                  />
+                                </Field>
+                              </div>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <Field label={t("builder.bundles_label")}>
+                                  <Input
+                                    value={tier.label ?? ""}
+                                    placeholder={t("builder.bundles_label_placeholder")}
+                                    onChange={(e) =>
+                                      updateTier(idx, { label: e.currentTarget.value })
+                                    }
+                                  />
+                                </Field>
+                                <Field label={t("builder.bundles_badge")}>
+                                  <Input
+                                    value={tier.badge ?? ""}
+                                    placeholder={t("builder.bundles_badge_placeholder")}
+                                    onChange={(e) =>
+                                      updateTier(idx, { badge: e.currentTarget.value })
+                                    }
+                                  />
+                                </Field>
+                              </div>
+                            </div>
+                          ))}
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="w-full"
+                            onClick={addTier}
+                          >
+                            <Plus className="mr-1 h-3.5 w-3.5" />
+                            {t("builder.bundles_add_tier")}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
                 <div className="space-y-1.5 border-t border-border pt-2">
                   <p className="text-[11px] font-bold text-foreground">{t("builder.showcase_style_title")}</p>
                   <div className="grid grid-cols-1 gap-1.5">

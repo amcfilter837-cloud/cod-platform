@@ -23,7 +23,11 @@ import {
 import type { AppDb, BatchStoreDb, StoreDb } from "../db/client";
 import { insertSelectRow } from "../db/insert-select";
 import { landingDocumentSurface } from "./page-document-surface";
-import type { LandingBuilderDocument } from "../landing-pages/builder";
+import {
+  normalizeQuantityBundlesConfig,
+  type LandingBuilderDocument,
+  type QuantityBundlesConfig,
+} from "../landing-pages/builder";
 import {
   publicTrackingFrom,
   type StoreConfigRow,
@@ -574,6 +578,32 @@ export async function findPublishedLandingPageIdBySlug(
     .where(and(eq(landingPages.slug, slug), eq(landingPages.status, "published")))
     .get();
   return row?.id ?? null;
+}
+
+/**
+ * Published landing page attribution + server-authoritative quantity bundle config.
+ * Draft/archived pages return null so unpublished bundle rules never discount live orders.
+ */
+export async function findPublishedLandingPageBundleBySlug(
+  db: AppDb,
+  slug: string,
+): Promise<{ id: string; productId: string; quantityBundles: QuantityBundlesConfig | null } | null> {
+  const row = await db
+    .select({
+      id: landingPages.id,
+      productId: landingPages.productId,
+      builderJson: landingPages.builderJson,
+    })
+    .from(landingPages)
+    .where(and(eq(landingPages.slug, slug), eq(landingPages.status, "published")))
+    .get();
+  if (!row) return null;
+  const builder = parseBuilderJson(row.builderJson);
+  return {
+    id: row.id,
+    productId: row.productId,
+    quantityBundles: normalizeQuantityBundlesConfig(builder?.quantityBundles ?? null),
+  };
 }
 
 /**

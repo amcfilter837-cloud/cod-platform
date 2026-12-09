@@ -1,5 +1,37 @@
 import { z } from "zod";
 import { MediaKeySchema } from "@/openapi/schemas/media";
+import type { LandingBuilderDocument } from "../../../../cod-shared/landing-pages/builder";
+
+export const quantityBundleTierSchema = z
+  .object({
+    qty: z.number().int().min(1).max(1000),
+    label: z.string().max(120).optional(),
+    badge: z.string().max(60).optional(),
+    discountType: z.enum(["percent", "fixed", "price"]).optional(),
+    discountValue: z.number().min(0).max(1_000_000).optional(),
+    freeShipping: z.boolean().optional(),
+  })
+  .superRefine((tier, ctx) => {
+    if (tier.discountType === "percent" && tier.discountValue !== undefined && tier.discountValue > 100) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["discountValue"],
+        message: "Percentage discount cannot exceed 100",
+      });
+    }
+  });
+
+export const quantityBundlesConfigSchema = z.object({
+  enabled: z.boolean(),
+  tiers: z.array(quantityBundleTierSchema).max(20),
+});
+
+export const landingBuilderConfigSchema = z
+  .object({
+    quantityBundles: quantityBundlesConfigSchema.nullable().optional(),
+  })
+  .passthrough()
+  .transform((v) => v as unknown as LandingBuilderDocument);
 
 // Base object — no refinements so .partial() works cleanly for updates
 const landingPageBaseSchema = z.object({
@@ -13,7 +45,7 @@ const landingPageBaseSchema = z.object({
   imageGap: z.number().int().min(0).max(200).default(0),
   metaTitle: z.string().max(200).nullable().optional(),
   metaDescription: z.string().max(300).nullable().optional(),
-  builderConfig: z.any().nullable().optional(),
+  builderConfig: landingBuilderConfigSchema.nullable().optional(),
   metaPixelId: z.string().max(64).nullable().optional(),
   metaCapiToken: z.string().max(512).nullable().optional(),
   tiktokPixelId: z.string().max(64).nullable().optional(),
