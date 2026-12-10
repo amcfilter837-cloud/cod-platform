@@ -30,6 +30,11 @@ import {
   type ThemePreset,
   type ThemeExportFile,
 } from "../presets";
+import {
+  NICHE_DESIGN_PRESETS,
+  NICHE_PRESET_KEYS,
+} from "../../../../../cod-shared/templates/niche-presets";
+import { FRAMER_MOTION_BADGE } from "../../../../../cod-shared/templates/showcase-resolver";
 
 const THEME_PALETTES: Record<StorefrontThemeId, string[]> = {
   "theme-00": ["#000000", "#ffffff", "#4b5563"],
@@ -42,6 +47,7 @@ const THEME_PALETTES: Record<StorefrontThemeId, string[]> = {
 
 function ThemesLibraryContent() {
   const t = useT("themes");
+  const tSettings = useT("settings");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeThemeId, setActiveThemeId] = useState<StorefrontThemeId>("theme-00");
@@ -417,6 +423,100 @@ function ThemesLibraryContent() {
                     <Layers className="size-3.5" />
                     <span>{t("presets.apply")}</span>
                   </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Specialized Store Niches (Framer Motion & Swatches) */}
+      <div className="space-y-4 border-t border-border pt-8">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2">
+            <Sparkles className="size-5 text-primary" />
+            <h3 className="font-bold text-xl tracking-tight">{t("niches.title")}</h3>
+          </div>
+          <p className="text-muted-foreground text-sm">{t("niches.description")}</p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {NICHE_PRESET_KEYS.map((nicheKey) => {
+            const niche = NICHE_DESIGN_PRESETS[nicheKey];
+            const swatches = [
+              { label: "bg", color: niche.bg },
+              { label: "surface", color: niche.surface },
+              { label: "ink", color: niche.ink },
+              { label: "accent", color: niche.accent },
+            ];
+            const optionAxes = [
+              niche.optionSchema.primary,
+              ...(niche.optionSchema.secondary ? [niche.optionSchema.secondary] : []),
+            ];
+            const optionLabels = optionAxes
+              .map((ax) => ax.labels[locale] || ax.labels.ar || ax.labels.en)
+              .join(" • ");
+
+            return (
+              <div
+                key={nicheKey}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-xs transition-all hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge tone="neutral" className="bg-primary/10 text-primary font-medium text-[11px]">
+                      {FRAMER_MOTION_BADGE[locale] || FRAMER_MOTION_BADGE.ar}
+                    </Badge>
+                    <span className="font-mono text-[11px] text-muted-foreground">{nicheKey}</span>
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-base leading-snug">
+                      {tSettings(`store.niche_preset_${nicheKey}`)}
+                    </h4>
+                    <p className="mt-1 font-mono text-muted-foreground text-xs">
+                      {niche.motionComponent} • {niche.heroStyle}
+                    </p>
+                  </div>
+
+                  {/* Color Swatches */}
+                  <div className="flex items-center justify-between border-t border-border/60 pt-2.5 text-xs">
+                    <span className="font-medium text-muted-foreground text-[11px]">
+                      {t("niches.swatches_label")}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {swatches.map((sw) => (
+                        <div
+                          key={`${nicheKey}-${sw.label}`}
+                          className="size-4 rounded-full border border-border shadow-2xs"
+                          style={{ backgroundColor: sw.color }}
+                          title={sw.color}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Option Types */}
+                  {optionLabels && (
+                    <div className="space-y-1 text-xs">
+                      <span className="font-medium text-muted-foreground text-[11px]">
+                        {t("niches.options_label")}:
+                      </span>
+                      <p className="font-medium text-foreground text-xs">{optionLabels}</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4 border-t border-border pt-3">
+                  <a
+                    href={`${resolveStorefrontBaseUrl(undefined, activeMeta.defaultPort)}/?niche=${encodeURIComponent(nicheKey)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold transition-colors hover:bg-muted"
+                  >
+                    <span>{t("niches.preview_btn")}</span>
+                    <ExternalLink className="size-3.5" />
+                  </a>
                 </div>
               </div>
             );

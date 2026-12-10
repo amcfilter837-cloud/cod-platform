@@ -109,10 +109,17 @@
     "tag_fashion": "Mode & Luxe",
     "tag_electronics": "Électronique & High-Tech",
     "tag_beauty": "Cosmétiques & Soins",
-    "tag_auto": "Pièces auto & Outillage",
+    "tag_fitness": "Fitness & Nutrition Sportive",
     "tag_funnel": "Tunnel COD Produit Unique",
     "preview_palette": "Palette",
     "preview_fonts": "Polices",
     "preview_sections": "Sections incluses"
+  },
+  "niches": {
+    "title": "Niches & Identités Spécialisées (Framer Motion)",
+    "description": "Explorez chaque niche avec ses couleurs dédiées, types d'options produit et animations Framer Motion.",
+    "swatches_label": "Couleurs",
+    "options_label": "Types d'options",
+    "preview_btn": "Aperçu de la niche"
   }
 }

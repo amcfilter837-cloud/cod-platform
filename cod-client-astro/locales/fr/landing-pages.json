@@ -325,7 +325,7 @@
     "cat_luxury": "Parfums & Montres",
     "cat_electronics": "Électronique",
     "cat_home": "Maison & Cuisine",
-    "cat_auto": "Auto",
+    "cat_specialized": "Caftans, Optique, Cadeaux & Gaming",
     "cat_kids": "Enfants",
     "cat_fitness": "Fitness",
     "cat_flash": "Offres Flash",
@@ -388,6 +388,10 @@
       "skincare": "Soins de la peau",
       "press_on_nails": "Faux ongles",
       "fitness": "Fitness & Nutrition",
+      "traditional-wear": "Caftans & Abayas",
+      "eyewear": "Lunettes & Optique",
+      "gaming": "Gaming",
+      "wellness": "Bien-être",
       "electronics": "Tech & Informatique",
       "general": "Général"
     }

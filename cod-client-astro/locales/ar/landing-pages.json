@@ -328,7 +328,7 @@
     "cat_luxury": "عطور وساعات",
     "cat_electronics": "إلكترونيات",
     "cat_home": "منزل ومطبخ",
-    "cat_auto": "سيارات",
+    "cat_specialized": "عبايات، نظارات، هدايا وألعاب",
     "cat_kids": "أطفال",
     "cat_fitness": "رياضة",
     "cat_flash": "عروض سريعة",
@@ -391,6 +391,10 @@
       "skincare": "العناية بالبشرة",
       "press_on_nails": "الأظافر المركبة",
       "fitness": "المكملات والرياضة",
+      "traditional-wear": "العبايات والقفطان",
+      "eyewear": "النظارات",
+      "gaming": "الألعاب",
+      "wellness": "الصحة والعافية",
       "electronics": "تقنية وحواسيب",
       "general": "عام"
     }

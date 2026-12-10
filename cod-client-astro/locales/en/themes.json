@@ -109,10 +109,17 @@
     "tag_fashion": "Fashion & Luxury",
     "tag_electronics": "Electronics & Tech",
     "tag_beauty": "Beauty & Skincare",
-    "tag_auto": "Auto Parts & Tools",
+    "tag_fitness": "Fitness & Sports Nutrition",
     "tag_funnel": "COD Single Product Funnel",
     "preview_palette": "Palette",
     "preview_fonts": "Fonts",
     "preview_sections": "Included Sections"
+  },
+  "niches": {
+    "title": "Specialized Store Niches (Framer Motion)",
+    "description": "Browse all active store niches with distinct color swatches, product option types, and Framer Motion showcases.",
+    "swatches_label": "Color swatches",
+    "options_label": "Option types",
+    "preview_btn": "Preview Niche"
   }
 }

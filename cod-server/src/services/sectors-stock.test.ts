@@ -27,9 +27,9 @@ describe("16 Sector Themes & Unified Stock Sync Engine", () => {
   });
 
   it("defines distinct commercial sectors all standardized to Direct COD and realtime_variant stock sync", () => {
-    expect(SECTORS_16).toHaveLength(25);
+    expect(SECTORS_16).toHaveLength(27);
     const uniqueKeys = new Set(SECTORS_16.map((s) => s.key));
-    expect(uniqueKeys.size).toBe(25);
+    expect(uniqueKeys.size).toBe(27);
     for (const sector of SECTORS_16) {
       expect(sector.defaultSellingMode).toBe("direct_cod");
       expect(sector.defaultStockSyncPolicy).toBe("realtime_variant");
@@ -57,7 +57,7 @@ describe("16 Sector Themes & Unified Stock Sync Engine", () => {
       .insert(schema.productSectorPolicies)
       .values({
         productId: "prod_cod_sector",
-        sectorKey: "trucks_moto_parts",
+        sectorKey: "fitness",
         stockSyncPolicy: "realtime_variant",
         sellingMode: "direct_cod",
         minOrderQty: 1,

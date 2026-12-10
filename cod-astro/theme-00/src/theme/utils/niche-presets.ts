@@ -835,8 +835,6 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   home_electronics: "home-appliances",
   large_home_appliances: "home-appliances",
   appliances_electronics: "home-appliances",
-  auto_accessories_obd: "general",
-  trucks_moto_parts: "general",
   home_textiles_lighting: "home-decor",
   storage_cleaning_garden: "home-decor",
   agriculture_irrigation: "home-decor",

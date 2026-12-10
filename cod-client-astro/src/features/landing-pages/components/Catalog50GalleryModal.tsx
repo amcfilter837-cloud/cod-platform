@@ -23,7 +23,7 @@ type FilterPillId =
   | "perfumes-watches-luxury"
   | "electronics-gadgets"
   | "home-kitchen"
-  | "auto-parts-accessories"
+  | "specialized-niches"
   | "kids-baby-care"
   | "fitness-wellness"
   | "direct-cod-flash-deals";
@@ -40,7 +40,7 @@ const CATEGORY_PILLS: Array<{ id: FilterPillId; labelKey: string; count: number;
   { id: "perfumes-watches-luxury", labelKey: "catalog_50.cat_luxury", count: 5, match: (c) => c === "perfumes-watches-luxury" },
   { id: "electronics-gadgets", labelKey: "catalog_50.cat_electronics", count: 5, match: (c) => c === "electronics-gadgets" },
   { id: "home-kitchen", labelKey: "catalog_50.cat_home", count: 5, match: (c) => c === "home-kitchen" },
-  { id: "auto-parts-accessories", labelKey: "catalog_50.cat_auto", count: 5, match: (c) => c === "auto-parts-accessories" },
+  { id: "specialized-niches", labelKey: "catalog_50.cat_specialized", count: 5, match: (c) => c === "specialized-niches" },
   { id: "kids-baby-care", labelKey: "catalog_50.cat_kids", count: 5, match: (c) => c === "kids-baby-care" },
   { id: "fitness-wellness", labelKey: "catalog_50.cat_fitness", count: 5, match: (c) => c === "fitness-wellness" },
   { id: "direct-cod-flash-deals", labelKey: "catalog_50.cat_flash", count: 5, match: (c) => c === "direct-cod-flash-deals" },

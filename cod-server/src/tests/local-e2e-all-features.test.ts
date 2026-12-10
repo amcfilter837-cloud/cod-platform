@@ -171,7 +171,7 @@ describe("Localhost Full-Stack Offline E2E Integration Suite", () => {
   });
 
   it("1. Pure Direct COD: all sectors enforce direct_cod + realtime_variant + minOrderQty=1", () => {
-    expect(SECTORS_16).toHaveLength(25);
+    expect(SECTORS_16).toHaveLength(27);
     for (const sector of SECTORS_16) {
       expect(sector.defaultSellingMode).toBe("direct_cod");
       expect(sector.defaultStockSyncPolicy).toBe("realtime_variant");

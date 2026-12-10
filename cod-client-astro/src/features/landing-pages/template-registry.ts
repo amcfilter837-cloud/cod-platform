@@ -29,6 +29,10 @@ export const UNIFIED_TEMPLATE_CATEGORIES = [
   "skincare",
   "press_on_nails",
   "fitness",
+  "traditional-wear",
+  "eyewear",
+  "gaming",
+  "wellness",
   "electronics",
   "general",
 ] as const;
@@ -181,6 +185,14 @@ function mapSectorCategories(key: SectorKey): UnifiedTemplateCategory[] {
       return ["press_on_nails"];
     case "fitness":
       return ["fitness"];
+    case "traditional-wear":
+      return ["traditional-wear", "apparel"];
+    case "eyewear":
+      return ["eyewear", "watches_accessories"];
+    case "gaming":
+      return ["gaming", "electronics"];
+    case "wellness":
+      return ["wellness", "skincare"];
     case "beauty_perfumes_salons":
       return ["perfumes", "cosmetics"];
     case "audio_gaming":
@@ -209,9 +221,10 @@ function mapCatalog50Category(cat: TemplateCategoryId): UnifiedTemplateCategory[
     case "kids-baby-care":
       return ["kids"];
     case "fitness-wellness":
-      return ["fitness"];
+      return ["fitness", "wellness"];
+    case "specialized-niches":
+      return ["traditional-wear", "eyewear", "gifts", "gaming", "wellness"];
     case "home-kitchen":
-    case "auto-parts-accessories":
     case "direct-cod-flash-deals":
     default:
       return ["general", "gifts", "electronics"];
@@ -315,7 +328,15 @@ export function getAllUnifiedTemplates(): UnifiedTemplateEntry[] {
                 ? "showcase=nails"
                 : sector.key === "fitness"
                   ? "niche=fitness"
-                  : undefined,
+                  : sector.key === "traditional-wear"
+                    ? "niche=traditional-wear"
+                    : sector.key === "eyewear"
+                      ? "niche=eyewear"
+                      : sector.key === "gaming"
+                        ? "niche=gaming"
+                        : sector.key === "wellness"
+                          ? "niche=wellness"
+                          : undefined,
       toDocument: (primaryImageUrl) =>
         withFallbackDemoVisuals(
           {

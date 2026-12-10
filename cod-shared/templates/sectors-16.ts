@@ -17,8 +17,8 @@ export const SECTOR_KEYS = [
   "networking_telecom",
   "smart_devices_photo",
   "home_electronics",
-  "auto_accessories_obd",
-  "trucks_moto_parts",
+  "traditional-wear",
+  "eyewear",
   "home_textiles_lighting",
   "storage_cleaning_garden",
   "large_home_appliances",
@@ -36,6 +36,8 @@ export const SECTOR_KEYS = [
   "skincare",
   "press_on_nails",
   "fitness",
+  "gaming",
+  "wellness",
 ] as const;
 
 export type SectorKey = (typeof SECTOR_KEYS)[number];
@@ -98,6 +100,14 @@ function resolveSectorMotionComponent(key: SectorKey): MotionShowcaseComponentNa
       return "PressOnNailsStudioMotion";
     case "fitness":
       return "FitnessMotion";
+    case "traditional-wear":
+      return "HaleEditorialTryOnMotion";
+    case "eyewear":
+      return "Solene3DRingLookbookMotion";
+    case "wellness":
+      return "SkincareRitualMotion";
+    case "gaming":
+      return "TechShowcaseMotion";
     case "appliances_electronics":
     case "home_electronics":
     case "large_home_appliances":
@@ -227,33 +237,33 @@ const RAW_SECTORS_16: readonly RawSectorThemeMeta[] = [
   },
   {
     number: 7,
-    key: "auto_accessories_obd",
-    nameAr: "إكسسوارات السيارات والتشخيص",
-    nameFr: "Accessoires Auto & OBD",
-    nameEn: "Auto Accessories & OBD",
-    descAr: "كاميرات Dashcam، أجهزة فحص OBD ومعدات الورش مع جدول التوافق.",
-    descFr: "Dashcams, valises OBD et outillage avec tableau de compatibilité.",
-    descEn: "Dashcams, OBD scanners & workshop gear with compatibility guide.",
+    key: "traditional-wear",
+    nameAr: "العبايات والقفطان واللباس التقليدي",
+    nameFr: "Caftans, Abayas & Mode Traditionnelle",
+    nameEn: "Traditional Wear, Abayas & Caftans",
+    descAr: "قفاطين، عبايات، كراكو وجلابيب فاخرة بمزامنة المقاس × اللون والطلب المباشر.",
+    descFr: "Caftans, abayas, karakou et tenues traditionnelles avec synchro Taille × Couleur.",
+    descEn: "Luxury caftans, abayas, karakou & traditional wear with Size × Color sync.",
     defaultSellingMode: "direct_cod",
     defaultStockSyncPolicy: "realtime_variant",
     minOrderQtyDefault: 1,
-    pageDesign: makeDesign("#DC2626", "#111827", "#111827", "#1F2937", "#F9FAFB", "#9CA3AF"),
-    blocks: () => [createDefaultBlock("HeroBanner"), createDefaultBlock("FeaturesGrid"), createDefaultBlock("CodOrderForm"), createDefaultBlock("FaqAccordion")],
+    pageDesign: makeDesign("#7C2D12", "#D97706", "#FFFBF5", "#FEF3C7", "#1C1917", "#78716C"),
+    blocks: () => [createDefaultBlock("HeroBanner"), createDefaultBlock("TrustBadges"), createDefaultBlock("OfferTiers"), createDefaultBlock("CodOrderForm")],
   },
   {
     number: 8,
-    key: "trucks_moto_parts",
-    nameAr: "قطع الشاحنات والدراجات النارية",
-    nameFr: "Pièces Poids Lourds & Moto",
-    nameEn: "Trucks & Motorcycle Parts",
-    descAr: "فلاتر، فرامل، وقطع غيار الشاحنات والدراجات النارية بالدفع عند الاستلام.",
-    descFr: "Filtres, freins et pièces poids lourds & moto en paiement à la livraison.",
-    descEn: "Filters, brakes & truck/motorcycle parts with Direct COD.",
+    key: "eyewear",
+    nameAr: "النظارات والبصريات",
+    nameFr: "Lunetterie & Optique",
+    nameEn: "Eyewear & Optical",
+    descAr: "نظارات شمسية وطبية وإطارات عصرية مع اختيار المقاس ولون الإطار وتوصيل 69 ولاية.",
+    descFr: "Lunettes de soleil et de vue avec sélection de taille/monture et COD 69 wilayas.",
+    descEn: "Sunglasses, optical frames & eyewear with frame/size selector & 69-Wilaya COD.",
     defaultSellingMode: "direct_cod",
     defaultStockSyncPolicy: "realtime_variant",
     minOrderQtyDefault: 1,
-    pageDesign: makeDesign("#EA580C", "#1E293B"),
-    blocks: () => [createDefaultBlock("HeroBanner"), createDefaultBlock("OfferTiers"), createDefaultBlock("FeaturesGrid"), createDefaultBlock("CodOrderForm")],
+    pageDesign: makeDesign("#0F172A", "#0284C7", "#F8FAFC", "#FFFFFF", "#0F172A", "#475569"),
+    blocks: () => [createDefaultBlock("HeroBanner"), createDefaultBlock("FeaturesGrid"), createDefaultBlock("CodOrderForm"), createDefaultBlock("ReviewsVoiceNotes")],
   },
   {
     number: 9,
@@ -540,6 +550,48 @@ const RAW_SECTORS_16: readonly RawSectorThemeMeta[] = [
       createDefaultBlock("TrustBadges"),
       createDefaultBlock("OfferTiers"),
       createDefaultBlock("ComparisonTable"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("ReviewsVoiceNotes"),
+    ],
+  },
+  {
+    number: 26,
+    key: "gaming",
+    nameAr: "الألعاب الإلكترونية وتجهيزات الغيمنغ",
+    nameFr: "Gaming & Esports",
+    nameEn: "Gaming & Esports",
+    descAr: "أجهزة تحكم، لوحات مفاتيح ميكانيكية، سماعات وكراسي غيمنغ مع اختيار اللون والنسخة.",
+    descFr: "Manettes, claviers mécaniques, casques et chaises gaming avec choix d'édition.",
+    descEn: "Controllers, mechanical keyboards, headsets & gaming chairs with edition/color selector.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#6D28D9", "#22D3EE", "#09090B", "#18181B", "#F8FAFC", "#94A3B8"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("FeaturesGrid"),
+      createDefaultBlock("OfferTiers"),
+      createDefaultBlock("CodOrderForm"),
+      createDefaultBlock("FaqAccordion"),
+    ],
+  },
+  {
+    number: 27,
+    key: "wellness",
+    nameAr: "الصحة والعافية والزيوت العطرية",
+    nameFr: "Bien-être & Aromathérapie",
+    nameEn: "Wellness & Aromatherapy",
+    descAr: "مكملات طبيعية، زيوت عطرية، أعشاب ومستلزمات الاسترخاء باختيار الحجم والسعة.",
+    descFr: "Compléments naturels, huiles essentielles et bien-être avec choix de format/contenance.",
+    descEn: "Natural supplements, essential oils & relaxation essentials with volume/capacity selector.",
+    defaultSellingMode: "direct_cod",
+    defaultStockSyncPolicy: "realtime_variant",
+    minOrderQtyDefault: 1,
+    pageDesign: makeDesign("#15803D", "#84CC16", "#F7FEE7", "#ECFCCB", "#14532D", "#4D7C0F"),
+    blocks: () => [
+      createDefaultBlock("HeroBanner"),
+      createDefaultBlock("TrustBadges"),
+      createDefaultBlock("OfferTiers"),
       createDefaultBlock("CodOrderForm"),
       createDefaultBlock("ReviewsVoiceNotes"),
     ],

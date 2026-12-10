@@ -109,10 +109,17 @@
     "tag_fashion": "أزياء وملابس فاخرة",
     "tag_electronics": "إلكترونيات وأجهزة ذكية",
     "tag_beauty": "تجميل، عناية وعطور",
-    "tag_auto": "قطع غيار سيارات وعدد",
+    "tag_fitness": "مكملات غذائية ولياقة",
     "tag_funnel": "فونيل COD لمنتج رابح",
     "preview_palette": "لوحة الألوان",
     "preview_fonts": "الخطوط المعتمدة",
     "preview_sections": "الأقسام المضمنة"
+  },
+  "niches": {
+    "title": "المجالات والهويات المتخصصة (Framer Motion)",
+    "description": "اختر مجال متجرك مع لوحة ألوان مخصصة، خيارات المنتج المناسبة، وحركات Framer Motion التفاعلية.",
+    "swatches_label": "ألوان الهوية",
+    "options_label": "أنواع الخيارات",
+    "preview_btn": "معاينة المجال"
   }
 }
