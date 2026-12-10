@@ -28,14 +28,7 @@ import { getStockOverview, getStockAlerts } from "../../../../cod-shared/queries
 const registry: Miniflare[] = [];
 let db: AppDb;
 
-beforeAll(async () => {
-  const mf = new Miniflare({
-    script: "export default { fetch() { return new Response('ok'); } }",
-    modules: true,
-    d1Databases: { DB: "test-db" },
-  });
-  registry.push(mf);
-  const d1 = await mf.getD1Database("DB");
+async function migrateD1(d1: Awaited<ReturnType<Miniflare["getD1Database"]>>) {
   const dir = resolve(__dirname, "../../db/migrations");
   const preparedStatements: D1PreparedStatement[] = [];
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
@@ -51,6 +44,17 @@ beforeAll(async () => {
   for (let i = 0; i < preparedStatements.length; i += 50) {
     await d1.batch(preparedStatements.slice(i, i + 50));
   }
+}
+
+beforeAll(async () => {
+  const mf = new Miniflare({
+    script: "export default { fetch() { return new Response('ok'); } }",
+    modules: true,
+    d1Databases: { DB: "test-db" },
+  });
+  registry.push(mf);
+  const d1 = await mf.getD1Database("DB");
+  await migrateD1(d1);
   db = drizzle(d1 as unknown as D1Database, { schema }) as unknown as AppDb;
 
   const now = new Date().toISOString();
@@ -90,8 +94,8 @@ beforeAll(async () => {
     mk("no-variant-parent", { hasVariants: true, price: 100 }),
     mk("simple-with-stray-variant", { hasVariants: false, price: 100, inventory: 8 }),
   ];
-  for (let i = 0; i < fixtures.length; i += 5) {
-    await db.insert(schema.products).values(fixtures.slice(i, i + 5));
+  for (let i = 0; i < fixtures.length; i += 2) {
+    await db.insert(schema.products).values(fixtures.slice(i, i + 2));
   }
 
   const variantFixtures = [
@@ -196,17 +200,7 @@ describe("getStockOverview — real D1", () => {
     });
     registry.push(mf);
     const d1 = await mf.getD1Database("DB");
-    const dir = resolve(__dirname, "../../db/migrations");
-    for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
-      const statements = readFileSync(`${dir}/${file}`, "utf8")
-        .split("--> statement-breakpoint")
-        .flatMap((s) => s.split(/;\s*\n/))
-        .map((s) => s.replace(/;+\s*$/, "").trim())
-        .filter((s) => s.replace(/--[^\n]*/g, "").trim().length > 0);
-      for (const statement of statements) {
-        await d1.prepare(statement).run();
-      }
-    }
+    await migrateD1(d1);
     const emptyDb = drizzle(d1 as unknown as D1Database, { schema }) as unknown as AppDb;
 
     const overview = await getStockOverview(emptyDb);
