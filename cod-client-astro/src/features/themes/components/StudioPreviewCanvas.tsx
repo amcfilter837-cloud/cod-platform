@@ -2,10 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import type { ViewportMode, PreviewMode } from "./StudioHeader";
 import { Loader2, RefreshCw } from "lucide-react";
 import { useT } from "@/i18n/react";
+import {
+  STOREFRONT_TEMPLATE_REGISTRY,
+  type StorefrontTemplateKey,
+} from "../../../../../cod-shared/templates/solene-3d-ring";
 
 export interface StudioPreviewCanvasProps {
   storefrontUrl: string;
   themeId: string;
+  storefrontTemplate?: StorefrontTemplateKey;
   surface: string;
   locale: string;
   viewport: ViewportMode;
@@ -20,6 +25,7 @@ export interface StudioPreviewCanvasProps {
 export function StudioPreviewCanvas({
   storefrontUrl,
   themeId,
+  storefrontTemplate,
   surface,
   locale,
   viewport,
@@ -35,10 +41,16 @@ export function StudioPreviewCanvas({
   const [isLoading, setIsLoading] = useState(true);
   const [iframeKey, setIframeKey] = useState(0);
 
+  const templateParam = storefrontTemplate
+    ? STOREFRONT_TEMPLATE_REGISTRY[storefrontTemplate]?.previewParam
+    : undefined;
+
   // Derive preview URL
   const previewUrl = `${storefrontUrl}/wocart-preview?surface=${encodeURIComponent(
     surface,
-  )}&locale=${encodeURIComponent(locale)}&theme=${encodeURIComponent(themeId)}`;
+  )}&locale=${encodeURIComponent(locale)}&theme=${encodeURIComponent(themeId)}${
+    templateParam ? `&template=${encodeURIComponent(templateParam)}` : ""
+  }`;
 
   // Handle incoming postMessages from PreviewBridge.astro
   useEffect(() => {

@@ -23,6 +23,7 @@ import {
   resolveMotionTemplateKey,
 } from "@/theme/utils/motion-surface";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 
 interface Props {
   /** The document to render: what the store saved (`null` when absent), or a preview's draft. */
@@ -45,6 +46,9 @@ const abAssignment = await resolveAbTestAssignment({
 const effectiveTemplate = resolveEffectiveTemplate({
   url: Astro.url,
   config,
+  abTemplate: abAssignment?.template,
+});
+const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
   abTemplate: abAssignment?.template,
 });
 const resolvedMotionTemplate = resolveMotionTemplateKey({
@@ -104,6 +108,8 @@ const motionPayload = resolvedMotionTemplate
       data-ab-test-id={abAssignment?.abTestId}
       data-ab-variant={abAssignment?.variant}
       data-template-variant={abAssignment?.variant ?? effectiveTemplate}
+      data-theme-layout={themeLayout.layoutKey}
+      data-product-stage={themeLayout.stagePreset}
     >
       <div class="page-wrap">
         <div class="editorial-motion-canvas">

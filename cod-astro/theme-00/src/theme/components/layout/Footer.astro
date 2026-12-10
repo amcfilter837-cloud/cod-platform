@@ -7,18 +7,20 @@ import { hasBlocks, isPreview, type BlocksHandle } from "@wocart/theme/astro";
 import type { InferProps } from "@wocart/theme";
 import { Icon } from "astro-icon/components";
 import Section from "@/theme/components/ui/Section.astro";
+import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import type { footer } from "@/theme/catalog/footer/footer.def";
 
 type Props = InferProps<typeof footer> & { blocks: BlocksHandle };
 
 const { blocks, scheme, style } = Astro.props;
 const { config, content } = Astro.locals.store;
+const themeLayout = resolveStoreThemeLayout(Astro.url, config);
 const year = new Date().getFullYear();
 const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
 ---
 
 <Section as="div" scheme={scheme} style={style}>
-  <footer class="site-footer">
+  <footer class="site-footer" data-theme-layout={themeLayout.layoutKey}>
     {columns && (
       <div class="footer-grid">
         <Blocks of={blocks} slot="columns" />

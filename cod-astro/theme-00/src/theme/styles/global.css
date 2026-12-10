@@ -1507,6 +1507,117 @@ body[data-niche] .badge-sale {
   color: var(--niche-accent-fg, var(--clr-on-accent));
 }
 
+/* ── Unified Theme Layout & Product Image Stage System ─────────────────────── */
+:root {
+  --theme-stage-bg: #FAFAFA;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E5E7EB;
+  --theme-stage-spotlight: none;
+  --theme-stage-radius: var(--r-media, 0.75rem);
+  --theme-stage-shadow: var(--shadow-sm);
+  --theme-stage-ink: #0D0F12;
+  --theme-stage-accent: #111315;
+  --theme-stage-aspect: 3 / 4;
+}
+
+body[data-theme-layout="velvetica-dark"],
+body[data-theme-layout="velvetica-dark"] .wc-scheme {
+  --clr-bg: #191919;
+  --clr-surface: #222222;
+  --clr-ink: #F5F2EB;
+  --clr-text: #C8C2B8;
+  --clr-muted: #9E988E;
+  --clr-plate: #252525;
+  --clr-photo: #1F1F1F;
+  --clr-field: #2A2A2A;
+  --clr-border: rgba(245, 242, 235, 0.16);
+  --clr-border-strong: rgba(245, 242, 235, 0.3);
+  --clr-hairline: rgba(245, 242, 235, 0.14);
+  --clr-hairline-strong: rgba(245, 242, 235, 0.28);
+  --clr-primary: #C8A96E;
+  --clr-on-primary: #191919;
+  --clr-accent: #C8A96E;
+  --clr-on-accent: #191919;
+  --clr-nav-bg: rgba(25, 25, 25, 0.88);
+  --r-panel: 0.5rem;
+  --r-media: 0.5rem;
+  --r-button: 0.375rem;
+}
+
+body[data-theme-layout="cosmos-boutique"] .card-photo,
+body[data-theme-layout="cosmos-boutique"] .gallery .stage,
+body[data-theme-layout="urban-studio"] .card-photo,
+body[data-theme-layout="urban-studio"] .gallery .stage,
+body[data-theme-layout="cosmos-boutique"] .landing-stack img,
+body[data-theme-layout="urban-studio"] .landing-stack img {
+  border: 1px solid var(--theme-stage-border);
+  border-radius: var(--theme-stage-radius);
+  box-shadow: var(--theme-stage-shadow);
+}
+
+body[data-theme-layout="velvetica-dark"] .card-photo,
+body[data-theme-layout="velvetica-dark"] .gallery .stage,
+body[data-theme-layout="velvetica-dark"] .landing-stack img {
+  background: var(--theme-stage-spotlight);
+  border: 1px solid var(--theme-stage-border);
+  border-radius: var(--theme-stage-radius);
+  box-shadow: var(--theme-stage-shadow);
+}
+
+body[data-theme-layout="velvetica-dark"] .site-header {
+  background: var(--clr-nav-bg);
+  border-bottom-color: var(--theme-stage-border);
+}
+
+body[data-theme-layout="velvetica-dark"] .site-footer {
+  background: var(--theme-stage-bg);
+  border-top-color: var(--theme-stage-border);
+}
+
+body[data-theme-layout="solene-3d-ring"] .card-photo,
+body[data-theme-layout="vitrine-360"] .card-photo,
+body[data-theme-layout="solene-3d-ring"] .gallery .stage,
+body[data-theme-layout="vitrine-360"] .gallery .stage {
+  background: var(--theme-stage-spotlight);
+  border: 1px solid var(--theme-stage-border);
+  border-radius: var(--theme-stage-radius);
+  box-shadow: var(--theme-stage-shadow);
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+}
+
+body[data-theme-layout="solene-3d-ring"] .product-card:hover .card-photo,
+body[data-theme-layout="vitrine-360"] .product-card:hover .card-photo {
+  transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-2px);
+}
+
+body[data-theme-layout="hale-try-on"] .card-photo,
+body[data-theme-layout="hale-try-on"] .gallery .stage {
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--theme-stage-border);
+  border-radius: var(--theme-stage-radius);
+  box-shadow: var(--theme-stage-shadow);
+}
+
+body[data-theme-layout="dropso"] .card-photo,
+body[data-theme-layout="dropso"] .gallery .stage {
+  background: var(--theme-stage-spotlight);
+  border: 1px solid var(--theme-stage-border);
+  border-radius: var(--theme-stage-radius);
+}
+
+body[data-theme-layout="urban-studio"] .site-header,
+body[data-theme-layout="cosmos-boutique"] .site-header {
+  border-bottom: 1px solid var(--theme-stage-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme-layout] .card-photo,
+  body[data-theme-layout] .product-card:hover .card-photo {
+    transform: none;
+    transition: none;
+  }
+}
+
 .rich-description > :first-child { margin-top: 0; }
 .rich-description > :last-child { margin-bottom: 0; }
 

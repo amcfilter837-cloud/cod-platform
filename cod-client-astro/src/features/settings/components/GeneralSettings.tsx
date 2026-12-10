@@ -13,6 +13,7 @@ import {
   STOREFRONT_TEMPLATES,
   type StorefrontTemplateKey,
 } from "../../../../../cod-shared/templates/vitrine-360";
+import { STOREFRONT_TEMPLATE_REGISTRY } from "../../../../../cod-shared/templates/solene-3d-ring";
 import {
   NICHE_DESIGN_PRESETS,
   NICHE_PRESET_KEYS,
@@ -239,6 +240,8 @@ export function GeneralSettings({
             const selected = storefrontTemplate === template;
             const activating = activatingTemplate === template;
             const visual = TEMPLATE_VISUALS[template];
+            const templateMeta = STOREFRONT_TEMPLATE_REGISTRY[template];
+            const stageLabel = t(`store.stage_${templateMeta.stagePreset.replace(/-/g, "_")}`);
             const previewUrl = `${storefrontBaseUrl}/?template=${encodeURIComponent(visual.previewParam)}`;
             return (
               <div
@@ -287,6 +290,12 @@ export function GeneralSettings({
                     <span className="text-sm font-bold text-foreground">
                       {t(`store.appearance_${template}_name`)}
                     </span>
+                    <Badge
+                      tone={isLive ? "info" : "neutral"}
+                      data-testid={isLive ? "active-product-stage-badge" : `product-stage-badge-${template}`}
+                    >
+                      {t("store.stage_badge_label")}: {stageLabel}
+                    </Badge>
                     {recommendedForNiche.includes(template) && (
                       <Badge tone="success">{t("store.appearance_recommended_niche")}</Badge>
                     )}

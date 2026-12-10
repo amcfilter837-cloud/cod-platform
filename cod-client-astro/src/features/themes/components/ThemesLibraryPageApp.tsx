@@ -21,6 +21,7 @@ import {
   type StorefrontThemeId,
 } from "@/theme/config";
 import { getMyStore } from "@/features/settings/api";
+import { saveMyStore } from "@/features/settings/store-summary";
 import { getThemeDraft, activateTheme } from "../api";
 import {
   INDUSTRY_PRESETS,
@@ -35,6 +36,13 @@ import {
   NICHE_PRESET_KEYS,
 } from "../../../../../cod-shared/templates/niche-presets";
 import { FRAMER_MOTION_BADGE } from "../../../../../cod-shared/templates/showcase-resolver";
+import {
+  DEFAULT_STOREFRONT_TEMPLATE,
+  STOREFRONT_TEMPLATES,
+  STOREFRONT_TEMPLATE_REGISTRY,
+  normalizeStorefrontTemplate,
+  type StorefrontTemplateKey,
+} from "../../../../../cod-shared/templates/solene-3d-ring";
 
 const THEME_PALETTES: Record<StorefrontThemeId, string[]> = {
   "theme-00": ["#000000", "#ffffff", "#4b5563"],
@@ -51,6 +59,9 @@ function ThemesLibraryContent() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeThemeId, setActiveThemeId] = useState<StorefrontThemeId>("theme-00");
+  const [activeTemplate, setActiveTemplate] = useState<StorefrontTemplateKey>(DEFAULT_STOREFRONT_TEMPLATE);
+  const [activatingTemplate, setActivatingTemplate] = useState<StorefrontTemplateKey | null>(null);
+  const [storeDomain, setStoreDomain] = useState<string | null>(null);
   const [storeName, setStoreName] = useState<string>("");
   const [locale, setLocale] = useState<"ar" | "fr" | "en">("ar");
   const [isLoading, setIsLoading] = useState(true);
@@ -70,6 +81,8 @@ function ThemesLibraryContent() {
           if (store.themeId && store.themeId in STOREFRONT_THEME_REGISTRY) {
             setActiveThemeId(store.themeId as StorefrontThemeId);
           }
+          setActiveTemplate(normalizeStorefrontTemplate(store.storefrontTemplate));
+          setStoreDomain(store.domain ?? null);
           if (store.name) setStoreName(store.name);
           if (store.lang === "fr" || store.lang === "en" || store.lang === "ar") {
             setLocale(store.lang);
@@ -98,6 +111,20 @@ function ThemesLibraryContent() {
       notify.error(err?.message || t("library.switching"));
     } finally {
       setSwitchingId(null);
+    }
+  };
+
+  const handleActivateTemplate = async (templateKey: StorefrontTemplateKey) => {
+    if (activatingTemplate) return;
+    setActivatingTemplate(templateKey);
+    try {
+      await saveMyStore({ storefrontTemplate: templateKey });
+      setActiveTemplate(templateKey);
+      notify.success(t("library.template_activated"));
+    } catch (err: any) {
+      notify.error(err?.message || t("library.template_activate"));
+    } finally {
+      setActivatingTemplate(null);
     }
   };
 
@@ -155,6 +182,9 @@ function ThemesLibraryContent() {
   }
 
   const activeMeta = STOREFRONT_THEME_REGISTRY[activeThemeId];
+  const activeTemplateMeta = STOREFRONT_TEMPLATE_REGISTRY[activeTemplate];
+  const activeStageLabel = t(`library.stage_${activeTemplateMeta.stagePreset.replace(/-/g, "_")}`);
+  const storefrontBaseUrl = resolveStorefrontBaseUrl(storeDomain, activeMeta.defaultPort);
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 p-6 text-foreground">
@@ -205,13 +235,16 @@ function ThemesLibraryContent() {
       <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-card via-card to-primary/5 p-6 shadow-sm">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge tone="success" className="font-medium text-white">
                 <Check className="me-1 size-3" />
                 {t("library.active_theme")}
               </Badge>
               <Badge tone="neutral" className="font-mono text-xs">
                 {activeThemeId}
+              </Badge>
+              <Badge tone="info" data-testid="themes-active-stage-badge" className="text-xs">
+                {t("library.stage_badge_label")}: {activeStageLabel}
               </Badge>
             </div>
 
@@ -241,15 +274,90 @@ function ThemesLibraryContent() {
               </Button>
             </a>
             <a
-              href={`${resolveStorefrontBaseUrl(undefined, activeMeta.defaultPort)}/?template=hale`}
+              href={`${storefrontBaseUrl}/?template=${encodeURIComponent(activeTemplateMeta.previewParam)}`}
               target="_blank"
               rel="noopener noreferrer"
+              data-testid="themes-active-live-preview"
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
             >
               <span>{t("studio.live_preview")}</span>
               <ExternalLink className="size-3.5" />
             </a>
           </div>
+        </div>
+      </div>
+
+      {/* Storefront Templates & Product Image Stages */}
+      <div className="space-y-4">
+        <div>
+          <h3 className="font-semibold text-lg">{t("library.storefront_templates_title")}</h3>
+          <p className="mt-1 text-muted-foreground text-sm">{t("library.storefront_templates_desc")}</p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STOREFRONT_TEMPLATES.map((templateKey) => {
+            const tplMeta = STOREFRONT_TEMPLATE_REGISTRY[templateKey];
+            const isLive = activeTemplate === templateKey;
+            const isActivating = activatingTemplate === templateKey;
+            const stageLabel = t(`library.stage_${tplMeta.stagePreset.replace(/-/g, "_")}`);
+            const previewHref = `${storefrontBaseUrl}/?template=${encodeURIComponent(tplMeta.previewParam)}`;
+
+            return (
+              <div
+                key={templateKey}
+                className={`flex flex-col justify-between rounded-xl border bg-card p-4 transition-all ${
+                  isLive
+                    ? "border-primary/50 shadow-sm ring-1 ring-primary/20"
+                    : "border-border hover:border-border/80 hover:shadow-sm"
+                }`}
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge tone={isLive ? "info" : "neutral"} className="text-[11px]">
+                      {t("library.stage_badge_label")}: {stageLabel}
+                    </Badge>
+                    {isLive && (
+                      <Badge tone="success" className="text-[11px]">
+                        <Check className="me-1 size-3" />
+                        {t("library.template_active")}
+                      </Badge>
+                    )}
+                  </div>
+                  <h4 className="font-semibold text-sm">{tplMeta.label[locale] || tplMeta.label.en}</h4>
+                  <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
+                    {tplMeta.description[locale] || tplMeta.description.en}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center gap-2 border-t border-border pt-3">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={isLive ? "secondary" : "primary"}
+                    disabled={Boolean(activatingTemplate) || isLive}
+                    onClick={() => void handleActivateTemplate(templateKey)}
+                    className="flex-1 text-xs"
+                  >
+                    {isActivating ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : isLive ? (
+                      <Check className="size-3" />
+                    ) : null}
+                    <span>{isLive ? t("library.template_active") : t("library.template_activate")}</span>
+                  </Button>
+                  <a
+                    href={previewHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+                  >
+                    <span>{t("studio.live_preview")}</span>
+                    <ExternalLink className="size-3" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

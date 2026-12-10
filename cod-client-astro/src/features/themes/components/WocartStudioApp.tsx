@@ -10,6 +10,12 @@ import {
   publishThemeDraft,
 } from "../api";
 import { STOREFRONT_THEME_REGISTRY, DEFAULT_STOREFRONT_THEME, type StorefrontThemeId } from "@/theme/config";
+import { getMyStore } from "@/features/settings/api";
+import {
+  DEFAULT_STOREFRONT_TEMPLATE,
+  normalizeStorefrontTemplate,
+  type StorefrontTemplateKey,
+} from "../../../../../cod-shared/templates/solene-3d-ring";
 import { notify } from "@/lib/notify";
 import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import { useT } from "@/i18n/react";
@@ -44,6 +50,8 @@ function WocartStudioContent() {
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
 
   // Draft revision & states
+  const [storefrontTemplate, setStorefrontTemplate] = useState<StorefrontTemplateKey>(DEFAULT_STOREFRONT_TEMPLATE);
+  const [storeDomain, setStoreDomain] = useState<string | null>(null);
   const [revision, setRevision] = useState<number>(0);
   const [isSaving, setIsSaving] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -55,7 +63,7 @@ function WocartStudioContent() {
 
   // Storefront base URL for preview
   const meta = STOREFRONT_THEME_REGISTRY[themeId] || STOREFRONT_THEME_REGISTRY[DEFAULT_STOREFRONT_THEME];
-  const storefrontUrl = resolveStorefrontBaseUrl(undefined, meta.defaultPort);
+  const storefrontUrl = resolveStorefrontBaseUrl(storeDomain, meta.defaultPort);
 
   // Initial data loading
   useEffect(() => {
@@ -64,12 +72,18 @@ function WocartStudioContent() {
     async function loadData() {
       setIsLoading(true);
       try {
-        const [{ manifest: mf }, draftData] = await Promise.all([
+        const [{ manifest: mf }, draftData, store] = await Promise.all([
           getThemeManifest(themeId),
           getThemeDraft(themeId),
+          getMyStore().catch(() => null),
         ]);
 
         if (cancelled) return;
+
+        if (store) {
+          setStorefrontTemplate(normalizeStorefrontTemplate(store.storefrontTemplate));
+          setStoreDomain(store.domain ?? null);
+        }
 
         setManifest(mf);
 
@@ -410,6 +424,7 @@ function WocartStudioContent() {
         <StudioPreviewCanvas
           storefrontUrl={storefrontUrl}
           themeId={themeId}
+          storefrontTemplate={storefrontTemplate}
           surface={surface}
           locale={locale}
           viewport={viewport}

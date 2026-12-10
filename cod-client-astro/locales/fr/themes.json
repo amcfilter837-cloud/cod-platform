@@ -7,7 +7,18 @@
     "customize": "Personnaliser",
     "switch": "Activer ce thème",
     "switching": "Activation…",
-    "switched_success": "Thème actif mis à jour avec succès."
+    "switched_success": "Thème actif mis à jour avec succès.",
+    "storefront_templates_title": "Modèles de Vitrine & Scènes Produit",
+    "storefront_templates_desc": "Activez n'importe quel modèle de vitrine, vérifiez sa Scène Image Produit active et lancez l'aperçu ?template=.",
+    "template_activated": "Modèle de vitrine activé avec succès.",
+    "template_activate": "Activer",
+    "template_active": "Actif",
+    "stage_badge_label": "Scène Image Produit",
+    "stage_velvet_spotlight": "Projecteur Velours",
+    "stage_orbit_3d": "Scène Orbitale 3D",
+    "stage_lookbook_3_4": "Lookbook 3:4",
+    "stage_geometric_crisp": "Géométrique Net",
+    "stage_dtc_minimal": "DTC Épuré"
   },
   "studio": {
     "title": "Studio Thèmes",

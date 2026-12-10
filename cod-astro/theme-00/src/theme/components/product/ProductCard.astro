@@ -11,6 +11,7 @@ import { Icon } from "astro-icon/components";
 import { formatAmount, formatCurrency } from "@/theme/utils/money";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import { classifyOptionKind, isOptionRelevantForNiche, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import { storefrontPath } from "@wocart/storefront";
 
 interface Props {
@@ -32,6 +33,7 @@ const {
 } = Astro.props;
 const locale = Astro.locals.store.locale;
 const nichePreset = resolveStoreNichePreset(Astro.url, Astro.locals.store.config);
+const themeLayout = resolveStoreThemeLayout(Astro.url, Astro.locals.store.config);
 const optionSchema = nichePreset.optionSchema;
 
 const image = ("coverImage" in product ? product.coverImage : product.images[0]) ?? null;
@@ -72,8 +74,10 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
   data-card-selected-variant-label={defaultVariant ? Object.values(defaultVariant.variations ?? {}).join(" / ") : ""}
   data-niche-preset={nichePreset.key}
   data-niche-option-primary={optionSchema.primary.kind}
+  data-theme-layout={themeLayout.layoutKey}
+  data-product-stage={themeLayout.stagePreset}
 >
-  <div class:list={["plate card-photo", hoverImage && "has-hover-img"]}>
+  <div class:list={["plate card-photo", hoverImage && "has-hover-img"]} data-product-stage={themeLayout.stagePreset}>
     {image ? (
       <>
         <Image

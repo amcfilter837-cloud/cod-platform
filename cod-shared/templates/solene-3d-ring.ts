@@ -21,8 +21,17 @@ export type StorefrontTemplateKey = (typeof STOREFRONT_TEMPLATES)[number];
 
 export const DEFAULT_STOREFRONT_TEMPLATE: StorefrontTemplateKey = "auto_motion";
 
+export type ProductImageStagePreset =
+  | "velvet-spotlight"
+  | "orbit-3d"
+  | "lookbook-3-4"
+  | "geometric-crisp"
+  | "dtc-minimal";
+
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
+  previewParam: string;
+  stagePreset: ProductImageStagePreset;
   label: { ar: string; fr: string; en: string };
   description: { ar: string; fr: string; en: string };
   direction: { ar: "rtl"; fr: "ltr"; en: "ltr" };
@@ -34,6 +43,8 @@ export interface StorefrontTemplateMeta {
 export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, StorefrontTemplateMeta> = {
   cosmos_boutique: {
     key: "cosmos_boutique",
+    previewParam: "cosmos_boutique",
+    stagePreset: "geometric-crisp",
     label: {
       ar: "كوزموس الجزائر — البوتيك الشامل",
       fr: "Cosmos Algérie — Boutique Complète",
@@ -51,6 +62,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   auto_motion: {
     key: "auto_motion",
+    previewParam: "auto_motion",
+    stagePreset: "dtc-minimal",
     label: {
       ar: "بوتيك الحركة الذكي حسب الفئة",
       fr: "Boutique Motion Adaptative",
@@ -68,6 +81,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   hale_editorial_tryon: {
     key: "hale_editorial_tryon",
+    previewParam: "hale",
+    stagePreset: "lookbook-3-4",
     label: {
       ar: "HALE — العرض التحريري وتجربة الإطلالة",
       fr: "HALE — Rail Éditorial & Essayage Virtuel",
@@ -85,6 +100,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   vitrine_360_showroom: {
     key: "vitrine_360_showroom",
+    previewParam: "vitrine",
+    stagePreset: "orbit-3d",
     label: {
       ar: "قالب VITRINE 360° البانورامي",
       fr: "VITRINE 360° — Showroom Panoramique",
@@ -102,6 +119,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   solene_3d_ring: {
     key: "solene_3d_ring",
+    previewParam: "solene",
+    stagePreset: "orbit-3d",
     label: {
       ar: "قالب Solène — الحلقة ثلاثية الأبعاد وعجلة تنسيق الإطلالات",
       fr: "Solène — Anneau 3D et Roue d'Assortiment",
@@ -119,6 +138,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   urban_studio_editorial: {
     key: "urban_studio_editorial",
+    previewParam: "urban-studio",
+    stagePreset: "geometric-crisp",
     label: {
       ar: "قالب URBAN STUDIO — القصص التفاعلية، العلاّقة المقوّسة، تنسيق الإطلالات، وعجلة الأحذية",
       fr: "URBAN STUDIO — Stories Shoppables, Rail Courbé, Lookbook & Roue Chaussures",
@@ -136,6 +157,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   velvetica_dark_lookbook: {
     key: "velvetica_dark_lookbook",
+    previewParam: "velvetica",
+    stagePreset: "velvet-spotlight",
     label: {
       ar: "قالب Velvetica Studio — منصة الإطلالات الليلية والتركيز البصري",
       fr: "Velvetica Studio — Lookbook Nocturne & Contraste",
@@ -153,6 +176,8 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
   },
   dropso_editorial_dtc: {
     key: "dropso_editorial_dtc",
+    previewParam: "dropso",
+    stagePreset: "dtc-minimal",
     label: {
       ar: "قالب DROPSO التحريري — بطاقة الخدش، باقات الكميات، والتقييمات المصورة",
       fr: "DROPSO Éditorial DTC — Carte à Gratter, Packs Quantité & Avis Photos",

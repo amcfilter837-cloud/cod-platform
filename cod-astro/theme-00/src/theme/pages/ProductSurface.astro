@@ -27,6 +27,7 @@ import { productRead } from "@/theme/catalog/product/shared";
 import { message } from "@/theme/content/messages";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 
 interface Props {
   product: Product | null;
@@ -54,6 +55,9 @@ const abAssignment = await resolveAbTestAssignment({
 const effectiveTemplate = resolveEffectiveTemplate({
   url: Astro.url,
   config,
+  abTemplate: abAssignment?.template,
+});
+const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
   abTemplate: abAssignment?.template,
 });
 const resolvedMotionTemplate = product
@@ -165,6 +169,8 @@ const motionPayload =
     data-ab-test-id={abAssignment?.abTestId}
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}
+    data-theme-layout={themeLayout.layoutKey}
+    data-product-stage={themeLayout.stagePreset}
   >
   {resolvedMotionTemplate && !hasDirectShowcase && Object.keys(motionPayload).length > 0 && (
     <NicheMotionLoader

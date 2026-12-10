@@ -13,6 +13,7 @@ import CartBadge from "@/theme/components/cart/CartBadge.astro";
 import LanguageSwitcher from "@/theme/components/layout/LanguageSwitcher.astro";
 import { menuLinks } from "@/theme/runtime/navigation";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import type { header } from "@/theme/catalog/header/header.def";
 
 type Props = InferProps<typeof header> & { storeMenu: StoreMenu | null };
@@ -21,6 +22,7 @@ const { storeMenu, logoPosition, logoWidth, sticky, showSearch, showLanguage, sc
 const store = Astro.locals.store;
 const { config, content } = store;
 const nichePreset = resolveStoreNichePreset(Astro.url, config);
+const themeLayout = resolveStoreThemeLayout(Astro.url, config);
 const isPerfumeMaison = nichePreset.key === "perfume";
 const links = menuLinks(storeMenu, store.href, store.pathname) ?? [];
 const catalogBase = storefrontPath("catalog");
@@ -39,6 +41,8 @@ const centered = isPerfumeMaison || logoPosition === "center";
 <header
   class:list={["site-header", schemeClass(scheme), sticky && "is-sticky", centered ? "is-centered" : "is-start", isPerfumeMaison && "is-maison"]}
   data-niche={nichePreset.key}
+  data-theme-layout={themeLayout.layoutKey}
+  data-product-stage={themeLayout.stagePreset}
   style={`--logo-w: ${logoWidth}px`}
 >
   <div class="header-bar frame">

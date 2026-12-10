@@ -7,7 +7,18 @@
     "customize": "Customize",
     "switch": "Switch to this theme",
     "switching": "Switching…",
-    "switched_success": "Active theme updated successfully."
+    "switched_success": "Active theme updated successfully.",
+    "storefront_templates_title": "Storefront Templates & Product Image Stages",
+    "storefront_templates_desc": "Activate any storefront template in D1, inspect its active Product Image Stage, and launch a live ?template= preview.",
+    "template_activated": "Storefront template activated.",
+    "template_activate": "Activate",
+    "template_active": "Active",
+    "stage_badge_label": "Product Image Stage",
+    "stage_velvet_spotlight": "Velvet Spotlight",
+    "stage_orbit_3d": "3D Orbital Stage",
+    "stage_lookbook_3_4": "3:4 Editorial Lookbook",
+    "stage_geometric_crisp": "Crisp Geometric",
+    "stage_dtc_minimal": "DTC Minimal"
   },
   "studio": {
     "title": "Theme Studio",

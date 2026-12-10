@@ -7,7 +7,18 @@
     "customize": "تخصيص",
     "switch": "تفعيل هذا القالب",
     "switching": "جاري التفعيل…",
-    "switched_success": "تم تحديث القالب النشط بنجاح."
+    "switched_success": "تم تحديث القالب النشط بنجاح.",
+    "storefront_templates_title": "قوالب الواجهة ومنصات عرض المنتجات",
+    "storefront_templates_desc": "فعّل أي قالب واجهة في قاعدة البيانات، وعاين شارة منصة عرض المنتج النشطة ورابط المعاينة المباشرة.",
+    "template_activated": "تم تفعيل قالب الواجهة بنجاح.",
+    "template_activate": "تفعيل",
+    "template_active": "مفعّل",
+    "stage_badge_label": "منصة عرض المنتج",
+    "stage_velvet_spotlight": "إضاءة مخملية",
+    "stage_orbit_3d": "منصة 3D",
+    "stage_lookbook_3_4": "كتالوج 3:4",
+    "stage_geometric_crisp": "هندسي حاد",
+    "stage_dtc_minimal": "منصة صافية"
   },
   "studio": {
     "title": "استوديو ووكارت",

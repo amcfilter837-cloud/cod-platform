@@ -11,6 +11,7 @@ import type { hero } from "@/theme/catalog/home/hero.def";
 import Section from "@/theme/components/ui/Section.astro";
 import { pickedPicture } from "@/theme/utils/images";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import { Icon } from "astro-icon/components";
 
 type Props = InferProps<typeof hero> & {
@@ -24,6 +25,7 @@ const own = pickedPicture(image, store.config.media);
 const photo = own ? { src: own.src, alt: own.alt } : lead;
 const focus = own?.position ?? "50% 55%";
 const nichePreset = resolveStoreNichePreset(Astro.url, store.config);
+const themeLayout = resolveStoreThemeLayout(Astro.url, store.config);
 const isPerfumeMaison = nichePreset.key === "perfume";
 ---
 
@@ -34,6 +36,8 @@ const isPerfumeMaison = nichePreset.key === "perfume";
       data-niche={nichePreset.key}
       data-niche-hero={nichePreset.heroStyle}
       data-niche-motion={nichePreset.motionTemplate}
+      data-theme-layout={themeLayout.layoutKey}
+      data-product-stage={themeLayout.stagePreset}
     >
       <div class:list={["hero-maison-media", !photo && "is-fallback"]}>
         {photo ? (
@@ -75,7 +79,7 @@ const isPerfumeMaison = nichePreset.key === "perfume";
       </div>
     </div>
   ) : (
-  <div class:list={["hero-grid", "has-lookbook", photoSide === "start" && "photo-start"]} data-niche={nichePreset.key} data-niche-hero={nichePreset.heroStyle} data-niche-motion={nichePreset.motionTemplate}>
+  <div class:list={["hero-grid", "has-lookbook", photoSide === "start" && "photo-start"]} data-niche={nichePreset.key} data-niche-hero={nichePreset.heroStyle} data-niche-motion={nichePreset.motionTemplate} data-theme-layout={themeLayout.layoutKey} data-product-stage={themeLayout.stagePreset}>
     <div class:list={["hero-photo", !photo && "is-fallback"]}>
       {photo ? (
         <div class="hero-photo-frame">
