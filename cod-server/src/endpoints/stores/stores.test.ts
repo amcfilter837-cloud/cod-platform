@@ -195,8 +195,8 @@ describe("Error response structure", () => {
 });
 
 describe("storeSector niche presets & option schemas", () => {
-  it("accepts all 22 active niches and keeps auto-parts normalized to general", () => {
-    expect(NICHE_PRESET_KEYS).toHaveLength(22);
+  it("accepts all 25 active niches and keeps auto-parts normalized to general", () => {
+    expect(NICHE_PRESET_KEYS).toHaveLength(25);
     expect((NICHE_PRESET_KEYS as readonly string[]).includes("auto-parts")).toBe(false);
     for (const niche of [
       "traditional-wear",
@@ -205,6 +205,9 @@ describe("storeSector niche presets & option schemas", () => {
       "home-appliances",
       "gaming",
       "wellness",
+      "maison-bento",
+      "nars-atelier",
+      "streetwear-3d",
     ] as const) {
       expect(NICHE_PRESET_KEYS).toContain(niche);
     }
@@ -219,5 +222,9 @@ describe("storeSector niche presets & option schemas", () => {
     }
     const legacy = updateStoreSchema.parse({ storeSector: "auto-parts" });
     expect(legacy.storeSector).toBe("general");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "auto-parts" }).storefrontTemplate).toBe("cosmos_boutique");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "maison-bento" }).storefrontTemplate).toBe("maison_bento");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "nars-atelier" }).storefrontTemplate).toBe("nars_atelier");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "streetwear-3d" }).storefrontTemplate).toBe("streetwear_3d");
   });
 });

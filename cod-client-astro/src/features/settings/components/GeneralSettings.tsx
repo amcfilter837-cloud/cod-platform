@@ -20,31 +20,7 @@ import {
   resolveNichePresetKey,
   type NichePresetKey,
 } from "../../../../../cod-shared/templates/niche-presets";
-
-const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
-  apparel: ["hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
-  "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
-  perfume: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
-  "home-appliances": ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
-  gaming: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
-  "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
-  fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
-  wellness: ["dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
-  cosmetics: ["dropso_editorial_dtc", "auto_motion"],
-  watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  eyewear: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  kids: ["auto_motion", "cosmos_boutique"],
-  food: ["dropso_editorial_dtc", "auto_motion"],
-  footwear: ["urban_studio_editorial", "auto_motion", "cosmos_boutique"],
-  accessories: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  general: ["auto_motion", "cosmos_boutique"],
-  trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
-  bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
-  gifts: ["dropso_editorial_dtc", "auto_motion"],
-  skincare: ["dropso_editorial_dtc", "auto_motion"],
-  nails: ["dropso_editorial_dtc", "auto_motion"],
-};
+import { NICHE_RECOMMENDED_TEMPLATES } from "../../../../../cod-shared/templates/unified-catalog";
 
 const TEMPLATE_VISUALS: Record<
   StorefrontTemplateKey,
@@ -97,6 +73,24 @@ const TEMPLATE_VISUALS: Record<
     gradient: "from-[#0A0A0A] via-[#1F2937] to-[#111827]",
     accent: "#FCE7F3",
     badgeText: "DROPSO",
+  },
+  maison_bento: {
+    previewParam: "maison-bento",
+    gradient: "from-[#F6F4EF] via-[#E7E5E0] to-[#18181B]",
+    accent: "#18181B",
+    badgeText: "BENTO",
+  },
+  nars_atelier: {
+    previewParam: "nars-atelier",
+    gradient: "from-[#0A0A0A] via-[#262626] to-[#FAFAFA]",
+    accent: "#FFFFFF",
+    badgeText: "ATELIER",
+  },
+  streetwear_3d: {
+    previewParam: "streetwear-3d",
+    gradient: "from-[#090A0D] via-[#181A20] to-[#12141A]",
+    accent: "#CCFF00",
+    badgeText: "3D STAGE",
   },
 };
 

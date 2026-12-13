@@ -10,11 +10,13 @@ import { buildUrbanStudioShowcaseData } from "@/theme/utils/urban-studio";
 import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
-import { getNichePreset } from "@/theme/utils/niche-presets";
+import { filterOptionsForNiche, getNichePreset, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
 
 type ConfigWithTemplates = StoreConfig & {
   storefront_template?: string;
   storefrontTemplate?: string;
+  themeLayout?: string;
   productShowcaseStyle?: string;
   storeSector?: string;
   social?: {
@@ -48,7 +50,12 @@ export function resolveEffectiveTemplate(params: {
 }): string {
   const templateParam = params.url.searchParams.get("template");
   const cfg = params.config as ConfigWithTemplates;
-  const savedTemplate = params.builderTemplateId || cfg.storefront_template || cfg.storefrontTemplate;
+  const savedTemplate =
+    params.builderTemplateId ||
+    cfg.storefront_template ||
+    cfg.storefrontTemplate ||
+    cfg.themeLayout ||
+    (typeof cfg.themeSettings?.themeLayout === "string" ? cfg.themeSettings.themeLayout : undefined);
   return templateParam ?? params.abTemplate ?? savedTemplate ?? "cosmos_boutique";
 }
 
@@ -143,15 +150,19 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
     return "tech_showcase";
   }
   if (
-    v === "skincare" ||
     v === "wellness" ||
-    v === "fitness_wellness" ||
+    v === "fitness_wellness"
+  ) {
+    return "skincare";
+  }
+  if (
+    v === "skincare" ||
     v === "skincare_ritual" ||
     v === "skincare-glow-serum" ||
     v === "skincare-clear-routine" ||
     v === "skincare-spf-shield"
   ) {
-    return "skincare";
+    return "nars_atelier";
   }
   if (
     v === "nails" ||
@@ -163,8 +174,10 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "nails";
   }
+  if (v === "apparel" || v === "fashion") {
+    return "streetwear_3d";
+  }
   if (
-    v === "apparel" ||
     v === "traditional-wear" ||
     v === "traditional_wear" ||
     v === "apparel_rail" ||
@@ -178,9 +191,10 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
     v === "perfume" ||
     v === "perfumes" ||
     v === "perfume_atelier" ||
-    v === "perfume_atelier_motion"
+    v === "perfume_atelier_motion" ||
+    v === "beauty_perfumes_salons"
   ) {
-    return "perfumes";
+    return "nars_atelier";
   }
   if (
     v === "footwear" ||
@@ -220,7 +234,7 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
     v === "cosmetics_swatch_studio" ||
     v === "cosmetics_swatch_studio_motion"
   ) {
-    return "cosmetics_makeup";
+    return "nars_atelier";
   }
   if (
     v === "fitness" ||
@@ -233,6 +247,21 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   }
   if (v === "editorial" || v === "editorial_showcase_motion" || v === "editorial_general") {
     return "editorial";
+  }
+  if (v === "maison-bento" || v === "maison_bento" || v === "maison") {
+    return "maison_bento";
+  }
+  if (v === "nars-atelier" || v === "nars_atelier" || v === "nars" || v === "beauty") {
+    return "nars_atelier";
+  }
+  if (
+    v === "streetwear-3d" ||
+    v === "streetwear_3d" ||
+    v === "streetwear" ||
+    v === "casual-streetwear" ||
+    v === "casual_streetwear"
+  ) {
+    return "streetwear_3d";
   }
   return null;
 }
@@ -254,14 +283,17 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   if (/eyewear|glasses|sunglasses|watch|jewelry|bijoux|accessoire|montre|lunettes|sac|ساعة|ساعات|مجوهرات|نظارات|نظارة|حقيبة|إكسسوار/i.test(text)) {
     return "watch_box";
   }
-  if (/wellness|bien[-_\s]?[eê]tre|massage|relaxation|spa|تدليك|استرخاء|عافية|مساج|skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(text)) {
+  if (/wellness|bien[-_\s]?[eê]tre|massage|relaxation|spa|تدليك|استرخاء|عافية|مساج/i.test(text)) {
     return "skincare";
+  }
+  if (/skincare|serum|cleanser|moisturizer|sunscreen|spf|niacinamide|hyaluronic|ceramide|سيروم|غسول|مرطب|واقي شمس|عناية بالبشرة|بشرة|كريم وجه|soin visage/i.test(text)) {
+    return "nars_atelier";
   }
   if (/press[-_\s]?on|nail|nails|manicure|أظافر|تركيب أظافر|مانيكير|فرنش|ongles|faux ongles/i.test(text)) {
     return "nails";
   }
   if (/perfume|parfum|عطر|عطور|برفان/i.test(text)) {
-    return "perfumes";
+    return "nars_atelier";
   }
   if (/footwear|chaussure|sneaker|boots|حذاء|أحذية|باسكات|سبادري/i.test(text)) {
     return "footwear";
@@ -279,7 +311,7 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
     return "fitness";
   }
   if (/cosmetic|makeup|maquill|مكياج|روج|تجميل/i.test(text)) {
-    return "cosmetics_makeup";
+    return "nars_atelier";
   }
   return null;
 }
@@ -290,17 +322,28 @@ export function resolveMotionTemplateKey(params: {
   effectiveTemplate: string;
   categoryText?: string;
 }): NicheMotionTemplate | null {
+  const templateParam = params.url.searchParams.get("template");
+  const fromTemplate = matchNicheFromValue(params.effectiveTemplate);
+  if (
+    (templateParam ||
+      fromTemplate === "maison_bento" ||
+      fromTemplate === "nars_atelier" ||
+      fromTemplate === "streetwear_3d") &&
+    fromTemplate &&
+    fromTemplate !== "editorial"
+  ) {
+    return fromTemplate;
+  }
+
   const nicheParam = params.url.searchParams.get("niche");
   if (nicheParam) {
     return getNichePreset(nicheParam).motionTemplate;
   }
 
-  const templateParam = params.url.searchParams.get("template");
   const showcaseParam = params.url.searchParams.get("showcase");
   const cfg = params.config as ConfigWithTemplates;
 
   // 1. Explicit storefront template (if not cosmos_boutique or auto_motion)
-  const fromTemplate = matchNicheFromValue(params.effectiveTemplate);
   if (fromTemplate && fromTemplate !== "editorial") {
     return fromTemplate;
   }
@@ -347,8 +390,10 @@ export function buildMotionPayload(params: {
   primaryProduct?: ProductDetail | Product | null;
   landingImages?: string[];
   productRoute?: "landing" | "product";
+  quantityBundles?: QuantityBundlesConfig | null;
+  scarcityOffer?: ScarcityOfferConfig | null;
 }): Record<string, unknown> {
-  const { template, config, content, locale, url, href, products, primaryProduct, landingImages = [], productRoute = "landing" } = params;
+  const { template, config, content, locale, url, href, products, primaryProduct, landingImages = [], productRoute = "landing", quantityBundles = null, scarcityOffer = null } = params;
   const cfg = config as ConfigWithTemplates;
   const routeFor = (handle: string) =>
     href(productRoute === "landing" ? storefrontPath("landing", { slug: handle }) : storefrontPath("product", { handle }));
@@ -565,23 +610,107 @@ export function buildMotionPayload(params: {
     };
   }
 
-  // Editorial default
+  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d") {
+    const view = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
+    const nichePreset = resolveStoreNichePreset(url, config);
+    const filteredOptions = primaryProduct
+      ? filterOptionsForNiche(primaryProduct.variantOptions ?? [], nichePreset.optionSchema)
+      : [];
+    const primaryImages = primaryProduct
+      ? [
+          ...landingImages,
+          ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
+        ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx)
+      : [];
+    const catalogItems = products.slice(0, 12).map((p) => {
+      const pExt = p as ProductList & { categoryName?: string | null; categorySlug?: string | null; category?: { name?: string; slug?: string } | null };
+      return {
+        id: p.id,
+        name: p.name,
+        price: getProductListView(p).basePrice,
+        comparePrice: p.compareAtPrice ?? undefined,
+        image: p.coverImage ? imageSource(p.coverImage.url, config.media, 900) : null,
+        categoryName: pExt.category?.name ?? pExt.categoryName ?? null,
+        categorySlug: pExt.category?.slug ?? pExt.categorySlug ?? p.categoryId ?? null,
+        href: routeFor(p.handle),
+      };
+    });
+    return {
+      nicheKey: nichePreset.key,
+      storeName: config.name,
+      homeHref: href("/"),
+      catalogHref: href(storefrontPath("catalog")),
+      quantityBundles,
+      scarcityOffer,
+      product: primaryProduct && view
+        ? {
+            id: primaryProduct.id,
+            name: primaryProduct.name,
+            price: view.basePrice,
+            comparePrice: primaryProduct.compareAtPrice ?? undefined,
+            images: primaryImages,
+            description: primaryProduct.descriptionPlain ?? primaryProduct.description ?? undefined,
+            reviewStats: (primaryProduct as ProductDetail).reviewStats ?? null,
+            variantOptions: filteredOptions.map((opt) => ({
+              name: opt.name,
+              values: opt.values.map((v) => ({
+                value: v.value,
+                hexColor: v.hexColor ?? null,
+              })),
+            })),
+            variants: primaryProduct.variants.map((v) => {
+              const vImg = v.imageId ? primaryProduct.images.find((img) => img.id === v.imageId) : undefined;
+              return {
+                id: v.id,
+                name: Object.values(v.variations).join(" / ") || v.sku || v.id,
+                options: v.variations,
+                price: v.price,
+                comparePrice: v.compareAtPrice ?? undefined,
+                inventory: v.inventory,
+                image: vImg ? imageSource(vImg.url, config.media, 900) : null,
+              };
+            }),
+            offers: primaryProduct.offers.map((o) => ({
+              id: o.id,
+              quantity: o.triggerQuantity,
+              price: o.rewardUnitPrice ?? undefined,
+              label: o.name,
+              freeShipping: o.discountType === "free_shipping",
+            })),
+          }
+        : null,
+      products: catalogItems,
+    };
+  }
+
   if (!primaryProduct) {
     return {};
   }
   const view = getProductView(primaryProduct as ProductDetail);
+  const nichePreset = resolveStoreNichePreset(url, config);
+  const filteredOptions = filterOptionsForNiche(primaryProduct.variantOptions ?? [], nichePreset.optionSchema);
   const images = [
     ...landingImages,
     ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
   ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx);
   return {
+    quantityBundles,
+    scarcityOffer,
     product: {
       id: primaryProduct.id,
       name: primaryProduct.name,
       price: view.basePrice,
       comparePrice: primaryProduct.compareAtPrice ?? undefined,
       images,
-      description: primaryProduct.description ?? undefined,
+      description: primaryProduct.descriptionPlain ?? primaryProduct.description ?? undefined,
+      reviewStats: (primaryProduct as ProductDetail).reviewStats ?? null,
+      variantOptions: filteredOptions.map((opt) => ({
+        name: opt.name,
+        values: opt.values.map((v) => ({
+          value: v.value,
+          hexColor: v.hexColor ?? null,
+        })),
+      })),
       variants: primaryProduct.variants.map((v) => ({
         id: v.id,
         name: Object.values(v.variations).join(" / ") || v.sku || v.id,
@@ -594,6 +723,7 @@ export function buildMotionPayload(params: {
         quantity: o.triggerQuantity,
         price: o.rewardUnitPrice ?? undefined,
         label: o.name,
+        freeShipping: o.discountType === "free_shipping",
       })),
     },
     products: products.slice(0, 6).map((p) => ({

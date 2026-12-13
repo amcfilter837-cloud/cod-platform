@@ -140,8 +140,8 @@ const defaultBundleQty = bundleTiers.some((t) => t.qty === 1) ? 1 : (bundleTiers
           {photo && <Image src={photo} alt="" width={160} height={160} quality={80} class="tier-img" />}
         </span>
         <span class="tier-name">{content.offerBuyOne}</span>
-        <span class="tier-price" id="tier-price-base">{formatAmount(basePrice)}<span class="price-cur">{cur}</span></span>
-        {comparePrice != null && <span class="tier-was">{formatCurrency(comparePrice, cur)}</span>}
+        <span class="tier-price" id="tier-price-base" dir="ltr">{formatAmount(basePrice)}<span class="price-cur">{cur}</span></span>
+        {comparePrice != null && <span class="tier-was" dir="ltr">{formatCurrency(comparePrice, cur)}</span>}
       </label>
 
       {tiers.map(({ offer, view }) => {
@@ -164,8 +164,8 @@ const defaultBundleQty = bundleTiers.some((t) => t.qty === 1) ? 1 : (bundleTiers
               {photo && <Image src={photo} alt="" width={160} height={160} quality={80} class="tier-img" />}
             </span>
             <span class="tier-name">{offer.name}</span>
-            <span class="tier-price" id={`tier-price-${offer.id}`}>{formatAmount(view.price)}<span class="price-cur">{cur}</span></span>
-            {view.comparePrice != null && <span class="tier-was">{formatCurrency(view.comparePrice, cur)}</span>}
+            <span class="tier-price" id={`tier-price-${offer.id}`} dir="ltr">{formatAmount(view.price)}<span class="price-cur">{cur}</span></span>
+            {view.comparePrice != null && <span class="tier-was" dir="ltr">{formatCurrency(view.comparePrice, cur)}</span>}
             {view.isFreeShipping ? (
               <span class="tier-reward">{content.offerFreeShippingBadge}</span>
             ) : (
@@ -268,7 +268,7 @@ const defaultBundleQty = bundleTiers.some((t) => t.qty === 1) ? 1 : (bundleTiers
           <button type="button" class:list={["tier-tile qty-tier", tier.quantity === 1 && "is-selected"]} data-qty={tier.quantity} role="radio" aria-checked={tier.quantity === 1 ? "true" : "false"}>
             <span class="tier-qty">{message(content, "offerQuantity", { count: tier.quantity }, locale)}</span>
             <span class="tier-check" aria-hidden="true"><Icon name="heroicons:check" /></span>
-            <span class="tier-price">{formatAmount(tier.price)}<span class="price-cur">{cur}</span></span>
+            <span class="tier-price" dir="ltr">{formatAmount(tier.price)}<span class="price-cur">{cur}</span></span>
             <span class="tier-name">{message(content, "qtyTierEach", { price: formatCurrency(tier.perUnit, cur) }, locale)}</span>
             {tier.savePct > 0 && <span class="tier-save">{message(content, "qtyTierSave", { pct: tier.savePct }, locale)}</span>}
             {tier.freeShipping && <span class="tier-reward">{content.offerFreeShippingBadge}</span>}
@@ -321,6 +321,7 @@ const defaultBundleQty = bundleTiers.some((t) => t.qty === 1) ? 1 : (bundleTiers
     color: var(--niche-ink, var(--clr-ink));
     text-align: start;
     cursor: pointer;
+    touch-action: manipulation;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .tier-tile.hidden { display: none; }
@@ -395,9 +396,12 @@ const defaultBundleQty = bundleTiers.some((t) => t.qty === 1) ? 1 : (bundleTiers
   .tier-unit-opt {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     padding-inline: 1rem;
+    touch-action: manipulation;
     border: 1px solid var(--clr-border-strong);
     border-radius: var(--radius-tag);
     background: var(--clr-field);
@@ -463,6 +467,7 @@ const defaultBundleQty = bundleTiers.some((t) => t.qty === 1) ? 1 : (bundleTiers
     font-size: var(--text-lg);
     font-weight: 500;
     cursor: pointer;
+    touch-action: manipulation;
   }
   .qty-btn:hover { background: var(--clr-plate); }
   .qty-input {

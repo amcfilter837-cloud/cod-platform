@@ -1,0 +1,22 @@
+export type MaisonBentoMotionStrings = {
+  maisonBentoEyebrow: string;
+  maisonBentoAngleFront: string;
+  maisonBentoAngleBack: string;
+  maisonBentoAngleDetail: string;
+  maisonBentoAngleSide: string;
+  maisonBentoZoomAria: string;
+  maisonBentoBundleTitle: string;
+  maisonBentoSummaryTitle: string;
+  maisonBentoSummaryTotal: string;
+  maisonBentoSummarySaved: string;
+  maisonBentoOrderCta: string;
+  maisonBentoCodBadge: string;
+  maisonBentoCatalogTitle: string;
+  maisonBentoFilterAll: string;
+  maisonBentoViewProduct: string;
+  maisonBentoPrevAngleAria: string;
+  maisonBentoNextAngleAria: string;
+  maisonBentoFitCue: string;
+  maisonBentoFabricCue: string;
+  maisonBentoExchangeCue: string;
+};

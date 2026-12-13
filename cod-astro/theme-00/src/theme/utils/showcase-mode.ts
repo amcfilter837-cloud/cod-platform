@@ -104,6 +104,18 @@ const COLOR_HEX_MAP: Array<[RegExp, string]> = [
   [/brown|marron|بني|قهوي|camel/i, "#92400E"],
   [/purple|violet|بنفسجي|موف/i, "#7C3AED"],
   [/orange|برتقالي/i, "#F97316"],
+  [/nude|نيود/i, "#D4A38C"],
+  [/coral|مرجاني/i, "#FB7185"],
+  [/berry|plum|توتي|برقوقي/i, "#881337"],
+  [/ruby|ياقوتي/i, "#BE123C"],
+  [/peach|خوخي/i, "#FDBA74"],
+  [/mauve|موف فاتح/i, "#C08497"],
+  [/terracotta|تيراكوتا/i, "#C26D53"],
+  [/ivory|عاجي/i, "#FAF3E8"],
+  [/sand|رملي/i, "#DEC5A4"],
+  [/honey|عسلي/i, "#D99B52"],
+  [/caramel|كراميل/i, "#B4693E"],
+  [/espresso|إسبريسو/i, "#4A2C2A"],
 ];
 
 export function resolveColorHex(label: string, fallback: string): string {

@@ -36,6 +36,9 @@ import type { EditorialMotionStrings } from "./types/editorial-motion";
 import type { SkincareMotionStrings } from "./types/skincare-motion";
 import type { NailsMotionStrings } from "./types/nails-motion";
 import type { FitnessMotionStrings } from "./types/fitness-motion";
+import type { MaisonBentoMotionStrings } from "./types/maison-bento-motion";
+import type { NarsAtelierMotionStrings } from "./types/nars-atelier-motion";
+import type { Streetwear3dMotionStrings } from "./types/streetwear-3d-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -65,4 +68,7 @@ export type StoreFrontContent = HomeStrings &
   EditorialMotionStrings &
   SkincareMotionStrings &
   NailsMotionStrings &
-  FitnessMotionStrings;
+  FitnessMotionStrings &
+  MaisonBentoMotionStrings &
+  NarsAtelierMotionStrings &
+  Streetwear3dMotionStrings;

@@ -229,6 +229,7 @@ const bundlesDisabled = effectiveBundles?.enabled === false;
             headline={asStr(c.title) || undefined}
             subtitle={asStr(c.subtitle) || undefined}
             showBundleTiers={!bundlesDisabled}
+            quantityBundles={effectiveBundles}
             showScarcityMeter={convOpts.showScarcityMeter !== false}
             remainingStock={typeof convOpts.remainingStock === "number" ? convOpts.remainingStock : 7}
           />
@@ -359,7 +360,8 @@ const bundlesDisabled = effectiveBundles?.enabled === false;
 
     if (block.type === "ReviewsVoiceNotes") {
       const reviews = asList(c.reviews);
-      const showHist = convOpts.showRatingHistogram !== false;
+      const realStats = landing.product?.reviewStats && landing.product.reviewStats.reviewCount > 0 ? landing.product.reviewStats : null;
+      const showHist = convOpts.showRatingHistogram !== false && Boolean(realStats);
       const dist = [
         { stars: 5, pct: 84 },
         { stars: 4, pct: 11 },
@@ -371,10 +373,10 @@ const bundlesDisabled = effectiveBundles?.enabled === false;
         <section class="lp-block" style={bStyle}>
           <div class="lp-container">
             <h2 class="lp-heading">{asStr(c.title) || content.lpRatingSummaryTitle}</h2>
-            {showHist && (
+            {showHist && realStats && (
               <div class="lp-card lp-hist-card">
-                <div class="lp-hist-score">
-                  <strong>4.9</strong>
+                <div class="lp-hist-score" dir="ltr">
+                  <strong>{realStats.avgRating.toFixed(1)}</strong>
                   <span>★★★★★</span>
                 </div>
                 <div class="lp-hist-bars">

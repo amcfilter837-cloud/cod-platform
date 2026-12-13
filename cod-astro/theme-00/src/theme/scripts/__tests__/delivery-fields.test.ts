@@ -12,6 +12,7 @@ import { vi } from "vitest";
 import {
   parseShippingRates,
   rateFor,
+  paintDeliveryOptionPrices,
   currentDeliveryType,
   selectedWilayaId,
   toggleAddressFields,
@@ -437,6 +438,30 @@ describe("toggleAddressFields", () => {
       pick("home");
       toggleAddressFields();
       expect(input.required).toBe(false);
+    });
+  });
+
+  describe("paintDeliveryOptionPrices", () => {
+    it("displays live home vs stop-desk fees, savings diff, and hides wilaya hint once a wilaya is selected", () => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+          <span data-delivery-price="home" hidden></span>
+          <span data-delivery-diff="home" hidden></span>
+          <span data-delivery-price="stop_desk" hidden></span>
+          <span data-delivery-diff="stop_desk" hidden></span>
+          <p data-delivery-wilaya-hint>Select wilaya</p>
+        `,
+      );
+      const rates = { "16": { home: 600, stopDesk: 400 } };
+      paintDeliveryOptionPrices(rates, "", (f) => `${f} DZD`);
+      expect(document.querySelector<HTMLElement>("[data-delivery-wilaya-hint]")!.hidden).toBe(false);
+
+      paintDeliveryOptionPrices(rates, "16", (f) => `${f} DZD`);
+      expect(document.querySelector<HTMLElement>('[data-delivery-price="home"]')!.textContent).toBe("600 DZD");
+      expect(document.querySelector<HTMLElement>('[data-delivery-price="stop_desk"]')!.textContent).toBe("400 DZD");
+      expect(document.querySelector<HTMLElement>('[data-delivery-diff="stop_desk"]')!.textContent).toBe("-200 DZD");
+      expect(document.querySelector<HTMLElement>("[data-delivery-wilaya-hint]")!.hidden).toBe(true);
     });
   });
 });

@@ -14,6 +14,9 @@ import { isAreaShown, landingSurface, resolveSurfaceDocument } from "@wocart/the
 import type { LandingPage, Review } from "@wocart/storefront";
 import { describe, expect, it } from "vitest";
 import Sections from "@/theme/components/surface/Sections.astro";
+import LandingConversionHero from "@/theme/components/landing/LandingConversionHero.astro";
+import LandingFloatingBar from "@/theme/components/landing/LandingFloatingBar.astro";
+import { ar } from "@/theme/content/ar";
 import { landingCatalog } from "@/theme/catalog/families/landing";
 import { theme00 } from "@/theme/theme";
 import { landingRead } from "@/theme/catalog/product/shared";
@@ -117,5 +120,60 @@ describe("a landing page's own layout", () => {
     const html = await render(landing({ document: own([{ id: "name", type: "landing-product" }, { id: "order", type: "landing-order" }]) }));
     expect(html).toMatch(/<h1 class="landing-product-name"[^>]*>Robe kabyle<\/h1>/);
     expect(html).toContain("landing-product-stars");
+  });
+});
+
+describe("high-conversion COD landing hero and floating bar", () => {
+  it("renders Arabic COD quick-scroll CTA, dir=ltr DZD pricing, and custom quantity bundles", async () => {
+    const container = await AstroContainer.create();
+    const page = landing({
+      product: {
+        ...productFixture({ name: "Robe kabyle", price: 4500, compareAtPrice: 5500 }),
+        bundleMode: "custom",
+        quantityBundles: {
+          enabled: true,
+          tiers: [
+            { qty: 1, label: "قطعة واحدة" },
+            { qty: 2, label: "عرض قطعتين", badge: "الأكثر طلباً", discountType: "percent", discountValue: 15, freeShipping: true },
+          ],
+        },
+      } as LandingPage["product"],
+    });
+    const html = await container.renderToString(LandingConversionHero, {
+      props: { landing: page, content: ar },
+      locals: testLocals({ locale: "ar", isRTL: true, content: ar }),
+    });
+    expect(html).toContain(ar.lpHeroOrderCta);
+    expect(html).toContain('data-lp-live-price');
+    expect(html).toMatch(/class="lp-price-main num"[^>]*dir="ltr"/);
+    expect(html).toContain("عرض قطعتين");
+    expect(html).toContain(ar.offerFreeShippingBadge);
+  });
+
+  it("hides hero bundle tiers when product bundleMode is disabled", async () => {
+    const container = await AstroContainer.create();
+    const page = landing({
+      product: {
+        ...productFixture({ name: "Robe kabyle", price: 4500 }),
+        bundleMode: "disabled",
+      } as LandingPage["product"],
+    });
+    const html = await container.renderToString(LandingConversionHero, {
+      props: { landing: page, content: ar },
+      locals: testLocals({ locale: "ar", isRTL: true, content: ar }),
+    });
+    expect(html).not.toContain("data-lp-bundle-qty");
+  });
+
+  it("renders bottom-left floating bar with 44px touch targets for الرئيسية and تواصل معنا", async () => {
+    const container = await AstroContainer.create();
+    const locals = testLocals({ locale: "ar", isRTL: true, content: ar });
+    const html = await container.renderToString(LandingFloatingBar, {
+      props: { config: locals.store.config, content: ar, productName: "Robe kabyle" },
+      locals,
+    });
+    expect(html).toContain(ar.lpFloatingHome);
+    expect(html).toContain(ar.lpFloatingContact);
+    expect(html).toContain("min-h-11");
   });
 });

@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import type { UnifiedCatalogEntry } from "../../../../cod-shared/templates/unified-catalog";
 import type {
   ThemeMeta,
   ThemeDraft,
@@ -12,6 +13,9 @@ interface DataEnvelope<T> {
   data: T;
   message?: string;
   activeThemeId?: string;
+  activeStorefrontTemplate?: string;
+  activeStoreSector?: string;
+  catalog?: UnifiedCatalogEntry[];
   source?: string;
 }
 
@@ -22,11 +26,20 @@ function json(init: RequestInit = {}): RequestInit {
   };
 }
 
-export async function listThemes(): Promise<{ themes: ThemeMeta[]; activeThemeId: string }> {
+export async function listThemes(): Promise<{
+  themes: ThemeMeta[];
+  activeThemeId: string;
+  activeStorefrontTemplate?: string;
+  activeStoreSector?: string;
+  catalog?: UnifiedCatalogEntry[];
+}> {
   const res = await apiFetch<DataEnvelope<ThemeMeta[]>>("/api/themes");
   return {
     themes: res.data,
     activeThemeId: res.activeThemeId || "theme-00",
+    activeStorefrontTemplate: res.activeStorefrontTemplate,
+    activeStoreSector: res.activeStoreSector,
+    catalog: res.catalog,
   };
 }
 

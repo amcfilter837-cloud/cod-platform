@@ -6,23 +6,23 @@ import {
   Layers,
   Loader2,
   Paintbrush,
+  Search,
   Sparkles,
   Upload,
   X,
 } from "lucide-react";
-import { Badge, Button } from "@/components/ui";
+import { Badge, Button, Input } from "@/components/ui";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import {
-  STOREFRONT_THEMES,
   STOREFRONT_THEME_REGISTRY,
   type StorefrontThemeId,
 } from "@/theme/config";
 import { getMyStore } from "@/features/settings/api";
 import { saveMyStore } from "@/features/settings/store-summary";
-import { getThemeDraft, activateTheme } from "../api";
+import { getThemeDraft, activateTheme, listThemes } from "../api";
 import {
   INDUSTRY_PRESETS,
   exportCurrentThemePreset,
@@ -32,13 +32,16 @@ import {
   type ThemeExportFile,
 } from "../presets";
 import {
-  NICHE_DESIGN_PRESETS,
-  NICHE_PRESET_KEYS,
+  resolveNichePresetKey,
+  type NichePresetKey,
 } from "../../../../../cod-shared/templates/niche-presets";
-import { FRAMER_MOTION_BADGE } from "../../../../../cod-shared/templates/showcase-resolver";
+import {
+  getUnifiedTemplatesCatalog,
+  type UnifiedCatalogEntry,
+  type UnifiedCatalogKind,
+} from "../../../../../cod-shared/templates/unified-catalog";
 import {
   DEFAULT_STOREFRONT_TEMPLATE,
-  STOREFRONT_TEMPLATES,
   STOREFRONT_TEMPLATE_REGISTRY,
   normalizeStorefrontTemplate,
   type StorefrontTemplateKey,
@@ -60,12 +63,15 @@ function ThemesLibraryContent() {
 
   const [activeThemeId, setActiveThemeId] = useState<StorefrontThemeId>("theme-00");
   const [activeTemplate, setActiveTemplate] = useState<StorefrontTemplateKey>(DEFAULT_STOREFRONT_TEMPLATE);
-  const [activatingTemplate, setActivatingTemplate] = useState<StorefrontTemplateKey | null>(null);
+  const [activeNiche, setActiveNiche] = useState<NichePresetKey>("apparel");
+  const [catalogEntries, setCatalogEntries] = useState<UnifiedCatalogEntry[]>(() => getUnifiedTemplatesCatalog());
+  const [catalogFilter, setCatalogFilter] = useState<"all" | UnifiedCatalogKind>("all");
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [activatingEntryId, setActivatingEntryId] = useState<string | null>(null);
   const [storeDomain, setStoreDomain] = useState<string | null>(null);
   const [storeName, setStoreName] = useState<string>("");
   const [locale, setLocale] = useState<"ar" | "fr" | "en">("ar");
   const [isLoading, setIsLoading] = useState(true);
-  const [switchingId, setSwitchingId] = useState<string | null>(null);
 
   // Export / Import states
   const [isExporting, setIsExporting] = useState(false);
@@ -76,20 +82,29 @@ function ThemesLibraryContent() {
     let cancelled = false;
     async function load() {
       try {
-        const store = await getMyStore();
-        if (!cancelled && store) {
-          if (store.themeId && store.themeId in STOREFRONT_THEME_REGISTRY) {
-            setActiveThemeId(store.themeId as StorefrontThemeId);
+        const [store, themesRes] = await Promise.all([
+          getMyStore().catch(() => null),
+          listThemes().catch(() => null),
+        ]);
+        if (!cancelled) {
+          if (store) {
+            if (store.themeId && store.themeId in STOREFRONT_THEME_REGISTRY) {
+              setActiveThemeId(store.themeId as StorefrontThemeId);
+            }
+            setActiveTemplate(normalizeStorefrontTemplate(store.storefrontTemplate));
+            setActiveNiche(resolveNichePresetKey(store.storeSector));
+            setStoreDomain(store.domain ?? null);
+            if (store.name) setStoreName(store.name);
+            if (store.lang === "fr" || store.lang === "en" || store.lang === "ar") {
+              setLocale(store.lang);
+            }
           }
-          setActiveTemplate(normalizeStorefrontTemplate(store.storefrontTemplate));
-          setStoreDomain(store.domain ?? null);
-          if (store.name) setStoreName(store.name);
-          if (store.lang === "fr" || store.lang === "en" || store.lang === "ar") {
-            setLocale(store.lang);
+          if (themesRes?.catalog && themesRes.catalog.length > 0) {
+            setCatalogEntries(themesRes.catalog);
           }
         }
       } catch {
-        // Fallback
+        // Fallback to local shared catalog
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -100,31 +115,34 @@ function ThemesLibraryContent() {
     };
   }, []);
 
-  const handleSwitchTheme = async (newThemeId: StorefrontThemeId) => {
-    if (newThemeId === activeThemeId) return;
-    setSwitchingId(newThemeId);
+  const handleActivateEntry = async (entry: UnifiedCatalogEntry) => {
+    if (activatingEntryId) return;
+    setActivatingEntryId(entry.id);
     try {
-      await activateTheme(newThemeId);
-      setActiveThemeId(newThemeId);
-      notify.success(t("library.switched_success"));
+      if (entry.kind === "template") {
+        const templateKey = entry.key as StorefrontTemplateKey;
+        await saveMyStore({ storefrontTemplate: templateKey });
+        setActiveTemplate(templateKey);
+        notify.success(t("library.template_activated"));
+      } else if (entry.kind === "niche") {
+        const nicheKey = entry.key as NichePresetKey;
+        await saveMyStore({
+          storeSector: nicheKey,
+          storefrontTemplate: entry.linkedTemplate,
+        });
+        setActiveNiche(nicheKey);
+        setActiveTemplate(entry.linkedTemplate);
+        notify.success(t("library.niche_activated"));
+      } else {
+        const themeId = entry.key as StorefrontThemeId;
+        await activateTheme(themeId);
+        setActiveThemeId(themeId);
+        notify.success(t("library.switched_success"));
+      }
     } catch (err: any) {
       notify.error(err?.message || t("library.switching"));
     } finally {
-      setSwitchingId(null);
-    }
-  };
-
-  const handleActivateTemplate = async (templateKey: StorefrontTemplateKey) => {
-    if (activatingTemplate) return;
-    setActivatingTemplate(templateKey);
-    try {
-      await saveMyStore({ storefrontTemplate: templateKey });
-      setActiveTemplate(templateKey);
-      notify.success(t("library.template_activated"));
-    } catch (err: any) {
-      notify.error(err?.message || t("library.template_activate"));
-    } finally {
-      setActivatingTemplate(null);
+      setActivatingEntryId(null);
     }
   };
 
@@ -185,6 +203,34 @@ function ThemesLibraryContent() {
   const activeTemplateMeta = STOREFRONT_TEMPLATE_REGISTRY[activeTemplate];
   const activeStageLabel = t(`library.stage_${activeTemplateMeta.stagePreset.replace(/-/g, "_")}`);
   const storefrontBaseUrl = resolveStorefrontBaseUrl(storeDomain, activeMeta.defaultPort);
+
+  const normalizedQuery = catalogSearch.trim().toLowerCase();
+  const filteredCatalog = catalogEntries.filter((entry) => {
+    if (catalogFilter !== "all" && entry.kind !== catalogFilter) return false;
+    if (!normalizedQuery) return true;
+    const haystack = [
+      entry.key,
+      entry.title.ar,
+      entry.title.en,
+      entry.title.fr,
+      entry.description.ar,
+      entry.description.en,
+      entry.description.fr,
+      entry.stagePreset,
+      entry.motionComponent,
+      ...entry.linkedNiches,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(normalizedQuery);
+  });
+
+  const filterTabs: { id: "all" | UnifiedCatalogKind; label: string; count: number }[] = [
+    { id: "all", label: t("library.filter_all"), count: catalogEntries.length },
+    { id: "template", label: t("library.filter_template"), count: catalogEntries.filter((e) => e.kind === "template").length },
+    { id: "niche", label: t("library.filter_niche"), count: catalogEntries.filter((e) => e.kind === "niche").length },
+    { id: "theme", label: t("library.filter_theme"), count: catalogEntries.filter((e) => e.kind === "theme").length },
+  ];
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 p-6 text-foreground">
@@ -287,159 +333,204 @@ function ThemesLibraryContent() {
         </div>
       </div>
 
-      {/* Storefront Templates & Product Image Stages */}
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-semibold text-lg">{t("library.storefront_templates_title")}</h3>
-          <p className="mt-1 text-muted-foreground text-sm">{t("library.storefront_templates_desc")}</p>
+      {/* Unified Templates & Niches Catalog */}
+      <div className="space-y-5" data-testid="unified-templates-catalog">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h3 className="font-bold text-xl tracking-tight">{t("library.unified_title")}</h3>
+            <p className="mt-1 text-muted-foreground text-sm">{t("library.unified_desc")}</p>
+          </div>
+          <div className="relative w-full md:w-72">
+            <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={catalogSearch}
+              onChange={(e) => setCatalogSearch(e.currentTarget.value)}
+              placeholder={t("library.search_placeholder")}
+              className="ps-9"
+              data-testid="unified-catalog-search"
+            />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STOREFRONT_TEMPLATES.map((templateKey) => {
-            const tplMeta = STOREFRONT_TEMPLATE_REGISTRY[templateKey];
-            const isLive = activeTemplate === templateKey;
-            const isActivating = activatingTemplate === templateKey;
-            const stageLabel = t(`library.stage_${tplMeta.stagePreset.replace(/-/g, "_")}`);
-            const previewHref = `${storefrontBaseUrl}/?template=${encodeURIComponent(tplMeta.previewParam)}`;
-
-            return (
-              <div
-                key={templateKey}
-                className={`flex flex-col justify-between rounded-xl border bg-card p-4 transition-all ${
-                  isLive
-                    ? "border-primary/50 shadow-sm ring-1 ring-primary/20"
-                    : "border-border hover:border-border/80 hover:shadow-sm"
-                }`}
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge tone={isLive ? "info" : "neutral"} className="text-[11px]">
-                      {t("library.stage_badge_label")}: {stageLabel}
-                    </Badge>
-                    {isLive && (
-                      <Badge tone="success" className="text-[11px]">
-                        <Check className="me-1 size-3" />
-                        {t("library.template_active")}
-                      </Badge>
-                    )}
-                  </div>
-                  <h4 className="font-semibold text-sm">{tplMeta.label[locale] || tplMeta.label.en}</h4>
-                  <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
-                    {tplMeta.description[locale] || tplMeta.description.en}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex items-center gap-2 border-t border-border pt-3">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant={isLive ? "secondary" : "primary"}
-                    disabled={Boolean(activatingTemplate) || isLive}
-                    onClick={() => void handleActivateTemplate(templateKey)}
-                    className="flex-1 text-xs"
-                  >
-                    {isActivating ? (
-                      <Loader2 className="size-3 animate-spin" />
-                    ) : isLive ? (
-                      <Check className="size-3" />
-                    ) : null}
-                    <span>{isLive ? t("library.template_active") : t("library.template_activate")}</span>
-                  </Button>
-                  <a
-                    href={previewHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-                  >
-                    <span>{t("studio.live_preview")}</span>
-                    <ExternalLink className="size-3" />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          {filterTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setCatalogFilter(tab.id)}
+              data-testid={`unified-filter-${tab.id}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                catalogFilter === tab.id
+                  ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                  : "border-border bg-card text-foreground hover:border-primary/40"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${catalogFilter === tab.id ? "bg-primary-foreground/20" : "bg-muted text-muted-foreground"}`}>
+                {tab.count}
+              </span>
+            </button>
+          ))}
         </div>
-      </div>
 
-      {/* Available Themes Catalog */}
-      <div className="space-y-4">
-        <h3 className="font-semibold text-lg">{t("library.available_themes")}</h3>
+        {filteredCatalog.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
+            {t("library.empty_search")}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCatalog.map((entry) => {
+              const isLive =
+                (entry.kind === "template" && activeTemplate === entry.key) ||
+                (entry.kind === "niche" && activeNiche === entry.key) ||
+                (entry.kind === "theme" && activeThemeId === entry.key);
+              const isActivating = activatingEntryId === entry.id;
+              const stageLabel = t(`library.stage_${entry.stagePreset.replace(/-/g, "_")}`);
+              const previewHref = `${storefrontBaseUrl}/${entry.previewQuery}`;
+              const optionAxes = [
+                entry.optionSchema.primary,
+                ...(entry.optionSchema.secondary ? [entry.optionSchema.secondary] : []),
+              ];
+              const optionLabels = optionAxes
+                .map((ax) => ax.labels[locale] || ax.labels.ar || ax.labels.en)
+                .join(" • ");
+              const localizedTitle =
+                entry.kind === "niche"
+                  ? tSettings(`store.niche_preset_${entry.key}`)
+                  : entry.title[locale] || entry.title.ar || entry.title.en;
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {STOREFRONT_THEMES.map((id) => {
-            const meta = STOREFRONT_THEME_REGISTRY[id];
-            const isActive = id === activeThemeId;
-            const isSwitching = switchingId === id;
+              return (
+                <div
+                  key={entry.id}
+                  data-testid={`catalog-card-${entry.id}`}
+                  className={`flex flex-col justify-between rounded-2xl border bg-card p-4 transition-all ${
+                    isLive
+                      ? "border-primary/60 shadow-sm ring-1 ring-primary/25"
+                      : "border-border hover:border-primary/40 hover:shadow-sm"
+                  }`}
+                >
+                  <div className="space-y-3">
+                    {/* Top badges: Kind + Framer Motion + Active */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge tone="neutral" className="text-[10px] font-semibold uppercase">
+                          {t(`library.kind_${entry.kind}`)}
+                        </Badge>
+                        <Badge tone="info" className="text-[10px] font-medium">
+                          {entry.motionBadge[locale] || entry.motionBadge.ar}
+                        </Badge>
+                      </div>
+                      {isLive && (
+                        <Badge tone="success" className="text-[10px]">
+                          <Check className="me-1 size-3" />
+                          {t("library.active_badge")}
+                        </Badge>
+                      )}
+                    </div>
 
-            return (
-              <div
-                key={id}
-                className={`flex flex-col justify-between rounded-xl border bg-card p-5 transition-all ${
-                  isActive
-                    ? "border-primary/50 shadow-sm ring-1 ring-primary/20"
-                    : "border-border hover:border-border/80 hover:shadow-sm"
-                }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-muted-foreground">{id}</span>
-                    {isActive ? (
-                      <Badge tone="success" className="text-white text-[11px]">
-                        <Check className="me-1 size-3" />
-                        Active
-                      </Badge>
-                    ) : (
-                      <span className="font-mono text-muted-foreground text-xs">
-                        Port {meta.defaultPort}
+                    {/* Title & Description */}
+                    <div>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h4 className="font-bold text-sm leading-snug">{localizedTitle}</h4>
+                        <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{entry.key}</span>
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-muted-foreground text-xs leading-relaxed">
+                        {entry.description[locale] || entry.description.ar || entry.description.en}
+                      </p>
+                    </div>
+
+                    {/* Product Image Stage Preview / Label */}
+                    <div className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-muted/40 px-2.5 py-1.5 text-[11px]">
+                      <div className="min-w-0">
+                        <span className="font-semibold text-foreground">
+                          {t("library.stage_badge_label")}: {stageLabel}
+                        </span>
+                        <p className="truncate text-[10px] text-muted-foreground">{t("library.lp_stage_note")}</p>
+                      </div>
+                      <span className="shrink-0 font-mono text-[10px] text-primary">{entry.motionComponent}</span>
+                    </div>
+
+                    {/* Linked Niches */}
+                    <div className="space-y-1">
+                      <span className="font-medium text-[11px] text-muted-foreground">
+                        {t("library.linked_niches_label")}:
                       </span>
-                    )}
+                      <div className="flex flex-wrap gap-1">
+                        {entry.linkedNiches.slice(0, 4).map((nicheKey) => (
+                          <span
+                            key={`${entry.id}-niche-${nicheKey}`}
+                            className="rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] font-medium text-foreground"
+                          >
+                            {tSettings(`store.niche_preset_${nicheKey}`)}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Color Swatches & Product Option Types */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-medium text-[11px] text-muted-foreground">
+                          {t("library.swatches_label")}:
+                        </span>
+                        <div className="flex items-center gap-1">
+                          {entry.swatches.map((color, idx) => (
+                            <span
+                              key={`${entry.id}-sw-${idx}`}
+                              className="size-3.5 rounded-full border border-border shadow-2xs"
+                              style={{ backgroundColor: color }}
+                              title={color}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <span className="text-[11px] font-medium text-foreground">
+                        {t("library.options_label")}: {optionLabels}
+                      </span>
+                    </div>
                   </div>
 
-                  <h4 className="font-semibold text-base">{meta.name.ar || meta.name.en}</h4>
-                  <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
-                    {meta.description.ar || meta.description.en}
-                  </p>
-
-                  {/* Palette preview */}
-                  <div className="flex items-center gap-1.5 pt-1">
-                    {THEME_PALETTES[id].map((color) => (
-                      <div
-                        key={color}
-                        className="size-3.5 rounded-full border border-border"
-                        style={{ backgroundColor: color }}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
-                  <a href={`/themes/editor?theme=${id}`} className="flex-1">
-                    <Button variant="outline" size="sm" className="w-full gap-1.5 text-xs">
-                      <Paintbrush className="size-3" />
-                      <span>{t("library.customize")}</span>
-                    </Button>
-                  </a>
-
-                  {!isActive && (
+                  {/* Actions: One-click Activate + Live Preview + Customize (for base themes) */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
                     <Button
-                      variant="secondary"
+                      type="button"
                       size="sm"
-                      disabled={isSwitching}
-                      onClick={() => handleSwitchTheme(id)}
+                      variant={isLive ? "secondary" : "primary"}
+                      disabled={Boolean(activatingEntryId) || isLive}
+                      onClick={() => void handleActivateEntry(entry)}
+                      data-testid={`activate-${entry.id}`}
                       className="flex-1 text-xs"
                     >
-                      {isSwitching ? (
+                      {isActivating ? (
                         <Loader2 className="size-3 animate-spin" />
-                      ) : (
-                        <span>{t("library.switch")}</span>
-                      )}
+                      ) : isLive ? (
+                        <Check className="size-3" />
+                      ) : null}
+                      <span>{isLive ? t("library.active_badge") : t("library.activate_btn")}</span>
                     </Button>
-                  )}
+                    {entry.kind === "theme" && (
+                      <a href={`/themes/editor?theme=${entry.key}`}>
+                        <Button variant="outline" size="sm" className="gap-1 text-xs">
+                          <Paintbrush className="size-3" />
+                          <span>{t("library.customize")}</span>
+                        </Button>
+                      </a>
+                    )}
+                    <a
+                      href={previewHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+                    >
+                      <span>{t("studio.live_preview")}</span>
+                      <ExternalLink className="size-3" />
+                    </a>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Built-in Industry Presets Section */}
@@ -531,100 +622,6 @@ function ThemesLibraryContent() {
                     <Layers className="size-3.5" />
                     <span>{t("presets.apply")}</span>
                   </Button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Specialized Store Niches (Framer Motion & Swatches) */}
-      <div className="space-y-4 border-t border-border pt-8">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <Sparkles className="size-5 text-primary" />
-            <h3 className="font-bold text-xl tracking-tight">{t("niches.title")}</h3>
-          </div>
-          <p className="text-muted-foreground text-sm">{t("niches.description")}</p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {NICHE_PRESET_KEYS.map((nicheKey) => {
-            const niche = NICHE_DESIGN_PRESETS[nicheKey];
-            const swatches = [
-              { label: "bg", color: niche.bg },
-              { label: "surface", color: niche.surface },
-              { label: "ink", color: niche.ink },
-              { label: "accent", color: niche.accent },
-            ];
-            const optionAxes = [
-              niche.optionSchema.primary,
-              ...(niche.optionSchema.secondary ? [niche.optionSchema.secondary] : []),
-            ];
-            const optionLabels = optionAxes
-              .map((ax) => ax.labels[locale] || ax.labels.ar || ax.labels.en)
-              .join(" • ");
-
-            return (
-              <div
-                key={nicheKey}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-xs transition-all hover:border-primary/40 hover:shadow-md"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge tone="neutral" className="bg-primary/10 text-primary font-medium text-[11px]">
-                      {FRAMER_MOTION_BADGE[locale] || FRAMER_MOTION_BADGE.ar}
-                    </Badge>
-                    <span className="font-mono text-[11px] text-muted-foreground">{nicheKey}</span>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-base leading-snug">
-                      {tSettings(`store.niche_preset_${nicheKey}`)}
-                    </h4>
-                    <p className="mt-1 font-mono text-muted-foreground text-xs">
-                      {niche.motionComponent} • {niche.heroStyle}
-                    </p>
-                  </div>
-
-                  {/* Color Swatches */}
-                  <div className="flex items-center justify-between border-t border-border/60 pt-2.5 text-xs">
-                    <span className="font-medium text-muted-foreground text-[11px]">
-                      {t("niches.swatches_label")}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {swatches.map((sw) => (
-                        <div
-                          key={`${nicheKey}-${sw.label}`}
-                          className="size-4 rounded-full border border-border shadow-2xs"
-                          style={{ backgroundColor: sw.color }}
-                          title={sw.color}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Option Types */}
-                  {optionLabels && (
-                    <div className="space-y-1 text-xs">
-                      <span className="font-medium text-muted-foreground text-[11px]">
-                        {t("niches.options_label")}:
-                      </span>
-                      <p className="font-medium text-foreground text-xs">{optionLabels}</p>
-                    </div>
-                  )}
-                </div>
-
-                <div className="mt-4 border-t border-border pt-3">
-                  <a
-                    href={`${resolveStorefrontBaseUrl(undefined, activeMeta.defaultPort)}/?niche=${encodeURIComponent(nicheKey)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold transition-colors hover:bg-muted"
-                  >
-                    <span>{t("niches.preview_btn")}</span>
-                    <ExternalLink className="size-3.5" />
-                  </a>
                 </div>
               </div>
             );

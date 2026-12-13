@@ -34,6 +34,9 @@ import { arEditorialMotion } from "./ar/editorial-motion";
 import { arSkincareMotion } from "./ar/skincare-motion";
 import { arNailsMotion } from "./ar/nails-motion";
 import { arFitnessMotion } from "./ar/fitness-motion";
+import { arMaisonBentoMotion } from "./ar/maison-bento-motion";
+import { arNarsAtelierMotion } from "./ar/nars-atelier-motion";
+import { arStreetwear3dMotion } from "./ar/streetwear-3d-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -63,6 +66,9 @@ import { enEditorialMotion } from "./en/editorial-motion";
 import { enSkincareMotion } from "./en/skincare-motion";
 import { enNailsMotion } from "./en/nails-motion";
 import { enFitnessMotion } from "./en/fitness-motion";
+import { enMaisonBentoMotion } from "./en/maison-bento-motion";
+import { enNarsAtelierMotion } from "./en/nars-atelier-motion";
+import { enStreetwear3dMotion } from "./en/streetwear-3d-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -92,6 +98,9 @@ import { frEditorialMotion } from "./fr/editorial-motion";
 import { frSkincareMotion } from "./fr/skincare-motion";
 import { frNailsMotion } from "./fr/nails-motion";
 import { frFitnessMotion } from "./fr/fitness-motion";
+import { frMaisonBentoMotion } from "./fr/maison-bento-motion";
+import { frNarsAtelierMotion } from "./fr/nars-atelier-motion";
+import { frStreetwear3dMotion } from "./fr/streetwear-3d-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -129,6 +138,9 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["skincare-motion", "مختبر العناية بالبشرة", "Studio Soins Visage", "Skincare Clinical Studio", [arSkincareMotion, frSkincareMotion, enSkincareMotion]],
   ["nails-motion", "أتيليه الأظافر الفاخرة", "Atelier Ongles Press-On", "Press-On Nails Atelier", [arNailsMotion, frNailsMotion, enNailsMotion]],
   ["fitness-motion", "المكملات والرياضة", "Studio Fitness & Nutrition", "Fitness & Nutrition Studio", [arFitnessMotion, frFitnessMotion, enFitnessMotion]],
+  ["maison-bento-motion", "عرض ميزون بينتو", "Maison Bento", "Maison Bento", [arMaisonBentoMotion, frMaisonBentoMotion, enMaisonBentoMotion]],
+  ["nars-atelier-motion", "أتيليه نارس", "Nars Atelier", "Nars Atelier", [arNarsAtelierMotion, frNarsAtelierMotion, enNarsAtelierMotion]],
+  ["streetwear-3d-motion", "ستريت وير ثلاثي الأبعاد", "Streetwear 3D", "Streetwear 3D", [arStreetwear3dMotion, frStreetwear3dMotion, enStreetwear3dMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

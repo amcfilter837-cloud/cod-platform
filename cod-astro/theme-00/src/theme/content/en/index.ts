@@ -32,6 +32,9 @@ import { enEditorialMotion } from "./editorial-motion";
 import { enSkincareMotion } from "./skincare-motion";
 import { enNailsMotion } from "./nails-motion";
 import { enFitnessMotion } from "./fitness-motion";
+import { enMaisonBentoMotion } from "./maison-bento-motion";
+import { enNarsAtelierMotion } from "./nars-atelier-motion";
+import { enStreetwear3dMotion } from "./streetwear-3d-motion";
 
 export const en: StoreFrontContent = {
   ...enHome,
@@ -63,4 +66,7 @@ export const en: StoreFrontContent = {
   ...enSkincareMotion,
   ...enNailsMotion,
   ...enFitnessMotion,
+  ...enMaisonBentoMotion,
+  ...enNarsAtelierMotion,
+  ...enStreetwear3dMotion,
 };

@@ -15,8 +15,18 @@ const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[
   velvetica: "velvetica_dark_lookbook",
   "dropso-editorial-dtc": "dropso_editorial_dtc",
   dropso: "dropso_editorial_dtc",
+  "maison-bento": "maison_bento",
+  maison: "maison_bento",
+  "nars-atelier": "nars_atelier",
+  nars: "nars_atelier",
+  beauty: "nars_atelier",
+  "streetwear-3d": "streetwear_3d",
+  streetwear: "streetwear_3d",
+  "casual-streetwear": "streetwear_3d",
   "cosmos-boutique": "cosmos_boutique",
   "auto-motion": "auto_motion",
+  "auto-parts": "cosmos_boutique",
+  auto_parts: "cosmos_boutique",
 };
 import { THEME_KEY_RE } from "../../../../cod-shared/i18n/content-overrides";
 import { MediaKeySchema } from "@/openapi/schemas/media";

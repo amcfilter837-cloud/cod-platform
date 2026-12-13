@@ -1,7 +1,7 @@
 import type { Context } from "hono";
 import type { AppContext, Env } from "@/types";
 import { getDb } from "@/db";
-import { getStore } from "../../../../cod-shared/queries/stores";
+import { getStore, getStorePresentation } from "../../../../cod-shared/queries/stores";
 import {
   STOREFRONT_THEMES,
   STOREFRONT_THEME_REGISTRY,
@@ -17,6 +17,9 @@ import {
   listThemePublications,
   type SaveThemeDraftInput,
 } from "../../../../cod-shared/queries/themes";
+import { normalizeStorefrontTemplate } from "../../../../cod-shared/templates/solene-3d-ring";
+import { resolveNichePresetKey } from "../../../../cod-shared/templates/niche-presets";
+import { getUnifiedTemplatesCatalog } from "../../../../cod-shared/templates/unified-catalog";
 import { NotFoundError, ValidationError } from "@/lib/errors/classes";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -142,7 +145,25 @@ export async function listThemes(c: Context<AppContext>) {
     };
   });
 
-  return c.json({ success: true, data: themes, activeThemeId }, 200);
+  const presentation =
+    store?.id && typeof getStorePresentation === "function"
+      ? await getStorePresentation(db, store.id)
+      : undefined;
+  const activeStorefrontTemplate = normalizeStorefrontTemplate(presentation?.storefrontTemplate);
+  const activeStoreSector = resolveNichePresetKey(presentation?.storeSector);
+  const catalog = getUnifiedTemplatesCatalog();
+
+  return c.json(
+    {
+      success: true,
+      data: themes,
+      activeThemeId,
+      activeStorefrontTemplate,
+      activeStoreSector,
+      catalog,
+    },
+    200,
+  );
 }
 
 /**

@@ -1,0 +1,22 @@
+export type Streetwear3dMotionStrings = {
+  streetwear3dEyebrow: string;
+  streetwear3dAngleFront: string;
+  streetwear3dAngleBack: string;
+  streetwear3dAngleModel: string;
+  streetwear3dAngleDetails: string;
+  streetwear3dZoomAria: string;
+  streetwear3dBundleTitle: string;
+  streetwear3dSummaryTitle: string;
+  streetwear3dSummaryTotal: string;
+  streetwear3dSummarySaved: string;
+  streetwear3dOrderCta: string;
+  streetwear3dCodBadge: string;
+  streetwear3dCatalogTitle: string;
+  streetwear3dFilterAll: string;
+  streetwear3dViewProduct: string;
+  streetwear3dPrevAngleAria: string;
+  streetwear3dNextAngleAria: string;
+  streetwear3dFitCue: string;
+  streetwear3dFabricCue: string;
+  streetwear3dExchangeCue: string;
+};

@@ -23,6 +23,9 @@ export const NICHE_PRESET_KEYS = [
   "gifts",
   "skincare",
   "nails",
+  "maison-bento",
+  "nars-atelier",
+  "streetwear-3d",
 ] as const;
 
 export type NichePresetKey = (typeof NICHE_PRESET_KEYS)[number];
@@ -353,6 +356,43 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
     },
     secondary: FINISH_AXIS,
     relevantKinds: ["size", "finish", "color"],
+    showQuickSelectOnCard: true,
+  },
+  "maison-bento": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Taille", en: "Size" },
+      defaultValues: ["XS", "S", "M", "L", "XL", "XXL"],
+      hasSizeGuide: true,
+    },
+    secondary: COLOR_AXIS,
+    relevantKinds: ["size", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "nars-atelier": {
+    primary: {
+      kind: "shade",
+      labels: { ar: "الدرجة", fr: "Teinte", en: "Shade" },
+      defaultValues: ["Nude", "Rose", "Coral", "Berry"],
+      isSwatch: true,
+    },
+    secondary: {
+      kind: "volume",
+      labels: { ar: "السعة", fr: "Volume", en: "Volume" },
+      defaultValues: ["30ml", "50ml", "100ml"],
+    },
+    relevantKinds: ["shade", "color", "volume", "finish"],
+    showQuickSelectOnCard: true,
+  },
+  "streetwear-3d": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Taille", en: "Size" },
+      defaultValues: ["XS", "S", "M", "L", "XL", "XXL"],
+      hasSizeGuide: true,
+    },
+    secondary: COLOR_AXIS,
+    relevantKinds: ["size", "color", "edition"],
     showQuickSelectOnCard: true,
   },
   general: {
@@ -777,6 +817,60 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     motionComponent: "PressOnNailsStudioMotion",
     motionTemplate: "nails",
   },
+  "maison-bento": {
+    key: "maison-bento",
+    isDark: false,
+    bg: "#F6F4EF",
+    surface: "#FFFFFF",
+    ink: "#18181B",
+    muted: "#57534E",
+    accent: "#18181B",
+    accentFg: "#FAF9F6",
+    accentSecondary: "#A8A29E",
+    border: "#E7E5E0",
+    radius: "1.25rem",
+    cardAspect: "4 / 5",
+    heroStyle: "editorial-split",
+    showcaseType: "maison_bento",
+    motionComponent: "MaisonBentoMotion",
+    motionTemplate: "maison_bento",
+  },
+  "nars-atelier": {
+    key: "nars-atelier",
+    isDark: false,
+    bg: "#FFFFFF",
+    surface: "#FAFAFA",
+    ink: "#0A0A0A",
+    muted: "#525252",
+    accent: "#0A0A0A",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#404040",
+    border: "rgba(10, 10, 10, 0.1)",
+    radius: "0.25rem",
+    cardAspect: "3 / 4",
+    heroStyle: "swatch-studio",
+    showcaseType: "nars_atelier",
+    motionComponent: "NarsAtelierMotion",
+    motionTemplate: "nars_atelier",
+  },
+  "streetwear-3d": {
+    key: "streetwear-3d",
+    isDark: true,
+    bg: "#090A0D",
+    surface: "#12141A",
+    ink: "#F8FAFC",
+    muted: "#A1A1AA",
+    accent: "#CCFF00",
+    accentFg: "#090A0D",
+    accentSecondary: "#FFFFFF",
+    border: "rgba(255, 255, 255, 0.14)",
+    radius: "0.75rem",
+    cardAspect: "3 / 4",
+    heroStyle: "kinetic-dark",
+    showcaseType: "streetwear_3d",
+    motionComponent: "Streetwear3dMotion",
+    motionTemplate: "streetwear_3d",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -941,6 +1035,18 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "press-on-nails": "nails",
   dropso: "general",
   dropso_editorial_dtc: "general",
+  "maison-bento": "maison-bento",
+  maison_bento: "maison-bento",
+  maison: "maison-bento",
+  "nars-atelier": "nars-atelier",
+  nars_atelier: "nars-atelier",
+  nars: "nars-atelier",
+  beauty: "nars-atelier",
+  "streetwear-3d": "streetwear-3d",
+  streetwear_3d: "streetwear-3d",
+  streetwear: "streetwear-3d",
+  "casual-streetwear": "streetwear-3d",
+  casual_streetwear: "streetwear-3d",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -958,6 +1064,10 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (hyphenToUnderscore in NICHE_ALIAS_MAP) {
     return NICHE_ALIAS_MAP[hyphenToUnderscore]!;
   }
+  if (/maison[-_\s]?bento|maison\b/i.test(normalized)) return "maison-bento";
+  if (/nars[-_\s]?atelier|nars\b/i.test(normalized)) return "nars-atelier";
+  if (/streetwear[-_\s]?3d|streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "streetwear-3d";
+  if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";
   if (/perfume|parfum|عطر|عطور/.test(normalized)) return "perfume";
   if (/traditional|caftan|abaya|karakou|gandoura|jebba|عباية|قفطان|قندورة|كاراكو|جبة|تقليدي/.test(normalized)) return "traditional-wear";
   if (/eyewear|glasses|sunglasses|lunettes|optique|نظارات|نظارة/.test(normalized)) return "eyewear";

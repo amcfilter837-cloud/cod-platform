@@ -28,6 +28,8 @@ import { message } from "@/theme/content/messages";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
+import type { ProductBundleFields, StoreBundleFields } from "@/theme/types";
+import { extractStoreQuantityBundles, resolveEffectiveQuantityBundles } from "@/theme/utils/quantity-bundles";
 
 interface Props {
   product: Product | null;
@@ -125,11 +127,22 @@ const needsCatalogList = Boolean(
     resolvedMotionTemplate === "robe_blanche" ||
     resolvedMotionTemplate === "gifts_boxes" ||
     resolvedMotionTemplate === "cosmetics_makeup" ||
-    resolvedMotionTemplate === "fitness"),
+    resolvedMotionTemplate === "fitness" ||
+    resolvedMotionTemplate === "maison_bento" ||
+    resolvedMotionTemplate === "nars_atelier" ||
+    resolvedMotionTemplate === "streetwear_3d"),
 );
 const catalogProducts: ProductList[] = needsCatalogList
   ? await Astro.locals.store.client.products.list({ limit: 12 }).catch(() => [] as ProductList[])
   : [];
+
+const effectiveQuantityBundles = product
+  ? resolveEffectiveQuantityBundles(
+      product as ProductBundleFields,
+      null,
+      extractStoreQuantityBundles(config as StoreBundleFields),
+    )
+  : null;
 
 const motionPayload =
   resolvedMotionTemplate && product && !hasDirectShowcase
@@ -143,6 +156,8 @@ const motionPayload =
         products: catalogProducts,
         primaryProduct: product,
         productRoute: "product",
+        quantityBundles: effectiveQuantityBundles,
+        scarcityOffer: (product as (Product & { scarcityOffer?: import("@/theme/types").ScarcityOfferConfig | null }) | null)?.scarcityOffer ?? null,
       })
     : {};
 ---
@@ -204,6 +219,25 @@ const motionPayload =
   })()}
   <slot />
 </StoreLayout>
+
+<style>
+  :global(main) {
+    overflow-x: clip;
+  }
+  :global(.order-form input),
+  :global(.order-form select),
+  :global(.order-form textarea) {
+    font-size: 16px;
+  }
+  @media (max-width: 47.999rem) {
+    :global(main) {
+      padding-bottom: calc(5.5rem + var(--safe-bottom, 0px));
+    }
+    :global(body[data-sticky-cta="visible"] .lp-floating-bar-root) {
+      bottom: calc(var(--safe-bottom, 0px) + 5.25rem);
+    }
+  }
+</style>
 
 <script src="../scripts/product.ts"></script>
 <script src="../scripts/sticky-cta.ts"></script>

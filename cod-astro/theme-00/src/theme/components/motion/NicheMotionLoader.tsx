@@ -15,6 +15,9 @@ const VelveticaDarkLookbookMotion = lazy(() => import("./VelveticaDarkLookbookMo
 const HaleEditorialTryOnMotion = lazy(() => import("./HaleEditorialTryOnMotion"));
 const FitnessMotion = lazy(() => import("./FitnessMotion"));
 const EditorialShowcaseMotion = lazy(() => import("./EditorialShowcaseMotion"));
+const MaisonBentoMotion = lazy(() => import("./MaisonBentoMotion"));
+const NarsAtelierMotion = lazy(() => import("./NarsAtelierMotion"));
+const Streetwear3dMotion = lazy(() => import("./Streetwear3dMotion"));
 const MotionShowcase = lazy(() => import("./MotionShowcase"));
 
 export type NicheMotionTemplate =
@@ -38,7 +41,10 @@ export type NicheMotionTemplate =
   | "robe_blanche"
   | "gifts_boxes"
   | "cosmetics_makeup"
-  | "tech_showcase";
+  | "tech_showcase"
+  | "maison_bento"
+  | "nars_atelier"
+  | "streetwear_3d";
 
 export interface NicheMotionLoaderProps {
   template: NicheMotionTemplate;
@@ -171,6 +177,51 @@ export default function NicheMotionLoader({
             currency={currency}
             product={payload.product as never}
             products={(payload.products as never[]) ?? undefined}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
+          />
+        )}
+        {template === "maison_bento" && (
+          <MaisonBentoMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
+            product={(payload.product as never) ?? null}
+            products={(payload.products as never[]) ?? []}
+            storeName={String(payload.storeName ?? "")}
+            homeHref={String(payload.homeHref ?? "/")}
+            catalogHref={String(payload.catalogHref ?? "/products")}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
+          />
+        )}
+        {template === "nars_atelier" && (
+          <NarsAtelierMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
+            nicheKey={typeof payload.nicheKey === "string" ? payload.nicheKey : undefined}
+            product={(payload.product as never) ?? null}
+            products={(payload.products as never[]) ?? []}
+            storeName={String(payload.storeName ?? "")}
+            homeHref={String(payload.homeHref ?? "/")}
+            catalogHref={String(payload.catalogHref ?? "/products")}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
+          />
+        )}
+        {template === "streetwear_3d" && (
+          <Streetwear3dMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
+            product={(payload.product as never) ?? null}
+            products={(payload.products as never[]) ?? []}
+            storeName={String(payload.storeName ?? "")}
+            homeHref={String(payload.homeHref ?? "/")}
+            catalogHref={String(payload.catalogHref ?? "/products")}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
           />
         )}
         {template === "apparel" && (

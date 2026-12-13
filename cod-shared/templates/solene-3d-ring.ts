@@ -15,6 +15,9 @@ export const STOREFRONT_TEMPLATES = [
   "urban_studio_editorial",
   "velvetica_dark_lookbook",
   "dropso_editorial_dtc",
+  "maison_bento",
+  "nars_atelier",
+  "streetwear_3d",
 ] as const;
 
 export type StorefrontTemplateKey = (typeof STOREFRONT_TEMPLATES)[number];
@@ -26,7 +29,10 @@ export type ProductImageStagePreset =
   | "orbit-3d"
   | "lookbook-3-4"
   | "geometric-crisp"
-  | "dtc-minimal";
+  | "dtc-minimal"
+  | "maison-bento"
+  | "nars-atelier"
+  | "streetwear-3d";
 
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
@@ -193,6 +199,63 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "DropsoEditorialDtcMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  maison_bento: {
+    key: "maison_bento",
+    previewParam: "maison-bento",
+    stagePreset: "maison-bento",
+    label: {
+      ar: "قالب Maison Bento — شبكة بينتو ومنصة عرض متعددة الزوايا",
+      fr: "Maison Bento — Grille Bento & Scène Multi-Angles",
+      en: "Maison Bento — Bento Grid & Multi-Angle Product Stage",
+    },
+    description: {
+      ar: "قالب تحريري دافئ (#F6F4EF / #18181B) بشبكة بينتو غير متماثلة، منصة عرض 4 زوايا للمنتج، ونموذج طلب مباشر COD.",
+      fr: "Vitrine éditoriale chaude (#F6F4EF / #18181B) avec grille bento asymétrique, scène produit 4 angles et commande COD.",
+      en: "Warm editorial (#F6F4EF / #18181B) storefront with asymmetric bento grid, 4-angle product stage, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "MaisonBentoMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
+  nars_atelier: {
+    key: "nars_atelier",
+    previewParam: "nars-atelier",
+    stagePreset: "nars-atelier",
+    label: {
+      ar: "أتيليه نارس — واجهة الجمال الفاخرة ذات العرض الواحد",
+      fr: "Nars Atelier — Beauté Suisse Éditoriale",
+      en: "Nars Atelier — Luxury Single-Viewport Beauty",
+    },
+    description: {
+      ar: "واجهة تجميل سويسرية نقية (#FFFFFF / #0A0A0A) بعرض واحد متكامل، منتقي درجات الألوان، تقييمات مصورة، ونموذج طلب مباشر COD.",
+      fr: "Vitrine beauté suisse (#FFFFFF / #0A0A0A) plein écran avec sélecteur de teintes, avis photos et commande COD directe.",
+      en: "Swiss editorial beauty storefront (#FFFFFF / #0A0A0A) in a single-viewport stage with shade swatches, photo reviews, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "NarsAtelierMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
+  streetwear_3d: {
+    key: "streetwear_3d",
+    previewParam: "streetwear-3d",
+    stagePreset: "streetwear-3d",
+    label: {
+      ar: "ستريت وير 3D — منصة العرض التفاعلية",
+      fr: "Streetwear 3D — Scène Interactive",
+      en: "Streetwear 3D — Interactive 3D Stage",
+    },
+    description: {
+      ar: "منصة عرض ثلاثية الأبعاد تفاعلية لأزياء الستريت وير (#090A0D / #CCFF00) مع تدوير القطع، منتقي المقاسات والقطع، ونموذج طلب مباشر COD.",
+      fr: "Scène 3D interactive streetwear (#090A0D / #CCFF00) avec rotation produit, sélection tailles/couleurs et commande COD directe.",
+      en: "Interactive 3D streetwear stage (#090A0D / #CCFF00) with orbital product inspection, size/color quick-select, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "Streetwear3dMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -206,7 +269,10 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "urban-studio-editorial" || value === "urban-studio") return "urban_studio_editorial";
   if (value === "velvetica-dark-lookbook" || value === "velvetica") return "velvetica_dark_lookbook";
   if (value === "dropso-editorial-dtc" || value === "dropso") return "dropso_editorial_dtc";
-  if (value === "cosmos-boutique") return "cosmos_boutique";
+  if (value === "maison-bento" || value === "maison") return "maison_bento";
+  if (value === "nars-atelier" || value === "nars" || value === "beauty") return "nars_atelier";
+  if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
+  if (value === "cosmos-boutique" || value === "auto-parts" || value === "auto_parts") return "cosmos_boutique";
   if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;
 }

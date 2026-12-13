@@ -20,13 +20,14 @@ import LandingExpressFunnelView from "@/theme/components/landing/LandingExpressF
 import StoreLandingHeader from "@/theme/components/layout/StoreLandingHeader.astro";
 import StoreProductsGrid from "@/theme/components/product/StoreProductsGrid.astro";
 import LandingOrder from "@/theme/components/landing/LandingOrder.astro";
-import { storefrontPath } from "@wocart/storefront";
+import { getProductView, storefrontPath } from "@wocart/storefront";
 import { landingCatalog } from "@/theme/catalog/families/landing";
 import { theme00 } from "@/theme/theme";
 import { landingRead } from "@/theme/catalog/product/shared";
 import { imageSource } from "@/theme/utils/images";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
+import LandingTrustFaqMotion from "@/theme/components/motion/LandingTrustFaqMotion";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
 import {
   buildMotionPayload,
@@ -144,6 +145,12 @@ const vitrineProducts: ProductList[] = needsCatalogList
 const landingImageUrls = images
   .map((img) => imageSource(img.url, config.media, 900))
   .filter((img): img is string => Boolean(img));
+const resolvedScarcityOffer =
+  (builderConfig as { scarcityOffer?: ScarcityOfferConfig | null } | null)?.scarcityOffer ??
+  (landing as LandingPage & { scarcityOffer?: ScarcityOfferConfig | null }).scarcityOffer ??
+  null;
+const productView = landing.product ? getProductView(landing.product) : null;
+const policyHref = Astro.locals.store.href("/policies/returns");
 const motionPayload = resolvedMotionTemplate
   ? buildMotionPayload({
       template: resolvedMotionTemplate,
@@ -156,6 +163,8 @@ const motionPayload = resolvedMotionTemplate
       primaryProduct: landing.product,
       landingImages: landingImageUrls,
       productRoute: "product",
+      quantityBundles: effectiveQuantityBundles,
+      scarcityOffer: resolvedScarcityOffer,
     })
   : {};
 ---
@@ -176,6 +185,15 @@ const motionPayload = resolvedMotionTemplate
   preloadImages={images.slice(0, 2).map((image) => imageSource(image.url, config.media, 1080))}
 >
   {showStoreHeader && navMode !== "focused_funnel" && !isExpressMobile && <StoreLandingHeader />}
+  {navMode !== "focused_funnel" && !isCustomHtml && !isExpressMobile && (
+    <nav class="lp-breadcrumb" aria-label={content.ariaBreadcrumb ?? config.name}>
+      <a href={Astro.locals.store.href("/")}>{content.navHome}</a>
+      <span aria-hidden="true">/</span>
+      <a href={Astro.locals.store.href(storefrontPath("catalog"))}>{content.navProducts}</a>
+      <span aria-hidden="true">/</span>
+      <span>{landing.product?.name ?? landing.name}</span>
+    </nav>
+  )}
   <div
     data-niche={nichePreset.key}
     data-niche-hero={nichePreset.heroStyle}
@@ -196,16 +214,19 @@ const motionPayload = resolvedMotionTemplate
       currency={config.currencySymbol}
     />
   )}
-  </div>
-  {navMode !== "focused_funnel" && (
-    <nav class="lp-breadcrumb" aria-label={content.ariaBreadcrumb ?? config.name}>
-      <a href={Astro.locals.store.href("/")}>{content.navHome}</a>
-      <span aria-hidden="true">/</span>
-      <a href={Astro.locals.store.href(storefrontPath("catalog"))}>{content.navProducts}</a>
-      <span aria-hidden="true">/</span>
-      <span>{landing.product?.name ?? landing.name}</span>
-    </nav>
+  {!isCustomHtml && !isExpressMobile && !hasBuilderBlocks && resolvedMotionTemplate !== "editorial" && landing.product && !placedOrder && (
+    <LandingTrustFaqMotion
+      client:visible
+      mode="story"
+      content={content}
+      isRTL={Astro.locals.store.isRTL}
+      productName={landing.product.name}
+      basePrice={productView?.basePrice ?? landing.product.price}
+      comparePrice={landing.product.compareAtPrice ?? null}
+      currency={config.currencySymbol}
+    />
   )}
+  </div>
   {isCustomHtml && builderConfig?.customHtml ? (
     <LandingCustomHtmlView landing={landing} content={content} customHtml={builderConfig.customHtml} preview={preview} />
   ) : isExpressMobile && builderConfig ? (
@@ -226,6 +247,15 @@ const motionPayload = resolvedMotionTemplate
     </div>
   ) : (
     <Sections theme={landingCatalog} surface={surface} document={page} preview={preview} params={{ slug: landing.slug, surface: "landing", preview: preview ? "true" : undefined }} reads={reads} />
+  )}
+  {!isCustomHtml && !placedOrder && (
+    <LandingTrustFaqMotion
+      client:visible
+      mode="trust-faq"
+      content={content}
+      isRTL={Astro.locals.store.isRTL}
+      policyHref={policyHref}
+    />
   )}
   {((showMoreProducts && navMode !== "focused_funnel") || Boolean(showcaseParam)) && (
     <StoreProductsGrid
@@ -279,6 +309,9 @@ const motionPayload = resolvedMotionTemplate
     }
   }
   @media (max-width: 47.999rem) {
+    :global(main) {
+      padding-bottom: calc(5.5rem + var(--safe-bottom, 0px));
+    }
     :global(body[data-sticky-cta="visible"] .lp-floating-bar-root) {
       bottom: calc(var(--safe-bottom, 0px) + 5.25rem);
     }

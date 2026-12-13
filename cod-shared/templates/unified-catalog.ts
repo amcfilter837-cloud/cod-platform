@@ -1,0 +1,230 @@
+import {
+  STOREFRONT_THEMES,
+  STOREFRONT_THEME_REGISTRY,
+  type StorefrontThemeId,
+} from "../themes/registry";
+import {
+  NICHE_DESIGN_PRESETS,
+  NICHE_OPTION_SCHEMAS,
+  NICHE_PRESET_KEYS,
+  type NicheOptionSchema,
+  type NichePresetKey,
+} from "./niche-presets";
+import {
+  FRAMER_MOTION_BADGE,
+  type MotionBadgeLabel,
+  type MotionShowcaseComponentName,
+} from "./showcase-resolver";
+import {
+  STOREFRONT_TEMPLATES,
+  STOREFRONT_TEMPLATE_REGISTRY,
+  type ProductImageStagePreset,
+  type StorefrontTemplateKey,
+} from "./solene-3d-ring";
+
+export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
+  apparel: ["streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
+  perfume: ["nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
+  "home-appliances": ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
+  gaming: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
+  "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
+  fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
+  wellness: ["dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
+  cosmetics: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  eyewear: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  kids: ["auto_motion", "cosmos_boutique"],
+  food: ["dropso_editorial_dtc", "auto_motion"],
+  footwear: ["streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
+  accessories: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  general: ["auto_motion", "cosmos_boutique"],
+  trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
+  bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
+  gifts: ["dropso_editorial_dtc", "auto_motion"],
+  skincare: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  nails: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  "maison-bento": ["maison_bento", "hale_editorial_tryon", "auto_motion"],
+  "nars-atelier": ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  "streetwear-3d": ["streetwear_3d", "maison_bento", "urban_studio_editorial", "auto_motion"],
+};
+
+export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
+  cosmos_boutique: ["general", "home-decor", "kids", "footwear"],
+  auto_motion: ["general", "apparel", "perfume", "electronics", "fitness"],
+  hale_editorial_tryon: ["apparel", "traditional-wear", "bridal", "trousseau"],
+  vitrine_360_showroom: ["watches", "eyewear", "perfume", "home-decor", "electronics"],
+  solene_3d_ring: ["watches", "eyewear", "accessories", "perfume", "bridal"],
+  urban_studio_editorial: ["apparel", "footwear", "gaming", "fitness", "streetwear-3d"],
+  velvetica_dark_lookbook: ["apparel", "traditional-wear", "trousseau"],
+  dropso_editorial_dtc: ["electronics", "home-appliances", "fitness", "wellness", "gifts", "food"],
+  maison_bento: ["maison-bento", "apparel", "streetwear-3d"],
+  nars_atelier: ["nars-atelier", "cosmetics", "skincare", "nails", "perfume"],
+  streetwear_3d: ["streetwear-3d", "apparel", "footwear"],
+};
+
+export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]> = {
+  cosmos_boutique: ["#FAFAFA", "#FFFFFF", "#111315", "#6366F1"],
+  auto_motion: ["#FAFAFA", "#FFFFFF", "#111315", "#10B981"],
+  hale_editorial_tryon: ["#FAF8F5", "#FFFFFF", "#1C1917", "#D97706"],
+  vitrine_360_showroom: ["#F8FAFC", "#FFFFFF", "#0F172A", "#38BDF8"],
+  solene_3d_ring: ["#FCFBF9", "#F4F0EA", "#1F1B16", "#9C7A44"],
+  urban_studio_editorial: ["#F5F5F4", "#FFFFFF", "#18181B", "#111111"],
+  velvetica_dark_lookbook: ["#191919", "#242424", "#F5F2EB", "#C8A96E"],
+  dropso_editorial_dtc: ["#FFFFFF", "#F7F7F8", "#111827", "#FCE7F3"],
+  maison_bento: ["#F6F4EF", "#FFFFFF", "#18181B", "#EDE9E0"],
+  nars_atelier: ["#FFFFFF", "#FAFAFA", "#0A0A0A", "#E5E5E5"],
+  streetwear_3d: ["#090A0D", "#12141A", "#F8FAFC", "#CCFF00"],
+};
+
+export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
+  "theme-00": ["general", "home-decor", "gifts"],
+  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d"],
+  "theme-02": ["electronics", "home-appliances", "gaming"],
+  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails"],
+  "theme-04": ["general", "electronics", "home-appliances", "fitness"],
+  "theme-05": ["gifts", "fitness", "wellness", "food"],
+};
+
+export const BASE_THEME_PALETTES: Record<StorefrontThemeId, readonly string[]> = {
+  "theme-00": ["#FFFFFF", "#F9FAFB", "#111827", "#4B5563"],
+  "theme-01": ["#FAF8F5", "#FEF3C7", "#111827", "#96742E"],
+  "theme-02": ["#F8FAFC", "#F1F5F9", "#0F172A", "#0284C7"],
+  "theme-03": ["#FFF1F2", "#FFFFFF", "#1F2937", "#F43F5E"],
+  "theme-04": ["#F4F4F5", "#FFFFFF", "#18181B", "#EA580C"],
+  "theme-05": ["#FFFFFF", "#FEF2F2", "#111827", "#DC2626"],
+};
+
+export const BASE_THEME_STAGE_PRESET: Record<StorefrontThemeId, ProductImageStagePreset> = {
+  "theme-00": "geometric-crisp",
+  "theme-01": "lookbook-3-4",
+  "theme-02": "dtc-minimal",
+  "theme-03": "nars-atelier",
+  "theme-04": "geometric-crisp",
+  "theme-05": "dtc-minimal",
+};
+
+export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: string; en: string }> = {
+  apparel: { ar: "ملابس وأزياء", fr: "Mode & Vêtements", en: "Apparel & Fashion" },
+  "traditional-wear": { ar: "لباس تقليدي وقفطان", fr: "Tenues Traditionnelles", en: "Traditional Wear & Caftans" },
+  perfume: { ar: "دار العطور الفاخرة", fr: "Haute Parfumerie", en: "Haute Parfumerie" },
+  electronics: { ar: "إلكترونيات وتقنية", fr: "Électronique & Tech", en: "Electronics & Tech" },
+  "home-appliances": { ar: "أجهزة كهرومنزلية", fr: "Électroménager", en: "Home Appliances" },
+  gaming: { ar: "ألعاب وتجهيزات الغيمنغ", fr: "Gaming & Esports", en: "Gaming & Esports" },
+  "home-decor": { ar: "أثاث وديكور منزلي", fr: "Maison & Décoration", en: "Home & Decor" },
+  fitness: { ar: "المكملات والرياضة", fr: "Fitness & Nutrition", en: "Fitness & Nutrition" },
+  wellness: { ar: "العافية والزيوت العطرية", fr: "Bien-être & Aromathérapie", en: "Wellness & Aromatherapy" },
+  cosmetics: { ar: "مكياج وتجميل", fr: "Cosmétiques & Maquillage", en: "Cosmetics & Makeup" },
+  watches: { ar: "ساعات فاخرة", fr: "Montres de Luxe", en: "Luxury Watches" },
+  eyewear: { ar: "نظارات وبصريات", fr: "Lunettes & Optique", en: "Eyewear & Optics" },
+  kids: { ar: "أطفال ومواليد", fr: "Enfants & Bébés", en: "Kids & Baby" },
+  food: { ar: "مأكولات ومقاهي", fr: "Gastronomie & Café", en: "Food & Gourmet" },
+  footwear: { ar: "أحذية وسنيكرز", fr: "Chaussures & Sneakers", en: "Footwear & Sneakers" },
+  accessories: { ar: "إكسسوارات وحقائب", fr: "Accessoires & Sacs", en: "Accessories & Bags" },
+  general: { ar: "متجر عام", fr: "Boutique Générale", en: "General Store" },
+  trousseau: { ar: "جهاز العروس واللانجري", fr: "Trousseau & Lingerie", en: "Bridal Trousseau" },
+  bridal: { ar: "فساتين الأعراس", fr: "Robes de Mariée", en: "Bridal & Wedding" },
+  gifts: { ar: "صناديق الهدايا", fr: "Coffrets Cadeaux", en: "Gift Boxes" },
+  skincare: { ar: "العناية بالبشرة", fr: "Soins de la Peau", en: "Skincare & Serums" },
+  nails: { ar: "الأظافر المركبة", fr: "Faux Ongles", en: "Press-On Nails" },
+  "maison-bento": { ar: "ميزون بينتو التحريري", fr: "Maison Bento Éditorial", en: "Maison Bento Editorial" },
+  "nars-atelier": { ar: "أتيليه نارس للجمال", fr: "Nars Atelier Beauté", en: "Nars Atelier Beauty" },
+  "streetwear-3d": { ar: "ستريت وير 3D", fr: "Streetwear 3D", en: "Streetwear 3D" },
+};
+
+export type UnifiedCatalogKind = "template" | "niche" | "theme";
+
+export interface UnifiedCatalogEntry {
+  id: string;
+  kind: UnifiedCatalogKind;
+  key: string;
+  title: { ar: string; fr: string; en: string };
+  description: { ar: string; fr: string; en: string };
+  linkedNiches: readonly NichePresetKey[];
+  linkedTemplate: StorefrontTemplateKey;
+  swatches: readonly string[];
+  optionSchema: NicheOptionSchema;
+  motionBadge: MotionBadgeLabel;
+  motionComponent: MotionShowcaseComponentName;
+  stagePreset: ProductImageStagePreset;
+  previewQuery: string;
+}
+
+export function getUnifiedTemplatesCatalog(): UnifiedCatalogEntry[] {
+  const entries: UnifiedCatalogEntry[] = [];
+
+  for (const templateKey of STOREFRONT_TEMPLATES) {
+    const meta = STOREFRONT_TEMPLATE_REGISTRY[templateKey];
+    const linkedNiches = TEMPLATE_LINKED_NICHES[templateKey];
+    const primaryNiche = linkedNiches[0] ?? "general";
+
+    entries.push({
+      id: `template:${templateKey}`,
+      kind: "template",
+      key: templateKey,
+      title: meta.label,
+      description: meta.description,
+      linkedNiches,
+      linkedTemplate: templateKey,
+      swatches: TEMPLATE_SWATCHES[templateKey],
+      optionSchema: NICHE_OPTION_SCHEMAS[primaryNiche],
+      motionBadge: meta.motionBadge,
+      motionComponent: meta.motionComponent,
+      stagePreset: meta.stagePreset,
+      previewQuery: `?template=${encodeURIComponent(meta.previewParam)}`,
+    });
+  }
+
+  for (const nicheKey of NICHE_PRESET_KEYS) {
+    const preset = NICHE_DESIGN_PRESETS[nicheKey];
+    const recommendedTemplates = NICHE_RECOMMENDED_TEMPLATES[nicheKey];
+    const primaryTemplate = recommendedTemplates[0] ?? "auto_motion";
+    const templateMeta = STOREFRONT_TEMPLATE_REGISTRY[primaryTemplate];
+
+    entries.push({
+      id: `niche:${nicheKey}`,
+      kind: "niche",
+      key: nicheKey,
+      title: NICHE_PRESET_LABELS[nicheKey],
+      description: {
+        ar: `${preset.heroStyle} • ${templateMeta.label.ar}`,
+        fr: `${preset.heroStyle} • ${templateMeta.label.fr}`,
+        en: `${preset.heroStyle} • ${templateMeta.label.en}`,
+      },
+      linkedNiches: [nicheKey],
+      linkedTemplate: primaryTemplate,
+      swatches: [preset.bg, preset.surface, preset.ink, preset.accent],
+      optionSchema: preset.optionSchema,
+      motionBadge: FRAMER_MOTION_BADGE,
+      motionComponent: preset.motionComponent,
+      stagePreset: templateMeta.stagePreset,
+      previewQuery: `?niche=${encodeURIComponent(nicheKey)}`,
+    });
+  }
+
+  for (const themeId of STOREFRONT_THEMES) {
+    const meta = STOREFRONT_THEME_REGISTRY[themeId];
+    const linkedNiches = BASE_THEME_LINKED_NICHES[themeId];
+    const primaryNiche = linkedNiches[0] ?? "general";
+    const recommendedTemplate = NICHE_RECOMMENDED_TEMPLATES[primaryNiche]?.[0] ?? "auto_motion";
+
+    entries.push({
+      id: `theme:${themeId}`,
+      kind: "theme",
+      key: themeId,
+      title: meta.name,
+      description: meta.description,
+      linkedNiches,
+      linkedTemplate: recommendedTemplate,
+      swatches: BASE_THEME_PALETTES[themeId],
+      optionSchema: NICHE_OPTION_SCHEMAS[primaryNiche],
+      motionBadge: meta.motionBadge,
+      motionComponent: meta.motionComponent,
+      stagePreset: BASE_THEME_STAGE_PRESET[themeId],
+      previewQuery: `?theme=${encodeURIComponent(themeId)}`,
+    });
+  }
+
+  return entries;
+}

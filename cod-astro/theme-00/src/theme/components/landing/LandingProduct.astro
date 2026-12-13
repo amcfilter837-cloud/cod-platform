@@ -23,8 +23,8 @@ const filled = stats ? Math.round(stats.avgRating) : 0;
     <div class="landing-product">
       <h1 class="landing-product-name">{product.name}</h1>
       <p class="landing-product-price">
-        <span class:list={["price", view.hasDiscount && "is-sale"]}>{formatAmount(view.basePrice)}<span class="price-cur">{config.currencySymbol}</span></span>
-        {view.hasDiscount && view.comparePrice != null && <span class="price-was">{formatAmount(view.comparePrice)} {config.currencySymbol}</span>}
+        <span class:list={["price", view.hasDiscount && "is-sale"]} dir="ltr">{formatAmount(view.basePrice)}<span class="price-cur">{config.currencySymbol}</span></span>
+        {view.hasDiscount && view.comparePrice != null && <span class="price-was" dir="ltr">{formatAmount(view.comparePrice)} {config.currencySymbol}</span>}
       </p>
       {stats && (
         <p class="landing-product-stars" role="img" aria-label={message(content, "ariaStarRating", { count: filled }, locale)}>

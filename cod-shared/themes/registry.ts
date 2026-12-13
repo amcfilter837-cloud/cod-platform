@@ -12,7 +12,7 @@ import {
  * - theme-01: Fashion, Apparel & Footwear (Lookbook & Portrait)
  * - theme-02: Electronics, Smartphones & Home Appliances (Specs & Warranty)
  * - theme-03: Cosmetics, Skincare & Fragrances (Beauty Routine & Audio Reviews)
- * - theme-04: Auto Spare Parts, Tools & Hardware (High Density Catalog)
+ * - theme-04: High-Density Catalog & Wholesale (Quick Filters & Bulk Packs)
  * - theme-05: Direct-Response COD Funnel & Single Product (Urgency & Instant Order)
  */
 
@@ -123,14 +123,14 @@ export const STOREFRONT_THEME_REGISTRY: Record<StorefrontThemeId, StorefrontThem
   "theme-04": {
     id: "theme-04",
     name: {
-      en: "Auto Spare Parts & Tools",
-      fr: "Pièces Auto, Outillage & Bricolage",
-      ar: "قطع غيار سيارات ولواحقها وعتاد",
+      en: "High-Density Catalog & Wholesale",
+      fr: "Catalogue Haute Densité & Gros",
+      ar: "كتالوج عالي الكثافة والجملة",
     },
     description: {
-      en: "High-density catalog with vehicle compatibility search and wholesale packs.",
-      fr: "Catalogue haute densité avec recherche par modèle de véhicule et packs d'atelier.",
-      ar: "تصفح كثيف للمخزون مع البحث بتوافق السيارات وموديلاتها وباقات الورشات بالجملة.",
+      en: "High-density catalog with quick spec filters and wholesale packs.",
+      fr: "Catalogue haute densité avec filtres rapides et packs de gros.",
+      ar: "تصفح كثيف للمخزون مع البحث السريع بالمواصفات وباقات الجملة.",
     },
     defaultPort: 4325,
     motionEnabled: true,

@@ -297,6 +297,8 @@ src/theme/
 │   │   ├── ProductDetailContent.astro
 │   │   ├── ReviewsList.astro
 │   │   └── ReviewForm.astro
+│   ├── motion/
+│   │   └── LandingTrustFaqMotion.tsx ← landing page storytelling & COD trust/FAQ
 │   ├── order/
 │   │   ├── OrderForm.astro
 │   │   ├── VariantSelector.astro

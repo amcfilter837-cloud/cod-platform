@@ -109,8 +109,7 @@ const rootStyle = [
         <strong class="lp-ex-sticky-name">{heroTitle}</strong>
       </div>
       <div class="lp-ex-sticky-row">
-        <span class="lp-ex-stars">★★★★☆ (4.0)</span>
-        {primaryPrice && <strong class="lp-ex-sticky-price">{primaryPrice}</strong>}
+        {view && <strong class="lp-ex-sticky-price num" dir="ltr">{primaryPrice}</strong>}
       </div>
     </div>
   )}
@@ -125,10 +124,10 @@ const rootStyle = [
       {heroSub && <p class="lp-ex-sub">{heroSub}</p>}
 
       <div class="lp-ex-price-meta">
-        <span class="lp-ex-stars">★★★★☆ (4.0)</span>
-        <div class="lp-ex-prices">
-          {comparePrice && <del class="lp-ex-old-price">{comparePrice}</del>}
-          {primaryPrice && <strong class="lp-ex-price">{primaryPrice}</strong>}
+        <span class="lp-ex-stars">{content.lpValueCod}</span>
+        <div class="lp-ex-prices" dir="ltr">
+          {comparePrice && <del class="lp-ex-old-price num">{comparePrice}</del>}
+          {primaryPrice && <strong class="lp-ex-price num">{primaryPrice}</strong>}
         </div>
       </div>
 

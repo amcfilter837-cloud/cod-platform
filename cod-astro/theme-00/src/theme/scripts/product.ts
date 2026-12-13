@@ -375,6 +375,9 @@ export function initProductPage(): () => void {
     document.querySelectorAll<HTMLElement>("#price-display-desktop, #price-display-mobile").forEach((el) => {
       el.innerHTML = `${formatAmount(currentPrice)}&nbsp;<span style="font-size:.6em;font-weight:700">${cur}</span>`;
     });
+    document.querySelectorAll<HTMLElement>("[data-lp-live-price]").forEach((el) => {
+      el.textContent = formatCurrency(itemTotal ?? currentPrice, cur);
+    });
     // The sticky bar is the order in short: what the chosen quantity, offer
     // and code cost, as the summary says it — never the price of one piece.
     // Under quantity pricing it keeps its figure until the server answers.
@@ -1006,7 +1009,9 @@ export function initProductPage(): () => void {
         const variantLabel =
           (document.getElementById("variant-label-input") as HTMLInputElement | null)?.value?.trim() ?? "";
         const bundleLabel =
-          document.querySelector<HTMLElement>("[data-quantity-bundle-tier].is-on [data-bundle-label], .offer-card.is-on .offer-title")?.textContent?.trim() ?? "";
+          document.querySelector<HTMLElement>(
+            ".tier-tile.is-selected .tier-name, [data-quantity-bundle-tier].is-on [data-bundle-label], .offer-card.is-on .offer-title",
+          )?.textContent?.trim() ?? "";
         const optionLabel = [variantLabel, bundleLabel].filter(Boolean).join(" · ");
         window.sessionStorage.setItem(
           "wocart_last_cod_summary",

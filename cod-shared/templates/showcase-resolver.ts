@@ -20,6 +20,9 @@ export type ShowcaseType =
   | "urban_studio_editorial"
   | "velvetica_dark_lookbook"
   | "dropso_editorial_dtc"
+  | "maison_bento"
+  | "nars_atelier"
+  | "streetwear_3d"
   | "fitness"
   | "grid";
 
@@ -44,6 +47,9 @@ export type MotionShowcaseComponentName =
   | "UrbanStudioStorefrontMotion"
   | "VelveticaDarkLookbookMotion"
   | "DropsoEditorialDtcMotion"
+  | "MaisonBentoMotion"
+  | "NarsAtelierMotion"
+  | "Streetwear3dMotion"
   | "FitnessMotion";
 
 export interface MotionBadgeLabel {
@@ -125,6 +131,9 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   urban_studio_editorial: "UrbanStudioStorefrontMotion",
   velvetica_dark_lookbook: "VelveticaDarkLookbookMotion",
   dropso_editorial_dtc: "DropsoEditorialDtcMotion",
+  maison_bento: "MaisonBentoMotion",
+  nars_atelier: "NarsAtelierMotion",
+  streetwear_3d: "Streetwear3dMotion",
   fitness: "FitnessMotion",
   grid: "EditorialShowcaseMotion",
 };
@@ -178,6 +187,9 @@ export function resolveCategoryShowcaseType(
   if (c.includes("urban_studio_editorial") || c.includes("urban-studio-editorial")) return "urban_studio_editorial";
   if (c.includes("velvetica_dark_lookbook") || c.includes("velvetica-dark-lookbook")) return "velvetica_dark_lookbook";
   if (c.includes("dropso_editorial_dtc") || c.includes("dropso-editorial-dtc")) return "dropso_editorial_dtc";
+  if (c.includes("maison_bento") || c.includes("maison-bento")) return "maison_bento";
+  if (c.includes("nars_atelier") || c.includes("nars-atelier")) return "nars_atelier";
+  if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (
     c.includes("trousseau_lingerie") ||

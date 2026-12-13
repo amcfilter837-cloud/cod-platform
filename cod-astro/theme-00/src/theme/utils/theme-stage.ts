@@ -9,6 +9,9 @@ export const THEME_LAYOUT_KEYS = [
   "urban-studio",
   "velvetica-dark",
   "dropso",
+  "maison-bento",
+  "nars-atelier",
+  "streetwear-3d",
   "auto_motion",
 ] as const;
 
@@ -19,7 +22,10 @@ export type ProductStagePreset =
   | "orbit-3d"
   | "lookbook-3-4"
   | "geometric-crisp"
-  | "dtc-minimal";
+  | "dtc-minimal"
+  | "maison-bento"
+  | "nars-atelier"
+  | "streetwear-3d";
 
 export interface ThemeStageVars {
   bg: string;
@@ -68,6 +74,31 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   dropso: "dropso",
   dropso_editorial_dtc: "dropso",
   "dropso-editorial-dtc": "dropso",
+  "maison-bento": "maison-bento",
+  maison_bento: "maison-bento",
+  maison: "maison-bento",
+  "nars-atelier": "nars-atelier",
+  nars_atelier: "nars-atelier",
+  nars: "nars-atelier",
+  beauty: "nars-atelier",
+  cosmetics: "nars-atelier",
+  cosmetics_makeup: "nars-atelier",
+  cosmetics_swatch_studio: "nars-atelier",
+  cosmetics_swatch_studio_motion: "nars-atelier",
+  skincare: "nars-atelier",
+  skincare_ritual: "nars-atelier",
+  perfume: "nars-atelier",
+  perfumes: "nars-atelier",
+  perfume_atelier: "nars-atelier",
+  perfume_atelier_motion: "nars-atelier",
+  beauty_perfumes_salons: "nars-atelier",
+  "streetwear-3d": "streetwear-3d",
+  streetwear_3d: "streetwear-3d",
+  streetwear: "streetwear-3d",
+  fashion: "streetwear-3d",
+  apparel: "streetwear-3d",
+  "casual-streetwear": "streetwear-3d",
+  casual_streetwear: "streetwear-3d",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",
 };
@@ -192,6 +223,57 @@ export const THEME_LAYOUT_PRESETS: Record<ThemeLayoutKey, ThemeLayoutPreset> = {
       accent: "#111827",
     },
   },
+  "maison-bento": {
+    layoutKey: "maison-bento",
+    stagePreset: "maison-bento",
+    isDark: false,
+    cardAspect: "4 / 5",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#F6F4EF",
+      surface: "#FFFFFF",
+      border: "rgba(24, 24, 27, 0.09)",
+      spotlight: "radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(244, 241, 234, 0.85) 72%, #EDE9E0 100%)",
+      frameRadius: "1.25rem",
+      frameShadow: "0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 32px -16px rgba(24, 24, 27, 0.08)",
+      ink: "#18181B",
+      accent: "#18181B",
+    },
+  },
+  "nars-atelier": {
+    layoutKey: "nars-atelier",
+    stagePreset: "nars-atelier",
+    isDark: false,
+    cardAspect: "3 / 4",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#FFFFFF",
+      surface: "#FAFAFA",
+      border: "rgba(10, 10, 10, 0.1)",
+      spotlight: "linear-gradient(180deg, #FAFAFA 0%, #FFFFFF 100%)",
+      frameRadius: "0.25rem",
+      frameShadow: "none",
+      ink: "#0A0A0A",
+      accent: "#0A0A0A",
+    },
+  },
+  "streetwear-3d": {
+    layoutKey: "streetwear-3d",
+    stagePreset: "streetwear-3d",
+    isDark: true,
+    cardAspect: "3 / 4",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#090A0D",
+      surface: "#12141A",
+      border: "rgba(255, 255, 255, 0.14)",
+      spotlight: "radial-gradient(circle at 50% 42%, rgba(204, 255, 0, 0.14) 0%, rgba(18, 20, 26, 0.96) 68%, #090A0D 100%)",
+      frameRadius: "0.75rem",
+      frameShadow: "0 28px 64px -18px rgba(0, 0, 0, 0.85)",
+      ink: "#F8FAFC",
+      accent: "#CCFF00",
+    },
+  },
   auto_motion: {
     layoutKey: "auto_motion",
     stagePreset: "dtc-minimal",
@@ -232,6 +314,14 @@ export function resolveStoreThemeLayout(
     builderTemplateId: opts?.builderTemplateId,
   });
   const key = resolveThemeLayoutKey(effectiveTemplate);
+  if (key === "cosmos-boutique" && !url.searchParams.get("template")) {
+    const cfg = config as StoreConfig & { storeSector?: string };
+    const nicheCandidate = url.searchParams.get("niche") ?? cfg.storeSector;
+    const nicheLayoutKey = nicheCandidate ? resolveThemeLayoutKey(nicheCandidate) : null;
+    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d") {
+      return THEME_LAYOUT_PRESETS[nicheLayoutKey];
+    }
+  }
   return THEME_LAYOUT_PRESETS[key];
 }
 

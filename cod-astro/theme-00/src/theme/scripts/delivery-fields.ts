@@ -154,9 +154,14 @@ export function paintDeliveryOptionPrices(
 ): void {
   const homeFee = rateFor(rates, wilayaId, "home");
   const stopDeskFee = rateFor(rates, wilayaId, "stop_desk");
+  const hasAnyFee = Number.isFinite(homeFee) || Number.isFinite(stopDeskFee);
   const hasBothFees = Number.isFinite(homeFee) && Number.isFinite(stopDeskFee);
   const diff = hasBothFees ? Math.abs(homeFee - stopDeskFee) : 0;
   const cheaperMode = hasBothFees && diff > 0 ? (stopDeskFee < homeFee ? "stop_desk" : "home") : null;
+
+  document.querySelectorAll<HTMLElement>("[data-delivery-wilaya-hint]").forEach((hint) => {
+    hint.hidden = Boolean(wilayaId) && hasAnyFee;
+  });
 
   document.querySelectorAll<HTMLElement>("[data-delivery-price]").forEach((el) => {
     const mode = el.dataset.deliveryPrice === "stop_desk" ? "stop_desk" : "home";

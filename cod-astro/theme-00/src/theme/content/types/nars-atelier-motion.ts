@@ -1,0 +1,22 @@
+export type NarsAtelierMotionStrings = {
+  narsAtelierEyebrow: string;
+  narsAtelierAngleFront: string;
+  narsAtelierAngleSwatch: string;
+  narsAtelierAngleTexture: string;
+  narsAtelierAngleDetail: string;
+  narsAtelierZoomAria: string;
+  narsAtelierBundleTitle: string;
+  narsAtelierSummaryTitle: string;
+  narsAtelierSummaryTotal: string;
+  narsAtelierSummarySaved: string;
+  narsAtelierOrderCta: string;
+  narsAtelierCodBadge: string;
+  narsAtelierCatalogTitle: string;
+  narsAtelierFilterAll: string;
+  narsAtelierViewProduct: string;
+  narsAtelierPrevAngleAria: string;
+  narsAtelierNextAngleAria: string;
+  narsAtelierFormulaCue: string;
+  narsAtelierFinishCue: string;
+  narsAtelierDeliveryCue: string;
+};

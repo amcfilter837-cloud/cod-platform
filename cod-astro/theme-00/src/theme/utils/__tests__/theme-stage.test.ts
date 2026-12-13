@@ -1,8 +1,10 @@
 /// <reference types="vitest/globals" />
 
+import type { StoreConfig } from "@wocart/storefront";
 import {
   THEME_LAYOUT_KEYS,
   THEME_LAYOUT_PRESETS,
+  resolveStoreThemeLayout,
   resolveThemeLayoutKey,
   themeStageStyleString,
 } from "../theme-stage";
@@ -16,7 +18,54 @@ describe("theme-stage resolver", () => {
     expect(resolveThemeLayoutKey("urban_studio_editorial")).toBe("urban-studio");
     expect(resolveThemeLayoutKey("velvetica_dark_lookbook")).toBe("velvetica-dark");
     expect(resolveThemeLayoutKey("dropso_editorial_dtc")).toBe("dropso");
+    expect(resolveThemeLayoutKey("maison-bento")).toBe("maison-bento");
+    expect(resolveThemeLayoutKey("maison_bento")).toBe("maison-bento");
+    expect(resolveThemeLayoutKey("maison")).toBe("maison-bento");
+    expect(resolveThemeLayoutKey("nars-atelier")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("nars_atelier")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("nars")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("cosmetics")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("beauty")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("skincare")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("perfume")).toBe("nars-atelier");
+    expect(resolveThemeLayoutKey("streetwear-3d")).toBe("streetwear-3d");
+    expect(resolveThemeLayoutKey("streetwear_3d")).toBe("streetwear-3d");
+    expect(resolveThemeLayoutKey("streetwear")).toBe("streetwear-3d");
+    expect(resolveThemeLayoutKey("fashion")).toBe("streetwear-3d");
+    expect(resolveThemeLayoutKey("apparel")).toBe("streetwear-3d");
+    expect(resolveThemeLayoutKey("casual-streetwear")).toBe("streetwear-3d");
     expect(resolveThemeLayoutKey("auto_motion")).toBe("auto_motion");
+  });
+
+  it("binds fashion and apparel niches to streetwear-3d by default while respecting explicit templates", () => {
+    const baseCfg = {
+      id: "store-1",
+      name: "Fashion Test",
+      currencySymbol: "DZD",
+      lang: "ar",
+    } as unknown as StoreConfig;
+
+    expect(
+      resolveStoreThemeLayout(new URL("https://example.com/?niche=fashion"), baseCfg).layoutKey,
+    ).toBe("streetwear-3d");
+    expect(
+      resolveStoreThemeLayout(
+        new URL("https://example.com/"),
+        { ...baseCfg, storeSector: "apparel" } as StoreConfig,
+      ).layoutKey,
+    ).toBe("streetwear-3d");
+    expect(
+      resolveStoreThemeLayout(
+        new URL("https://example.com/?niche=fashion&template=maison-bento"),
+        baseCfg,
+      ).layoutKey,
+    ).toBe("maison-bento");
+    expect(
+      resolveStoreThemeLayout(
+        new URL("https://example.com/"),
+        { ...baseCfg, storeSector: "fashion", themeLayout: "maison-bento" } as StoreConfig,
+      ).layoutKey,
+    ).toBe("maison-bento");
   });
 
   it("keeps auto-parts permanently removed and falls back to cosmos-boutique", () => {
@@ -34,6 +83,18 @@ describe("theme-stage resolver", () => {
     expect(THEME_LAYOUT_PRESETS["hale-try-on"].cardAspect).toBe("3 / 4");
     expect(THEME_LAYOUT_PRESETS["cosmos-boutique"].stagePreset).toBe("geometric-crisp");
     expect(THEME_LAYOUT_PRESETS["urban-studio"].stagePreset).toBe("geometric-crisp");
+    expect(THEME_LAYOUT_PRESETS["maison-bento"].stagePreset).toBe("maison-bento");
+    expect(THEME_LAYOUT_PRESETS["maison-bento"].isDark).toBe(false);
+    expect(THEME_LAYOUT_PRESETS["maison-bento"].stageVars.bg).toBe("#F6F4EF");
+    expect(THEME_LAYOUT_PRESETS["nars-atelier"].stagePreset).toBe("nars-atelier");
+    expect(THEME_LAYOUT_PRESETS["nars-atelier"].isDark).toBe(false);
+    expect(THEME_LAYOUT_PRESETS["nars-atelier"].stageVars.bg).toBe("#FFFFFF");
+    expect(THEME_LAYOUT_PRESETS["nars-atelier"].stageVars.ink).toBe("#0A0A0A");
+    expect(THEME_LAYOUT_PRESETS["nars-atelier"].stageVars.frameShadow).toBe("none");
+    expect(THEME_LAYOUT_PRESETS["streetwear-3d"].stagePreset).toBe("streetwear-3d");
+    expect(THEME_LAYOUT_PRESETS["streetwear-3d"].isDark).toBe(true);
+    expect(THEME_LAYOUT_PRESETS["streetwear-3d"].stageVars.bg).toBe("#090A0D");
+    expect(THEME_LAYOUT_PRESETS["streetwear-3d"].stageVars.accent).toBe("#CCFF00");
 
     for (const key of THEME_LAYOUT_KEYS) {
       const style = themeStageStyleString(THEME_LAYOUT_PRESETS[key]);

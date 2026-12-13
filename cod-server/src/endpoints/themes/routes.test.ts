@@ -18,6 +18,7 @@ vi.mock("@/db", () => ({
 
 vi.mock("../../../../cod-shared/queries/stores", () => ({
   getStore: vi.fn(),
+  getStorePresentation: vi.fn(),
   updateStore: vi.fn(),
 }));
 
