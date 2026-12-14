@@ -14,8 +14,11 @@ import {
 import { formatAmount } from "@/theme/utils/money";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import type { StoreFrontContent } from "@/theme/content/types";
+import type { AtelierEditorialContent } from "@/theme/content/types/atelier-editorial-motion";
 import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
-import { arAtelierEditorialMotion } from "@/theme/content/ar/atelier-editorial-motion";
+import { arAtelierEditorialMotion, atelierEditorialContentAr } from "@/theme/content/ar/atelier-editorial-motion";
+import { atelierEditorialContentEn } from "@/theme/content/en/atelier-editorial-motion";
+import { atelierEditorialContentFr } from "@/theme/content/fr/atelier-editorial-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
 import {
@@ -79,6 +82,8 @@ export interface AtelierEditorialMotionProps {
   product?: AtelierEditorialPrimaryProduct | null;
   products?: AtelierEditorialCatalogItem[];
   content?: StoreFrontContent;
+  atelierContent?: AtelierEditorialContent;
+  locale?: "ar" | "en" | "fr";
   isRTL?: boolean;
   currency?: string;
   storeName?: string;
@@ -149,6 +154,8 @@ export const AtelierEditorialMotion: React.FC<AtelierEditorialMotionProps> = ({
   product = null,
   products = [],
   content,
+  atelierContent,
+  locale,
   isRTL = true,
   currency = "DZD",
   storeName = "",
@@ -160,6 +167,12 @@ export const AtelierEditorialMotion: React.FC<AtelierEditorialMotionProps> = ({
     () => ({ ...arOffers, ...arOrderForm, ...arAtelierEditorialMotion, ...content }),
     [content],
   );
+  const resolvedAtelierContent = useMemo<AtelierEditorialContent>(() => {
+    if (atelierContent) return atelierContent;
+    if (locale === "fr") return atelierEditorialContentFr;
+    if (locale === "en" || !isRTL) return atelierEditorialContentEn;
+    return atelierEditorialContentAr;
+  }, [atelierContent, locale, isRTL]);
 
   const [viewMode, setViewMode] = useState<AtelierViewMode>("editorial");
   const [activeCatalogOverride, setActiveCatalogOverride] = useState<AtelierEditorialCatalogItem | null>(null);
@@ -495,7 +508,7 @@ export const AtelierEditorialMotion: React.FC<AtelierEditorialMotionProps> = ({
           <div className="flex items-center gap-2 min-w-0">
             <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase truncate">
-              {storeName || c.atelierEditorialEyebrow}
+              {storeName || resolvedAtelierContent.brandName || c.atelierEditorialEyebrow}
             </span>
           </div>
 

@@ -1,4 +1,48 @@
-import type { AtelierEditorialMotionStrings } from "../types/atelier-editorial-motion";
+import type { AtelierEditorialContent, AtelierEditorialMotionStrings } from "../types/atelier-editorial-motion";
+
+export const atelierEditorialContentAr: AtelierEditorialContent = {
+  brandName: "Atelier",
+  modes: {
+    editorialLabel: "العرض التحريري",
+    collectionLabel: "المجموعة",
+  },
+  searchPlaceholder: "ابحث في المجموعة...",
+  filterAllLabel: "الكل",
+  favoritesLabel: "المفضلة",
+  cartLabel: "الحقيبة",
+  colorLabel: "اللون",
+  angleLabels: {
+    silhouette: "التصميم الكامل",
+    leatherTexture: "ملمس الجلد",
+    craftsmanship: "تفاصيل الصناعة",
+    interior: "التصميم الداخلي",
+    onModel: "إطلالة",
+  },
+  editorialStoryLabel: "قصة القطعة",
+  detailsAccordionLabel: "الخامات والأبعاد",
+  scarcityBadge: "إصدار محدود متوفر",
+  bundles: {
+    title: "عروض الكميات",
+    inheritLabel: "باقة افتراضية",
+    customLabel: "باقة مخصصة",
+    disabledLabel: "قطعة واحدة",
+  },
+  cod: {
+    wilayaPlaceholder: "اختر الولاية (69 ولاية)",
+    communePlaceholder: "اختر البلدية",
+    domicileLabel: "توصيل للمنزل (Domicile)",
+    stopDeskLabel: "توصيل للمكتب (Stop-Desk)",
+    currencyCode: "DZD",
+    phonePlaceholder: "رقم الهاتف (05 / 06 / 07)",
+    invalidPhoneMessage: "يرجى إدخال رقم هاتف جزائري صحيح من 10 أرقام",
+    submitOrderLabel: "تأكيد الطلب عند الاستلام",
+    postOrderSummaryTitle: "ملخص طلبك",
+  },
+  quickBar: {
+    homeLabel: "الرئيسية",
+    contactLabel: "تواصل معنا",
+  },
+};
 
 export const arAtelierEditorialMotion: AtelierEditorialMotionStrings = {
   atelierEditorialEyebrow: "إصدار أتيليه • مجلة الموضة",

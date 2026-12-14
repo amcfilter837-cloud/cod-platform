@@ -6,7 +6,7 @@ export const ATELIER_VIEWPORT = {
 };
 
 export const ATELIER_TRANSITION: Transition = {
-  duration: 0.4,
+  duration: 0.42,
   ease: [0.22, 1, 0.36, 1],
 };
 
@@ -20,8 +20,8 @@ export function createAtelierStageVariants(reducedMotion: boolean): Variants {
   }
 
   return {
-    initial: { opacity: 0, scale: 0.985, y: 10 },
+    initial: { opacity: 0, scale: 0.99, y: 10 },
     animate: { opacity: 1, scale: 1, y: 0, transition: ATELIER_TRANSITION },
-    exit: { opacity: 0, scale: 0.99, y: -8, transition: { duration: 0.22 } },
+    exit: { opacity: 0, scale: 0.99, y: -8, transition: { duration: 0.24 } },
   };
 }

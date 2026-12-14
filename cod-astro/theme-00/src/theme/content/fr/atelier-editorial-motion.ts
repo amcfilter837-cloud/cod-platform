@@ -1,4 +1,48 @@
-import type { AtelierEditorialMotionStrings } from "../types/atelier-editorial-motion";
+import type { AtelierEditorialContent, AtelierEditorialMotionStrings } from "../types/atelier-editorial-motion";
+
+export const atelierEditorialContentFr: AtelierEditorialContent = {
+  brandName: "Atelier",
+  modes: {
+    editorialLabel: "Éditorial",
+    collectionLabel: "Collection",
+  },
+  searchPlaceholder: "Rechercher dans la collection...",
+  filterAllLabel: "Tout",
+  favoritesLabel: "Favoris",
+  cartLabel: "Panier",
+  colorLabel: "Couleur",
+  angleLabels: {
+    silhouette: "Silhouette",
+    leatherTexture: "Texture du cuir",
+    craftsmanship: "Savoir-faire",
+    interior: "Intérieur",
+    onModel: "Porté",
+  },
+  editorialStoryLabel: "Histoire éditoriale",
+  detailsAccordionLabel: "Matières et dimensions",
+  scarcityBadge: "Édition limitée disponible",
+  bundles: {
+    title: "Offres par quantité",
+    inheritLabel: "Offre par défaut",
+    customLabel: "Offre personnalisée",
+    disabledLabel: "À l'unité",
+  },
+  cod: {
+    wilayaPlaceholder: "Choisir la Wilaya (69 Wilayas)",
+    communePlaceholder: "Choisir la Commune",
+    domicileLabel: "Livraison à domicile (Domicile)",
+    stopDeskLabel: "Point relais / Stop-Desk",
+    currencyCode: "DZD",
+    phonePlaceholder: "Téléphone (05 / 06 / 07)",
+    invalidPhoneMessage: "Veuillez saisir un numéro algérien valide à 10 chiffres",
+    submitOrderLabel: "Confirmer la commande COD",
+    postOrderSummaryTitle: "Récapitulatif de commande",
+  },
+  quickBar: {
+    homeLabel: "الرئيسية",
+    contactLabel: "تواصل معنا",
+  },
+};
 
 export const frAtelierEditorialMotion: AtelierEditorialMotionStrings = {
   atelierEditorialEyebrow: "ÉDITION ATELIER • MAGAZINE",

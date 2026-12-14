@@ -1,14 +1,14 @@
 [data-template="atelier-editorial"] {
-  --atelier-canvas: #FAF8F5;
-  --atelier-paper: #FFFFFF;
-  --atelier-parchment: #EFECE6;
-  --atelier-ink: #181615;
-  --atelier-muted: #6B6560;
-  --atelier-accent: #8C6D46;
-  --atelier-hairline: rgba(24, 22, 21, 0.12);
-  --atelier-radius-none: 0px;
-  --atelier-radius-pill: 9999px;
-  --atelier-stage-min-h: clamp(340px, 58vh, 660px);
+  --atelier-bg-warm: #FAF8F5;
+  --atelier-bg-stage: #F3EFEA;
+  --atelier-surface-pure: #FFFFFF;
+  --atelier-border-hairline: #E6DFD6;
+  --atelier-ink-primary: #1C1917;
+  --atelier-ink-muted: #6E655F;
+  --atelier-accent-bordeaux: #4A1F28;
+  --atelier-radius-editorial: 0px;
+  --atelier-radius-pill: 999px;
+  --atelier-stage-min-h: clamp(340px, 60vh, 680px);
 }
 
 [data-template="atelier-editorial"] .atelier-product-image {
@@ -20,55 +20,58 @@
 }
 
 .atelier-editorial-shell {
-  background: var(--atelier-canvas);
-  color: var(--atelier-ink);
+  background: var(--atelier-bg-warm);
+  color: var(--atelier-ink-primary);
   overflow-x: clip;
 }
 
 .atelier-editorial-panel {
-  background: var(--atelier-paper);
-  border: 1px solid var(--atelier-hairline);
+  background: var(--atelier-surface-pure);
+  border: 1px solid var(--atelier-border-hairline);
+  border-radius: var(--atelier-radius-editorial);
 }
 
 .atelier-editorial-stage {
-  background: var(--atelier-parchment);
-  border: 1px solid var(--atelier-hairline);
+  background: var(--atelier-bg-stage);
+  border: 1px solid var(--atelier-border-hairline);
+  border-radius: var(--atelier-radius-editorial);
   min-height: var(--atelier-stage-min-h);
 }
 
 .atelier-editorial-tab {
   border-bottom: 2px solid transparent;
-  color: var(--atelier-muted);
+  color: var(--atelier-ink-muted);
 }
 
 .atelier-editorial-tab-active {
-  border-bottom: 2px solid var(--atelier-ink);
-  color: var(--atelier-ink);
+  border-bottom: 2px solid var(--atelier-ink-primary);
+  color: var(--atelier-ink-primary);
 }
 
 .atelier-editorial-cta {
-  background: var(--atelier-ink);
-  color: var(--atelier-canvas);
+  background: var(--atelier-accent-bordeaux);
+  color: var(--atelier-bg-warm);
+  border-radius: var(--atelier-radius-editorial);
 }
 
 .atelier-editorial-badge {
-  background: var(--atelier-parchment);
-  border: 1px solid var(--atelier-hairline);
-  color: var(--atelier-ink);
+  background: var(--atelier-bg-stage);
+  border: 1px solid var(--atelier-border-hairline);
+  color: var(--atelier-ink-primary);
 }
 
 .atelier-editorial-pill {
   border-radius: var(--atelier-radius-pill);
-  border: 1px solid var(--atelier-hairline);
-  background: var(--atelier-paper);
-  color: var(--atelier-ink);
+  border: 1px solid var(--atelier-border-hairline);
+  background: var(--atelier-surface-pure);
+  color: var(--atelier-ink-primary);
 }
 
 .atelier-editorial-pill-active {
   border-radius: var(--atelier-radius-pill);
-  border: 1px solid var(--atelier-ink);
-  background: var(--atelier-ink);
-  color: var(--atelier-canvas);
+  border: 1px solid var(--atelier-ink-primary);
+  background: var(--atelier-ink-primary);
+  color: var(--atelier-bg-warm);
 }
 
 @media (max-width: 390px) {

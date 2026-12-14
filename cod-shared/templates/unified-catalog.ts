@@ -22,6 +22,52 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export interface AtelierEditorialConfig {
+  id: "atelier-editorial";
+  name: string;
+  tier: "modern";
+  layout: "single-screen-editorial";
+  features: {
+    editorialAndCollectionModes: boolean;
+    noBentoCards: true;
+    interactiveAngles: boolean;
+    craftsmanshipAndInteriorViews: boolean;
+    fashionModelView: boolean;
+    collectionSearchAndFilter: boolean;
+    persistentFavorites: boolean;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const ATELIER_EDITORIAL_TEMPLATE: AtelierEditorialConfig = {
+  id: "atelier-editorial",
+  name: "Atelier Editorial",
+  tier: "modern",
+  layout: "single-screen-editorial",
+  features: {
+    editorialAndCollectionModes: true,
+    noBentoCards: true,
+    interactiveAngles: true,
+    craftsmanshipAndInteriorViews: true,
+    fashionModelView: true,
+    collectionSearchAndFilter: true,
+    persistentFavorites: true,
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export interface SoleBentoConfig {
   id: "sole-bento";
   name: string;

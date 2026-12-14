@@ -1,4 +1,48 @@
-import type { AtelierEditorialMotionStrings } from "../types/atelier-editorial-motion";
+import type { AtelierEditorialContent, AtelierEditorialMotionStrings } from "../types/atelier-editorial-motion";
+
+export const atelierEditorialContentEn: AtelierEditorialContent = {
+  brandName: "Atelier",
+  modes: {
+    editorialLabel: "Editorial",
+    collectionLabel: "Collection",
+  },
+  searchPlaceholder: "Search collection...",
+  filterAllLabel: "All",
+  favoritesLabel: "Favorites",
+  cartLabel: "Bag",
+  colorLabel: "Color",
+  angleLabels: {
+    silhouette: "Silhouette",
+    leatherTexture: "Leather Texture",
+    craftsmanship: "Craftsmanship",
+    interior: "Interior",
+    onModel: "On Model",
+  },
+  editorialStoryLabel: "Editorial Story",
+  detailsAccordionLabel: "Materials & Dimensions",
+  scarcityBadge: "Limited edition available",
+  bundles: {
+    title: "Quantity Bundles",
+    inheritLabel: "Default Bundle",
+    customLabel: "Custom Bundle",
+    disabledLabel: "Single Piece",
+  },
+  cod: {
+    wilayaPlaceholder: "Select Wilaya (69 Wilayas)",
+    communePlaceholder: "Select Commune",
+    domicileLabel: "Home Delivery (Domicile)",
+    stopDeskLabel: "Stop-Desk Pickup",
+    currencyCode: "DZD",
+    phonePlaceholder: "Phone number (05 / 06 / 07)",
+    invalidPhoneMessage: "Please enter a valid 10-digit Algerian phone number",
+    submitOrderLabel: "Confirm Cash on Delivery",
+    postOrderSummaryTitle: "Order Summary",
+  },
+  quickBar: {
+    homeLabel: "الرئيسية",
+    contactLabel: "تواصل معنا",
+  },
+};
 
 export const enAtelierEditorialMotion: AtelierEditorialMotionStrings = {
   atelierEditorialEyebrow: "ATELIER EDITION • EDITORIAL",
