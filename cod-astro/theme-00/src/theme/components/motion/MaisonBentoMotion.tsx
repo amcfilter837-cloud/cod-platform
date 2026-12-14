@@ -5,12 +5,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Flame,
+  Heart,
   Layers,
   Maximize2,
   RefreshCw,
   Ruler,
+  Search,
   ShieldCheck,
   Shirt,
+  ShoppingBag,
   Sparkles,
   Star,
   Truck,
@@ -23,6 +26,7 @@ import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
 import { arMaisonBentoMotion } from "@/theme/content/ar/maison-bento-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
+import { MAISON_SPRING, MAISON_VIEWPORT } from "./maison-bento.motion";
 
 export interface MaisonBentoVariantItem {
   id: string;
@@ -202,6 +206,17 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [selectedBundleIdx, setSelectedBundleIdx] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string>("__all__");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem("maison_bento_favorites");
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : [];
+    } catch {
+      return [];
+    }
+  });
 
   const safeImageIdx = images.length > 0 ? activeImageIdx % images.length : 0;
   const activeImage = images[safeImageIdx] ?? null;
@@ -211,9 +226,16 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
       c.maisonBentoAngleFront,
       c.maisonBentoAngleBack,
       c.maisonBentoAngleSide,
+      c.maisonBentoAngleOnModel,
       c.maisonBentoAngleDetail,
     ],
-    [c.maisonBentoAngleFront, c.maisonBentoAngleBack, c.maisonBentoAngleSide, c.maisonBentoAngleDetail],
+    [
+      c.maisonBentoAngleFront,
+      c.maisonBentoAngleBack,
+      c.maisonBentoAngleSide,
+      c.maisonBentoAngleOnModel,
+      c.maisonBentoAngleDetail,
+    ],
   );
 
   const optionGroups = useMemo<MaisonBentoVariantOptionGroup[]>(() => {
@@ -437,11 +459,29 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
   }, [products]);
 
   const filteredCatalog = useMemo(() => {
-    if (activeCategory === "__all__") return products;
-    return products.filter(
-      (p) => (p.categorySlug?.trim() || p.categoryName?.trim()) === activeCategory,
-    );
-  }, [products, activeCategory]);
+    const q = searchQuery.trim().toLowerCase();
+    return products.filter((p) => {
+      const matchesCat =
+        activeCategory === "__all__" ||
+        (p.categorySlug?.trim() || p.categoryName?.trim()) === activeCategory;
+      const matchesSearch = !q || p.name.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }, [products, activeCategory, searchQuery]);
+
+  const toggleFavorite = (id: string) => {
+    setFavoriteIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem("maison_bento_favorites", JSON.stringify(next));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+      return next;
+    });
+  };
 
   const handleSelectOption = (groupName: string, value: string) => {
     setSelectedOptions((prev) => ({ ...prev, [groupName]: value }));
@@ -471,8 +511,9 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
   return (
     <section
       dir={isRTL ? "rtl" : "ltr"}
+      data-template="maison-bento"
       data-maison-bento-stage
-      className="w-full py-6 sm:py-8 font-sans"
+      className="w-full max-w-full overflow-x-clip py-6 sm:py-8 font-sans touch-manipulation"
       style={{
         background: "var(--theme-stage-bg, var(--niche-bg, var(--clr-bg)))",
         color: "var(--theme-stage-ink, var(--niche-ink, var(--clr-ink)))",
@@ -576,7 +617,43 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
                     <RefreshCw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{c.maisonBentoExchangeCue}</span>
                   </li>
+                  <li className="flex items-center gap-2">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{c.maisonBentoFitFeedbackLabel}</span>
+                  </li>
                 </ul>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => fallbackPrimary && toggleFavorite(fallbackPrimary.id)}
+                  aria-label={c.maisonBentoFavoritesLabel}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
+                  style={{
+                    borderColor: "var(--theme-stage-border, var(--clr-border))",
+                  }}
+                >
+                  <Heart
+                    className={`h-3.5 w-3.5 ${
+                      fallbackPrimary && favoriteIds.includes(fallbackPrimary.id) ? "fill-current" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span>{c.maisonBentoFavoritesLabel}</span>
+                  {favoriteIds.length > 0 && <span dir="ltr">({favoriteIds.length})</span>}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleOrderScroll}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
+                  style={{
+                    borderColor: "var(--theme-stage-border, var(--clr-border))",
+                  }}
+                >
+                  <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{c.maisonBentoCartLabel}</span>
+                </button>
               </div>
 
               <div
@@ -595,14 +672,14 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ ...BENTO_SPRING, delay: reduceMotion ? 0 : 0.05 }}
+              viewport={MAISON_VIEWPORT}
+              transition={{ ...MAISON_SPRING, delay: reduceMotion ? 0 : 0.05 }}
               className="md:col-span-4 flex flex-col justify-between gap-3 border p-4 sm:p-5"
               style={BENTO_CARD_STYLE}
             >
               {images.length > 1 && (
                 <div className="flex flex-wrap items-center justify-center gap-1.5">
-                  {images.slice(0, 4).map((_, idx) => {
+                  {images.slice(0, 5).map((_, idx) => {
                     const isSelected = idx === safeImageIdx;
                     const label = angleLabels[idx] ?? `${idx + 1}`;
                     return (
@@ -902,6 +979,25 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
               <h2 className="text-base sm:text-lg font-bold tracking-tight">
                 {c.maisonBentoCatalogTitle}
               </h2>
+              <div className="relative flex-1 min-w-[180px] max-w-xs">
+                <Search
+                  className="pointer-events-none absolute top-1/2 -translate-y-1/2 start-3 h-3.5 w-3.5 opacity-60"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={c.maisonBentoSearchPlaceholder}
+                  aria-label={c.maisonBentoSearchPlaceholder}
+                  className="w-full rounded-full border py-1.5 ps-8 pe-3 text-xs outline-none"
+                  style={{
+                    background: "var(--theme-stage-surface, var(--clr-surface))",
+                    borderColor: "var(--theme-stage-border, var(--clr-border))",
+                    color: "var(--theme-stage-ink, var(--clr-ink))",
+                  }}
+                />
+              </div>
               {categories.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button

@@ -22,6 +22,54 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export interface MaisonBentoConfig {
+  id: "maison-bento";
+  name: string;
+  tier: "modern";
+  layout: "bento-ghost-mannequin";
+  features: {
+    smartSearch: boolean;
+    categoryNavigation: boolean;
+    instantFilters: boolean;
+    ghostMannequinAngles: readonly ["front", "back", "side", "on-model", "detail"];
+    colorAndSizeSelection: boolean;
+    reviewsAndFitFeedback: boolean;
+    favoritesToggle: boolean;
+    shoppingCartDrawer: boolean;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const MAISON_BENTO_TEMPLATE: MaisonBentoConfig = {
+  id: "maison-bento",
+  name: "MAISON Bento",
+  tier: "modern",
+  layout: "bento-ghost-mannequin",
+  features: {
+    smartSearch: true,
+    categoryNavigation: true,
+    instantFilters: true,
+    ghostMannequinAngles: ["front", "back", "side", "on-model", "detail"],
+    colorAndSizeSelection: true,
+    reviewsAndFitFeedback: true,
+    favoritesToggle: true,
+    shoppingCartDrawer: true,
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export interface NarsSingleScreenConfig {
   id: "nars-single-screen";
   name: string;
@@ -233,7 +281,7 @@ export const SOLE_BENTO_TEMPLATE: SoleBentoConfig = {
 };
 
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
-  apparel: ["atelier_editorial", "sole_bento", "forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  apparel: ["maison_bento", "atelier_editorial", "sole_bento", "forme_hoodies", "streetwear_3d", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
   perfume: ["nars_single_screen", "nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
@@ -248,7 +296,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   kids: ["auto_motion", "cosmos_boutique"],
   food: ["dropso_editorial_dtc", "auto_motion"],
   footwear: ["sole_bento", "streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
-  accessories: ["atelier_editorial", "handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  accessories: ["maison_bento", "atelier_editorial", "handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   general: ["sole_bento", "auto_motion", "cosmos_boutique"],
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
@@ -276,7 +324,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   urban_studio_editorial: ["apparel", "footwear", "gaming", "fitness", "streetwear-3d"],
   velvetica_dark_lookbook: ["apparel", "traditional-wear", "trousseau"],
   dropso_editorial_dtc: ["electronics", "home-appliances", "fitness", "wellness", "gifts", "food"],
-  maison_bento: ["maison-bento", "apparel", "streetwear-3d"],
+  maison_bento: ["maison-bento", "apparel", "accessories", "streetwear-3d"],
   nars_atelier: ["nars-atelier", "cosmetics", "skincare", "nails", "perfume"],
   streetwear_3d: ["streetwear-3d", "apparel", "footwear"],
   forme_hoodies: ["forme-hoodies", "apparel", "streetwear-3d"],

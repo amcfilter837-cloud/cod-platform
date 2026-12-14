@@ -26,6 +26,7 @@
 @import "./atelier-editorial.tokens.css";
 @import "./muse-salon.tokens.css";
 @import "./nars-single-screen.tokens.css";
+@import "./maison-bento.tokens.css";
 
 @theme {
   --color-primary: var(--clr-primary);

@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import { resolveEffectiveTemplate } from "@/theme/utils/motion-surface";
 
 export const THEME_LAYOUT_KEYS = [
+  "maison-bento",
   "nars-single-screen",
   "muse-salon",
   "atelier-editorial",
@@ -10,7 +11,6 @@ export const THEME_LAYOUT_KEYS = [
   "forme-hoodies",
   "streetwear-3d",
   "nars-atelier",
-  "maison-bento",
   "eyewear-one-frame",
   "cosmos-boutique",
   "vitrine-360",

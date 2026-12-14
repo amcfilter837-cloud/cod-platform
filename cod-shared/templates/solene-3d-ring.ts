@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "maison_bento",
   "nars_single_screen",
   "muse_salon",
   "atelier_editorial",
@@ -15,7 +16,6 @@ export const STOREFRONT_TEMPLATES = [
   "forme_hoodies",
   "streetwear_3d",
   "nars_atelier",
-  "maison_bento",
   "eyewear_one_frame",
   "cosmos_boutique",
   "vitrine_360_showroom",

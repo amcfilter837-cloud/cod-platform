@@ -1,6 +1,7 @@
 import type { MotionShowcaseComponentName, ShowcaseType } from "./showcase-resolver";
 
 export const NICHE_PRESET_KEYS = [
+  "maison-bento",
   "nars-single-screen",
   "muse-salon",
   "atelier-editorial",
@@ -9,7 +10,6 @@ export const NICHE_PRESET_KEYS = [
   "forme-hoodies",
   "streetwear-3d",
   "nars-atelier",
-  "maison-bento",
   "eyewear-one-frame",
   "apparel",
   "traditional-wear",

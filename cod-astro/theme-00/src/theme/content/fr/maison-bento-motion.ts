@@ -1,4 +1,19 @@
-import type { MaisonBentoMotionStrings } from "../types/maison-bento-motion";
+import type { MaisonBentoContent, MaisonBentoMotionStrings } from "../types/maison-bento-motion";
+
+export const maisonBentoContentFr: MaisonBentoContent = {
+  brandName: "MAISON",
+  searchPlaceholder: "Rechercher une pièce...",
+  favoritesLabel: "Favoris",
+  cartLabel: "Panier",
+  fitFeedbackLabel: "Coupe : Taille normalement",
+  angles: {
+    front: "Face",
+    back: "Dos",
+    side: "Profil",
+    onModel: "Porté",
+    detail: "Détail",
+  },
+};
 
 export const frMaisonBentoMotion: MaisonBentoMotionStrings = {
   maisonBentoEyebrow: "Collection Maison Bento",
@@ -6,6 +21,11 @@ export const frMaisonBentoMotion: MaisonBentoMotionStrings = {
   maisonBentoAngleBack: "Dos",
   maisonBentoAngleDetail: "Détail",
   maisonBentoAngleSide: "Profil",
+  maisonBentoAngleOnModel: "Porté",
+  maisonBentoSearchPlaceholder: maisonBentoContentFr.searchPlaceholder,
+  maisonBentoFavoritesLabel: maisonBentoContentFr.favoritesLabel,
+  maisonBentoCartLabel: maisonBentoContentFr.cartLabel,
+  maisonBentoFitFeedbackLabel: maisonBentoContentFr.fitFeedbackLabel,
   maisonBentoZoomAria: "Agrandir l'image du produit",
   maisonBentoBundleTitle: "Choisir le lot & la quantité",
   maisonBentoSummaryTitle: "Résumé de la sélection",

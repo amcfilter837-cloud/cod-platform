@@ -1,4 +1,19 @@
-import type { MaisonBentoMotionStrings } from "../types/maison-bento-motion";
+import type { MaisonBentoContent, MaisonBentoMotionStrings } from "../types/maison-bento-motion";
+
+export const maisonBentoContentEn: MaisonBentoContent = {
+  brandName: "MAISON",
+  searchPlaceholder: "Search pieces...",
+  favoritesLabel: "Favorites",
+  cartLabel: "Bag",
+  fitFeedbackLabel: "Fit feedback: True to size",
+  angles: {
+    front: "Front",
+    back: "Back",
+    side: "Side",
+    onModel: "On Model",
+    detail: "Detail",
+  },
+};
 
 export const enMaisonBentoMotion: MaisonBentoMotionStrings = {
   maisonBentoEyebrow: "Maison Bento Collection",
@@ -6,6 +21,11 @@ export const enMaisonBentoMotion: MaisonBentoMotionStrings = {
   maisonBentoAngleBack: "Back",
   maisonBentoAngleDetail: "Detail",
   maisonBentoAngleSide: "Side",
+  maisonBentoAngleOnModel: "On Model",
+  maisonBentoSearchPlaceholder: maisonBentoContentEn.searchPlaceholder,
+  maisonBentoFavoritesLabel: maisonBentoContentEn.favoritesLabel,
+  maisonBentoCartLabel: maisonBentoContentEn.cartLabel,
+  maisonBentoFitFeedbackLabel: maisonBentoContentEn.fitFeedbackLabel,
   maisonBentoZoomAria: "Zoom product image",
   maisonBentoBundleTitle: "Select Bundle & Quantity",
   maisonBentoSummaryTitle: "Selection Summary",

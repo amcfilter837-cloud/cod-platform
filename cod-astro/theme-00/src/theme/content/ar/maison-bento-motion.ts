@@ -1,4 +1,19 @@
-import type { MaisonBentoMotionStrings } from "../types/maison-bento-motion";
+import type { MaisonBentoContent, MaisonBentoMotionStrings } from "../types/maison-bento-motion";
+
+export const maisonBentoContentAr: MaisonBentoContent = {
+  brandName: "MAISON",
+  searchPlaceholder: "ابحثي عن قطعة أو موديل...",
+  favoritesLabel: "المفضلة",
+  cartLabel: "الحقيبة",
+  fitFeedbackLabel: "ملاحظة القياس: مضبوط 100%",
+  angles: {
+    front: "أمامي",
+    back: "خلفي",
+    side: "جانبي",
+    onModel: "على العارضة",
+    detail: "تفاصيل",
+  },
+};
 
 export const arMaisonBentoMotion: MaisonBentoMotionStrings = {
   maisonBentoEyebrow: "عرض ميزون بينتو",
@@ -6,6 +21,11 @@ export const arMaisonBentoMotion: MaisonBentoMotionStrings = {
   maisonBentoAngleBack: "خلفي",
   maisonBentoAngleDetail: "تفاصيل",
   maisonBentoAngleSide: "جانبي",
+  maisonBentoAngleOnModel: "على العارضة",
+  maisonBentoSearchPlaceholder: maisonBentoContentAr.searchPlaceholder,
+  maisonBentoFavoritesLabel: maisonBentoContentAr.favoritesLabel,
+  maisonBentoCartLabel: maisonBentoContentAr.cartLabel,
+  maisonBentoFitFeedbackLabel: maisonBentoContentAr.fitFeedbackLabel,
   maisonBentoZoomAria: "تكبير صورة المنتج",
   maisonBentoBundleTitle: "اختر الباقة والكمية",
   maisonBentoSummaryTitle: "ملخص الاختيار",
