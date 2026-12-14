@@ -1,4 +1,45 @@
-import type { SoleBentoMotionStrings } from "../types/sole-bento-motion";
+import type { SoleBentoContent, SoleBentoMotionStrings } from "../types/sole-bento-motion";
+
+export const soleBentoContentEn: SoleBentoContent = {
+  brandName: "Sole",
+  searchPlaceholder: "Search model...",
+  favoritesLabel: "Favorites",
+  cartLabel: "Cart",
+  sizeLabel: "Size",
+  colorLabel: "Color",
+  angleLabels: {
+    front: "Front",
+    back: "Back",
+    onModel: "On Model",
+    macro: "Macro",
+  },
+  fullscreenLabel: "Fullscreen",
+  exitFullscreenLabel: "Exit Fullscreen",
+  expandSpecsLabel: "Specifications",
+  reviewsTabLabel: "Reviews",
+  scarcityBadge: "Limited stock available",
+  bundles: {
+    title: "Quantity Bundles",
+    inheritLabel: "Default Bundle",
+    customLabel: "Custom Bundle",
+    disabledLabel: "Single Item",
+  },
+  cod: {
+    wilayaPlaceholder: "Select Wilaya (69 Wilayas)",
+    communePlaceholder: "Select Commune",
+    domicileLabel: "Home Delivery (Domicile)",
+    stopDeskLabel: "Stop-Desk Pickup",
+    currencyCode: "DZD",
+    phonePlaceholder: "Phone number (05 / 06 / 07)",
+    invalidPhoneMessage: "Please enter a valid 10-digit Algerian phone number",
+    submitOrderLabel: "Confirm Cash on Delivery",
+    postOrderSummaryTitle: "Order Summary",
+  },
+  quickBar: {
+    homeLabel: "الرئيسية",
+    contactLabel: "تواصل معنا",
+  },
+};
 
 export const enSoleBentoMotion: SoleBentoMotionStrings = {
   soleBentoNavSearchPlaceholder: "Search model...",

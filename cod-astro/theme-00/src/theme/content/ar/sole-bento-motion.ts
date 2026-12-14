@@ -1,4 +1,45 @@
-import type { SoleBentoMotionStrings } from "../types/sole-bento-motion";
+import type { SoleBentoContent, SoleBentoMotionStrings } from "../types/sole-bento-motion";
+
+export const soleBentoContentAr: SoleBentoContent = {
+  brandName: "Sole",
+  searchPlaceholder: "ابحث عن موديل...",
+  favoritesLabel: "المفضلة",
+  cartLabel: "السلة",
+  sizeLabel: "المقاس",
+  colorLabel: "اللون",
+  angleLabels: {
+    front: "أمامي",
+    back: "خلفي",
+    onModel: "إطلالة",
+    macro: "تفاصيل دقيقة",
+  },
+  fullscreenLabel: "ملء الشاشة",
+  exitFullscreenLabel: "إغلاق ملء الشاشة",
+  expandSpecsLabel: "المواصفات الكاملة",
+  reviewsTabLabel: "التقييمات",
+  scarcityBadge: "كمية محدودة متوفرة",
+  bundles: {
+    title: "عروض الكميات",
+    inheritLabel: "باقة افتراضية",
+    customLabel: "باقة مخصصة",
+    disabledLabel: "قطعة واحدة",
+  },
+  cod: {
+    wilayaPlaceholder: "اختر الولاية (69 ولاية)",
+    communePlaceholder: "اختر البلدية",
+    domicileLabel: "توصيل للمنزل (Domicile)",
+    stopDeskLabel: "توصيل للمكتب (Stop-Desk)",
+    currencyCode: "DZD",
+    phonePlaceholder: "رقم الهاتف (05 / 06 / 07)",
+    invalidPhoneMessage: "يرجى إدخال رقم هاتف جزائري صحيح من 10 أرقام",
+    submitOrderLabel: "تأكيد الطلب عند الاستلام",
+    postOrderSummaryTitle: "ملخص طلبك",
+  },
+  quickBar: {
+    homeLabel: "الرئيسية",
+    contactLabel: "تواصل معنا",
+  },
+};
 
 export const arSoleBentoMotion: SoleBentoMotionStrings = {
   soleBentoNavSearchPlaceholder: "ابحث عن موديل...",
