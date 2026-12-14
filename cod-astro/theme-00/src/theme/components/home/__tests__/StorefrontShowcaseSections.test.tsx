@@ -21,6 +21,7 @@ const sampleProducts: ShowcaseProductItem[] = [
     href: "/lp/cashmere-coat",
     categoryName: "Outerwear",
     categorySlug: "outerwear",
+    niche: "fashion",
     bundleMode: "custom",
   },
   {
@@ -31,6 +32,7 @@ const sampleProducts: ShowcaseProductItem[] = [
     href: "/lp/silk-scarf",
     categoryName: "Accessories",
     categorySlug: "accessories",
+    niche: "accessories",
   },
 ];
 
@@ -50,6 +52,8 @@ describe("StorefrontShowcaseSections Shop by Category & Best Sellers", () => {
     );
 
     expect(html).toContain('data-storefront-showcase-sections="true"');
+    expect(html).toContain('data-testid="storefront-niche-filter"');
+    expect(html).toContain(storefrontHomeSectionsEn.nicheFilter.allLabel);
     expect(html).toContain(storefrontHomeSectionsEn.categoriesSection.title);
     expect(html).toContain(storefrontHomeSectionsEn.bestSellersSection.title);
     expect(html).toContain(storefrontHomeSectionsEn.bestSellersSection.bundleBadgeLabel);

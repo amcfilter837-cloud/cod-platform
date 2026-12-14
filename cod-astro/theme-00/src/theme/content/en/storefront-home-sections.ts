@@ -1,6 +1,31 @@
 import type { StorefrontHomeSectionsLocale } from "../types/storefront-home-sections";
 
 export const storefrontHomeSectionsEn: StorefrontHomeSectionsLocale = {
+  nicheFilter: {
+    eyebrow: "Active Niches",
+    allLabel: "All Niches",
+    labels: {
+      fashion: "Fashion & Apparel",
+      apparel: "Fashion & Apparel",
+      "editorial-fashion": "Editorial Fashion",
+      "silk-fashion": "Silk & Refined Wear",
+      streetwear: "Streetwear",
+      "street-drops": "Street Drops",
+      handbags: "Handbags",
+      accessories: "Accessories",
+      gifts: "Gifts",
+      watches: "Watches",
+      eyewear: "Eyewear",
+      footwear: "Footwear",
+      skincare: "Skincare",
+      cosmetics: "Cosmetics",
+      "beauty-salon": "Beauty & Salon",
+      "minimal-design": "Minimal Design",
+      luxury: "Luxury",
+      electronics: "Electronics",
+      general: "General Store",
+    },
+  },
   categoriesSection: {
     eyebrow: "Collections",
     title: "Shop by Category",

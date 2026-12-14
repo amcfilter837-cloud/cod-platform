@@ -16,7 +16,14 @@ export interface ShowcaseProductItem {
   href: string;
   categoryName?: string | null;
   categorySlug?: string | null;
+  niche?: string | null;
   bundleMode?: "inherit" | "custom" | "disabled";
+}
+
+function normalizeNicheSlug(raw: string | null | undefined): string {
+  const val = (raw ?? "").trim().toLowerCase();
+  if (!val || val === "auto-parts" || val === "auto_parts") return "general";
+  return val;
 }
 
 export interface StorefrontShowcaseSectionsProps {
@@ -55,6 +62,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
   scarcityEnabled = false,
 }) => {
   const reduceMotion = useReducedMotion() ?? false;
+  const [selectedNiche, setSelectedNiche] = useState<string>("__all__");
   const [selectedCategory, setSelectedCategory] = useState<string>("__all__");
   const sectionsCopy = useMemo(
     () => resolveHomeSectionsLocale(locale, isRTL),
@@ -62,24 +70,48 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
   );
   const displayCurrency = currency || sectionsCopy.bestSellersSection.currencyCode;
 
-  const categories = useMemo(() => {
-    const map = new Map<string, string>();
+  const niches = useMemo(() => {
+    const counts = new Map<string, number>();
     for (const p of products) {
+      const slug = normalizeNicheSlug(p.niche);
+      if (!p.niche) continue;
+      counts.set(slug, (counts.get(slug) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).map(([slug, count]) => ({
+      slug,
+      label: sectionsCopy.nicheFilter.labels[slug] ?? slug,
+      count,
+    }));
+  }, [products, sectionsCopy.nicheFilter.labels]);
+
+  const nicheScopedProducts = useMemo(() => {
+    if (selectedNiche === "__all__") return products;
+    return products.filter((p) => normalizeNicheSlug(p.niche) === selectedNiche);
+  }, [products, selectedNiche]);
+
+  const categories = useMemo(() => {
+    const map = new Map<string, { label: string; count: number }>();
+    for (const p of nicheScopedProducts) {
       const slug = (p.categorySlug ?? p.categoryName ?? "").trim();
       const label = (p.categoryName ?? p.categorySlug ?? "").trim();
-      if (slug && label && !map.has(slug)) {
-        map.set(slug, label);
+      if (slug && label) {
+        const existing = map.get(slug);
+        map.set(slug, { label, count: (existing?.count ?? 0) + 1 });
       }
     }
-    return Array.from(map.entries()).map(([slug, label]) => ({ slug, label }));
-  }, [products]);
+    return Array.from(map.entries()).map(([slug, info]) => ({
+      slug,
+      label: info.label,
+      count: info.count,
+    }));
+  }, [nicheScopedProducts]);
 
   const filteredProducts = useMemo(() => {
-    if (selectedCategory === "__all__") return products;
-    return products.filter(
+    if (selectedCategory === "__all__") return nicheScopedProducts;
+    return nicheScopedProducts.filter(
       (p) => (p.categorySlug ?? p.categoryName ?? "").trim() === selectedCategory,
     );
-  }, [products, selectedCategory]);
+  }, [nicheScopedProducts, selectedCategory]);
 
   return (
     <section
@@ -157,7 +189,55 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
+              {niches.length > 1 && (
+                <div className="space-y-2">
+                  <span
+                    className="block text-[11px] font-bold uppercase tracking-wider"
+                    style={{ color: "var(--niche-muted, var(--clr-muted))" }}
+                  >
+                    {sectionsCopy.nicheFilter.eyebrow}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2 min-w-0" data-testid="storefront-niche-filter">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedNiche("__all__");
+                        setSelectedCategory("__all__");
+                      }}
+                      aria-pressed={selectedNiche === "__all__"}
+                      className="rounded-full border px-4 py-1.5 text-xs font-bold transition-colors"
+                      style={{
+                        background: "var(--niche-surface, var(--clr-surface))",
+                        color: "var(--niche-ink, var(--clr-ink))",
+                        borderColor: "var(--niche-border, var(--clr-border))",
+                      }}
+                    >
+                      {sectionsCopy.nicheFilter.allLabel} ({products.length})
+                    </button>
+                    {niches.map((n) => (
+                      <button
+                        key={n.slug}
+                        type="button"
+                        onClick={() => {
+                          setSelectedNiche(n.slug);
+                          setSelectedCategory("__all__");
+                        }}
+                        aria-pressed={selectedNiche === n.slug}
+                        className="rounded-full border px-4 py-1.5 text-xs font-bold transition-colors"
+                        style={{
+                          background: "var(--niche-surface, var(--clr-surface))",
+                          color: "var(--niche-ink, var(--clr-ink))",
+                          borderColor: "var(--niche-border, var(--clr-border))",
+                        }}
+                      >
+                        {n.label} ({n.count})
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2 min-w-0" data-testid="storefront-category-filter">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("__all__")}
@@ -169,7 +249,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                     borderColor: "var(--niche-border, var(--clr-border))",
                   }}
                 >
-                  {sectionsCopy.categoriesSection.allLabel}
+                  {sectionsCopy.categoriesSection.allLabel} ({nicheScopedProducts.length})
                 </button>
                 {categories.map((cat) => {
                   const active = selectedCategory === cat.slug;
@@ -186,7 +266,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                         borderColor: "var(--niche-border, var(--clr-border))",
                       }}
                     >
-                      {cat.label}
+                      {cat.label} ({cat.count})
                     </button>
                   );
                 })}

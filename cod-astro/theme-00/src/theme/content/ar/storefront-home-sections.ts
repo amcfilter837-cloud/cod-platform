@@ -1,6 +1,31 @@
 import type { StorefrontHomeSectionsLocale } from "../types/storefront-home-sections";
 
 export const storefrontHomeSectionsAr: StorefrontHomeSectionsLocale = {
+  nicheFilter: {
+    eyebrow: "المجالات النشطة",
+    allLabel: "كل المجالات",
+    labels: {
+      fashion: "الأزياء والملابس",
+      apparel: "الأزياء والملابس",
+      "editorial-fashion": "أزياء تحريرية",
+      "silk-fashion": "حرير وأزياء راقية",
+      streetwear: "أزياء الشارع",
+      "street-drops": "إصدارات الشارع",
+      handbags: "حقائب اليد",
+      accessories: "الإكسسوارات",
+      gifts: "الهدايا",
+      watches: "الساعات",
+      eyewear: "النظارات",
+      footwear: "الأحذية",
+      skincare: "العناية بالبشرة",
+      cosmetics: "مستحضرات التجميل",
+      "beauty-salon": "الصالون والتجميل",
+      "minimal-design": "تصميم بسيط",
+      luxury: "الفخامة",
+      electronics: "الإلكترونيات",
+      general: "متجر عام",
+    },
+  },
   categoriesSection: {
     eyebrow: "المجموعات",
     title: "تصفح حسب الفئة",

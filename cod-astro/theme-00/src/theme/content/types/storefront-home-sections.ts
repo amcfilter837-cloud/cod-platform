@@ -1,4 +1,9 @@
 export interface StorefrontHomeSectionsLocale {
+  nicheFilter: {
+    eyebrow: string;
+    allLabel: string;
+    labels: Record<string, string>;
+  };
   categoriesSection: {
     eyebrow: string;
     title: string;

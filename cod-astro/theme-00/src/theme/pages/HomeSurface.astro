@@ -84,6 +84,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   const pExt = p as ProductList & {
     categoryName?: string | null;
     categorySlug?: string | null;
+    niche?: string | null;
     category?: { name?: string; slug?: string } | null;
   };
   return {
@@ -95,6 +96,7 @@ const showcaseProducts = catalogProducts.map((p) => {
     href: href(storefrontPath("landing", { slug: p.handle })),
     categoryName: pExt.category?.name ?? pExt.categoryName ?? null,
     categorySlug: pExt.category?.slug ?? pExt.categorySlug ?? p.categoryId ?? null,
+    niche: pExt.niche ?? pExt.category?.slug ?? pExt.categorySlug ?? nichePreset.key,
   };
 });
 ---
