@@ -311,6 +311,12 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "nars_single_screen";
   }
+  if (
+    v === "streetwear-3d-slider" ||
+    v === "streetwear_3d_slider"
+  ) {
+    return "streetwear_3d_slider";
+  }
   return null;
 }
 
@@ -336,6 +342,9 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   }
   if (/muse[-_\s]?salon/i.test(text)) {
     return "muse_salon";
+  }
+  if (/streetwear[-_\s]?3d[-_\s]?slider/i.test(text)) {
+    return "streetwear_3d_slider";
   }
   if (/nars[-_\s]?single[-_\s]?screen/i.test(text)) {
     return "nars_single_screen";
@@ -438,7 +447,8 @@ export function resolveMotionTemplateKey(params: {
       fromTemplate === "sole_bento" ||
       fromTemplate === "atelier_editorial" ||
       fromTemplate === "muse_salon" ||
-      fromTemplate === "nars_single_screen") &&
+      fromTemplate === "nars_single_screen" ||
+      fromTemplate === "streetwear_3d_slider") &&
     fromTemplate &&
     fromTemplate !== "editorial"
   ) {
@@ -720,7 +730,7 @@ export function buildMotionPayload(params: {
     };
   }
 
-  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
+  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "streetwear_3d_slider" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
     const view = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
     const nichePreset = resolveStoreNichePreset(url, config);
     const filteredOptions = primaryProduct

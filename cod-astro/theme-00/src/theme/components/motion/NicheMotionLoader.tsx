@@ -25,6 +25,7 @@ const SoleBentoMotion = lazy(() => import("./SoleBentoMotion"));
 const AtelierEditorialMotion = lazy(() => import("./AtelierEditorialMotion"));
 const MuseSalonMotion = lazy(() => import("./MuseSalonMotion"));
 const NarsSingleScreenMotion = lazy(() => import("./NarsSingleScreenMotion"));
+const Streetwear3dSliderMotion = lazy(() => import("./Streetwear3dSliderMotion"));
 const MotionShowcase = lazy(() => import("./MotionShowcase"));
 
 export type NicheMotionTemplate =
@@ -58,7 +59,8 @@ export type NicheMotionTemplate =
   | "sole_bento"
   | "atelier_editorial"
   | "muse_salon"
-  | "nars_single_screen";
+  | "nars_single_screen"
+  | "streetwear_3d_slider";
 
 export interface NicheMotionLoaderProps {
   template: NicheMotionTemplate;
@@ -231,6 +233,20 @@ export default function NicheMotionLoader({
             content={content}
             currency={currency}
             motionMode={payload.motionMode === "3d-stage" || payload.motionMode === "cine-storyboard" ? payload.motionMode : undefined}
+            product={(payload.product as never) ?? null}
+            products={(payload.products as never[]) ?? []}
+            storeName={String(payload.storeName ?? "")}
+            homeHref={String(payload.homeHref ?? "/")}
+            catalogHref={String(payload.catalogHref ?? "/products")}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
+          />
+        )}
+        {template === "streetwear_3d_slider" && (
+          <Streetwear3dSliderMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
             product={(payload.product as never) ?? null}
             products={(payload.products as never[]) ?? []}
             storeName={String(payload.storeName ?? "")}

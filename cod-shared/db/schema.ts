@@ -2874,6 +2874,7 @@ export const storeSettings = sqliteTable("store_settings", {
       "atelier_editorial",
       "muse_salon",
       "nars_single_screen",
+      "streetwear_3d_slider",
     ],
   }).notNull().default("auto_motion"),
   storeSector: text("store_sector").notNull().default("apparel"),

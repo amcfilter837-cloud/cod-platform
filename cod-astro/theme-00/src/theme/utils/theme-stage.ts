@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import { resolveEffectiveTemplate } from "@/theme/utils/motion-surface";
 
 export const THEME_LAYOUT_KEYS = [
+  "streetwear-3d-slider",
   "maison-bento",
   "nars-single-screen",
   "muse-salon",
@@ -39,7 +40,8 @@ export type ProductStagePreset =
   | "sole-bento"
   | "atelier-editorial"
   | "muse-salon"
-  | "nars-single-screen";
+  | "nars-single-screen"
+  | "streetwear-3d-slider";
 
 export interface ThemeStageVars {
   bg: string;
@@ -136,6 +138,8 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   muse: "muse-salon",
   "nars-single-screen": "nars-single-screen",
   nars_single_screen: "nars-single-screen",
+  "streetwear-3d-slider": "streetwear-3d-slider",
+  streetwear_3d_slider: "streetwear-3d-slider",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",
 };
@@ -430,6 +434,23 @@ export const THEME_LAYOUT_PRESETS: Record<ThemeLayoutKey, ThemeLayoutPreset> = {
       accent: "#0A0A0A",
     },
   },
+  "streetwear-3d-slider": {
+    layoutKey: "streetwear-3d-slider",
+    stagePreset: "streetwear-3d-slider",
+    isDark: true,
+    cardAspect: "3 / 4",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#0D0D0F",
+      surface: "#17171B",
+      border: "rgba(244, 242, 238, 0.14)",
+      spotlight: "#17171B",
+      frameRadius: "24px",
+      frameShadow: "none",
+      ink: "#F4F2EE",
+      accent: "#F4F2EE",
+    },
+  },
   auto_motion: {
     layoutKey: "auto_motion",
     stagePreset: "dtc-minimal",
@@ -474,7 +495,7 @@ export function resolveStoreThemeLayout(
     const cfg = config as StoreConfig & { storeSector?: string };
     const nicheCandidate = url.searchParams.get("niche") ?? cfg.storeSector;
     const nicheLayoutKey = nicheCandidate ? resolveThemeLayoutKey(nicheCandidate) : null;
-    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame" || nicheLayoutKey === "sole-bento" || nicheLayoutKey === "atelier-editorial" || nicheLayoutKey === "muse-salon" || nicheLayoutKey === "nars-single-screen") {
+    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "streetwear-3d-slider" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame" || nicheLayoutKey === "sole-bento" || nicheLayoutKey === "atelier-editorial" || nicheLayoutKey === "muse-salon" || nicheLayoutKey === "nars-single-screen") {
       return THEME_LAYOUT_PRESETS[nicheLayoutKey];
     }
   }

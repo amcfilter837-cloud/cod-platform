@@ -134,6 +134,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#0A0A0A",
     badgeText: "PURE",
   },
+  streetwear_3d_slider: {
+    previewParam: "streetwear-3d-slider",
+    gradient: "from-[#0D0D0F] via-[#24382B] to-[#8B1E24]",
+    accent: "#8B1E24",
+    badgeText: "3D SLIDER",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

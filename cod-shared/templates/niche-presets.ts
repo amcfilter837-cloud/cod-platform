@@ -1,6 +1,7 @@
 import type { MotionShowcaseComponentName, ShowcaseType } from "./showcase-resolver";
 
 export const NICHE_PRESET_KEYS = [
+  "streetwear-3d-slider",
   "maison-bento",
   "nars-single-screen",
   "muse-salon",
@@ -389,6 +390,22 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       defaultValues: ["30ml", "50ml", "100ml"],
     },
     relevantKinds: ["shade", "color", "volume", "finish"],
+    showQuickSelectOnCard: true,
+  },
+  "streetwear-3d-slider": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Taille", en: "Size" },
+      defaultValues: ["XS", "S", "M", "L", "XL", "XXL"],
+      hasSizeGuide: true,
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "اللون", fr: "Coloris", en: "Colorway" },
+      defaultValues: ["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "edition"],
     showQuickSelectOnCard: true,
   },
   "streetwear-3d": {
@@ -967,6 +984,24 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     motionComponent: "NarsAtelierMotion",
     motionTemplate: "nars_atelier",
   },
+  "streetwear-3d-slider": {
+    key: "streetwear-3d-slider",
+    isDark: true,
+    bg: "#0D0D0F",
+    surface: "#17171B",
+    ink: "#F4F2EE",
+    muted: "#A8A29E",
+    accent: "#F4F2EE",
+    accentFg: "#0D0D0F",
+    accentSecondary: "#8B1E24",
+    border: "rgba(244, 242, 238, 0.14)",
+    radius: "1.25rem",
+    cardAspect: "3 / 4",
+    heroStyle: "kinetic-dark",
+    showcaseType: "streetwear_3d_slider",
+    motionComponent: "Streetwear3dSliderMotion",
+    motionTemplate: "streetwear_3d_slider",
+  },
   "streetwear-3d": {
     key: "streetwear-3d",
     isDark: true,
@@ -1282,6 +1317,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   nars_atelier: "nars-atelier",
   nars: "nars-atelier",
   beauty: "nars-atelier",
+  "streetwear-3d-slider": "streetwear-3d-slider",
+  streetwear_3d_slider: "streetwear-3d-slider",
   "streetwear-3d": "streetwear-3d",
   streetwear_3d: "streetwear-3d",
   streetwear: "streetwear-3d",
@@ -1336,6 +1373,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
   if (/muse[-_\s]?salon|\bmuse\b/i.test(normalized)) return "muse-salon";
   if (/nars[-_\s]?single[-_\s]?screen/i.test(normalized)) return "nars-single-screen";
+  if (/streetwear[-_\s]?3d[-_\s]?slider/i.test(normalized)) return "streetwear-3d-slider";
   if (/streetwear[-_\s]?3d|streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "streetwear-3d";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";
   if (/perfume|parfum|عطر|عطور/.test(normalized)) return "perfume";

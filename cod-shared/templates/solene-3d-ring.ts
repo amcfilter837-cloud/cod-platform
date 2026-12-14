@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "streetwear_3d_slider",
   "maison_bento",
   "nars_single_screen",
   "muse_salon",
@@ -59,6 +60,7 @@ export type ProductImageStagePreset =
   | "maison-bento"
   | "nars-atelier"
   | "streetwear-3d"
+  | "streetwear-3d-slider"
   | "forme-hoodies"
   | "handbags-pedestal"
   | "eyewear-one-frame"
@@ -270,6 +272,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "NarsAtelierMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  streetwear_3d_slider: {
+    key: "streetwear_3d_slider",
+    previewParam: "streetwear-3d-slider",
+    stagePreset: "streetwear-3d-slider",
+    label: {
+      ar: "ستريت وير 3D سلايدر — عرض الهوديات التفاعلي",
+      fr: "Streetwear 3D Slider — Scène Hoodies",
+      en: "Streetwear 3D Slider — Interactive Hoodie Stage",
+    },
+    description: {
+      ar: "واجهة ستريت وير بشاشة واحدة ومنزلق ثلاثي الأبعاد لا نهائي لـ 6 ألوان هوديات (OBSIDIAN / BONE / STONE / FOREST / SAND / CRIMSON) مع درج سلة منزلق ونموذج COD لـ 69 ولاية.",
+      fr: "Vitrine streetwear plein écran avec slider 3D infini à 6 coloris (OBSIDIAN / BONE / STONE / FOREST / SAND / CRIMSON), tiroir panier et commande COD 69 wilayas.",
+      en: "Single-screen streetwear showcase with infinite 3D horizontal hoodie slider (OBSIDIAN / BONE / STONE / FOREST / SAND / CRIMSON), slide-out bag drawer, and 69-Wilaya COD.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "Streetwear3dSliderMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
   streetwear_3d: {
     key: "streetwear_3d",
     previewParam: "streetwear-3d",
@@ -437,6 +458,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "dropso-editorial-dtc" || value === "dropso") return "dropso_editorial_dtc";
   if (value === "maison-bento" || value === "maison") return "maison_bento";
   if (value === "nars-atelier" || value === "nars" || value === "beauty") return "nars_atelier";
+  if (value === "streetwear-3d-slider" || value === "streetwear_3d_slider") return "streetwear_3d_slider";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";

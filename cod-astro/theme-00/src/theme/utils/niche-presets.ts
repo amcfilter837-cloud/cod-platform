@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
+  "streetwear-3d-slider",
   "maison-bento",
   "nars-single-screen",
   "muse-salon",
@@ -506,6 +507,22 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       defaultValues: ["30 ml", "50 ml", "Full Size"],
     },
     relevantKinds: ["shade", "volume", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "streetwear-3d-slider": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Taille", en: "Size" },
+      defaultValues: ["XS", "S", "M", "L", "XL", "XXL"],
+      hasSizeGuide: true,
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "اللون", fr: "Coloris", en: "Colorway" },
+      defaultValues: ["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "edition"],
     showQuickSelectOnCard: true,
   },
   general: {
@@ -1046,6 +1063,22 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     heroStyle: "editorial-split",
     motionTemplate: "nars_single_screen",
   },
+  "streetwear-3d-slider": {
+    key: "streetwear-3d-slider",
+    isDark: true,
+    bg: "#0D0D0F",
+    surface: "#17171B",
+    ink: "#F4F2EE",
+    muted: "#A8A29E",
+    accent: "#F4F2EE",
+    accentFg: "#0D0D0F",
+    accentSecondary: "#8B1E24",
+    border: "rgba(244, 242, 238, 0.14)",
+    radius: "1.25rem",
+    cardAspect: "3 / 4",
+    heroStyle: "kinetic-dark",
+    motionTemplate: "streetwear_3d_slider",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1239,6 +1272,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   muse: "muse-salon",
   "nars-single-screen": "nars-single-screen",
   nars_single_screen: "nars-single-screen",
+  "streetwear-3d-slider": "streetwear-3d-slider",
+  streetwear_3d_slider: "streetwear-3d-slider",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1265,6 +1300,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
   if (/muse[-_\s]?salon|\bmuse\b/i.test(normalized)) return "muse-salon";
   if (/nars[-_\s]?single[-_\s]?screen/i.test(normalized)) return "nars-single-screen";
+  if (/streetwear[-_\s]?3d[-_\s]?slider/i.test(normalized)) return "streetwear-3d-slider";
   if (/streetwear[-_\s]?3d/i.test(normalized)) return "streetwear-3d";
   if (/streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "forme-hoodies";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";

@@ -42,6 +42,7 @@ import { arSoleBentoMotion } from "./sole-bento-motion";
 import { arAtelierEditorialMotion } from "./atelier-editorial-motion";
 import { arMuseSalonMotion } from "./muse-salon-motion";
 import { arNarsSingleScreenMotion } from "./nars-single-screen-motion";
+import { arStreetwear3dSliderMotion } from "./streetwear-3d-slider-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -83,4 +84,5 @@ export const ar: StoreFrontContent = {
   ...arAtelierEditorialMotion,
   ...arMuseSalonMotion,
   ...arNarsSingleScreenMotion,
+  ...arStreetwear3dSliderMotion,
 };

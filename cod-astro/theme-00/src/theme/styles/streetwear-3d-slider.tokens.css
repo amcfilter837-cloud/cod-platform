@@ -1,0 +1,101 @@
+[data-template="streetwear-3d-slider"] {
+  --sws-bg-obsidian: #0D0D0F;
+  --sws-bg-bone: #F4F2EE;
+  --sws-bg-stone: #A8A29E;
+  --sws-bg-forest: #24382B;
+  --sws-bg-sand: #C6B6A0;
+  --sws-bg-crimson: #8B1E24;
+  --sws-surface-card: #17171B;
+  --sws-surface-light: #FFFFFF;
+  --sws-ink-light: #F4F2EE;
+  --sws-ink-dark: #0D0D0F;
+  --sws-border-hairline: rgba(244, 242, 238, 0.14);
+  --sws-radius-card: 24px;
+  --sws-radius-pill: 999px;
+  --sws-stage-min-h: clamp(320px, 56vh, 620px);
+  --sws-active-bg: var(--sws-bg-obsidian);
+  --sws-active-ink: var(--sws-ink-light);
+  --sws-active-cta-bg: var(--sws-ink-light);
+  --sws-active-cta-ink: var(--sws-ink-dark);
+}
+
+[data-template="streetwear-3d-slider"][data-colorway="OBSIDIAN"] {
+  --sws-active-bg: var(--sws-bg-obsidian);
+  --sws-active-ink: var(--sws-ink-light);
+  --sws-active-cta-bg: var(--sws-ink-light);
+  --sws-active-cta-ink: var(--sws-ink-dark);
+}
+
+[data-template="streetwear-3d-slider"][data-colorway="BONE"] {
+  --sws-active-bg: var(--sws-bg-bone);
+  --sws-active-ink: var(--sws-ink-dark);
+  --sws-active-cta-bg: var(--sws-ink-dark);
+  --sws-active-cta-ink: var(--sws-ink-light);
+}
+
+[data-template="streetwear-3d-slider"][data-colorway="STONE"] {
+  --sws-active-bg: var(--sws-bg-stone);
+  --sws-active-ink: var(--sws-ink-dark);
+  --sws-active-cta-bg: var(--sws-ink-dark);
+  --sws-active-cta-ink: var(--sws-ink-light);
+}
+
+[data-template="streetwear-3d-slider"][data-colorway="FOREST"] {
+  --sws-active-bg: var(--sws-bg-forest);
+  --sws-active-ink: var(--sws-ink-light);
+  --sws-active-cta-bg: var(--sws-ink-light);
+  --sws-active-cta-ink: var(--sws-ink-dark);
+}
+
+[data-template="streetwear-3d-slider"][data-colorway="SAND"] {
+  --sws-active-bg: var(--sws-bg-sand);
+  --sws-active-ink: var(--sws-ink-dark);
+  --sws-active-cta-bg: var(--sws-ink-dark);
+  --sws-active-cta-ink: var(--sws-ink-light);
+}
+
+[data-template="streetwear-3d-slider"][data-colorway="CRIMSON"] {
+  --sws-active-bg: var(--sws-bg-crimson);
+  --sws-active-ink: var(--sws-ink-light);
+  --sws-active-cta-bg: var(--sws-ink-light);
+  --sws-active-cta-ink: var(--sws-ink-dark);
+}
+
+[data-template="streetwear-3d-slider"] [data-sws-swatch="OBSIDIAN"] {
+  background: var(--sws-bg-obsidian);
+}
+[data-template="streetwear-3d-slider"] [data-sws-swatch="BONE"] {
+  background: var(--sws-bg-bone);
+}
+[data-template="streetwear-3d-slider"] [data-sws-swatch="STONE"] {
+  background: var(--sws-bg-stone);
+}
+[data-template="streetwear-3d-slider"] [data-sws-swatch="FOREST"] {
+  background: var(--sws-bg-forest);
+}
+[data-template="streetwear-3d-slider"] [data-sws-swatch="SAND"] {
+  background: var(--sws-bg-sand);
+}
+[data-template="streetwear-3d-slider"] [data-sws-swatch="CRIMSON"] {
+  background: var(--sws-bg-crimson);
+}
+
+[data-template="streetwear-3d-slider"] [data-sws-size-active="true"] {
+  background: var(--sws-active-cta-bg);
+  color: var(--sws-active-cta-ink);
+  border-color: var(--sws-active-ink);
+}
+
+[data-template="streetwear-3d-slider"] .streetwear-slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  max-width: none;
+}
+
+@media (max-width: 390px) {
+  [data-template="streetwear-3d-slider"] {
+    overflow-x: clip;
+  }
+}
