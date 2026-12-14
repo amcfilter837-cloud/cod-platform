@@ -13,7 +13,10 @@ import {
   STOREFRONT_THEMES,
   STOREFRONT_THEME_REGISTRY,
 } from "../../../../cod-shared/themes/registry";
-import { getUnifiedTemplatesCatalog } from "../../../../cod-shared/templates/unified-catalog";
+import {
+  getUnifiedTemplatesCatalog,
+  TWENTY_ONE_THEMES_CATALOG,
+} from "../../../../cod-shared/templates/unified-catalog";
 
 describe("unified templates & niches catalog", () => {
   it("consolidates all templates, niches, and base themes without duplicates", () => {
@@ -221,5 +224,10 @@ describe("unified templates & niches catalog", () => {
     expect(resolveNichePresetKey("auto-parts")).toBe("general");
     expect(resolveNichePresetKey("auto_parts")).toBe("general");
     expect(normalizeStorefrontTemplate("auto-parts")).toBe("cosmos_boutique");
+
+    expect(TWENTY_ONE_THEMES_CATALOG).toHaveLength(21);
+    expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => t.featured)).toHaveLength(16);
+    expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => !t.featured)).toHaveLength(5);
+    expect(JSON.stringify(TWENTY_ONE_THEMES_CATALOG).toLowerCase()).not.toContain("auto-parts");
   });
 });

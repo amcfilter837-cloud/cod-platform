@@ -503,6 +503,15 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "brume-skincare" || value === "brume_skincare" || value === "brume") return "brume_skincare";
   if (value === "cosmos-footwear" || value === "cosmos_footwear") return "cosmos_footwear";
   if (value === "streetwear-3d-slider" || value === "streetwear_3d_slider") return "streetwear_3d_slider";
+  if (value === "accessories-bento" || value === "accessories_bento") return "maison_bento";
+  if (value === "gifts-atelier" || value === "gifts_atelier") return "dropso_editorial_dtc";
+  if (value === "watches-chronograph" || value === "watches_chronograph") return "solene_3d_ring";
+  if (value === "eyewear-optical" || value === "eyewear_optical") return "eyewear_one_frame";
+  if (value === "bento-handbag" || value === "bento_handbag") return "handbags_pedestal";
+  if (value === "form-minimal" || value === "form_minimal") return "forme_hoodies";
+  if (value === "velvetica-luxury" || value === "velvetica_luxury") return "velvetica_dark_lookbook";
+  if (value === "dropso-street" || value === "dropso_street") return "dropso_editorial_dtc";
+  if (value === "soie-bento" || value === "soie_bento") return "sole_bento";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";

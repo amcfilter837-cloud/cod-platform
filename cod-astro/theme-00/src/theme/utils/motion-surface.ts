@@ -330,6 +330,15 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "brume_skincare";
   }
+  if (v === "accessories-bento" || v === "accessories_bento") return "maison_bento";
+  if (v === "gifts-atelier" || v === "gifts_atelier") return "gifts_boxes";
+  if (v === "watches-chronograph" || v === "watches_chronograph") return "solene";
+  if (v === "eyewear-optical" || v === "eyewear_optical") return "eyewear_one_frame";
+  if (v === "bento-handbag" || v === "bento_handbag") return "handbags_pedestal";
+  if (v === "form-minimal" || v === "form_minimal") return "forme_hoodies";
+  if (v === "velvetica-luxury" || v === "velvetica_luxury") return "velvetica";
+  if (v === "dropso-street" || v === "dropso_street") return "dropso";
+  if (v === "soie-bento" || v === "soie_bento") return "sole_bento";
   return null;
 }
 

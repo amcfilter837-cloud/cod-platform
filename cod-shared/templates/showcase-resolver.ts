@@ -228,7 +228,15 @@ export function resolveCategoryShowcaseType(
   if (c.includes("nars_single_screen") || c.includes("nars-single-screen")) return "nars_single_screen";
   if (c.includes("brume_skincare") || c.includes("brume-skincare") || c.includes("brume")) return "brume_skincare";
   if (c.includes("cosmos_footwear") || c.includes("cosmos-footwear")) return "cosmos_footwear";
-  if (c.includes("streetwear_3d_slider") || c.includes("streetwear-3d-slider")) return "streetwear_3d_slider";
+  if (c.includes("streetwear_3d_slider") || c.includes("streetwear-3d-slider") || c.includes("dropso-street") || c.includes("dropso_street")) return "streetwear_3d_slider";
+  if (c.includes("accessories-bento") || c.includes("accessories_bento")) return "maison_bento";
+  if (c.includes("gifts-atelier") || c.includes("gifts_atelier")) return "gift_box_unveil";
+  if (c.includes("watches-chronograph") || c.includes("watches_chronograph")) return "solene_3d_ring";
+  if (c.includes("eyewear-optical") || c.includes("eyewear_optical")) return "eyewear_one_frame";
+  if (c.includes("bento-handbag") || c.includes("bento_handbag")) return "handbags_pedestal";
+  if (c.includes("form-minimal") || c.includes("form_minimal")) return "forme_hoodies";
+  if (c.includes("velvetica-luxury") || c.includes("velvetica_luxury")) return "velvetica_dark_lookbook";
+  if (c.includes("soie-bento") || c.includes("soie_bento")) return "sole_bento";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (

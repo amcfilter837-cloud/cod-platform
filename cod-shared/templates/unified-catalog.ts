@@ -738,3 +738,59 @@ export function getUnifiedTemplatesCatalog(): UnifiedCatalogEntry[] {
 
   return entries;
 }
+
+export type CatalogThemeId =
+  | "theme-01"
+  | "theme-02"
+  | "theme-03"
+  | "theme-04"
+  | "theme-05"
+  | "accessories-bento"
+  | "gifts-atelier"
+  | "watches-chronograph"
+  | "eyewear-optical"
+  | "brume-skincare"
+  | "cosmos-footwear"
+  | "streetwear-3d-slider"
+  | "maison-bento"
+  | "nars-single-screen"
+  | "muse-salon"
+  | "atelier-editorial"
+  | "bento-handbag"
+  | "form-minimal"
+  | "velvetica-luxury"
+  | "dropso-street"
+  | "soie-bento";
+
+export interface UnifiedThemeEntry {
+  id: CatalogThemeId;
+  labelAr: string;
+  labelEn: string;
+  labelFr: string;
+  niche: string;
+  featured: boolean;
+}
+
+export const TWENTY_ONE_THEMES_CATALOG: UnifiedThemeEntry[] = [
+  { id: "accessories-bento", labelAr: "إكسسوارات", labelEn: "Accessories", labelFr: "Accessoires", niche: "accessories", featured: true },
+  { id: "gifts-atelier", labelAr: "هدايا", labelEn: "Gifts", labelFr: "Cadeaux", niche: "gifts", featured: true },
+  { id: "watches-chronograph", labelAr: "ساعات", labelEn: "Watches", labelFr: "Montres", niche: "watches", featured: true },
+  { id: "eyewear-optical", labelAr: "نظارات", labelEn: "Eyewear", labelFr: "Lunettes", niche: "eyewear", featured: true },
+  { id: "brume-skincare", labelAr: "Brume", labelEn: "Brume", labelFr: "Brume", niche: "skincare", featured: true },
+  { id: "cosmos-footwear", labelAr: "Cosmos", labelEn: "Cosmos", labelFr: "Cosmos", niche: "footwear", featured: true },
+  { id: "streetwear-3d-slider", labelAr: "Streetwear", labelEn: "Streetwear", labelFr: "Streetwear", niche: "streetwear", featured: true },
+  { id: "maison-bento", labelAr: "Maison Bento", labelEn: "Maison Bento", labelFr: "Maison Bento", niche: "fashion", featured: true },
+  { id: "nars-single-screen", labelAr: "Nars", labelEn: "Nars", labelFr: "Nars", niche: "cosmetics", featured: true },
+  { id: "muse-salon", labelAr: "Muse", labelEn: "Muse", labelFr: "Muse", niche: "beauty-salon", featured: true },
+  { id: "atelier-editorial", labelAr: "Atelier", labelEn: "Atelier", labelFr: "Atelier", niche: "editorial-fashion", featured: true },
+  { id: "bento-handbag", labelAr: "Bento Handbag", labelEn: "Bento Handbag", labelFr: "Bento Handbag", niche: "handbags", featured: true },
+  { id: "form-minimal", labelAr: "Form", labelEn: "Form", labelFr: "Form", niche: "minimal-design", featured: true },
+  { id: "velvetica-luxury", labelAr: "Velvetica", labelEn: "Velvetica", labelFr: "Velvetica", niche: "luxury", featured: true },
+  { id: "dropso-street", labelAr: "Dropso", labelEn: "Dropso", labelFr: "Dropso", niche: "street-drops", featured: true },
+  { id: "soie-bento", labelAr: "Soie Bento", labelEn: "Soie Bento", labelFr: "Soie Bento", niche: "silk-fashion", featured: true },
+  { id: "theme-01", labelAr: "Theme 01", labelEn: "Theme 01", labelFr: "Theme 01", niche: "fashion", featured: false },
+  { id: "theme-02", labelAr: "Theme 02", labelEn: "Theme 02", labelFr: "Theme 02", niche: "electronics", featured: false },
+  { id: "theme-03", labelAr: "Theme 03", labelEn: "Theme 03", labelFr: "Theme 03", niche: "cosmetics", featured: false },
+  { id: "theme-04", labelAr: "Theme 04", labelEn: "Theme 04", labelFr: "Theme 04", niche: "general", featured: false },
+  { id: "theme-05", labelAr: "Theme 05", labelEn: "Theme 05", labelFr: "Theme 05", niche: "general", featured: false },
+];

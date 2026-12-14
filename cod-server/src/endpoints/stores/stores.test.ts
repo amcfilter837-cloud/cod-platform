@@ -246,6 +246,8 @@ describe("storeSector niche presets & option schemas", () => {
     expect(updateStoreSchema.parse({ storefrontTemplate: "streetwear-3d-slider" }).storefrontTemplate).toBe("streetwear_3d_slider");
     expect(updateStoreSchema.parse({ storefrontTemplate: "cosmos-footwear" }).storefrontTemplate).toBe("cosmos_footwear");
     expect(updateStoreSchema.parse({ storefrontTemplate: "brume-skincare" }).storefrontTemplate).toBe("brume_skincare");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "accessories-bento" }).storefrontTemplate).toBe("maison_bento");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "soie-bento" }).storefrontTemplate).toBe("sole_bento");
     expect(updateStoreSchema.parse({ motionMode: "cine-storyboard" }).motionMode).toBe("cine-storyboard");
     expect(updateStoreSchema.parse({ motionMode: "storyboard" }).motionMode).toBe("cine-storyboard");
     expect(updateStoreSchema.parse({ motionMode: "cine_storyboard" }).motionMode).toBe("cine-storyboard");
