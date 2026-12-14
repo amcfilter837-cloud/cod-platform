@@ -24,7 +24,8 @@
  */
 
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync, renameSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getCloudEnv } from "../../cod-server/scripts/cloud-env.mjs";
 
@@ -61,9 +62,9 @@ function wranglerApiUrl() {
 
 /** Every URL `astro:env/client` inlined into the browser bundle. */
 function inlinedApiUrls() {
-  const files = execSync(`find ${CLIENT_DIR} -name '*.js'`, { encoding: "utf8" })
-    .split("\n")
-    .filter(Boolean);
+  const files = readdirSync(CLIENT_DIR, { recursive: true })
+    .filter((entry) => entry.endsWith(".js"))
+    .map((entry) => join(CLIENT_DIR, entry));
   const found = new Set();
   for (const file of files) {
     for (const m of readFileSync(file, "utf8").matchAll(
