@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "muse_salon",
   "atelier_editorial",
   "sole_bento",
   "handbags_pedestal",
@@ -61,7 +62,8 @@ export type ProductImageStagePreset =
   | "handbags-pedestal"
   | "eyewear-one-frame"
   | "sole-bento"
-  | "atelier-editorial";
+  | "atelier-editorial"
+  | "muse-salon";
 
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
@@ -380,6 +382,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "AtelierEditorialMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  muse_salon: {
+    key: "muse_salon",
+    previewParam: "muse-salon",
+    stagePreset: "muse-salon",
+    label: {
+      ar: "ميوز صالون — واجهة الجمال والعناية",
+      fr: "Muse Salon — Vitrine Beauté Bento",
+      en: "Muse Salon — 3-Column Bento Beauty Studio",
+    },
+    description: {
+      ar: "واجهة صالون تجميل وعناية فاخرة بثلاثة أعمدة Bento (#FAF7F2 / #EDE6DA / #5D6652) مع تنقل فوري بين 11 تبويباً (شعر، مناكير، عناية بالبشرة، أخصائيات، تقييمات) وطلب COD مباشر.",
+      fr: "Vitrine salon beauté Bento à 3 colonnes (#FAF7F2 / #EDE6DA / #5D6652) avec navigation instantanée sur 11 onglets et commande COD directe.",
+      en: "Single-screen 3-column Bento beauty & salon showcase (#FAF7F2 / #EDE6DA / #5D6652) with instant 11-tab navigation, spring transitions, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "MuseSalonMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -401,6 +422,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "eyewear-one-frame" || value === "eyewear_one_frame" || value === "one-frame") return "eyewear_one_frame";
   if (value === "sole-bento" || value === "sole_bento" || value === "sole") return "sole_bento";
   if (value === "atelier-editorial" || value === "atelier_editorial" || value === "atelier") return "atelier_editorial";
+  if (value === "muse-salon" || value === "muse_salon" || value === "muse") return "muse_salon";
   if (value === "cosmos-boutique" || value === "auto-parts" || value === "auto_parts") return "cosmos_boutique";
   if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;

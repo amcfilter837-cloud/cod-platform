@@ -122,6 +122,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#8C6D46",
     badgeText: "ATELIER",
   },
+  muse_salon: {
+    previewParam: "muse-salon",
+    gradient: "from-[#FAF7F2] via-[#EDE6DA] to-[#5D6652]",
+    accent: "#5D6652",
+    badgeText: "MUSE",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

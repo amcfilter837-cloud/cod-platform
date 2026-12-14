@@ -23,6 +23,7 @@ const HandbagsPedestalMotion = lazy(() => import("./HandbagsPedestalMotion"));
 const EyewearOneFrameMotion = lazy(() => import("./EyewearOneFrameMotion"));
 const SoleBentoMotion = lazy(() => import("./SoleBentoMotion"));
 const AtelierEditorialMotion = lazy(() => import("./AtelierEditorialMotion"));
+const MuseSalonMotion = lazy(() => import("./MuseSalonMotion"));
 const MotionShowcase = lazy(() => import("./MotionShowcase"));
 
 export type NicheMotionTemplate =
@@ -54,7 +55,8 @@ export type NicheMotionTemplate =
   | "handbags_pedestal"
   | "eyewear_one_frame"
   | "sole_bento"
-  | "atelier_editorial";
+  | "atelier_editorial"
+  | "muse_salon";
 
 export interface NicheMotionLoaderProps {
   template: NicheMotionTemplate;
@@ -294,6 +296,20 @@ export default function NicheMotionLoader({
         )}
         {template === "atelier_editorial" && (
           <AtelierEditorialMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
+            product={(payload.product as never) ?? null}
+            products={(payload.products as never[]) ?? []}
+            storeName={String(payload.storeName ?? "")}
+            homeHref={String(payload.homeHref ?? "/")}
+            catalogHref={String(payload.catalogHref ?? "/products")}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
+          />
+        )}
+        {template === "muse_salon" && (
+          <MuseSalonMotion
             isRTL={isRTL}
             content={content}
             currency={currency}

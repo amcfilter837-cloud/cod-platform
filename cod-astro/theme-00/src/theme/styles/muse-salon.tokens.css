@@ -1,0 +1,87 @@
+[data-template="muse-salon"] {
+  --muse-ivory: #FAF7F2;
+  --muse-sand: #EDE6DA;
+  --muse-card: #FFFFFF;
+  --muse-olive: #5D6652;
+  --muse-ink: #252320;
+  --muse-muted: #6F6A62;
+  --muse-border: rgba(37, 35, 32, 0.1);
+  --muse-radius-bento: 24px;
+  --muse-radius-pill: 999px;
+  --muse-stage-min-h: clamp(320px, 54vh, 600px);
+}
+
+[data-template="muse-salon"] .muse-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  max-width: none;
+}
+
+.muse-salon-shell {
+  background: var(--muse-ivory);
+  color: var(--muse-ink);
+  overflow-x: clip;
+}
+
+.muse-salon-nav {
+  background: var(--muse-sand);
+  border: 1px solid var(--muse-border);
+  border-radius: var(--muse-radius-bento);
+}
+
+.muse-salon-card {
+  background: var(--muse-card);
+  border: 1px solid var(--muse-border);
+  border-radius: var(--muse-radius-bento);
+}
+
+.muse-salon-stage {
+  background: var(--muse-sand);
+  border: 1px solid var(--muse-border);
+  border-radius: var(--muse-radius-bento);
+  min-height: var(--muse-stage-min-h);
+}
+
+.muse-salon-pill {
+  border-radius: var(--muse-radius-pill);
+  border: 1px solid var(--muse-border);
+  background: var(--muse-card);
+  color: var(--muse-ink);
+}
+
+.muse-salon-pill-active {
+  border-radius: var(--muse-radius-pill);
+  border: 1px solid var(--muse-olive);
+  background: var(--muse-olive);
+  color: var(--muse-ivory);
+}
+
+.muse-salon-cta {
+  border-radius: var(--muse-radius-pill);
+  background: var(--muse-olive);
+  color: var(--muse-ivory);
+}
+
+.muse-salon-chip {
+  border-radius: var(--muse-radius-bento);
+  background: var(--muse-ivory);
+  border: 1px solid var(--muse-border);
+  color: var(--muse-ink);
+}
+
+.muse-salon-nav-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.muse-salon-nav-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 390px) {
+  [data-template="muse-salon"] {
+    overflow-x: clip;
+  }
+}

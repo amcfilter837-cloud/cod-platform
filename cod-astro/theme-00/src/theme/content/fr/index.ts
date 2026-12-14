@@ -40,6 +40,7 @@ import { frHandbagsPedestalMotion } from "./handbags-pedestal-motion";
 import { frEyewearOneFrameMotion } from "./eyewear-one-frame-motion";
 import { frSoleBentoMotion } from "./sole-bento-motion";
 import { frAtelierEditorialMotion } from "./atelier-editorial-motion";
+import { frMuseSalonMotion } from "./muse-salon-motion";
 
 export const fr: StoreFrontContent = {
   ...frHome,
@@ -79,4 +80,5 @@ export const fr: StoreFrontContent = {
   ...frEyewearOneFrameMotion,
   ...frSoleBentoMotion,
   ...frAtelierEditorialMotion,
+  ...frMuseSalonMotion,
 };

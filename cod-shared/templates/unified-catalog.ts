@@ -22,6 +22,72 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export interface MuseSalonConfig {
+  id: "muse-salon";
+  name: string;
+  tier: "modern";
+  layout: "three-column-bento";
+  tabs: readonly [
+    "hair",
+    "manicure",
+    "pedicure",
+    "makeup",
+    "brows",
+    "lashes",
+    "skincare",
+    "specialists",
+    "portfolio",
+    "reviews",
+    "contacts",
+  ];
+  features: {
+    noPageReloads: true;
+    specialistSelector: boolean;
+    durationAndPrice: boolean;
+    interactiveAngles: boolean;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const MUSE_SALON_TEMPLATE: MuseSalonConfig = {
+  id: "muse-salon",
+  name: "Muse Salon",
+  tier: "modern",
+  layout: "three-column-bento",
+  tabs: [
+    "hair",
+    "manicure",
+    "pedicure",
+    "makeup",
+    "brows",
+    "lashes",
+    "skincare",
+    "specialists",
+    "portfolio",
+    "reviews",
+    "contacts",
+  ],
+  features: {
+    noPageReloads: true,
+    specialistSelector: true,
+    durationAndPrice: true,
+    interactiveAngles: true,
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export interface AtelierEditorialConfig {
   id: "atelier-editorial";
   name: string;
@@ -123,8 +189,8 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   gaming: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
   "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
   fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
-  wellness: ["dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
-  cosmetics: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  wellness: ["muse_salon", "dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
+  cosmetics: ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   eyewear: ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
@@ -135,8 +201,8 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
   gifts: ["dropso_editorial_dtc", "auto_motion"],
-  skincare: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
-  nails: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  skincare: ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  nails: ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "maison-bento": ["maison_bento", "hale_editorial_tryon", "auto_motion"],
   "nars-atelier": ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "streetwear-3d": ["streetwear_3d", "maison_bento", "urban_studio_editorial", "auto_motion"],
@@ -145,6 +211,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "eyewear-one-frame": ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   "sole-bento": ["sole_bento", "streetwear_3d", "maison_bento", "auto_motion"],
   "atelier-editorial": ["atelier_editorial", "handbags_pedestal", "solene_3d_ring", "auto_motion"],
+  "muse-salon": ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -164,6 +231,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   eyewear_one_frame: ["eyewear-one-frame", "eyewear", "accessories", "apparel"],
   sole_bento: ["sole-bento", "footwear", "apparel", "general"],
   atelier_editorial: ["atelier-editorial", "accessories", "handbags-pedestal", "apparel"],
+  muse_salon: ["muse-salon", "cosmetics", "skincare", "nails", "wellness"],
 };
 
 export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]> = {
@@ -183,13 +251,14 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   eyewear_one_frame: ["#FFFFFF", "#F8F8F7", "#111111", "#3F3F46", "#D4D4D8", "#09090B"],
   sole_bento: ["#F2F2F0", "#FFFFFF", "#E5E4DF", "#171717"],
   atelier_editorial: ["#FAF8F5", "#FFFFFF", "#EFECE6", "#181615", "#8C6D46"],
+  muse_salon: ["#FAF7F2", "#FFFFFF", "#EDE6DA", "#5D6652", "#252320"],
 };
 
 export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
   "theme-00": ["general", "home-decor", "gifts"],
   "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento", "atelier-editorial"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
-  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails"],
+  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails", "muse-salon"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
   "theme-05": ["gifts", "fitness", "wellness", "food"],
 };
@@ -243,6 +312,7 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "eyewear-one-frame": { ar: "نظارات ون فريم", fr: "Eyewear One Frame", en: "Eyewear One Frame" },
   "sole-bento": { ar: "سول بينتو", fr: "Sole Bento", en: "Sole Bento" },
   "atelier-editorial": { ar: "أتيليه التحريري", fr: "Atelier Éditorial", en: "Atelier Editorial" },
+  "muse-salon": { ar: "ميوز صالون", fr: "Muse Salon", en: "Muse Salon" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";

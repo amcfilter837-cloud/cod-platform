@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
+  "muse-salon",
   "atelier-editorial",
   "sole-bento",
   "handbags-pedestal",
@@ -474,6 +475,21 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       isSwatch: true,
     },
     relevantKinds: ["size", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "muse-salon": {
+    primary: {
+      kind: "edition",
+      labels: { ar: "الاختصاصية / الجلسة", fr: "Spécialiste / Séance", en: "Specialist / Session" },
+      defaultValues: ["Master Stylist", "Senior Specialist", "Signature Ritual"],
+    },
+    secondary: {
+      kind: "shade",
+      labels: { ar: "الدرجة / العناية", fr: "Teinte / Soin", en: "Tone / Care" },
+      defaultValues: ["Ivory", "Sand", "Olive", "Rosewood"],
+      isSwatch: true,
+    },
+    relevantKinds: ["edition", "shade", "volume", "size", "color"],
     showQuickSelectOnCard: true,
   },
   general: {
@@ -982,6 +998,22 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     heroStyle: "editorial-split",
     motionTemplate: "atelier_editorial",
   },
+  "muse-salon": {
+    key: "muse-salon",
+    isDark: false,
+    bg: "#FAF7F2",
+    surface: "#FFFFFF",
+    ink: "#252320",
+    muted: "#6F6A62",
+    accent: "#5D6652",
+    accentFg: "#FAF7F2",
+    accentSecondary: "#EDE6DA",
+    border: "rgba(37, 35, 32, 0.10)",
+    radius: "1.5rem",
+    cardAspect: "4 / 5",
+    heroStyle: "editorial-split",
+    motionTemplate: "muse_salon",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1170,6 +1202,9 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "atelier-editorial": "atelier-editorial",
   atelier_editorial: "atelier-editorial",
   atelier: "atelier-editorial",
+  "muse-salon": "muse-salon",
+  muse_salon: "muse-salon",
+  muse: "muse-salon",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1194,6 +1229,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/eyewear[-_\s]?one[-_\s]?frame|one[-_\s]?frame/i.test(normalized)) return "eyewear-one-frame";
   if (/sole[-_\s]?bento|\bsole\b/i.test(normalized)) return "sole-bento";
   if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
+  if (/muse[-_\s]?salon|\bmuse\b/i.test(normalized)) return "muse-salon";
   if (/streetwear[-_\s]?3d/i.test(normalized)) return "streetwear-3d";
   if (/streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "forme-hoodies";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";

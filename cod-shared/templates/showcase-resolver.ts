@@ -28,6 +28,7 @@ export type ShowcaseType =
   | "eyewear_one_frame"
   | "sole_bento"
   | "atelier_editorial"
+  | "muse_salon"
   | "fitness"
   | "grid";
 
@@ -60,6 +61,7 @@ export type MotionShowcaseComponentName =
   | "EyewearOneFrameMotion"
   | "SoleBentoMotion"
   | "AtelierEditorialMotion"
+  | "MuseSalonMotion"
   | "FitnessMotion";
 
 export interface MotionBadgeLabel {
@@ -149,6 +151,7 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   eyewear_one_frame: "EyewearOneFrameMotion",
   sole_bento: "SoleBentoMotion",
   atelier_editorial: "AtelierEditorialMotion",
+  muse_salon: "MuseSalonMotion",
   fitness: "FitnessMotion",
   grid: "EditorialShowcaseMotion",
 };
@@ -209,6 +212,7 @@ export function resolveCategoryShowcaseType(
   if (c.includes("eyewear_one_frame") || c.includes("eyewear-one-frame")) return "eyewear_one_frame";
   if (c.includes("sole_bento") || c.includes("sole-bento")) return "sole_bento";
   if (c.includes("atelier_editorial") || c.includes("atelier-editorial")) return "atelier_editorial";
+  if (c.includes("muse_salon") || c.includes("muse-salon")) return "muse_salon";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (
