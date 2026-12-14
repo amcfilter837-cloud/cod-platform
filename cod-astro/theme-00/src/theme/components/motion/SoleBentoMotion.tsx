@@ -24,6 +24,11 @@ import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
 import { arSoleBentoMotion } from "@/theme/content/ar/sole-bento-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
+import {
+  SOLE_TRANSITION,
+  SOLE_VIEWPORT,
+  createSoleStageVariants,
+} from "./sole-bento.motion";
 
 export interface SoleBentoVariantItem {
   id: string;
@@ -221,7 +226,16 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
   const [selectedBundleIdx, setSelectedBundleIdx] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("__all__");
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem("sole_bento_favorites");
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : [];
+    } catch {
+      return [];
+    }
+  });
   const touchStartXRef = useRef<number | null>(null);
 
   const safeImageIdx = images.length > 0 ? activeImageIdx % images.length : 0;
@@ -242,20 +256,10 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
     ],
   );
 
-  const stageTransition = useMemo(() => {
-    if (reduceMotion) {
-      return {
-        initial: false as const,
-        animate: { opacity: 1, x: 0, scale: 1 },
-        exit: undefined,
-      };
-    }
-    return {
-      initial: { opacity: 0, x: slideDirection * 24, scale: 0.98 },
-      animate: { opacity: 1, x: 0, scale: 1 },
-      exit: { opacity: 0, x: slideDirection * -24, scale: 0.98 },
-    };
-  }, [reduceMotion, slideDirection]);
+  const stageVariants = useMemo(
+    () => createSoleStageVariants(reduceMotion),
+    [reduceMotion],
+  );
 
   useEffect(() => {
     if (!activePrimary?.variantOptions) return;
@@ -464,7 +468,17 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
   };
 
   const toggleFavorite = (id: string) => {
-    setFavoriteIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    setFavoriteIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem("sole_bento_favorites", JSON.stringify(next));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+      return next;
+    });
   };
 
   const formatCountdown = (seconds: number): string => {
@@ -489,6 +503,7 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
   return (
     <section
       dir={isRTL ? "rtl" : "ltr"}
+      data-template="sole-bento"
       data-sole-bento-stage="true"
       className="w-full py-4 sm:py-6"
     >
@@ -497,8 +512,8 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
         <motion.header
           initial={reduceMotion ? false : { opacity: 0, y: -10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={BENTO_SPRING}
+          viewport={SOLE_VIEWPORT}
+          transition={SOLE_TRANSITION}
           className="sole-bento-card flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-5"
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -557,8 +572,8 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={BENTO_SPRING}
+              viewport={SOLE_VIEWPORT}
+              transition={SOLE_TRANSITION}
               className="sole-bento-card lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
             >
               <div className="space-y-4">
@@ -790,8 +805,8 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={BENTO_SPRING}
+              viewport={SOLE_VIEWPORT}
+              transition={SOLE_TRANSITION}
               className="sole-bento-viewer lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
             >
               {/* Viewer Controls Bar (Above Image — zero text overlay on photo) */}
@@ -858,17 +873,15 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
                 <AnimatePresence mode="wait" initial={false}>
                   {activeImage && (
                     <motion.img
-                      key={`${activeImage}-${safeImageIdx}`}
+                      key={`${activeImage}-${safeImageIdx}-${activePrimary.id}`}
                       src={activeImage}
                       alt={activePrimary.name}
-                      initial={stageTransition.initial}
-                      animate={{
-                        ...stageTransition.animate,
-                        scale: isMacroZoom ? 1.45 : 1,
-                      }}
-                      exit={stageTransition.exit}
-                      transition={BENTO_SPRING}
-                      className="max-h-[420px] w-full object-contain select-none"
+                      variants={stageVariants}
+                      initial="initial"
+                      animate={isMacroZoom ? { opacity: 1, scale: 1.45, y: 0 } : "animate"}
+                      exit="exit"
+                      transition={SOLE_TRANSITION}
+                      className="sole-product-image max-h-[420px] select-none"
                     />
                   )}
                 </AnimatePresence>
@@ -928,8 +941,8 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={BENTO_SPRING}
+            viewport={SOLE_VIEWPORT}
+            transition={SOLE_TRANSITION}
             className="sole-bento-card p-4 sm:p-5 space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">

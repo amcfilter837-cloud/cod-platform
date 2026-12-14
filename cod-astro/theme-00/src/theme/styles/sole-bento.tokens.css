@@ -1,0 +1,23 @@
+[data-template="sole-bento"] {
+  --sole-surface-canvas: #F2F2F0;
+  --sole-surface-card: #FFFFFF;
+  --sole-surface-muted: #E5E4DF;
+  --sole-ink-primary: #171717;
+  --sole-radius-bento: 28px;
+  --sole-radius-control: 24px;
+  --sole-stage-min-h: clamp(320px, 54vh, 620px);
+}
+
+[data-template="sole-bento"] .sole-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  max-width: none;
+}
+
+@media (max-width: 390px) {
+  [data-template="sole-bento"] {
+    overflow-x: clip;
+  }
+}

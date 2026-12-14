@@ -22,6 +22,7 @@
  */
 @import "tailwindcss";
 @import "./style-classes.css";
+@import "./sole-bento.tokens.css";
 
 @theme {
   --color-primary: var(--clr-primary);
@@ -1641,17 +1642,18 @@ body[data-theme-layout="sole-bento"] {
 }
 
 .sole-bento-card {
-  background: var(--sole-surface);
+  background: var(--sole-surface-card, var(--sole-surface));
   border: 1px solid var(--sole-border);
-  border-radius: var(--sole-radius-card);
+  border-radius: var(--sole-radius-control, var(--sole-radius-card));
   box-shadow: var(--sole-shadow-card);
 }
 
 .sole-bento-viewer {
-  background: var(--sole-stone);
+  background: var(--sole-surface-muted, var(--sole-stone));
   border: 1px solid var(--sole-border);
-  border-radius: var(--sole-radius-stage);
+  border-radius: var(--sole-radius-bento, var(--sole-radius-stage));
   box-shadow: var(--sole-shadow-stage);
+  min-height: var(--sole-stage-min-h);
 }
 
 .sole-bento-pill {

@@ -22,6 +22,52 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export interface SoleBentoConfig {
+  id: "sole-bento";
+  name: string;
+  tier: "modern";
+  layout: "single-screen-bento";
+  features: {
+    interactiveAngles: boolean;
+    macroDetails: boolean;
+    fullscreenViewer: boolean;
+    bottomCarousel: boolean;
+    expandableSpecs: boolean;
+    reviewsDrawer: boolean;
+    persistentFavorites: boolean;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const SOLE_BENTO_TEMPLATE: SoleBentoConfig = {
+  id: "sole-bento",
+  name: "Sole Bento",
+  tier: "modern",
+  layout: "single-screen-bento",
+  features: {
+    interactiveAngles: true,
+    macroDetails: true,
+    fullscreenViewer: true,
+    bottomCarousel: true,
+    expandableSpecs: true,
+    reviewsDrawer: true,
+    persistentFavorites: true,
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
   apparel: ["sole_bento", "forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
