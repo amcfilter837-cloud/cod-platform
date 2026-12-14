@@ -537,7 +537,7 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={BENTO_SPRING}
-              className="md:col-span-4 flex flex-col justify-between gap-4 border p-5 sm:p-6"
+              className="md:col-span-4 min-w-0 flex flex-col justify-between gap-4 border p-5 sm:p-6"
               style={BENTO_CARD_STYLE}
             >
               <div className="space-y-3">
@@ -816,7 +816,7 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ ...BENTO_SPRING, delay: reduceMotion ? 0 : 0.1 }}
-              className="md:col-span-4 flex flex-col justify-between gap-4 border p-5 sm:p-6"
+              className="md:col-span-4 min-w-0 flex flex-col justify-between gap-4 border p-5 sm:p-6"
               style={BENTO_CARD_STYLE}
             >
               <div className="space-y-4">
