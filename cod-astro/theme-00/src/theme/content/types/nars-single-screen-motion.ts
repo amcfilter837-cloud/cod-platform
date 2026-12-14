@@ -1,22 +1,44 @@
 export interface NarsSingleScreenContent {
   brandName: string;
-  tagline: string;
-  navDetailsLabel: string;
-  navCartLabel: string;
-  shadeLabel: string;
-  primaryCtaLabel: string;
-  addToCartLabel: string;
-  galleryLabel: string;
-  detailsDrawerTitle: string;
-  cartDrawerTitle: string;
-  checkoutDrawerTitle: string;
-  demoCheckoutNotice: string;
-  emptyCartLabel: string;
-  proceedCheckoutLabel: string;
-  scarcityBadge: string;
-  bundlesTitle: string;
-  bundleSavePrefix: string;
-  codNote: string;
+  nav: {
+    shopLabel: string;
+    detailsDrawerLabel: string;
+    cartDrawerLabel: string;
+  };
+  product: {
+    shadeLabel: string;
+    primaryCtaLabel: string;
+    galleryTitle: string;
+    scarcityBadge: string;
+  };
+  drawers: {
+    detailsTitle: string;
+    cartTitle: string;
+    checkoutTitle: string;
+    demoCheckoutNotice: string;
+    closeLabel: string;
+  };
+  bundles: {
+    title: string;
+    inheritLabel: string;
+    customLabel: string;
+    disabledLabel: string;
+  };
+  cod: {
+    wilayaPlaceholder: string;
+    communePlaceholder: string;
+    domicileLabel: string;
+    stopDeskLabel: string;
+    currencyCode: "DZD";
+    phonePlaceholder: string;
+    invalidPhoneMessage: string;
+    submitOrderLabel: string;
+    postOrderSummaryTitle: string;
+  };
+  quickBar: {
+    homeLabel: string;
+    contactLabel: string;
+  };
 }
 
 export type NarsSingleScreenMotionStrings = {

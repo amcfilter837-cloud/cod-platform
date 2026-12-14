@@ -23,10 +23,10 @@ import { narsSingleScreenContentFr } from "@/theme/content/fr/nars-single-screen
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
 import {
-  NARS_SINGLE_SPRING,
-  NARS_SINGLE_VIEWPORT,
+  NARS_IOS_SPRING,
+  NARS_VIEWPORT,
   createNarsSingleDrawerVariants,
-  createNarsSingleStageVariants,
+  createNarsStageVariants,
 } from "./nars-single-screen.motion";
 
 export interface NarsSingleVariantItem {
@@ -234,7 +234,7 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
   const activeImage = images[safeImageIdx] ?? null;
 
   const stageVariants = useMemo(
-    () => createNarsSingleStageVariants(reduceMotion),
+    () => createNarsStageVariants(reduceMotion),
     [reduceMotion],
   );
   const drawerVariants = useMemo(
@@ -441,8 +441,8 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
         <motion.header
           initial={reduceMotion ? false : { opacity: 0, y: -8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={NARS_SINGLE_VIEWPORT}
-          transition={NARS_SINGLE_SPRING}
+          viewport={NARS_VIEWPORT}
+          transition={NARS_IOS_SPRING}
           className="flex items-center justify-between gap-3 border-b border-current/15 pb-3"
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -483,8 +483,8 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={NARS_SINGLE_VIEWPORT}
-              transition={NARS_SINGLE_SPRING}
+              viewport={NARS_VIEWPORT}
+              transition={NARS_IOS_SPRING}
               className="nars-single-stage lg:col-span-7 p-4 sm:p-8 flex items-center justify-center overflow-hidden min-w-0"
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -497,8 +497,8 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    transition={NARS_SINGLE_SPRING}
-                    className="nars-single-product-image max-h-[420px] select-none"
+                    transition={NARS_IOS_SPRING}
+                    className="nars-product-image max-h-[420px] select-none"
                   />
                 )}
               </AnimatePresence>
@@ -508,8 +508,8 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={NARS_SINGLE_VIEWPORT}
-              transition={NARS_SINGLE_SPRING}
+              viewport={NARS_VIEWPORT}
+              transition={NARS_IOS_SPRING}
               className="lg:col-span-5 flex flex-col justify-between gap-5 min-w-0"
             >
               <div className="space-y-4">
@@ -573,7 +573,7 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
                                 {hex && (
                                   <span
                                     aria-hidden="true"
-                                    className="h-3 w-3 rounded-full border border-current opacity-90"
+                                    className="nars-single-swatch-dot h-3 w-3 border border-current opacity-90"
                                     style={{ backgroundColor: hex }}
                                   />
                                 )}
@@ -687,7 +687,7 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
                         <img
                           src={thumb}
                           alt={item.name}
-                          className="nars-single-product-image select-none"
+                          className="nars-product-image select-none"
                           loading="lazy"
                         />
                       )}
@@ -720,7 +720,7 @@ export const NarsSingleScreenMotion: React.FC<NarsSingleScreenMotionProps> = ({
               initial="initial"
               animate="animate"
               exit="exit"
-              className="nars-single-panel h-full w-full max-w-md p-6 flex flex-col justify-between gap-5 overflow-y-auto"
+              className="nars-single-drawer h-full w-full max-w-md p-6 flex flex-col justify-between gap-5 overflow-y-auto"
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between border-b border-current/15 pb-3">

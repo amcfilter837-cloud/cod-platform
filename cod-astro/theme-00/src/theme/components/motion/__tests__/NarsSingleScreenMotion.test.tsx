@@ -66,7 +66,7 @@ describe("NarsSingleScreenMotion single-viewport & 69-Wilaya COD storefront", ()
 
     expect(html).toContain('data-template="nars-single-screen"');
     expect(html).toContain('data-nars-single-stage="true"');
-    expect(html).toContain("nars-single-product-image");
+    expect(html).toContain("nars-product-image");
     expect(html).toContain('data-nars-gallery-item="prod_nars_1"');
     expect(html).toContain('data-nars-gallery-item="prod_nars_4"');
     expect(html).toContain("overflow-x-clip");

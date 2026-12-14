@@ -1,59 +1,69 @@
 [data-template="nars-single-screen"] {
-  --nars-single-bg: #FFFFFF;
-  --nars-single-plate: #F7F7F7;
-  --nars-single-ink: #0A0A0A;
-  --nars-single-muted: #525252;
-  --nars-single-hairline: #E5E5E5;
-  --nars-single-radius-none: 0px;
-  --nars-single-radius-pill: 9999px;
-  --nars-single-stage-min-h: clamp(300px, 50vh, 540px);
+  --nars-bg-pure: #FFFFFF;
+  --nars-surface-subtle: #F7F7F7;
+  --nars-border-hairline: #E5E5E5;
+  --nars-ink-primary: #0A0A0A;
+  --nars-ink-muted: #595959;
+  --nars-cta-bg: #0A0A0A;
+  --nars-cta-ink: #FFFFFF;
+  --nars-radius-swatch: 999px;
+  --nars-radius-drawer: 20px;
+  --nars-stage-min-h: clamp(280px, 50vh, 560px);
 }
 
-[data-template="nars-single-screen"] .nars-single-product-image {
+[data-template="nars-single-screen"] .nars-product-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
   max-width: none;
+  box-shadow: none;
+  background: transparent;
 }
 
 .nars-single-shell {
-  background: var(--nars-single-bg);
-  color: var(--nars-single-ink);
+  background: var(--nars-bg-pure);
+  color: var(--nars-ink-primary);
   overflow-x: clip;
 }
 
 .nars-single-stage {
-  background: var(--nars-single-plate);
-  border: 1px solid var(--nars-single-hairline);
-  border-radius: var(--nars-single-radius-none);
-  min-height: var(--nars-single-stage-min-h);
+  background: var(--nars-surface-subtle);
+  border: 1px solid var(--nars-border-hairline);
+  min-height: var(--nars-stage-min-h);
 }
 
 .nars-single-panel {
-  background: var(--nars-single-bg);
-  border: 1px solid var(--nars-single-hairline);
-  border-radius: var(--nars-single-radius-none);
+  background: var(--nars-bg-pure);
+  border: 1px solid var(--nars-border-hairline);
+}
+
+.nars-single-drawer {
+  background: var(--nars-bg-pure);
+  border: 1px solid var(--nars-border-hairline);
+  border-start-start-radius: var(--nars-radius-drawer);
+  border-end-start-radius: var(--nars-radius-drawer);
 }
 
 .nars-single-cta {
-  background: var(--nars-single-ink);
-  color: var(--nars-single-bg);
-  border-radius: var(--nars-single-radius-none);
+  background: var(--nars-cta-bg);
+  color: var(--nars-cta-ink);
 }
 
 .nars-single-outline-btn {
-  background: var(--nars-single-bg);
-  color: var(--nars-single-ink);
-  border: 1px solid var(--nars-single-hairline);
-  border-radius: var(--nars-single-radius-none);
+  background: var(--nars-bg-pure);
+  color: var(--nars-ink-primary);
+  border: 1px solid var(--nars-border-hairline);
 }
 
 .nars-single-outline-btn-active {
-  background: var(--nars-single-ink);
-  color: var(--nars-single-bg);
-  border: 1px solid var(--nars-single-ink);
-  border-radius: var(--nars-single-radius-none);
+  background: var(--nars-cta-bg);
+  color: var(--nars-cta-ink);
+  border: 1px solid var(--nars-cta-bg);
+}
+
+.nars-single-swatch-dot {
+  border-radius: var(--nars-radius-swatch);
 }
 
 .nars-single-gallery-track {

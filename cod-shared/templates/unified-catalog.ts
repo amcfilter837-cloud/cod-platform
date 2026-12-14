@@ -26,13 +26,16 @@ export interface NarsSingleScreenConfig {
   id: "nars-single-screen";
   name: string;
   tier: "modern";
-  layout: "single-screen-zero-noise";
+  layout: "single-screen-pure-desire";
   features: {
-    galleryLimit: 4;
+    singleFullscreenViewport: true;
+    noDesktopVerticalClutter: true;
+    fourItemHorizontalGallery: boolean;
     shadeSwatches: boolean;
+    singlePrimaryBlackCta: boolean;
     slideOverDrawers: Array<"details" | "cart" | "checkout">;
-    iosSpringAnimations: boolean;
-    demoCheckoutLabelWhenUnavailable: true;
+    iosSpringTransitions: boolean;
+    explicitDemoCheckoutLabel: boolean;
     quantityBundles: "inherit" | "custom" | "disabled";
     scarcityIndicator: boolean;
     cod69Wilayas: true;
@@ -45,15 +48,18 @@ export interface NarsSingleScreenConfig {
 
 export const NARS_SINGLE_SCREEN_TEMPLATE: NarsSingleScreenConfig = {
   id: "nars-single-screen",
-  name: "Nars Single Screen",
+  name: "NARS Single Screen",
   tier: "modern",
-  layout: "single-screen-zero-noise",
+  layout: "single-screen-pure-desire",
   features: {
-    galleryLimit: 4,
+    singleFullscreenViewport: true,
+    noDesktopVerticalClutter: true,
+    fourItemHorizontalGallery: true,
     shadeSwatches: true,
+    singlePrimaryBlackCta: true,
     slideOverDrawers: ["details", "cart", "checkout"],
-    iosSpringAnimations: true,
-    demoCheckoutLabelWhenUnavailable: true,
+    iosSpringTransitions: true,
+    explicitDemoCheckoutLabel: true,
     quantityBundles: "inherit",
     scarcityIndicator: true,
     cod69Wilayas: true,
