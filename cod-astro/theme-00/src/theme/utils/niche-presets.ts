@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
+  "cosmos-footwear",
   "streetwear-3d-slider",
   "maison-bento",
   "nars-single-screen",
@@ -520,6 +521,22 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       kind: "color",
       labels: { ar: "اللون", fr: "Coloris", en: "Colorway" },
       defaultValues: ["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "cosmos-footwear": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Pointure", en: "Size" },
+      defaultValues: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"],
+      hasSizeGuide: true,
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "اللون", fr: "Couleur", en: "Color" },
+      defaultValues: ["Black", "White", "Espresso", "Stone"],
       isSwatch: true,
     },
     relevantKinds: ["size", "color", "edition"],
@@ -1079,6 +1096,22 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     heroStyle: "kinetic-dark",
     motionTemplate: "streetwear_3d_slider",
   },
+  "cosmos-footwear": {
+    key: "cosmos-footwear",
+    isDark: false,
+    bg: "#FAF9F6",
+    surface: "#FFFFFF",
+    ink: "#141414",
+    muted: "#57534E",
+    accent: "#141414",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#B45309",
+    border: "rgba(20, 20, 20, 0.12)",
+    radius: "1rem",
+    cardAspect: "4 / 5",
+    heroStyle: "editorial-split",
+    motionTemplate: "cosmos_footwear",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1274,6 +1307,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   nars_single_screen: "nars-single-screen",
   "streetwear-3d-slider": "streetwear-3d-slider",
   streetwear_3d_slider: "streetwear-3d-slider",
+  "cosmos-footwear": "cosmos-footwear",
+  cosmos_footwear: "cosmos-footwear",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1300,6 +1335,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
   if (/muse[-_\s]?salon|\bmuse\b/i.test(normalized)) return "muse-salon";
   if (/nars[-_\s]?single[-_\s]?screen/i.test(normalized)) return "nars-single-screen";
+  if (/cosmos[-_\s]?footwear/i.test(normalized)) return "cosmos-footwear";
   if (/streetwear[-_\s]?3d[-_\s]?slider/i.test(normalized)) return "streetwear-3d-slider";
   if (/streetwear[-_\s]?3d/i.test(normalized)) return "streetwear-3d";
   if (/streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "forme-hoodies";

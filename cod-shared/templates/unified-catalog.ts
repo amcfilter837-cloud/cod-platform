@@ -22,6 +22,71 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export type CosmosFootwearCategory =
+  | "men"
+  | "women"
+  | "kids"
+  | "sneakers"
+  | "boots"
+  | "classic-shoes"
+  | "sandals"
+  | "new-arrivals"
+  | "sale";
+
+export interface CosmosFootwearConfig {
+  id: "cosmos-footwear";
+  name: string;
+  tier: "modern";
+  layout: "premium-footwear-storefront";
+  features: {
+    storeScopedCatalogOnly: true;
+    announcementBar: boolean;
+    megaMenuCategories: CosmosFootwearCategory[];
+    searchSortFilter: boolean;
+    favoritesAndBagDrawer: boolean;
+    variantColorAndSizeStock: boolean;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const COSMOS_FOOTWEAR_TEMPLATE: CosmosFootwearConfig = {
+  id: "cosmos-footwear",
+  name: "COSMOS — Premium Footwear",
+  tier: "modern",
+  layout: "premium-footwear-storefront",
+  features: {
+    storeScopedCatalogOnly: true,
+    announcementBar: true,
+    megaMenuCategories: [
+      "men",
+      "women",
+      "kids",
+      "sneakers",
+      "boots",
+      "classic-shoes",
+      "sandals",
+      "new-arrivals",
+      "sale",
+    ],
+    searchSortFilter: true,
+    favoritesAndBagDrawer: true,
+    variantColorAndSizeStock: true,
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export type StreetwearHoodieColorway =
   | "OBSIDIAN"
   | "BONE"
@@ -341,7 +406,7 @@ export const SOLE_BENTO_TEMPLATE: SoleBentoConfig = {
 };
 
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
-  apparel: ["streetwear_3d_slider", "maison_bento", "atelier_editorial", "sole_bento", "forme_hoodies", "streetwear_3d", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  apparel: ["cosmos_footwear", "streetwear_3d_slider", "maison_bento", "atelier_editorial", "sole_bento", "forme_hoodies", "streetwear_3d", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
   perfume: ["nars_single_screen", "nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
@@ -355,7 +420,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   eyewear: ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
   food: ["dropso_editorial_dtc", "auto_motion"],
-  footwear: ["sole_bento", "streetwear_3d_slider", "streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
+  footwear: ["cosmos_footwear", "sole_bento", "streetwear_3d_slider", "streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
   accessories: ["maison_bento", "atelier_editorial", "handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   general: ["sole_bento", "auto_motion", "cosmos_boutique"],
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
@@ -374,6 +439,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "muse-salon": ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "nars-single-screen": ["nars_single_screen", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "streetwear-3d-slider": ["streetwear_3d_slider", "forme_hoodies", "streetwear_3d", "maison_bento", "auto_motion"],
+  "cosmos-footwear": ["cosmos_footwear", "sole_bento", "urban_studio_editorial", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -388,6 +454,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   maison_bento: ["maison-bento", "apparel", "accessories", "streetwear-3d"],
   nars_atelier: ["nars-atelier", "cosmetics", "skincare", "nails", "perfume"],
   streetwear_3d_slider: ["streetwear-3d-slider", "apparel", "forme-hoodies", "streetwear-3d"],
+  cosmos_footwear: ["cosmos-footwear", "footwear", "apparel", "general"],
   streetwear_3d: ["streetwear-3d", "apparel", "footwear"],
   forme_hoodies: ["forme-hoodies", "apparel", "streetwear-3d"],
   handbags_pedestal: ["handbags-pedestal", "accessories", "apparel"],
@@ -410,6 +477,7 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   maison_bento: ["#F6F4EF", "#FFFFFF", "#18181B", "#EDE9E0"],
   nars_atelier: ["#FFFFFF", "#FAFAFA", "#0A0A0A", "#E5E5E5"],
   streetwear_3d_slider: ["#0D0D0F", "#F4F2EE", "#A8A29E", "#24382B", "#C6B6A0", "#8B1E24"],
+  cosmos_footwear: ["#FAF9F6", "#FFFFFF", "#141414", "#B45309"],
   streetwear_3d: ["#090A0D", "#12141A", "#F8FAFC", "#CCFF00"],
   forme_hoodies: ["#111111", "#F7F6F3", "#A8A29E", "#2E4233", "#C2B29F", "#8B1E24"],
   handbags_pedestal: ["#F5EFE6", "#FFFDF9", "#C46D45", "#1F1A17", "#E6D8C5", "#8C4A2B"],
@@ -421,8 +489,8 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
 };
 
 export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
-  "theme-00": ["general", "home-decor", "gifts"],
-  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d-slider", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento", "atelier-editorial"],
+  "theme-00": ["cosmos-footwear", "general", "home-decor", "gifts"],
+  "theme-01": ["apparel", "footwear", "traditional-wear", "cosmos-footwear", "streetwear-3d-slider", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento", "atelier-editorial"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
   "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails", "muse-salon", "nars-single-screen"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
@@ -481,6 +549,7 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "muse-salon": { ar: "ميوز صالون", fr: "Muse Salon", en: "Muse Salon" },
   "nars-single-screen": { ar: "نارس بيور ديزاير", fr: "Nars Pure Desire", en: "Nars Single Screen" },
   "streetwear-3d-slider": { ar: "ستريت وير 3D سلايدر", fr: "Streetwear 3D Slider", en: "Streetwear 3D Slider" },
+  "cosmos-footwear": { ar: "كوزموس — متجر الأحذية الفاخرة", fr: "COSMOS — Chaussures Premium", en: "COSMOS — Premium Footwear" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";

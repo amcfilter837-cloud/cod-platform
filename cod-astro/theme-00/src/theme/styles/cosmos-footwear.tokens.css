@@ -1,0 +1,40 @@
+[data-template="cosmos-footwear"] {
+  --cf-bg-canvas: #FAF9F6;
+  --cf-surface-card: #FFFFFF;
+  --cf-surface-muted: #F1EFEA;
+  --cf-ink-primary: #141414;
+  --cf-ink-muted: #57534E;
+  --cf-accent-primary: #141414;
+  --cf-accent-fg: #FFFFFF;
+  --cf-accent-sale: #B45309;
+  --cf-border-hairline: rgba(20, 20, 20, 0.12);
+  --cf-radius-card: 16px;
+  --cf-radius-pill: 999px;
+  --cf-stage-min-h: clamp(320px, 52vh, 580px);
+}
+
+[data-template="cosmos-footwear"] [data-cf-pill="true"] {
+  background: var(--cf-surface-card);
+  color: var(--cf-ink-muted);
+  border-color: var(--cf-border-hairline);
+}
+
+[data-template="cosmos-footwear"] [data-cf-pill="true"][data-cf-active="true"] {
+  background: var(--cf-accent-primary);
+  color: var(--cf-accent-fg);
+  border-color: var(--cf-accent-primary);
+}
+
+[data-template="cosmos-footwear"] .cf-footwear-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  max-width: none;
+}
+
+@media (max-width: 390px) {
+  [data-template="cosmos-footwear"] {
+    overflow-x: clip;
+  }
+}

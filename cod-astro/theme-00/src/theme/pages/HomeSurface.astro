@@ -61,7 +61,7 @@ const catalogProducts = resolvedMotionTemplate
   : [];
 const primaryProduct =
   resolvedMotionTemplate &&
-  (resolvedMotionTemplate === "hale" || resolvedMotionTemplate === "editorial" || resolvedMotionTemplate === "dropso" || resolvedMotionTemplate === "urban_studio" || resolvedMotionTemplate === "velvetica" || resolvedMotionTemplate === "maison_bento" || resolvedMotionTemplate === "nars_atelier" || resolvedMotionTemplate === "streetwear_3d" || resolvedMotionTemplate === "streetwear_3d_slider" || resolvedMotionTemplate === "forme_hoodies" || resolvedMotionTemplate === "handbags_pedestal" || resolvedMotionTemplate === "eyewear_one_frame" || resolvedMotionTemplate === "sole_bento" || resolvedMotionTemplate === "atelier_editorial" || resolvedMotionTemplate === "muse_salon" || resolvedMotionTemplate === "nars_single_screen") &&
+  (resolvedMotionTemplate === "hale" || resolvedMotionTemplate === "editorial" || resolvedMotionTemplate === "dropso" || resolvedMotionTemplate === "urban_studio" || resolvedMotionTemplate === "velvetica" || resolvedMotionTemplate === "maison_bento" || resolvedMotionTemplate === "nars_atelier" || resolvedMotionTemplate === "streetwear_3d" || resolvedMotionTemplate === "streetwear_3d_slider" || resolvedMotionTemplate === "cosmos_footwear" || resolvedMotionTemplate === "forme_hoodies" || resolvedMotionTemplate === "handbags_pedestal" || resolvedMotionTemplate === "eyewear_one_frame" || resolvedMotionTemplate === "sole_bento" || resolvedMotionTemplate === "atelier_editorial" || resolvedMotionTemplate === "muse_salon" || resolvedMotionTemplate === "nars_single_screen") &&
   catalogProducts[0]
     ? await client.products.get(catalogProducts[0].handle).catch(() => null)
     : null;

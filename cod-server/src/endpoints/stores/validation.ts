@@ -34,6 +34,8 @@ const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[
   "nars-atelier": "nars_atelier",
   nars: "nars_atelier",
   beauty: "nars_atelier",
+  "cosmos-footwear": "cosmos_footwear",
+  cosmos_footwear: "cosmos_footwear",
   "streetwear-3d-slider": "streetwear_3d_slider",
   streetwear_3d_slider: "streetwear_3d_slider",
   "streetwear-3d": "streetwear_3d",

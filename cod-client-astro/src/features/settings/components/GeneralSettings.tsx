@@ -140,6 +140,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#8B1E24",
     badgeText: "3D SLIDER",
   },
+  cosmos_footwear: {
+    previewParam: "cosmos-footwear",
+    gradient: "from-[#FAF9F6] via-[#EFECE6] to-[#141414]",
+    accent: "#B45309",
+    badgeText: "COSMOS",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

@@ -24,6 +24,7 @@ export type ShowcaseType =
   | "nars_atelier"
   | "streetwear_3d"
   | "streetwear_3d_slider"
+  | "cosmos_footwear"
   | "forme_hoodies"
   | "handbags_pedestal"
   | "eyewear_one_frame"
@@ -59,6 +60,7 @@ export type MotionShowcaseComponentName =
   | "NarsAtelierMotion"
   | "Streetwear3dMotion"
   | "Streetwear3dSliderMotion"
+  | "CosmosFootwearMotion"
   | "FormeHoodiesMotion"
   | "HandbagsPedestalMotion"
   | "EyewearOneFrameMotion"
@@ -151,6 +153,7 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   nars_atelier: "NarsAtelierMotion",
   streetwear_3d: "Streetwear3dMotion",
   streetwear_3d_slider: "Streetwear3dSliderMotion",
+  cosmos_footwear: "CosmosFootwearMotion",
   forme_hoodies: "FormeHoodiesMotion",
   handbags_pedestal: "HandbagsPedestalMotion",
   eyewear_one_frame: "EyewearOneFrameMotion",
@@ -220,6 +223,7 @@ export function resolveCategoryShowcaseType(
   if (c.includes("atelier_editorial") || c.includes("atelier-editorial")) return "atelier_editorial";
   if (c.includes("muse_salon") || c.includes("muse-salon")) return "muse_salon";
   if (c.includes("nars_single_screen") || c.includes("nars-single-screen")) return "nars_single_screen";
+  if (c.includes("cosmos_footwear") || c.includes("cosmos-footwear")) return "cosmos_footwear";
   if (c.includes("streetwear_3d_slider") || c.includes("streetwear-3d-slider")) return "streetwear_3d_slider";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";

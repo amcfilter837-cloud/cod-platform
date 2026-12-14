@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "cosmos_footwear",
   "streetwear_3d_slider",
   "maison_bento",
   "nars_single_screen",
@@ -61,6 +62,7 @@ export type ProductImageStagePreset =
   | "nars-atelier"
   | "streetwear-3d"
   | "streetwear-3d-slider"
+  | "cosmos-footwear"
   | "forme-hoodies"
   | "handbags-pedestal"
   | "eyewear-one-frame"
@@ -272,6 +274,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "NarsAtelierMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  cosmos_footwear: {
+    key: "cosmos_footwear",
+    previewParam: "cosmos-footwear",
+    stagePreset: "cosmos-footwear",
+    label: {
+      ar: "كوزموس — متجر الأحذية الفاخرة",
+      fr: "COSMOS — Chaussures Premium",
+      en: "COSMOS — Premium Footwear",
+    },
+    description: {
+      ar: "متجر أحذية فاخر مستوحى من تجربة التسوق وتصفح المجموعات مع شريط إعلانات، قائمة ميغا، بحث وفرز وتصفية، مفضلة وسلة، وCOD لـ 69 ولاية.",
+      fr: "Boutique chaussures premium avec barre promo, méga-menu, recherche/tri/filtres, favoris, panier et paiement COD sur 69 wilayas.",
+      en: "Premium footwear storefront with promo bar, mega-menu categories, search/sort/filters, favorites, bag drawer, and 69-Wilaya COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "CosmosFootwearMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
   streetwear_3d_slider: {
     key: "streetwear_3d_slider",
     previewParam: "streetwear-3d-slider",
@@ -458,6 +479,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "dropso-editorial-dtc" || value === "dropso") return "dropso_editorial_dtc";
   if (value === "maison-bento" || value === "maison") return "maison_bento";
   if (value === "nars-atelier" || value === "nars" || value === "beauty") return "nars_atelier";
+  if (value === "cosmos-footwear" || value === "cosmos_footwear") return "cosmos_footwear";
   if (value === "streetwear-3d-slider" || value === "streetwear_3d_slider") return "streetwear_3d_slider";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";

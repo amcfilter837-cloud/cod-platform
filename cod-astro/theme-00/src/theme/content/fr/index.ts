@@ -43,6 +43,7 @@ import { frAtelierEditorialMotion } from "./atelier-editorial-motion";
 import { frMuseSalonMotion } from "./muse-salon-motion";
 import { frNarsSingleScreenMotion } from "./nars-single-screen-motion";
 import { frStreetwear3dSliderMotion } from "./streetwear-3d-slider-motion";
+import { frCosmosFootwearMotion } from "./cosmos-footwear-motion";
 
 export const fr: StoreFrontContent = {
   ...frHome,
@@ -85,4 +86,5 @@ export const fr: StoreFrontContent = {
   ...frMuseSalonMotion,
   ...frNarsSingleScreenMotion,
   ...frStreetwear3dSliderMotion,
+  ...frCosmosFootwearMotion,
 };

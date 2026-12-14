@@ -45,6 +45,7 @@ import { arAtelierEditorialMotion } from "./ar/atelier-editorial-motion";
 import { arMuseSalonMotion } from "./ar/muse-salon-motion";
 import { arNarsSingleScreenMotion } from "./ar/nars-single-screen-motion";
 import { arStreetwear3dSliderMotion } from "./ar/streetwear-3d-slider-motion";
+import { arCosmosFootwearMotion } from "./ar/cosmos-footwear-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -85,6 +86,7 @@ import { enAtelierEditorialMotion } from "./en/atelier-editorial-motion";
 import { enMuseSalonMotion } from "./en/muse-salon-motion";
 import { enNarsSingleScreenMotion } from "./en/nars-single-screen-motion";
 import { enStreetwear3dSliderMotion } from "./en/streetwear-3d-slider-motion";
+import { enCosmosFootwearMotion } from "./en/cosmos-footwear-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -125,6 +127,7 @@ import { frAtelierEditorialMotion } from "./fr/atelier-editorial-motion";
 import { frMuseSalonMotion } from "./fr/muse-salon-motion";
 import { frNarsSingleScreenMotion } from "./fr/nars-single-screen-motion";
 import { frStreetwear3dSliderMotion } from "./fr/streetwear-3d-slider-motion";
+import { frCosmosFootwearMotion } from "./fr/cosmos-footwear-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -173,6 +176,7 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["muse-salon-motion", "ميوز صالون", "Muse Salon", "Muse Salon", [arMuseSalonMotion, frMuseSalonMotion, enMuseSalonMotion]],
   ["nars-single-screen-motion", "نارس بيور ديزاير", "Nars Pure Desire", "Nars Single Screen", [arNarsSingleScreenMotion, frNarsSingleScreenMotion, enNarsSingleScreenMotion]],
   ["streetwear-3d-slider-motion", "ستريت وير 3D سلايدر", "Streetwear 3D Slider", "Streetwear 3D Slider", [arStreetwear3dSliderMotion, frStreetwear3dSliderMotion, enStreetwear3dSliderMotion]],
+  ["cosmos-footwear-motion", "كوزموس للأحذية", "COSMOS Chaussures", "COSMOS Footwear", [arCosmosFootwearMotion, frCosmosFootwearMotion, enCosmosFootwearMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

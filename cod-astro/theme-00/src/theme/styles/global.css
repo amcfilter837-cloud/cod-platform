@@ -28,6 +28,7 @@
 @import "./nars-single-screen.tokens.css";
 @import "./maison-bento.tokens.css";
 @import "./streetwear-3d-slider.tokens.css";
+@import "./cosmos-footwear.tokens.css";
 
 @theme {
   --color-primary: var(--clr-primary);

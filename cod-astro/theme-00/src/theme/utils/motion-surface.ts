@@ -317,6 +317,12 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "streetwear_3d_slider";
   }
+  if (
+    v === "cosmos-footwear" ||
+    v === "cosmos_footwear"
+  ) {
+    return "cosmos_footwear";
+  }
   return null;
 }
 
@@ -342,6 +348,9 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   }
   if (/muse[-_\s]?salon/i.test(text)) {
     return "muse_salon";
+  }
+  if (/cosmos[-_\s]?footwear/i.test(text)) {
+    return "cosmos_footwear";
   }
   if (/streetwear[-_\s]?3d[-_\s]?slider/i.test(text)) {
     return "streetwear_3d_slider";
@@ -448,7 +457,8 @@ export function resolveMotionTemplateKey(params: {
       fromTemplate === "atelier_editorial" ||
       fromTemplate === "muse_salon" ||
       fromTemplate === "nars_single_screen" ||
-      fromTemplate === "streetwear_3d_slider") &&
+      fromTemplate === "streetwear_3d_slider" ||
+      fromTemplate === "cosmos_footwear") &&
     fromTemplate &&
     fromTemplate !== "editorial"
   ) {
@@ -730,7 +740,7 @@ export function buildMotionPayload(params: {
     };
   }
 
-  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "streetwear_3d_slider" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
+  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "streetwear_3d_slider" || template === "cosmos_footwear" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
     const view = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
     const nichePreset = resolveStoreNichePreset(url, config);
     const filteredOptions = primaryProduct

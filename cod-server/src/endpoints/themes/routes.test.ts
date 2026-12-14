@@ -80,18 +80,18 @@ describe("Themes router", () => {
 
       expect(Array.isArray(body.catalog)).toBe(true);
       expect(body.catalog.slice(0, 5).map((e: any) => e.id)).toEqual([
+        "template:cosmos_footwear",
         "template:streetwear_3d_slider",
         "template:maison_bento",
         "template:nars_single_screen",
         "template:muse_salon",
-        "template:atelier_editorial",
       ]);
       expect(body.catalog.slice(0, 5).map((e: any) => e.stagePreset)).toEqual([
+        "cosmos-footwear",
         "streetwear-3d-slider",
         "maison-bento",
         "nars-single-screen",
         "muse-salon",
-        "atelier-editorial",
       ]);
       const ids = body.catalog.map((e: any) => e.id);
       expect(ids).toContain("template:maison_bento");
