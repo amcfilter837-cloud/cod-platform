@@ -39,6 +39,7 @@ import { arFormeHoodiesMotion } from "./forme-hoodies-motion";
 import { arHandbagsPedestalMotion } from "./handbags-pedestal-motion";
 import { arEyewearOneFrameMotion } from "./eyewear-one-frame-motion";
 import { arSoleBentoMotion } from "./sole-bento-motion";
+import { arAtelierEditorialMotion } from "./atelier-editorial-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -77,4 +78,5 @@ export const ar: StoreFrontContent = {
   ...arHandbagsPedestalMotion,
   ...arEyewearOneFrameMotion,
   ...arSoleBentoMotion,
+  ...arAtelierEditorialMotion,
 };

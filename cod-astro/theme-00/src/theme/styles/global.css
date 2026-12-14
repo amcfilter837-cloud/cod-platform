@@ -23,6 +23,7 @@
 @import "tailwindcss";
 @import "./style-classes.css";
 @import "./sole-bento.tokens.css";
+@import "./atelier-editorial.tokens.css";
 
 @theme {
   --color-primary: var(--clr-primary);

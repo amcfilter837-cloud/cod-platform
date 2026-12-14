@@ -69,7 +69,7 @@ export const SOLE_BENTO_TEMPLATE: SoleBentoConfig = {
 };
 
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
-  apparel: ["sole_bento", "forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  apparel: ["atelier_editorial", "sole_bento", "forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
   perfume: ["nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
@@ -84,7 +84,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   kids: ["auto_motion", "cosmos_boutique"],
   food: ["dropso_editorial_dtc", "auto_motion"],
   footwear: ["sole_bento", "streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
-  accessories: ["handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  accessories: ["atelier_editorial", "handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   general: ["sole_bento", "auto_motion", "cosmos_boutique"],
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
@@ -98,6 +98,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "handbags-pedestal": ["handbags_pedestal", "solene_3d_ring", "maison_bento", "auto_motion"],
   "eyewear-one-frame": ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   "sole-bento": ["sole_bento", "streetwear_3d", "maison_bento", "auto_motion"],
+  "atelier-editorial": ["atelier_editorial", "handbags_pedestal", "solene_3d_ring", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -116,6 +117,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   handbags_pedestal: ["handbags-pedestal", "accessories", "apparel"],
   eyewear_one_frame: ["eyewear-one-frame", "eyewear", "accessories", "apparel"],
   sole_bento: ["sole-bento", "footwear", "apparel", "general"],
+  atelier_editorial: ["atelier-editorial", "accessories", "handbags-pedestal", "apparel"],
 };
 
 export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]> = {
@@ -134,11 +136,12 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   handbags_pedestal: ["#F5EFE6", "#FFFDF9", "#C46D45", "#1F1A17", "#E6D8C5", "#8C4A2B"],
   eyewear_one_frame: ["#FFFFFF", "#F8F8F7", "#111111", "#3F3F46", "#D4D4D8", "#09090B"],
   sole_bento: ["#F2F2F0", "#FFFFFF", "#E5E4DF", "#171717"],
+  atelier_editorial: ["#FAF8F5", "#FFFFFF", "#EFECE6", "#181615", "#8C6D46"],
 };
 
 export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
   "theme-00": ["general", "home-decor", "gifts"],
-  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento"],
+  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento", "atelier-editorial"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
   "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
@@ -193,6 +196,7 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "handbags-pedestal": { ar: "منصة الحقائب الفاخرة", fr: "Sacs sur Piédestal", en: "Handbags Pedestal" },
   "eyewear-one-frame": { ar: "نظارات ون فريم", fr: "Eyewear One Frame", en: "Eyewear One Frame" },
   "sole-bento": { ar: "سول بينتو", fr: "Sole Bento", en: "Sole Bento" },
+  "atelier-editorial": { ar: "أتيليه التحريري", fr: "Atelier Éditorial", en: "Atelier Editorial" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";

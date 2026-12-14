@@ -116,6 +116,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#171717",
     badgeText: "SOLE",
   },
+  atelier_editorial: {
+    previewParam: "atelier-editorial",
+    gradient: "from-[#FAF8F5] via-[#EFECE6] to-[#181615]",
+    accent: "#8C6D46",
+    badgeText: "ATELIER",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

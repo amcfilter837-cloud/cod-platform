@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
+  "atelier-editorial",
   "sole-bento",
   "handbags-pedestal",
   "forme-hoodies",
@@ -455,6 +456,21 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       kind: "color",
       labels: { ar: "اللون / الإصدار", fr: "Coloris / Édition", en: "Colorway" },
       defaultValues: ["CHALK", "ONYX", "STONE", "CARBON", "SAND"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "atelier-editorial": {
+    primary: {
+      kind: "size",
+      labels: { ar: "الحجم", fr: "Format", en: "Format" },
+      defaultValues: ["Mini", "Medium", "Tote"],
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "الجلد / اللون", fr: "Cuir / Coloris", en: "Leather / Colorway" },
+      defaultValues: ["ECRU", "ESPRESSO", "TAUPE", "COGNAC", "NOIR"],
       isSwatch: true,
     },
     relevantKinds: ["size", "color", "finish", "edition"],
@@ -950,6 +966,22 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     heroStyle: "editorial-split",
     motionTemplate: "sole_bento",
   },
+  "atelier-editorial": {
+    key: "atelier-editorial",
+    isDark: false,
+    bg: "#FAF8F5",
+    surface: "#FFFFFF",
+    ink: "#181615",
+    muted: "#6B6560",
+    accent: "#181615",
+    accentFg: "#FAF8F5",
+    accentSecondary: "#8C6D46",
+    border: "rgba(24, 22, 21, 0.12)",
+    radius: "0px",
+    cardAspect: "3 / 4",
+    heroStyle: "editorial-split",
+    motionTemplate: "atelier_editorial",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1135,6 +1167,9 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "sole-bento": "sole-bento",
   sole_bento: "sole-bento",
   sole: "sole-bento",
+  "atelier-editorial": "atelier-editorial",
+  atelier_editorial: "atelier-editorial",
+  atelier: "atelier-editorial",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1158,6 +1193,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/handbags[-_\s]?pedestal|handbag|sac\s*[àa]\s*main|حقيبة\s*يد|حقائب/i.test(normalized)) return "handbags-pedestal";
   if (/eyewear[-_\s]?one[-_\s]?frame|one[-_\s]?frame/i.test(normalized)) return "eyewear-one-frame";
   if (/sole[-_\s]?bento|\bsole\b/i.test(normalized)) return "sole-bento";
+  if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
   if (/streetwear[-_\s]?3d/i.test(normalized)) return "streetwear-3d";
   if (/streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "forme-hoodies";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";

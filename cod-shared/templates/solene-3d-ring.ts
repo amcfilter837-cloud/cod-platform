@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "atelier_editorial",
   "sole_bento",
   "handbags_pedestal",
   "forme_hoodies",
@@ -59,7 +60,8 @@ export type ProductImageStagePreset =
   | "forme-hoodies"
   | "handbags-pedestal"
   | "eyewear-one-frame"
-  | "sole-bento";
+  | "sole-bento"
+  | "atelier-editorial";
 
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
@@ -359,6 +361,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "SoleBentoMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  atelier_editorial: {
+    key: "atelier_editorial",
+    previewParam: "atelier-editorial",
+    stagePreset: "atelier-editorial",
+    label: {
+      ar: "أتيليه التحريري — عرض الحقائب الفاخرة",
+      fr: "Atelier Éditorial — Vitrine Maroquinerie",
+      en: "Atelier Editorial — Luxury Handbag Magazine",
+    },
+    description: {
+      ar: "واجهة حقائب فاخرة بطابع مجلة أزياء تحريرية (#FAF8F5 / #FFFFFF / #EFECE6 / #181615) مع وضعَي Editorial وCollection، زوايا متعددة للحرفية والتفاصيل بدون قص أو نصوص فوق الصور، وطلب COD مباشر.",
+      fr: "Vitrine maroquinerie façon magazine éditorial (#FAF8F5 / #FFFFFF / #EFECE6 / #181615) avec modes Editorial et Collection, vues multi-angles nettes sans recadrage ni texte superposé, et commande COD.",
+      en: "Single-screen fashion-magazine luxury handbag showcase (#FAF8F5 / #FFFFFF / #EFECE6 / #181615) with Editorial & Collection modes, uncropped multi-angle craftsmanship views, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "AtelierEditorialMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -379,6 +400,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";
   if (value === "eyewear-one-frame" || value === "eyewear_one_frame" || value === "one-frame") return "eyewear_one_frame";
   if (value === "sole-bento" || value === "sole_bento" || value === "sole") return "sole_bento";
+  if (value === "atelier-editorial" || value === "atelier_editorial" || value === "atelier") return "atelier_editorial";
   if (value === "cosmos-boutique" || value === "auto-parts" || value === "auto_parts") return "cosmos_boutique";
   if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;
