@@ -4,6 +4,9 @@ import { MotionConfig } from "framer-motion";
 import { ar } from "@/theme/content/ar";
 import { en } from "@/theme/content/en";
 import { fr } from "@/theme/content/fr";
+import { storefrontHomeSectionsAr } from "@/theme/content/ar/storefront-home-sections";
+import { storefrontHomeSectionsEn } from "@/theme/content/en/storefront-home-sections";
+import { storefrontHomeSectionsFr } from "@/theme/content/fr/storefront-home-sections";
 import {
   StorefrontShowcaseSections,
   type ShowcaseProductItem,
@@ -18,6 +21,7 @@ const sampleProducts: ShowcaseProductItem[] = [
     href: "/lp/cashmere-coat",
     categoryName: "Outerwear",
     categorySlug: "outerwear",
+    bundleMode: "custom",
   },
   {
     id: "p2",
@@ -38,6 +42,7 @@ describe("StorefrontShowcaseSections Shop by Category & Best Sellers", () => {
           products={sampleProducts}
           content={en}
           isRTL={false}
+          locale="en"
           currency="DZD"
           catalogHref="/products"
         />
@@ -45,8 +50,9 @@ describe("StorefrontShowcaseSections Shop by Category & Best Sellers", () => {
     );
 
     expect(html).toContain('data-storefront-showcase-sections="true"');
-    expect(html).toContain(en.categoriesSection);
-    expect(html).toContain(en.bestSellersSection);
+    expect(html).toContain(storefrontHomeSectionsEn.categoriesSection.title);
+    expect(html).toContain(storefrontHomeSectionsEn.bestSellersSection.title);
+    expect(html).toContain(storefrontHomeSectionsEn.bestSellersSection.bundleBadgeLabel);
     expect(html).toContain("Outerwear");
     expect(html).toContain("Accessories");
     expect(html).toContain("Cashmere Coat");
@@ -63,6 +69,7 @@ describe("StorefrontShowcaseSections Shop by Category & Best Sellers", () => {
           products={[]}
           content={ar}
           isRTL={true}
+          locale="ar"
           currency="DZD"
           catalogHref="/products"
         />
@@ -70,7 +77,7 @@ describe("StorefrontShowcaseSections Shop by Category & Best Sellers", () => {
     );
 
     expect(arHtml).toContain('dir="rtl"');
-    expect(arHtml).toContain(ar.emptyStoreTitle);
+    expect(arHtml).toContain(storefrontHomeSectionsAr.emptyStoreBanner.title);
     expect(arHtml).not.toContain("Cashmere Coat");
 
     const frHtml = renderToStaticMarkup(
@@ -79,12 +86,13 @@ describe("StorefrontShowcaseSections Shop by Category & Best Sellers", () => {
           products={sampleProducts}
           content={fr}
           isRTL={false}
+          locale="fr"
           currency="DZD"
           catalogHref="/products"
         />
       </MotionConfig>,
     );
-    expect(frHtml).toContain(fr.categoriesSection);
-    expect(frHtml).toContain(fr.bestSellersSection);
+    expect(frHtml).toContain(storefrontHomeSectionsFr.categoriesSection.title);
+    expect(frHtml).toContain(storefrontHomeSectionsFr.bestSellersSection.title);
   });
 });
