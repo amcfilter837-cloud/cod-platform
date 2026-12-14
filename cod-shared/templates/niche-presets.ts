@@ -1,6 +1,7 @@
 import type { MotionShowcaseComponentName, ShowcaseType } from "./showcase-resolver";
 
 export const NICHE_PRESET_KEYS = [
+  "nars-single-screen",
   "muse-salon",
   "atelier-editorial",
   "sole-bento",
@@ -491,6 +492,21 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       isSwatch: true,
     },
     relevantKinds: ["edition", "shade", "volume", "size", "color"],
+    showQuickSelectOnCard: true,
+  },
+  "nars-single-screen": {
+    primary: {
+      kind: "shade",
+      labels: { ar: "الدرجة", fr: "Teinte", en: "Shade" },
+      defaultValues: ["Orgasm", "Dolce Vita", "Cruella", "Gipsy"],
+      isSwatch: true,
+    },
+    secondary: {
+      kind: "volume",
+      labels: { ar: "الحجم", fr: "Format", en: "Size" },
+      defaultValues: ["30 ml", "50 ml", "Full Size"],
+    },
+    relevantKinds: ["shade", "volume", "color", "finish", "edition"],
     showQuickSelectOnCard: true,
   },
   general: {
@@ -1077,6 +1093,24 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     motionComponent: "MuseSalonMotion",
     motionTemplate: "muse_salon",
   },
+  "nars-single-screen": {
+    key: "nars-single-screen",
+    isDark: false,
+    bg: "#FFFFFF",
+    surface: "#FFFFFF",
+    ink: "#0A0A0A",
+    muted: "#525252",
+    accent: "#0A0A0A",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#F7F7F7",
+    border: "rgba(10, 10, 10, 0.12)",
+    radius: "0px",
+    cardAspect: "4 / 5",
+    heroStyle: "editorial-split",
+    showcaseType: "nars_single_screen",
+    motionComponent: "NarsSingleScreenMotion",
+    motionTemplate: "nars_single_screen",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1274,6 +1308,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "muse-salon": "muse-salon",
   muse_salon: "muse-salon",
   muse: "muse-salon",
+  "nars-single-screen": "nars-single-screen",
+  nars_single_screen: "nars-single-screen",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1299,6 +1335,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/sole[-_\s]?bento|\bsole\b/i.test(normalized)) return "sole-bento";
   if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
   if (/muse[-_\s]?salon|\bmuse\b/i.test(normalized)) return "muse-salon";
+  if (/nars[-_\s]?single[-_\s]?screen/i.test(normalized)) return "nars-single-screen";
   if (/streetwear[-_\s]?3d|streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "streetwear-3d";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";
   if (/perfume|parfum|عطر|عطور/.test(normalized)) return "perfume";

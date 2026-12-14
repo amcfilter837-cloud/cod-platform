@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "nars_single_screen",
   "muse_salon",
   "atelier_editorial",
   "sole_bento",
@@ -63,7 +64,8 @@ export type ProductImageStagePreset =
   | "eyewear-one-frame"
   | "sole-bento"
   | "atelier-editorial"
-  | "muse-salon";
+  | "muse-salon"
+  | "nars-single-screen";
 
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
@@ -401,6 +403,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "MuseSalonMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  nars_single_screen: {
+    key: "nars_single_screen",
+    previewParam: "nars-single-screen",
+    stagePreset: "nars-single-screen",
+    label: {
+      ar: "نارس بيور ديزاير — شاشة واحدة نقية",
+      fr: "Nars Pure Desire — Mono-Écran Luxe",
+      en: "Nars Single Screen — Pure Desire Beauty",
+    },
+    description: {
+      ar: "متجر مستحضرات تجميل فاخرة في شاشة واحدة بيضاء نقية (#FFFFFF / #0A0A0A) مع معرض مدمج من 4 منتجات، اختيار الدرجات، أدراج تفاصيل وسلة وإتمام طلب iOS Spring، وطلب COD مباشر.",
+      fr: "Vitrine cosmétique de luxe mono-écran (#FFFFFF / #0A0A0A) avec galerie compacte de 4 produits, teintes, tiroirs coulissants iOS Spring et commande COD.",
+      en: "Pure white single-screen luxury cosmetics showcase (#FFFFFF / #0A0A0A) with 4-item compact gallery, shade swatches, slide-over details/cart/checkout drawers, and direct COD.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "NarsSingleScreenMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -423,6 +444,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "sole-bento" || value === "sole_bento" || value === "sole") return "sole_bento";
   if (value === "atelier-editorial" || value === "atelier_editorial" || value === "atelier") return "atelier_editorial";
   if (value === "muse-salon" || value === "muse_salon" || value === "muse") return "muse_salon";
+  if (value === "nars-single-screen" || value === "nars_single_screen") return "nars_single_screen";
   if (value === "cosmos-boutique" || value === "auto-parts" || value === "auto_parts") return "cosmos_boutique";
   if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;

@@ -56,6 +56,8 @@ const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[
   "muse-salon": "muse_salon",
   muse_salon: "muse_salon",
   muse: "muse_salon",
+  "nars-single-screen": "nars_single_screen",
+  nars_single_screen: "nars_single_screen",
   "cosmos-boutique": "cosmos_boutique",
   "auto-motion": "auto_motion",
   "auto-parts": "cosmos_boutique",

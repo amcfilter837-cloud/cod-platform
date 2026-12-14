@@ -41,6 +41,7 @@ import { arEyewearOneFrameMotion } from "./eyewear-one-frame-motion";
 import { arSoleBentoMotion } from "./sole-bento-motion";
 import { arAtelierEditorialMotion } from "./atelier-editorial-motion";
 import { arMuseSalonMotion } from "./muse-salon-motion";
+import { arNarsSingleScreenMotion } from "./nars-single-screen-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -81,4 +82,5 @@ export const ar: StoreFrontContent = {
   ...arSoleBentoMotion,
   ...arAtelierEditorialMotion,
   ...arMuseSalonMotion,
+  ...arNarsSingleScreenMotion,
 };

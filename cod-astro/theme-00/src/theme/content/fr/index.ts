@@ -41,6 +41,7 @@ import { frEyewearOneFrameMotion } from "./eyewear-one-frame-motion";
 import { frSoleBentoMotion } from "./sole-bento-motion";
 import { frAtelierEditorialMotion } from "./atelier-editorial-motion";
 import { frMuseSalonMotion } from "./muse-salon-motion";
+import { frNarsSingleScreenMotion } from "./nars-single-screen-motion";
 
 export const fr: StoreFrontContent = {
   ...frHome,
@@ -81,4 +82,5 @@ export const fr: StoreFrontContent = {
   ...frSoleBentoMotion,
   ...frAtelierEditorialMotion,
   ...frMuseSalonMotion,
+  ...frNarsSingleScreenMotion,
 };

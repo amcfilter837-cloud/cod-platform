@@ -1,0 +1,54 @@
+export interface NarsSingleScreenContent {
+  brandName: string;
+  tagline: string;
+  navDetailsLabel: string;
+  navCartLabel: string;
+  shadeLabel: string;
+  primaryCtaLabel: string;
+  addToCartLabel: string;
+  galleryLabel: string;
+  detailsDrawerTitle: string;
+  cartDrawerTitle: string;
+  checkoutDrawerTitle: string;
+  demoCheckoutNotice: string;
+  emptyCartLabel: string;
+  proceedCheckoutLabel: string;
+  scarcityBadge: string;
+  bundlesTitle: string;
+  bundleSavePrefix: string;
+  codNote: string;
+}
+
+export type NarsSingleScreenMotionStrings = {
+  narsSingleBrandTagline: string;
+  narsSingleNavDetails: string;
+  narsSingleNavCart: string;
+  narsSingleShadeLabel: string;
+  narsSinglePrimaryCta: string;
+  narsSingleAddToCart: string;
+  narsSingleGalleryTitle: string;
+  narsSingleDetailsDrawerTitle: string;
+  narsSingleCartDrawerTitle: string;
+  narsSingleCheckoutDrawerTitle: string;
+  narsSingleDemoCheckoutNotice: string;
+  narsSingleEmptyCart: string;
+  narsSingleProceedCheckout: string;
+  narsSingleScarcityBadge: string;
+  narsSingleScarcityCountdownLabel: string;
+  narsSingleBundlesTitle: string;
+  narsSingleBundleSavePrefix: string;
+  narsSingleBundlePopular: string;
+  narsSingleBundleFreeShipping: string;
+  narsSingleCodNote: string;
+  narsSingleCloseAria: string;
+  narsSingleSpecFinishLabel: string;
+  narsSingleSpecFinishValue: string;
+  narsSingleSpecFormulaLabel: string;
+  narsSingleSpecFormulaValue: string;
+  narsSingleSpecDeliveryLabel: string;
+  narsSingleSpecDeliveryValue: string;
+  narsSingleDemoNamePlaceholder: string;
+  narsSingleDemoPhonePlaceholder: string;
+  narsSingleDemoConfirmBtn: string;
+  narsSingleDemoConfirmedMsg: string;
+};

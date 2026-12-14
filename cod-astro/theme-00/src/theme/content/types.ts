@@ -45,6 +45,7 @@ import type { EyewearOneFrameMotionStrings } from "./types/eyewear-one-frame-mot
 import type { SoleBentoMotionStrings } from "./types/sole-bento-motion";
 import type { AtelierEditorialMotionStrings } from "./types/atelier-editorial-motion";
 import type { MuseSalonMotionStrings } from "./types/muse-salon-motion";
+import type { NarsSingleScreenMotionStrings } from "./types/nars-single-screen-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -83,4 +84,5 @@ export type StoreFrontContent = HomeStrings &
   EyewearOneFrameMotionStrings &
   SoleBentoMotionStrings &
   AtelierEditorialMotionStrings &
-  MuseSalonMotionStrings;
+  MuseSalonMotionStrings &
+  NarsSingleScreenMotionStrings;

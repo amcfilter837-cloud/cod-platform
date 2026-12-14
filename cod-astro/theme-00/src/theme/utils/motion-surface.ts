@@ -305,6 +305,12 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "muse_salon";
   }
+  if (
+    v === "nars-single-screen" ||
+    v === "nars_single_screen"
+  ) {
+    return "nars_single_screen";
+  }
   return null;
 }
 
@@ -330,6 +336,9 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   }
   if (/muse[-_\s]?salon/i.test(text)) {
     return "muse_salon";
+  }
+  if (/nars[-_\s]?single[-_\s]?screen/i.test(text)) {
+    return "nars_single_screen";
   }
   if (/traditional|caftan|abaya|karakou|gandoura|jebba|عباية|قفطان|قندورة|كاراكو|جبة|تقليدي/i.test(text)) {
     return "apparel";
@@ -428,7 +437,8 @@ export function resolveMotionTemplateKey(params: {
       fromTemplate === "eyewear_one_frame" ||
       fromTemplate === "sole_bento" ||
       fromTemplate === "atelier_editorial" ||
-      fromTemplate === "muse_salon") &&
+      fromTemplate === "muse_salon" ||
+      fromTemplate === "nars_single_screen") &&
     fromTemplate &&
     fromTemplate !== "editorial"
   ) {
@@ -710,7 +720,7 @@ export function buildMotionPayload(params: {
     };
   }
 
-  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon") {
+  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
     const view = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
     const nichePreset = resolveStoreNichePreset(url, config);
     const filteredOptions = primaryProduct

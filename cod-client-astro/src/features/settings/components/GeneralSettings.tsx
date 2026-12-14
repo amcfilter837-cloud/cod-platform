@@ -128,6 +128,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#5D6652",
     badgeText: "MUSE",
   },
+  nars_single_screen: {
+    previewParam: "nars-single-screen",
+    gradient: "from-[#FFFFFF] via-[#F7F7F7] to-[#0A0A0A]",
+    accent: "#0A0A0A",
+    badgeText: "PURE",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

@@ -2873,6 +2873,7 @@ export const storeSettings = sqliteTable("store_settings", {
       "sole_bento",
       "atelier_editorial",
       "muse_salon",
+      "nars_single_screen",
     ],
   }).notNull().default("auto_motion"),
   storeSector: text("store_sector").notNull().default("apparel"),

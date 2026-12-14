@@ -22,6 +22,48 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export interface NarsSingleScreenConfig {
+  id: "nars-single-screen";
+  name: string;
+  tier: "modern";
+  layout: "single-screen-zero-noise";
+  features: {
+    galleryLimit: 4;
+    shadeSwatches: boolean;
+    slideOverDrawers: Array<"details" | "cart" | "checkout">;
+    iosSpringAnimations: boolean;
+    demoCheckoutLabelWhenUnavailable: true;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const NARS_SINGLE_SCREEN_TEMPLATE: NarsSingleScreenConfig = {
+  id: "nars-single-screen",
+  name: "Nars Single Screen",
+  tier: "modern",
+  layout: "single-screen-zero-noise",
+  features: {
+    galleryLimit: 4,
+    shadeSwatches: true,
+    slideOverDrawers: ["details", "cart", "checkout"],
+    iosSpringAnimations: true,
+    demoCheckoutLabelWhenUnavailable: true,
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export interface MuseSalonConfig {
   id: "muse-salon";
   name: string;
@@ -187,14 +229,14 @@ export const SOLE_BENTO_TEMPLATE: SoleBentoConfig = {
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
   apparel: ["atelier_editorial", "sole_bento", "forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
-  perfume: ["nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  perfume: ["nars_single_screen", "nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
   "home-appliances": ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
   gaming: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
   "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
   fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
   wellness: ["muse_salon", "dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
-  cosmetics: ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  cosmetics: ["nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   eyewear: ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
@@ -205,8 +247,8 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
   gifts: ["dropso_editorial_dtc", "auto_motion"],
-  skincare: ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
-  nails: ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  skincare: ["nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  nails: ["nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "maison-bento": ["maison_bento", "hale_editorial_tryon", "auto_motion"],
   "nars-atelier": ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "streetwear-3d": ["streetwear_3d", "maison_bento", "urban_studio_editorial", "auto_motion"],
@@ -216,6 +258,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "sole-bento": ["sole_bento", "streetwear_3d", "maison_bento", "auto_motion"],
   "atelier-editorial": ["atelier_editorial", "handbags_pedestal", "solene_3d_ring", "auto_motion"],
   "muse-salon": ["muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  "nars-single-screen": ["nars_single_screen", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -236,6 +279,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   sole_bento: ["sole-bento", "footwear", "apparel", "general"],
   atelier_editorial: ["atelier-editorial", "accessories", "handbags-pedestal", "apparel"],
   muse_salon: ["muse-salon", "cosmetics", "skincare", "nails", "wellness"],
+  nars_single_screen: ["nars-single-screen", "cosmetics", "skincare", "perfume", "nails"],
 };
 
 export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]> = {
@@ -256,13 +300,14 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   sole_bento: ["#F2F2F0", "#FFFFFF", "#E5E4DF", "#171717"],
   atelier_editorial: ["#FAF8F5", "#FFFFFF", "#EFECE6", "#181615", "#8C6D46"],
   muse_salon: ["#FAF7F2", "#FFFFFF", "#EDE6DA", "#5D6652", "#252320"],
+  nars_single_screen: ["#FFFFFF", "#F7F7F7", "#0A0A0A", "#E5E5E5"],
 };
 
 export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
   "theme-00": ["general", "home-decor", "gifts"],
   "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento", "atelier-editorial"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
-  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails", "muse-salon"],
+  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails", "muse-salon", "nars-single-screen"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
   "theme-05": ["gifts", "fitness", "wellness", "food"],
 };
@@ -317,6 +362,7 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "sole-bento": { ar: "سول بينتو", fr: "Sole Bento", en: "Sole Bento" },
   "atelier-editorial": { ar: "أتيليه التحريري", fr: "Atelier Éditorial", en: "Atelier Editorial" },
   "muse-salon": { ar: "ميوز صالون", fr: "Muse Salon", en: "Muse Salon" },
+  "nars-single-screen": { ar: "نارس بيور ديزاير", fr: "Nars Pure Desire", en: "Nars Single Screen" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";
