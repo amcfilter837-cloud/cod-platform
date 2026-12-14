@@ -89,10 +89,14 @@ describe("SoleBentoMotion asymmetric bento & COD storefront", () => {
       />,
     );
 
+    expect(html).toContain('data-template="sole-bento"');
     expect(html).toContain('data-sole-bento-stage="true"');
     expect(html).toContain("sole-bento-card");
     expect(html).toContain("sole-bento-viewer");
-    expect(html).toContain("object-contain");
+    expect(html).toContain("sole-product-image");
+    expect(html).toContain("overflow-x-clip");
+    expect(html).toContain("min-w-0");
+    expect(html).toContain("touch-manipulation");
     expect(html).toContain("Limited Stock");
     expect(html).toContain("Explore Models");
     expect(html).toContain('dir="ltr"');

@@ -20,8 +20,11 @@ import {
 import { formatAmount } from "@/theme/utils/money";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import type { StoreFrontContent } from "@/theme/content/types";
+import type { SoleBentoContent } from "@/theme/content/types/sole-bento-motion";
 import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
-import { arSoleBentoMotion } from "@/theme/content/ar/sole-bento-motion";
+import { arSoleBentoMotion, soleBentoContentAr } from "@/theme/content/ar/sole-bento-motion";
+import { soleBentoContentEn } from "@/theme/content/en/sole-bento-motion";
+import { soleBentoContentFr } from "@/theme/content/fr/sole-bento-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
 import {
@@ -89,6 +92,8 @@ export interface SoleBentoMotionProps {
   product?: SoleBentoPrimaryProduct | null;
   products?: SoleBentoCatalogItem[];
   content?: StoreFrontContent;
+  soleContent?: SoleBentoContent;
+  locale?: "ar" | "en" | "fr";
   isRTL?: boolean;
   currency?: string;
   storeName?: string;
@@ -164,6 +169,8 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
   product = null,
   products = [],
   content,
+  soleContent,
+  locale,
   isRTL = true,
   currency = "DZD",
   storeName = "",
@@ -175,6 +182,12 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
     () => ({ ...arOffers, ...arOrderForm, ...arSoleBentoMotion, ...content }),
     [content],
   );
+  const resolvedSoleContent = useMemo<SoleBentoContent>(() => {
+    if (soleContent) return soleContent;
+    if (locale === "fr") return soleBentoContentFr;
+    if (locale === "en" || !isRTL) return soleBentoContentEn;
+    return soleBentoContentAr;
+  }, [soleContent, locale, isRTL]);
 
   const [activeCatalogOverride, setActiveCatalogOverride] = useState<SoleBentoCatalogItem | null>(null);
 
@@ -217,7 +230,6 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
   );
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
   const [isMacroZoom, setIsMacroZoom] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [specsOpen, setSpecsOpen] = useState(false);
@@ -382,7 +394,6 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
 
   const stepImage = (delta: number) => {
     if (images.length <= 1) return;
-    setSlideDirection(delta >= 0 ? 1 : -1);
     setActiveImageIdx((prev) => (prev + delta + images.length) % images.length);
   };
 
@@ -442,7 +453,6 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
       if (target?.image) {
         const idx = images.indexOf(target.image);
         if (idx >= 0) {
-          setSlideDirection(idx >= safeImageIdx ? 1 : -1);
           setActiveImageIdx(idx);
         }
       }
@@ -505,7 +515,7 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
       dir={isRTL ? "rtl" : "ltr"}
       data-template="sole-bento"
       data-sole-bento-stage="true"
-      className="w-full py-4 sm:py-6"
+      className="w-full max-w-full overflow-x-clip py-4 sm:py-6 touch-manipulation"
     >
       <div className="mx-auto max-w-7xl px-3 sm:px-6 space-y-4">
         {/* Compact Top Bento Navigation */}
@@ -519,7 +529,7 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
           <div className="flex items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1.5 font-bold tracking-tight truncate">
               <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{storeName || c.soleBentoEyebrow}</span>
+              <span className="truncate">{storeName || resolvedSoleContent.brandName || c.soleBentoEyebrow}</span>
             </span>
           </div>
 
@@ -637,7 +647,6 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
                           key={`${imgUrl}-${idx}`}
                           type="button"
                           onClick={() => {
-                            setSlideDirection(idx >= safeImageIdx ? 1 : -1);
                             setActiveImageIdx(idx);
                           }}
                           aria-label={angleLabels[idx % angleLabels.length] ?? c.soleBentoAngleSide}
@@ -817,7 +826,6 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
                       key={`angle-${idx}`}
                       type="button"
                       onClick={() => {
-                        setSlideDirection(idx >= safeImageIdx ? 1 : -1);
                         setActiveImageIdx(idx);
                       }}
                       className={`${
@@ -908,7 +916,6 @@ export const SoleBentoMotion: React.FC<SoleBentoMotionProps> = ({
                         key={`dot-${idx}`}
                         type="button"
                         onClick={() => {
-                          setSlideDirection(idx >= safeImageIdx ? 1 : -1);
                           setActiveImageIdx(idx);
                         }}
                         aria-label={angleLabels[idx % angleLabels.length]}
