@@ -772,7 +772,7 @@ export function buildMotionPayload(params: {
           ...primaryProduct.images.map((img) => imageSource(img.url, config.media, 900)),
         ].filter((img, idx, arr): img is string => Boolean(img) && arr.indexOf(img) === idx)
       : [];
-    const catalogItems = products.slice(0, 12).map((p) => {
+    const catalogItems = products.slice(0, 24).map((p) => {
       const pExt = p as ProductList & { categoryName?: string | null; categorySlug?: string | null; category?: { name?: string; slug?: string } | null };
       return {
         id: p.id,
@@ -880,12 +880,20 @@ export function buildMotionPayload(params: {
         freeShipping: o.discountType === "free_shipping",
       })),
     },
-    products: products.slice(0, 6).map((p) => ({
-      id: p.id,
-      name: p.name,
-      price: getProductListView(p).basePrice,
-      comparePrice: p.compareAtPrice ?? undefined,
-      images: p.coverImage ? [imageSource(p.coverImage.url, config.media, 900)] : [],
-    })),
+    products: products.slice(0, 24).map((p) => {
+      const pExt = p as ProductList & { categoryName?: string | null; categorySlug?: string | null; category?: { name?: string; slug?: string } | null };
+      const img = p.coverImage ? imageSource(p.coverImage.url, config.media, 900) : null;
+      return {
+        id: p.id,
+        name: p.name,
+        price: getProductListView(p).basePrice,
+        comparePrice: p.compareAtPrice ?? undefined,
+        image: img,
+        images: img ? [img] : [],
+        categoryName: pExt.category?.name ?? pExt.categoryName ?? null,
+        categorySlug: pExt.category?.slug ?? pExt.categorySlug ?? p.categoryId ?? null,
+        href: routeFor(p.handle),
+      };
+    }),
   };
 }

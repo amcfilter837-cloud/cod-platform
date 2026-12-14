@@ -13,7 +13,8 @@ import Sections from "@/theme/components/surface/Sections.astro";
 import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
 import PerfumeEditorialSplit from "@/theme/components/home/PerfumeEditorialSplit";
 import StorefrontShowcaseSections from "@/theme/components/home/StorefrontShowcaseSections";
-import { storefrontPath } from "@wocart/storefront";
+import { getProductListView, storefrontPath, type ProductList } from "@wocart/storefront";
+import { imageSource } from "@/theme/utils/images";
 import { homeCatalog } from "@/theme/catalog/families/home";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
 import { resolveAbTestAssignment } from "@/theme/utils/ab-testing";
@@ -79,6 +80,23 @@ const motionPayload = resolvedMotionTemplate
       productRoute: "landing",
     })
   : {};
+const showcaseProducts = catalogProducts.map((p) => {
+  const pExt = p as ProductList & {
+    categoryName?: string | null;
+    categorySlug?: string | null;
+    category?: { name?: string; slug?: string } | null;
+  };
+  return {
+    id: p.id,
+    name: p.name,
+    price: getProductListView(p).basePrice,
+    comparePrice: p.compareAtPrice ?? null,
+    image: p.coverImage ? imageSource(p.coverImage.url, config.media, 900) : "",
+    href: href(storefrontPath("landing", { slug: p.handle })),
+    categoryName: pExt.category?.name ?? pExt.categoryName ?? null,
+    categorySlug: pExt.category?.slug ?? pExt.categorySlug ?? p.categoryId ?? null,
+  };
+});
 ---
 
 <StoreLayout>
@@ -114,7 +132,7 @@ const motionPayload = resolvedMotionTemplate
   {resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
-      products={(motionPayload.products as never[]) ?? []}
+      products={showcaseProducts}
       content={content}
       isRTL={isRTL}
       locale={locale}
