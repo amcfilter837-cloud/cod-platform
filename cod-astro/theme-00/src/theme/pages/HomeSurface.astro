@@ -12,6 +12,7 @@ import StoreLayout from "@/theme/layouts/StoreLayout.astro";
 import Sections from "@/theme/components/surface/Sections.astro";
 import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
 import PerfumeEditorialSplit from "@/theme/components/home/PerfumeEditorialSplit";
+import StorefrontShowcaseSections from "@/theme/components/home/StorefrontShowcaseSections";
 import { storefrontPath } from "@wocart/storefront";
 import { homeCatalog } from "@/theme/catalog/families/home";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
@@ -110,6 +111,16 @@ const motionPayload = resolvedMotionTemplate
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
+  {resolvedMotionTemplate && (
+    <StorefrontShowcaseSections
+      client:visible
+      products={(motionPayload.products as never[]) ?? []}
+      content={content}
+      isRTL={isRTL}
+      currency={config.currencySymbol}
+      catalogHref={href(storefrontPath("catalog"))}
+    />
+  )}
   {preview && resolvedMotionTemplate && (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
@@ -138,6 +149,10 @@ const motionPayload = resolvedMotionTemplate
     border-top: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
     border-bottom: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
     background: var(--niche-bg, var(--clr-bg));
+  }
+  :global([data-storefront-showcase-sections="true"] button[aria-pressed="true"]) {
+    background: var(--niche-accent, var(--clr-primary)) !important;
+    color: var(--niche-accent-fg, var(--clr-on-primary)) !important;
   }
   .editorial-motion-canvas {
     border-radius: var(--niche-radius, var(--radius-panel));
