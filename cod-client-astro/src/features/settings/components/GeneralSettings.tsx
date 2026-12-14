@@ -110,6 +110,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#111111",
     badgeText: "OPTICS",
   },
+  sole_bento: {
+    previewParam: "sole-bento",
+    gradient: "from-[#F2F2F0] via-[#FFFFFF] to-[#E5E4DF]",
+    accent: "#171717",
+    badgeText: "SOLE",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

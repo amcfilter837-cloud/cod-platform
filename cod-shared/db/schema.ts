@@ -2870,6 +2870,7 @@ export const storeSettings = sqliteTable("store_settings", {
       "forme_hoodies",
       "handbags_pedestal",
       "eyewear_one_frame",
+      "sole_bento",
     ],
   }).notNull().default("auto_motion"),
   storeSector: text("store_sector").notNull().default("apparel"),

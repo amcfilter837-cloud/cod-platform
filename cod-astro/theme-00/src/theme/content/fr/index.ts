@@ -38,6 +38,7 @@ import { frStreetwear3dMotion } from "./streetwear-3d-motion";
 import { frFormeHoodiesMotion } from "./forme-hoodies-motion";
 import { frHandbagsPedestalMotion } from "./handbags-pedestal-motion";
 import { frEyewearOneFrameMotion } from "./eyewear-one-frame-motion";
+import { frSoleBentoMotion } from "./sole-bento-motion";
 
 export const fr: StoreFrontContent = {
   ...frHome,
@@ -75,4 +76,5 @@ export const fr: StoreFrontContent = {
   ...frFormeHoodiesMotion,
   ...frHandbagsPedestalMotion,
   ...frEyewearOneFrameMotion,
+  ...frSoleBentoMotion,
 };

@@ -23,7 +23,7 @@ import {
 } from "./solene-3d-ring";
 
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
-  apparel: ["forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  apparel: ["sole_bento", "forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
   perfume: ["nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
@@ -37,9 +37,9 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   eyewear: ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
   food: ["dropso_editorial_dtc", "auto_motion"],
-  footwear: ["streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
+  footwear: ["sole_bento", "streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
   accessories: ["handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  general: ["auto_motion", "cosmos_boutique"],
+  general: ["sole_bento", "auto_motion", "cosmos_boutique"],
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
   gifts: ["dropso_editorial_dtc", "auto_motion"],
@@ -51,6 +51,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "forme-hoodies": ["forme_hoodies", "streetwear_3d", "maison_bento", "auto_motion"],
   "handbags-pedestal": ["handbags_pedestal", "solene_3d_ring", "maison_bento", "auto_motion"],
   "eyewear-one-frame": ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  "sole-bento": ["sole_bento", "streetwear_3d", "maison_bento", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -68,6 +69,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   forme_hoodies: ["forme-hoodies", "apparel", "streetwear-3d"],
   handbags_pedestal: ["handbags-pedestal", "accessories", "apparel"],
   eyewear_one_frame: ["eyewear-one-frame", "eyewear", "accessories", "apparel"],
+  sole_bento: ["sole-bento", "footwear", "apparel", "general"],
 };
 
 export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]> = {
@@ -85,11 +87,12 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   forme_hoodies: ["#111111", "#F7F6F3", "#A8A29E", "#2E4233", "#C2B29F", "#8B1E24"],
   handbags_pedestal: ["#F5EFE6", "#FFFDF9", "#C46D45", "#1F1A17", "#E6D8C5", "#8C4A2B"],
   eyewear_one_frame: ["#FFFFFF", "#F8F8F7", "#111111", "#3F3F46", "#D4D4D8", "#09090B"],
+  sole_bento: ["#F2F2F0", "#FFFFFF", "#E5E4DF", "#171717"],
 };
 
 export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
   "theme-00": ["general", "home-decor", "gifts"],
-  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame"],
+  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
   "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
@@ -143,6 +146,7 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "forme-hoodies": { ar: "فورم هوديز", fr: "Forme Hoodies", en: "Forme Hoodies" },
   "handbags-pedestal": { ar: "منصة الحقائب الفاخرة", fr: "Sacs sur Piédestal", en: "Handbags Pedestal" },
   "eyewear-one-frame": { ar: "نظارات ون فريم", fr: "Eyewear One Frame", en: "Eyewear One Frame" },
+  "sole-bento": { ar: "سول بينتو", fr: "Sole Bento", en: "Sole Bento" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";

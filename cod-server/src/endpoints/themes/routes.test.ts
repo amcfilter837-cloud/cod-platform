@@ -80,18 +80,18 @@ describe("Themes router", () => {
 
       expect(Array.isArray(body.catalog)).toBe(true);
       expect(body.catalog.slice(0, 5).map((e: any) => e.id)).toEqual([
+        "template:sole_bento",
         "template:handbags_pedestal",
         "template:forme_hoodies",
         "template:streetwear_3d",
         "template:nars_atelier",
-        "template:maison_bento",
       ]);
       expect(body.catalog.slice(0, 5).map((e: any) => e.stagePreset)).toEqual([
+        "sole-bento",
         "handbags-pedestal",
         "forme-hoodies",
         "streetwear-3d",
         "nars-atelier",
-        "maison-bento",
       ]);
       const ids = body.catalog.map((e: any) => e.id);
       expect(ids).toContain("template:maison_bento");
@@ -103,6 +103,8 @@ describe("Themes router", () => {
       expect(ids).toContain("niche:handbags-pedestal");
       expect(ids).toContain("template:eyewear_one_frame");
       expect(ids).toContain("niche:eyewear-one-frame");
+      expect(ids).toContain("template:sole_bento");
+      expect(ids).toContain("niche:sole-bento");
       expect(JSON.stringify(body.catalog).toLowerCase()).not.toContain("auto-parts");
 
       const formeEntry = body.catalog.find((e: any) => e.id === "template:forme_hoodies");

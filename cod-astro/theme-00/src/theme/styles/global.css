@@ -1618,6 +1618,78 @@ body[data-theme-layout="cosmos-boutique"] .site-header {
   }
 }
 
+/* ── Sole Bento Asymmetric Showcase Tokens ─────────────────────────────────── */
+[data-sole-bento-stage="true"],
+body[data-theme-layout="sole-bento"] {
+  --sole-bg: #F2F2F0;
+  --sole-surface: #FFFFFF;
+  --sole-stone: #E5E4DF;
+  --sole-ink: #171717;
+  --sole-muted: #737373;
+  --sole-border: rgba(23, 23, 23, 0.1);
+  --sole-radius-card: 1.5rem;
+  --sole-radius-stage: 2rem;
+  --sole-radius-pill: 9999px;
+  --sole-shadow-card: 0 18px 45px -24px rgba(23, 23, 23, 0.14);
+  --sole-shadow-stage: 0 28px 64px -28px rgba(23, 23, 23, 0.18);
+}
+
+[data-sole-bento-stage="true"] {
+  background: var(--sole-bg);
+  color: var(--sole-ink);
+  overflow-x: clip;
+}
+
+.sole-bento-card {
+  background: var(--sole-surface);
+  border: 1px solid var(--sole-border);
+  border-radius: var(--sole-radius-card);
+  box-shadow: var(--sole-shadow-card);
+}
+
+.sole-bento-viewer {
+  background: var(--sole-stone);
+  border: 1px solid var(--sole-border);
+  border-radius: var(--sole-radius-stage);
+  box-shadow: var(--sole-shadow-stage);
+}
+
+.sole-bento-pill {
+  border-radius: var(--sole-radius-pill);
+  border: 1px solid var(--sole-border);
+  background: var(--sole-surface);
+  color: var(--sole-ink);
+}
+
+.sole-bento-pill-active {
+  border-radius: var(--sole-radius-pill);
+  border: 1px solid var(--sole-ink);
+  background: var(--sole-ink);
+  color: var(--sole-surface);
+}
+
+.sole-bento-cta {
+  border-radius: var(--sole-radius-card);
+  background: var(--sole-ink);
+  color: var(--sole-surface);
+}
+
+.sole-bento-stone-chip {
+  border-radius: var(--sole-radius-card);
+  background: var(--sole-stone);
+  color: var(--sole-ink);
+  border: 1px solid var(--sole-border);
+}
+
+.sole-bento-carousel-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sole-bento-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
 .rich-description > :first-child { margin-top: 0; }
 .rich-description > :last-child { margin-bottom: 0; }
 

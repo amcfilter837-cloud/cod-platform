@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "sole_bento",
   "handbags_pedestal",
   "forme_hoodies",
   "streetwear_3d",
@@ -57,7 +58,8 @@ export type ProductImageStagePreset =
   | "streetwear-3d"
   | "forme-hoodies"
   | "handbags-pedestal"
-  | "eyewear-one-frame";
+  | "eyewear-one-frame"
+  | "sole-bento";
 
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
@@ -338,6 +340,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "EyewearOneFrameMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  sole_bento: {
+    key: "sole_bento",
+    previewParam: "sole-bento",
+    stagePreset: "sole-bento",
+    label: {
+      ar: "سول بينتو — عرض الأحذية المينيمالي",
+      fr: "Sole Bento — Vitrine Sneakers Bento",
+      en: "Sole Bento — Minimalist Sneaker Showcase",
+    },
+    description: {
+      ar: "عرض أحذية ومنتجات في شاشة واحدة بتخطيط Bento غير متماثل (#F2F2F0 / #FFFFFF / #E5E4DF / #171717)، بطاقة مواصفات وتقييمات، عارض تفاعلي بزوايا وماكرو وملء الشاشة، وشريط موديلات سفلي مع طلب COD مباشر.",
+      fr: "Vitrine sneakers mono-écran au layout Bento asymétrique (#F2F2F0 / #FFFFFF / #E5E4DF / #171717), fiche specs/avis, visionneuse multi-angles/macro/plein écran, carrousel bas et commande COD.",
+      en: "Ultra-minimal single-screen sneaker showcase with asymmetric Bento layout (#F2F2F0 / #FFFFFF / #E5E4DF / #171717), specs/reviews card, interactive multi-angle/macro/fullscreen viewer, bottom model carousel, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "SoleBentoMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -357,6 +378,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";
   if (value === "eyewear-one-frame" || value === "eyewear_one_frame" || value === "one-frame") return "eyewear_one_frame";
+  if (value === "sole-bento" || value === "sole_bento" || value === "sole") return "sole_bento";
   if (value === "cosmos-boutique" || value === "auto-parts" || value === "auto_parts") return "cosmos_boutique";
   if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;

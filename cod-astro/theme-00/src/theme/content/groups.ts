@@ -40,6 +40,7 @@ import { arStreetwear3dMotion } from "./ar/streetwear-3d-motion";
 import { arFormeHoodiesMotion } from "./ar/forme-hoodies-motion";
 import { arHandbagsPedestalMotion } from "./ar/handbags-pedestal-motion";
 import { arEyewearOneFrameMotion } from "./ar/eyewear-one-frame-motion";
+import { arSoleBentoMotion } from "./ar/sole-bento-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -75,6 +76,7 @@ import { enStreetwear3dMotion } from "./en/streetwear-3d-motion";
 import { enFormeHoodiesMotion } from "./en/forme-hoodies-motion";
 import { enHandbagsPedestalMotion } from "./en/handbags-pedestal-motion";
 import { enEyewearOneFrameMotion } from "./en/eyewear-one-frame-motion";
+import { enSoleBentoMotion } from "./en/sole-bento-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -110,6 +112,7 @@ import { frStreetwear3dMotion } from "./fr/streetwear-3d-motion";
 import { frFormeHoodiesMotion } from "./fr/forme-hoodies-motion";
 import { frHandbagsPedestalMotion } from "./fr/handbags-pedestal-motion";
 import { frEyewearOneFrameMotion } from "./fr/eyewear-one-frame-motion";
+import { frSoleBentoMotion } from "./fr/sole-bento-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -153,6 +156,7 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["forme-hoodies-motion", "فورم هوديز", "Forme Hoodies", "Forme Hoodies", [arFormeHoodiesMotion, frFormeHoodiesMotion, enFormeHoodiesMotion]],
   ["handbags-pedestal-motion", "منصة الحقائب الفاخرة", "Handbags Pedestal", "Handbags Pedestal", [arHandbagsPedestalMotion, frHandbagsPedestalMotion, enHandbagsPedestalMotion]],
   ["eyewear-one-frame-motion", "نظارات ون فريم", "Eyewear One Frame", "Eyewear One Frame", [arEyewearOneFrameMotion, frEyewearOneFrameMotion, enEyewearOneFrameMotion]],
+  ["sole-bento-motion", "سول بينتو", "Sole Bento", "Sole Bento", [arSoleBentoMotion, frSoleBentoMotion, enSoleBentoMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

@@ -195,8 +195,8 @@ describe("Error response structure", () => {
 });
 
 describe("storeSector niche presets & option schemas", () => {
-  it("accepts all 28 active niches and keeps auto-parts normalized to general", () => {
-    expect(NICHE_PRESET_KEYS).toHaveLength(28);
+  it("accepts all 29 active niches and keeps auto-parts normalized to general", () => {
+    expect(NICHE_PRESET_KEYS).toHaveLength(29);
     expect((NICHE_PRESET_KEYS as readonly string[]).includes("auto-parts")).toBe(false);
     for (const niche of [
       "traditional-wear",
@@ -211,6 +211,7 @@ describe("storeSector niche presets & option schemas", () => {
       "forme-hoodies",
       "handbags-pedestal",
       "eyewear-one-frame",
+      "sole-bento",
     ] as const) {
       expect(NICHE_PRESET_KEYS).toContain(niche);
     }
@@ -232,6 +233,7 @@ describe("storeSector niche presets & option schemas", () => {
     expect(updateStoreSchema.parse({ storefrontTemplate: "forme-hoodies" }).storefrontTemplate).toBe("forme_hoodies");
     expect(updateStoreSchema.parse({ storefrontTemplate: "handbags-pedestal" }).storefrontTemplate).toBe("handbags_pedestal");
     expect(updateStoreSchema.parse({ storefrontTemplate: "eyewear-one-frame" }).storefrontTemplate).toBe("eyewear_one_frame");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "sole-bento" }).storefrontTemplate).toBe("sole_bento");
     expect(updateStoreSchema.parse({ motionMode: "cine-storyboard" }).motionMode).toBe("cine-storyboard");
     expect(updateStoreSchema.parse({ motionMode: "storyboard" }).motionMode).toBe("cine-storyboard");
     expect(updateStoreSchema.parse({ motionMode: "cine_storyboard" }).motionMode).toBe("cine-storyboard");

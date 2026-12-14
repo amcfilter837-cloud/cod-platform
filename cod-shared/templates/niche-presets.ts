@@ -1,6 +1,7 @@
 import type { MotionShowcaseComponentName, ShowcaseType } from "./showcase-resolver";
 
 export const NICHE_PRESET_KEYS = [
+  "sole-bento",
   "handbags-pedestal",
   "forme-hoodies",
   "streetwear-3d",
@@ -442,6 +443,22 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       isSwatch: true,
     },
     relevantKinds: ["frame", "size", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "sole-bento": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Pointure", en: "Size" },
+      defaultValues: ["38", "39", "40", "41", "42", "43", "44", "45"],
+      hasSizeGuide: true,
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "اللون / الإصدار", fr: "Coloris / Édition", en: "Colorway" },
+      defaultValues: ["CHALK", "ONYX", "STONE", "CARBON", "SAND"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "finish", "edition"],
     showQuickSelectOnCard: true,
   },
   general: {
@@ -974,6 +991,24 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     motionComponent: "EyewearOneFrameMotion",
     motionTemplate: "eyewear_one_frame",
   },
+  "sole-bento": {
+    key: "sole-bento",
+    isDark: false,
+    bg: "#F2F2F0",
+    surface: "#FFFFFF",
+    ink: "#171717",
+    muted: "#737373",
+    accent: "#171717",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#E5E4DF",
+    border: "rgba(23, 23, 23, 0.10)",
+    radius: "1.5rem",
+    cardAspect: "4 / 3",
+    heroStyle: "editorial-split",
+    showcaseType: "sole_bento",
+    motionComponent: "SoleBentoMotion",
+    motionTemplate: "sole_bento",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1162,6 +1197,9 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "eyewear-one-frame": "eyewear-one-frame",
   eyewear_one_frame: "eyewear-one-frame",
   "one-frame": "eyewear-one-frame",
+  "sole-bento": "sole-bento",
+  sole_bento: "sole-bento",
+  sole: "sole-bento",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1184,6 +1222,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/forme[-_\s]?hoodies|forme\b|hoodie/i.test(normalized)) return "forme-hoodies";
   if (/handbags[-_\s]?pedestal|handbag|sac\s*[àa]\s*main|حقيبة\s*يد|حقائب/i.test(normalized)) return "handbags-pedestal";
   if (/eyewear[-_\s]?one[-_\s]?frame|one[-_\s]?frame/i.test(normalized)) return "eyewear-one-frame";
+  if (/sole[-_\s]?bento|\bsole\b/i.test(normalized)) return "sole-bento";
   if (/streetwear[-_\s]?3d|streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "streetwear-3d";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";
   if (/perfume|parfum|عطر|عطور/.test(normalized)) return "perfume";

@@ -42,6 +42,7 @@ import type { Streetwear3dMotionStrings } from "./types/streetwear-3d-motion";
 import type { FormeHoodiesMotionStrings } from "./types/forme-hoodies-motion";
 import type { HandbagsPedestalMotionStrings } from "./types/handbags-pedestal-motion";
 import type { EyewearOneFrameMotionStrings } from "./types/eyewear-one-frame-motion";
+import type { SoleBentoMotionStrings } from "./types/sole-bento-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -77,4 +78,5 @@ export type StoreFrontContent = HomeStrings &
   Streetwear3dMotionStrings &
   FormeHoodiesMotionStrings &
   HandbagsPedestalMotionStrings &
-  EyewearOneFrameMotionStrings;
+  EyewearOneFrameMotionStrings &
+  SoleBentoMotionStrings;

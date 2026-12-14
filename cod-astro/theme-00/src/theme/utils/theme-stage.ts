@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import { resolveEffectiveTemplate } from "@/theme/utils/motion-surface";
 
 export const THEME_LAYOUT_KEYS = [
+  "sole-bento",
   "handbags-pedestal",
   "forme-hoodies",
   "streetwear-3d",
@@ -31,7 +32,8 @@ export type ProductStagePreset =
   | "streetwear-3d"
   | "forme-hoodies"
   | "handbags-pedestal"
-  | "eyewear-one-frame";
+  | "eyewear-one-frame"
+  | "sole-bento";
 
 export interface ThemeStageVars {
   bg: string;
@@ -117,6 +119,9 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   "eyewear-one-frame": "eyewear-one-frame",
   eyewear_one_frame: "eyewear-one-frame",
   "one-frame": "eyewear-one-frame",
+  "sole-bento": "sole-bento",
+  sole_bento: "sole-bento",
+  sole: "sole-bento",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",
 };
@@ -343,6 +348,23 @@ export const THEME_LAYOUT_PRESETS: Record<ThemeLayoutKey, ThemeLayoutPreset> = {
       accent: "#111111",
     },
   },
+  "sole-bento": {
+    layoutKey: "sole-bento",
+    stagePreset: "sole-bento",
+    isDark: false,
+    cardAspect: "4 / 3",
+    galleryShape: "square",
+    stageVars: {
+      bg: "#F2F2F0",
+      surface: "#FFFFFF",
+      border: "rgba(23, 23, 23, 0.1)",
+      spotlight: "radial-gradient(circle at 50% 46%, #FFFFFF 0%, #E5E4DF 78%, #DFDDD7 100%)",
+      frameRadius: "1.5rem",
+      frameShadow: "0 24px 56px -24px rgba(23, 23, 23, 0.16)",
+      ink: "#171717",
+      accent: "#171717",
+    },
+  },
   auto_motion: {
     layoutKey: "auto_motion",
     stagePreset: "dtc-minimal",
@@ -387,7 +409,7 @@ export function resolveStoreThemeLayout(
     const cfg = config as StoreConfig & { storeSector?: string };
     const nicheCandidate = url.searchParams.get("niche") ?? cfg.storeSector;
     const nicheLayoutKey = nicheCandidate ? resolveThemeLayoutKey(nicheCandidate) : null;
-    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame") {
+    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame" || nicheLayoutKey === "sole-bento") {
       return THEME_LAYOUT_PRESETS[nicheLayoutKey];
     }
   }

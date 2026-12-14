@@ -25,32 +25,32 @@ describe("unified templates & niches catalog", () => {
     expect(new Set(catalog.map((e) => e.id)).size).toBe(expectedCount);
 
     expect(STOREFRONT_TEMPLATES.slice(0, 5)).toEqual([
+      "sole_bento",
       "handbags_pedestal",
       "forme_hoodies",
       "streetwear_3d",
       "nars_atelier",
-      "maison_bento",
     ]);
     expect(NICHE_PRESET_KEYS.slice(0, 5)).toEqual([
+      "sole-bento",
       "handbags-pedestal",
       "forme-hoodies",
       "streetwear-3d",
       "nars-atelier",
-      "maison-bento",
     ]);
     expect(catalog.slice(0, 5).map((e) => e.id)).toEqual([
+      "template:sole_bento",
       "template:handbags_pedestal",
       "template:forme_hoodies",
       "template:streetwear_3d",
       "template:nars_atelier",
-      "template:maison_bento",
     ]);
     expect(catalog.slice(0, 5).map((e) => e.stagePreset)).toEqual([
+      "sole-bento",
       "handbags-pedestal",
       "forme-hoodies",
       "streetwear-3d",
       "nars-atelier",
-      "maison-bento",
     ]);
     expect(catalog.slice(STOREFRONT_TEMPLATES.length, STOREFRONT_TEMPLATES.length + 6).map((e) => e.id)).toEqual([
       "theme:theme-00",
@@ -62,11 +62,11 @@ describe("unified templates & niches catalog", () => {
     ]);
     const nicheStart = STOREFRONT_TEMPLATES.length + STOREFRONT_THEMES.length;
     expect(catalog.slice(nicheStart, nicheStart + 5).map((e) => e.id)).toEqual([
+      "niche:sole-bento",
       "niche:handbags-pedestal",
       "niche:forme-hoodies",
       "niche:streetwear-3d",
       "niche:nars-atelier",
-      "niche:maison-bento",
     ]);
 
     for (const entry of catalog) {
