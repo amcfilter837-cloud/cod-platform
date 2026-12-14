@@ -54,7 +54,12 @@
     "motion_mode_cine_storyboard": "Ciné-Storyboard",
     "motion_mode_editorial": "Éditorial",
     "motion_mode_3d_stage": "Scène 3D",
-    "motion_mode_updated": "Mode de scène motion mis à jour."
+    "motion_mode_updated": "Mode de scène motion mis à jour.",
+    "niche_groups_title": "Parcourir les 21 thèmes par niche",
+    "niche_groups_desc": "Chaque niche regroupe uniquement ses thèmes dédiés pour un aperçu et une activation rapides.",
+    "niche_all_tab": "Toutes les niches",
+    "niche_featured_badge": "Moderne",
+    "niche_classic_badge": "Classique"
   },
   "studio": {
     "title": "Studio Thèmes",

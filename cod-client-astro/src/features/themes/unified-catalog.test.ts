@@ -17,6 +17,7 @@ import {
   getUnifiedTemplatesCatalog,
   TWENTY_ONE_THEMES_CATALOG,
 } from "../../../../cod-shared/templates/unified-catalog";
+import { groupThemesByNiche } from "../../../../cod-shared/templates/niche-groups";
 
 describe("unified templates & niches catalog", () => {
   it("consolidates all templates, niches, and base themes without duplicates", () => {
@@ -229,5 +230,21 @@ describe("unified templates & niches catalog", () => {
     expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => t.featured)).toHaveLength(16);
     expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => !t.featured)).toHaveLength(5);
     expect(JSON.stringify(TWENTY_ONE_THEMES_CATALOG).toLowerCase()).not.toContain("auto-parts");
+
+    const nicheGroups = groupThemesByNiche();
+    expect(nicheGroups).toHaveLength(18);
+    expect(nicheGroups.reduce((sum, g) => sum + g.themes.length, 0)).toBe(21);
+    expect(nicheGroups.every((g) => g.titleAr && g.titleEn && g.titleFr)).toBe(true);
+    const autoPartsNormalized = groupThemesByNiche([
+      {
+        id: "theme-04",
+        labelAr: "Theme 04",
+        labelEn: "Theme 04",
+        labelFr: "Theme 04",
+        niche: "auto-parts",
+        featured: false,
+      },
+    ]);
+    expect(autoPartsNormalized[0]?.niche).toBe("general");
   });
 });

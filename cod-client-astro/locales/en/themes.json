@@ -54,7 +54,12 @@
     "motion_mode_cine_storyboard": "Cine-Storyboard",
     "motion_mode_editorial": "Editorial",
     "motion_mode_3d_stage": "3D Stage",
-    "motion_mode_updated": "Motion stage mode updated."
+    "motion_mode_updated": "Motion stage mode updated.",
+    "niche_groups_title": "Browse 21 Themes by Niche",
+    "niche_groups_desc": "Each niche displays only its matching themes and visual direction for quick preview and activation.",
+    "niche_all_tab": "All Niches",
+    "niche_featured_badge": "Modern",
+    "niche_classic_badge": "Classic"
   },
   "studio": {
     "title": "Theme Studio",

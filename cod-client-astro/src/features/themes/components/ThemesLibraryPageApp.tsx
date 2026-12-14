@@ -39,7 +39,9 @@ import {
   getUnifiedTemplatesCatalog,
   type UnifiedCatalogEntry,
   type UnifiedCatalogKind,
+  type UnifiedThemeEntry,
 } from "../../../../../cod-shared/templates/unified-catalog";
+import { groupThemesByNiche } from "../../../../../cod-shared/templates/niche-groups";
 import {
   DEFAULT_STOREFRONT_MOTION_MODE,
   DEFAULT_STOREFRONT_TEMPLATE,
@@ -72,6 +74,7 @@ function ThemesLibraryContent() {
   const [isUpdatingMotionMode, setIsUpdatingMotionMode] = useState(false);
   const [catalogEntries, setCatalogEntries] = useState<UnifiedCatalogEntry[]>(() => getUnifiedTemplatesCatalog());
   const [catalogFilter, setCatalogFilter] = useState<"all" | UnifiedCatalogKind>("all");
+  const [selectedNicheGroup, setSelectedNicheGroup] = useState<string>("all");
   const [catalogSearch, setCatalogSearch] = useState("");
   const [activatingEntryId, setActivatingEntryId] = useState<string | null>(null);
   const [storeDomain, setStoreDomain] = useState<string | null>(null);
@@ -137,6 +140,35 @@ function ThemesLibraryContent() {
       notify.error(err?.message || t("library.switching"));
     } finally {
       setIsUpdatingMotionMode(false);
+    }
+  };
+
+  const handleActivateNicheTheme = async (theme: UnifiedThemeEntry) => {
+    if (activatingEntryId) return;
+    setActivatingEntryId(theme.id);
+    try {
+      const normalizedNiche = resolveNichePresetKey(theme.niche);
+      if (theme.id.startsWith("theme-")) {
+        const themeId = theme.id as StorefrontThemeId;
+        await activateTheme(themeId);
+        await saveMyStore({ storeSector: normalizedNiche });
+        setActiveThemeId(themeId);
+        setActiveNiche(normalizedNiche);
+        notify.success(t("library.switched_success"));
+      } else {
+        const templateKey = normalizeStorefrontTemplate(theme.id);
+        await saveMyStore({
+          storefrontTemplate: templateKey,
+          storeSector: normalizedNiche,
+        });
+        setActiveTemplate(templateKey);
+        setActiveNiche(normalizedNiche);
+        notify.success(t("library.template_activated"));
+      }
+    } catch (err: any) {
+      notify.error(err?.message || t("library.switching"));
+    } finally {
+      setActivatingEntryId(null);
     }
   };
 
@@ -233,6 +265,11 @@ function ThemesLibraryContent() {
       ? rawActiveStage
       : activeTemplateMeta.label[locale] || activeTemplateMeta.label.ar || activeTemplateMeta.label.en;
   const storefrontBaseUrl = resolveStorefrontBaseUrl(storeDomain, activeMeta.defaultPort);
+
+  const nicheGroups = groupThemesByNiche();
+  const visibleNicheGroups = nicheGroups.filter(
+    (g) => selectedNicheGroup === "all" || g.niche === selectedNicheGroup,
+  );
 
   const normalizedQuery = catalogSearch.trim().toLowerCase();
   const filteredCatalog = catalogEntries.filter((entry) => {
@@ -392,6 +429,145 @@ function ThemesLibraryContent() {
               <ExternalLink className="size-3.5" />
             </a>
           </div>
+        </div>
+      </div>
+
+      {/* 21 Themes Grouped by Niche */}
+      <div className="space-y-5 overflow-x-clip" data-testid="niche-grouped-themes">
+        <div className="space-y-1">
+          <h3 className="font-bold text-xl tracking-tight">{t("library.niche_groups_title")}</h3>
+          <p className="text-muted-foreground text-sm">{t("library.niche_groups_desc")}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() => setSelectedNicheGroup("all")}
+            data-testid="niche-tab-all"
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              selectedNicheGroup === "all"
+                ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                : "border-border bg-card text-foreground hover:border-primary/40"
+            }`}
+          >
+            <span>{t("library.niche_all_tab")}</span>
+            <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${selectedNicheGroup === "all" ? "bg-primary-foreground/20" : "bg-muted text-muted-foreground"}`}>
+              {nicheGroups.reduce((acc, g) => acc + g.themes.length, 0)}
+            </span>
+          </button>
+          {nicheGroups.map((group) => {
+            const groupTitle = locale === "fr" ? group.titleFr : locale === "en" ? group.titleEn : group.titleAr;
+            const active = selectedNicheGroup === group.niche;
+            return (
+              <button
+                key={group.niche}
+                type="button"
+                onClick={() => setSelectedNicheGroup(group.niche)}
+                data-testid={`niche-tab-${group.niche}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                    : "border-border bg-card text-foreground hover:border-primary/40"
+                }`}
+              >
+                <span>{groupTitle}</span>
+                <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${active ? "bg-primary-foreground/20" : "bg-muted text-muted-foreground"}`}>
+                  {group.themes.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="space-y-6">
+          {visibleNicheGroups.map((group) => {
+            const groupTitle = locale === "fr" ? group.titleFr : locale === "en" ? group.titleEn : group.titleAr;
+            return (
+              <section
+                key={group.niche}
+                data-testid={`niche-group-${group.niche}`}
+                className="space-y-3 rounded-2xl border border-border/80 bg-card/50 p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-bold text-base">{groupTitle}</h4>
+                  <Badge tone="neutral" className="text-[11px]">
+                    {group.themes.length}
+                  </Badge>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.themes.map((theme) => {
+                    const themeLabel = locale === "fr" ? theme.labelFr : locale === "en" ? theme.labelEn : theme.labelAr;
+                    const isBaseTheme = theme.id.startsWith("theme-");
+                    const templateKey = normalizeStorefrontTemplate(theme.id);
+                    const nicheKey = resolveNichePresetKey(theme.niche);
+                    const isLive = isBaseTheme
+                      ? activeThemeId === theme.id
+                      : activeTemplate === templateKey && activeNiche === nicheKey;
+                    const isActivating = activatingEntryId === theme.id;
+                    const previewHref = isBaseTheme
+                      ? `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`
+                      : `${storefrontBaseUrl}/?template=${encodeURIComponent(STOREFRONT_TEMPLATE_REGISTRY[templateKey].previewParam)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`;
+
+                    return (
+                      <div
+                        key={theme.id}
+                        data-testid={`niche-theme-card-${theme.id}`}
+                        className={`flex flex-col justify-between gap-3 rounded-xl border bg-card p-3.5 transition-all min-w-0 ${
+                          isLive
+                            ? "border-primary/60 shadow-sm ring-1 ring-primary/25"
+                            : "border-border hover:border-primary/40"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0 space-y-1">
+                            <h5 className="font-bold text-sm truncate">{themeLabel}</h5>
+                            <span className="text-[11px] text-muted-foreground">{groupTitle}</span>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-1">
+                            <Badge tone={theme.featured ? "info" : "neutral"} className="text-[10px]">
+                              {theme.featured ? t("library.niche_featured_badge") : t("library.niche_classic_badge")}
+                            </Badge>
+                            {isLive && (
+                              <Badge tone="success" className="text-[10px]">
+                                <Check className="me-0.5 size-3" />
+                                {t("library.active_badge")}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-2.5">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant={isLive ? "secondary" : "primary"}
+                            disabled={Boolean(activatingEntryId) || isLive}
+                            onClick={() => void handleActivateNicheTheme(theme)}
+                            className="flex-1 text-xs"
+                          >
+                            {isActivating ? (
+                              <Loader2 className="size-3 animate-spin" />
+                            ) : isLive ? (
+                              <Check className="size-3" />
+                            ) : null}
+                            <span>{isLive ? t("library.active_badge") : t("library.activate_btn")}</span>
+                          </Button>
+                          <a
+                            href={previewHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+                          >
+                            <span>{t("studio.live_preview")}</span>
+                            <ExternalLink className="size-3" />
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </div>
 

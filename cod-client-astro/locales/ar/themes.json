@@ -54,7 +54,12 @@
     "motion_mode_cine_storyboard": "ستوري بورد سينمائي",
     "motion_mode_editorial": "تحريري كلاسيكي",
     "motion_mode_3d_stage": "منصة ثلاثية الأبعاد",
-    "motion_mode_updated": "تم تحديث وضع منصة الحركة."
+    "motion_mode_updated": "تم تحديث وضع منصة الحركة.",
+    "niche_groups_title": "تصفّح القوالب الـ 21 حسب المجال (Niche)",
+    "niche_groups_desc": "كل مجال يعرض قوالبه وتصميماته المناسبة فقط لسهولة الاختيار والمعاينة والتفعيل.",
+    "niche_all_tab": "كل المجالات",
+    "niche_featured_badge": "حديث",
+    "niche_classic_badge": "أساسي"
   },
   "studio": {
     "title": "استوديو ووكارت",
