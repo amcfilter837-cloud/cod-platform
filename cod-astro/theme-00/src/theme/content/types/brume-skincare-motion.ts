@@ -1,7 +1,10 @@
 export interface BrumeSkincareContent {
   brandName: string;
   announcementText: string;
-  menuLabel: string;
+  header: {
+    bagLabel: string;
+    menuLabel: string;
+  };
   slots: {
     faceSerum: string;
     faceCream: string;
@@ -10,32 +13,30 @@ export interface BrumeSkincareContent {
     facialOil: string;
     bodyLotion: string;
   };
-  controls: {
+  showcase: {
     addToBagLabel: string;
     playLabel: string;
     pauseLabel: string;
-    bagLabel: string;
-    closeBagLabel: string;
-    viewBagLabel: string;
-    checkoutLabel: string;
-    removeLabel: string;
-    bagEmptyLabel: string;
-    freeDeliveryUnlocked: string;
-    freeDeliveryRemaining: string;
-    demoCheckoutDisclosure: string;
     scarcityBadge: string;
+  };
+  drawer: {
+    title: string;
+    closeLabel: string;
+    freeDeliveryThresholdLabel: string;
     subtotalLabel: string;
     shippingLabel: string;
     taxLabel: string;
+    checkoutLabel: string;
+    viewBagLabel: string;
+    removeLabel: string;
+    emptyCartLabel: string;
+    demoCheckoutNotice: string;
   };
   editorial: {
     philosophyTitle: string;
-    philosophyBody: string;
-    ingredientsTitle: string;
-    ingredientsBody: string;
-    routineTitle: string;
-    routineBody: string;
-    collectionsTitle: string;
+    ingredientStandardsTitle: string;
+    routineRecommendationsTitle: string;
+    featuredCollectionsTitle: string;
     productInfoTitle: string;
   };
   bundles: {

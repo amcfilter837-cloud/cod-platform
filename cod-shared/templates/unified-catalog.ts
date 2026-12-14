@@ -22,7 +22,7 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
-export type BrumeSkincareSlot =
+export type BrumeSkincareProductSlot =
   | "face-serum"
   | "face-cream"
   | "cleanser"
@@ -36,14 +36,23 @@ export interface BrumeSkincareConfig {
   tier: "modern";
   layout: "editorial-skincare-showcase";
   features: {
-    sixSkincareSlots: BrumeSkincareSlot[];
-    atmosphericColorwayBackgrounds: boolean;
-    playPauseToggle: boolean;
-    touchMouseKeyboardNav: boolean;
-    ingredientPills: boolean;
-    slideOutBagWithFreeDeliveryThreshold: boolean;
-    explicitDemoCheckoutLabel: boolean;
-    editorialSections: Array<"philosophy" | "ingredients" | "routine" | "collections" | "product-info">;
+    announcementBarAndCompactHeader: boolean;
+    sixSkincareSlots: BrumeSkincareProductSlot[];
+    atmosphericPerProductPalette: boolean;
+    translucentBackdropTypography: boolean;
+    ingredientPillsVolumeAndPrice: boolean;
+    bottomThumbnailsWithPlayPause: boolean;
+    touchMouseAndKeyboardNav: boolean;
+    slideOutCartDrawerWithFreeDeliveryBar: boolean;
+    explicitDemoCheckoutDisclosure: boolean;
+    editorialSectionsBelowFold: Array<
+      | "philosophy"
+      | "ingredient-standards"
+      | "routine-recommendations"
+      | "featured-collections"
+      | "product-info"
+    >;
+    dataDrivenStructuredCatalog: true;
     quantityBundles: "inherit" | "custom" | "disabled";
     scarcityIndicator: boolean;
     cod69Wilayas: true;
@@ -56,10 +65,11 @@ export interface BrumeSkincareConfig {
 
 export const BRUME_SKINCARE_TEMPLATE: BrumeSkincareConfig = {
   id: "brume-skincare",
-  name: "BRUME — Luxury Skincare",
+  name: "BRUME Skincare",
   tier: "modern",
   layout: "editorial-skincare-showcase",
   features: {
+    announcementBarAndCompactHeader: true,
     sixSkincareSlots: [
       "face-serum",
       "face-cream",
@@ -68,13 +78,21 @@ export const BRUME_SKINCARE_TEMPLATE: BrumeSkincareConfig = {
       "facial-oil",
       "body-lotion",
     ],
-    atmosphericColorwayBackgrounds: true,
-    playPauseToggle: true,
-    touchMouseKeyboardNav: true,
-    ingredientPills: true,
-    slideOutBagWithFreeDeliveryThreshold: true,
-    explicitDemoCheckoutLabel: true,
-    editorialSections: ["philosophy", "ingredients", "routine", "collections", "product-info"],
+    atmosphericPerProductPalette: true,
+    translucentBackdropTypography: true,
+    ingredientPillsVolumeAndPrice: true,
+    bottomThumbnailsWithPlayPause: true,
+    touchMouseAndKeyboardNav: true,
+    slideOutCartDrawerWithFreeDeliveryBar: true,
+    explicitDemoCheckoutDisclosure: true,
+    editorialSectionsBelowFold: [
+      "philosophy",
+      "ingredient-standards",
+      "routine-recommendations",
+      "featured-collections",
+      "product-info",
+    ],
+    dataDrivenStructuredCatalog: true,
     quantityBundles: "inherit",
     scarcityIndicator: true,
     cod69Wilayas: true,

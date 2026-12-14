@@ -10,18 +10,18 @@ export const BRUME_TRANSITION: Transition = {
   ease: [0.22, 1, 0.36, 1],
 };
 
-export function createBrumeStageVariants(reducedMotion: boolean): Variants {
+export function createBrumeHeroVariants(reducedMotion: boolean): Variants {
   if (reducedMotion) {
     return {
-      initial: { opacity: 1 },
-      animate: { opacity: 1 },
-      exit: { opacity: 1 },
+      initial: { opacity: 1, scale: 1 },
+      animate: { opacity: 1, scale: 1 },
+      exit: { opacity: 1, scale: 1 },
     };
   }
 
   return {
-    initial: { opacity: 0, scale: 0.985, y: 10 },
-    animate: { opacity: 1, scale: 1, y: 0, transition: BRUME_TRANSITION },
-    exit: { opacity: 0, scale: 0.985, y: -8, transition: { duration: 0.2 } },
+    initial: { opacity: 0, scale: 0.97 },
+    animate: { opacity: 1, scale: 1, transition: BRUME_TRANSITION },
+    exit: { opacity: 0, scale: 0.97, transition: { duration: 0.2 } },
   };
 }

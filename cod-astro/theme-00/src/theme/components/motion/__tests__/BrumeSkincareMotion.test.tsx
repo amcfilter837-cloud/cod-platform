@@ -66,7 +66,7 @@ describe("BrumeSkincareMotion 6-slot editorial skincare & 69-Wilaya COD storefro
     );
 
     expect(html).toContain('data-template="brume-skincare"');
-    expect(html).toContain('data-brume-slot="face-serum"');
+    expect(html).toContain('data-slot="face-serum"');
     expect(html).toContain("brume-product-image");
     expect(html).toContain("overflow-x-clip");
     expect(html).toContain("min-w-0");

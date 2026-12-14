@@ -1,63 +1,43 @@
 [data-template="brume-skincare"] {
-  --brume-bg-active: #F6E7B4;
-  --brume-surface-card: #FFFDF8;
-  --brume-ink-primary: #2F1E18;
-  --brume-ink-muted: #5E4B42;
-  --brume-border-hairline: rgba(47, 30, 24, 0.16);
-  --brume-cta-bg: #2F1E18;
-  --brume-cta-ink: #FFFDF8;
-  --brume-radius-pill: 999px;
+  --brume-bg-active: #F4E4B4;
+  --brume-surface-card: #FAF7F2;
+  --brume-ink-primary: #2A1D15;
+  --brume-ink-secondary: #5A4A3F;
+  --brume-border-hairline: rgba(42, 29, 21, 0.16);
+  --brume-cta-bg: #2A1D15;
+  --brume-cta-ink: #FAF7F2;
   --brume-radius-card: 24px;
-  --brume-stage-min-h: clamp(300px, 52vh, 560px);
+  --brume-radius-pill: 999px;
+  --brume-stage-min-h: clamp(320px, 56vh, 620px);
 }
 
-[data-template="brume-skincare"][data-brume-slot="face-serum"] {
-  --brume-bg-active: #F6E7B4;
-  --brume-ink-primary: #2F1E18;
-  --brume-ink-muted: #5E4B42;
-  --brume-cta-bg: #2F1E18;
-  --brume-cta-ink: #FFFDF8;
+[data-template="brume-skincare"][data-slot="face-serum"] {
+  --brume-bg-active: #F2D675;
 }
 
-[data-template="brume-skincare"][data-brume-slot="face-cream"] {
+[data-template="brume-skincare"][data-slot="face-cream"] {
   --brume-bg-active: #DCEAF5;
-  --brume-ink-primary: #1E293B;
-  --brume-ink-muted: #475569;
-  --brume-cta-bg: #1E293B;
-  --brume-cta-ink: #FFFFFF;
 }
 
-[data-template="brume-skincare"][data-brume-slot="cleanser"] {
-  --brume-bg-active: #FBF7EE;
-  --brume-ink-primary: #292524;
-  --brume-ink-muted: #57534E;
-  --brume-cta-bg: #292524;
-  --brume-cta-ink: #FBF7EE;
+[data-template="brume-skincare"][data-slot="cleanser"] {
+  --brume-bg-active: #F5EFE6;
 }
 
-[data-template="brume-skincare"][data-brume-slot="face-moisturizer"] {
-  --brume-bg-active: #F3D3C4;
-  --brume-ink-primary: #3A221A;
-  --brume-ink-muted: #6C4A3E;
-  --brume-cta-bg: #3A221A;
-  --brume-cta-ink: #FFF7F3;
+[data-template="brume-skincare"][data-slot="face-moisturizer"] {
+  --brume-bg-active: #EDD3C4;
 }
 
-[data-template="brume-skincare"][data-brume-slot="facial-oil"] {
-  --brume-bg-active: #D8DEC9;
-  --brume-ink-primary: #252B1E;
-  --brume-ink-muted: #4C5540;
-  --brume-cta-bg: #252B1E;
-  --brume-cta-ink: #F4F6EE;
+[data-template="brume-skincare"][data-slot="facial-oil"] {
+  --brume-bg-active: #C9CEB5;
 }
 
-[data-template="brume-skincare"][data-brume-slot="body-lotion"] {
-  --brume-bg-active: #3B241B;
-  --brume-ink-primary: #FAF4EC;
-  --brume-ink-muted: #D8C7B8;
-  --brume-border-hairline: rgba(250, 244, 236, 0.22);
-  --brume-cta-bg: #FAF4EC;
-  --brume-cta-ink: #3B241B;
+[data-template="brume-skincare"][data-slot="body-lotion"] {
+  --brume-bg-active: #4A3224;
+  --brume-ink-primary: #FAF5EE;
+  --brume-ink-secondary: #E2D5C8;
+  --brume-border-hairline: rgba(250, 245, 238, 0.22);
+  --brume-cta-bg: #FAF5EE;
+  --brume-cta-ink: #4A3224;
 }
 
 [data-template="brume-skincare"] [data-brume-thumb-active="true"] {

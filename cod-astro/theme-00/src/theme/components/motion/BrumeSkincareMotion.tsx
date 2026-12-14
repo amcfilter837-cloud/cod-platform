@@ -9,7 +9,7 @@ import { arBrumeSkincareMotion } from "@/theme/content/ar/brume-skincare-motion"
 import {
   BRUME_TRANSITION,
   BRUME_VIEWPORT,
-  createBrumeStageVariants,
+  createBrumeHeroVariants,
 } from "./brume-skincare.motion";
 
 export interface BrumeVariantItem {
@@ -100,7 +100,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
   scarcityOffer = null,
 }) => {
   const reduceMotion = useReducedMotion() ?? false;
-  const stageVariants = useMemo(() => createBrumeStageVariants(reduceMotion), [reduceMotion]);
+  const stageVariants = useMemo(() => createBrumeHeroVariants(reduceMotion), [reduceMotion]);
 
   const c = useMemo(
     () => ({ ...arOffers, ...arOrderForm, ...arBrumeSkincareMotion, ...content }),
@@ -262,7 +262,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
     <section
       dir={isRTL ? "rtl" : "ltr"}
       data-template="brume-skincare"
-      data-brume-slot={activeSlot.key}
+      data-slot={activeSlot.key}
       data-brume-skincare-stage="true"
       className="w-full max-w-full overflow-x-clip transition-colors duration-300 font-sans touch-manipulation"
       style={{
@@ -348,7 +348,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
               {activeSlot.title}
             </h1>
 
-            <p className="text-sm leading-relaxed" style={{ color: "var(--brume-ink-muted)" }}>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--brume-ink-secondary)" }}>
               {c.brumePhilosophyBody}
             </p>
 
@@ -508,7 +508,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
             <h2 className="text-sm font-black uppercase tracking-wider">
               {c.brumePhilosophyTitle}
             </h2>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-muted)" }}>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-secondary)" }}>
               {c.brumePhilosophyBody}
             </p>
           </div>
@@ -519,7 +519,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
             <h2 className="text-sm font-black uppercase tracking-wider">
               {c.brumeIngredientsTitle}
             </h2>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-muted)" }}>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-secondary)" }}>
               {c.brumeIngredientsBody}
             </p>
           </div>
@@ -530,7 +530,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
             <h2 className="text-sm font-black uppercase tracking-wider">
               {c.brumeRoutineTitle}
             </h2>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-muted)" }}>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-secondary)" }}>
               {c.brumeRoutineBody}
             </p>
           </div>
@@ -541,7 +541,7 @@ export const BrumeSkincareMotion: React.FC<BrumeSkincareMotionProps> = ({
             <h2 className="text-sm font-black uppercase tracking-wider">
               {c.brumeCollectionsTitle}
             </h2>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-muted)" }}>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--brume-ink-secondary)" }}>
               {c.brumeProductInfoTitle}
             </p>
           </div>
