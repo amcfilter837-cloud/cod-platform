@@ -81,24 +81,7 @@ const motionPayload = resolvedMotionTemplate
 ---
 
 <StoreLayout>
-  <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
-  {nichePreset.key === "perfume" && (
-    <PerfumeEditorialSplit
-      client:visible
-      storyKicker={content.perfumeStoryKicker}
-      storyTitle={content.perfumeStoryTitle}
-      storyBody={content.perfumeStoryBody}
-      storyCta={content.perfumeStoryCta}
-      storyHref={href(storefrontPath("catalog"))}
-      giftKicker={content.perfumeGiftKicker}
-      giftTitle={content.perfumeGiftTitle}
-      giftBody={content.perfumeGiftBody}
-      giftCta={content.perfumeGiftCta}
-      giftHref={href(`${storefrontPath("catalog")}?q=coffret`)}
-      isRTL={isRTL}
-    />
-  )}
-  {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) && (
+  {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) ? (
     <section
       class="editorial-motion-frame"
       aria-label={content.featuredSection}
@@ -114,7 +97,7 @@ const motionPayload = resolvedMotionTemplate
       <div class="page-wrap">
         <div class="editorial-motion-canvas">
           <NicheMotionLoader
-            client:visible
+            client:load
             template={resolvedMotionTemplate}
             payload={motionPayload}
             content={content}
@@ -124,6 +107,27 @@ const motionPayload = resolvedMotionTemplate
         </div>
       </div>
     </section>
+  ) : (
+    <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
+  )}
+  {preview && resolvedMotionTemplate && (
+    <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
+  )}
+  {nichePreset.key === "perfume" && (
+    <PerfumeEditorialSplit
+      client:visible
+      storyKicker={content.perfumeStoryKicker}
+      storyTitle={content.perfumeStoryTitle}
+      storyBody={content.perfumeStoryBody}
+      storyCta={content.perfumeStoryCta}
+      storyHref={href(storefrontPath("catalog"))}
+      giftKicker={content.perfumeGiftKicker}
+      giftTitle={content.perfumeGiftTitle}
+      giftBody={content.perfumeGiftBody}
+      giftCta={content.perfumeGiftCta}
+      giftHref={href(`${storefrontPath("catalog")}?q=coffret`)}
+      isRTL={isRTL}
+    />
   )}
   <slot />
 </StoreLayout>

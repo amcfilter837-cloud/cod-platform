@@ -661,6 +661,19 @@ export interface UnifiedCatalogEntry {
   previewQuery: string;
 }
 
+const HERO_STYLE_LABELS: Record<string, { ar: string; fr: string; en: string }> = {
+  "editorial-split": { ar: "عرض تحريري متوازن", fr: "Présentation éditoriale", en: "Editorial showcase" },
+  "haute-parfumerie": { ar: "عرض عطور فاخر", fr: "Haute parfumerie", en: "Luxury perfumery" },
+  "velvet-atelier": { ar: "عرض مخملي فاخر", fr: "Atelier velours", en: "Velvet atelier" },
+  "tech-spec": { ar: "عرض تقني دقيق", fr: "Présentation technique", en: "Technical showcase" },
+  "kinetic-dark": { ar: "عرض داكن ديناميكي", fr: "Scène sombre dynamique", en: "Dynamic dark stage" },
+  "swatch-studio": { ar: "استوديو درجات الألوان", fr: "Studio de teintes", en: "Color swatch studio" },
+  "clean-commerce": { ar: "واجهة تجارة واضحة", fr: "Boutique épurée", en: "Clean commerce" },
+  "playful-pastel": { ar: "عرض باستيل ناعم", fr: "Présentation pastel", en: "Soft pastel stage" },
+  "bridal-couture": { ar: "عرض أزياء راقية", fr: "Haute couture", en: "Couture showcase" },
+  "soft-pastel": { ar: "عرض هادئ ناعم", fr: "Ambiance douce", en: "Soft aesthetic" },
+};
+
 export function getUnifiedTemplatesCatalog(): UnifiedCatalogEntry[] {
   const entries: UnifiedCatalogEntry[] = [];
 
@@ -715,15 +728,21 @@ export function getUnifiedTemplatesCatalog(): UnifiedCatalogEntry[] {
     const primaryTemplate = recommendedTemplates[0] ?? "auto_motion";
     const templateMeta = STOREFRONT_TEMPLATE_REGISTRY[primaryTemplate];
 
+    const heroLabel = HERO_STYLE_LABELS[preset.heroStyle] ?? {
+      ar: "عرض متجر احترافي",
+      fr: "Vitrine professionnelle",
+      en: "Editorial storefront",
+    };
+
     entries.push({
       id: `niche:${nicheKey}`,
       kind: "niche",
       key: nicheKey,
       title: NICHE_PRESET_LABELS[nicheKey],
       description: {
-        ar: `${preset.heroStyle} • ${templateMeta.label.ar}`,
-        fr: `${preset.heroStyle} • ${templateMeta.label.fr}`,
-        en: `${preset.heroStyle} • ${templateMeta.label.en}`,
+        ar: `${heroLabel.ar} • ${templateMeta.label.ar}`,
+        fr: `${heroLabel.fr} • ${templateMeta.label.fr}`,
+        en: `${heroLabel.en} • ${templateMeta.label.en}`,
       },
       linkedNiches: [nicheKey],
       linkedTemplate: primaryTemplate,

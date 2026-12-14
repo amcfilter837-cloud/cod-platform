@@ -226,7 +226,12 @@ function ThemesLibraryContent() {
 
   const activeMeta = STOREFRONT_THEME_REGISTRY[activeThemeId];
   const activeTemplateMeta = STOREFRONT_TEMPLATE_REGISTRY[activeTemplate];
-  const activeStageLabel = t(`library.stage_${activeTemplateMeta.stagePreset.replace(/-/g, "_")}`);
+  const activeStageKey = `library.stage_${activeTemplateMeta.stagePreset.replace(/-/g, "_")}`;
+  const rawActiveStage = t(activeStageKey);
+  const activeStageLabel =
+    rawActiveStage && rawActiveStage !== activeStageKey
+      ? rawActiveStage
+      : activeTemplateMeta.label[locale] || activeTemplateMeta.label.ar || activeTemplateMeta.label.en;
   const storefrontBaseUrl = resolveStorefrontBaseUrl(storeDomain, activeMeta.defaultPort);
 
   const normalizedQuery = catalogSearch.trim().toLowerCase();
@@ -377,7 +382,7 @@ function ThemesLibraryContent() {
               </Button>
             </a>
             <a
-              href={`${storefrontBaseUrl}/?template=${encodeURIComponent(activeTemplateMeta.previewParam)}&motionMode=${encodeURIComponent(activeMotionMode)}`}
+              href={`${storefrontBaseUrl}/?template=${encodeURIComponent(activeTemplateMeta.previewParam)}&niche=${encodeURIComponent(activeNiche)}&motionMode=${encodeURIComponent(activeMotionMode)}`}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="themes-active-live-preview"
@@ -442,8 +447,17 @@ function ThemesLibraryContent() {
                 (entry.kind === "niche" && activeNiche === entry.key) ||
                 (entry.kind === "theme" && activeThemeId === entry.key);
               const isActivating = activatingEntryId === entry.id;
-              const stageLabel = t(`library.stage_${entry.stagePreset.replace(/-/g, "_")}`);
-              const previewHref = `${storefrontBaseUrl}/${entry.previewQuery}&motionMode=${encodeURIComponent(activeMotionMode)}`;
+              const stageKey = `library.stage_${entry.stagePreset.replace(/-/g, "_")}`;
+              const rawStageLabel = t(stageKey);
+              const stageLabel =
+                rawStageLabel && rawStageLabel !== stageKey
+                  ? rawStageLabel
+                  : entry.title[locale] || entry.title.ar || entry.title.en;
+              const primaryNiche = entry.linkedNiches[0] ?? "general";
+              const previewHref =
+                entry.kind === "theme"
+                  ? `${storefrontBaseUrl}/?theme=${encodeURIComponent(entry.key)}&template=${encodeURIComponent(entry.linkedTemplate)}&niche=${encodeURIComponent(primaryNiche)}&motionMode=${encodeURIComponent(activeMotionMode)}`
+                  : `${storefrontBaseUrl}/?template=${encodeURIComponent(entry.linkedTemplate)}&niche=${encodeURIComponent(primaryNiche)}&motionMode=${encodeURIComponent(activeMotionMode)}`;
               const optionAxes = [
                 entry.optionSchema.primary,
                 ...(entry.optionSchema.secondary ? [entry.optionSchema.secondary] : []),
@@ -489,7 +503,6 @@ function ThemesLibraryContent() {
                     <div>
                       <div className="flex items-baseline justify-between gap-2">
                         <h4 className="font-bold text-sm leading-snug">{localizedTitle}</h4>
-                        <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{entry.key}</span>
                       </div>
                       <p className="mt-1 line-clamp-2 text-muted-foreground text-xs leading-relaxed">
                         {entry.description[locale] || entry.description.ar || entry.description.en}
@@ -504,7 +517,6 @@ function ThemesLibraryContent() {
                         </span>
                         <p className="truncate text-[10px] text-muted-foreground">{t("library.lp_stage_note")}</p>
                       </div>
-                      <span className="shrink-0 font-mono text-[10px] text-primary">{entry.motionComponent}</span>
                     </div>
 
                     {/* Linked Niches */}

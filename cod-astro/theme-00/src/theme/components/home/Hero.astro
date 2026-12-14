@@ -79,9 +79,9 @@ const isPerfumeMaison = nichePreset.key === "perfume";
       </div>
     </div>
   ) : (
-  <div class:list={["hero-grid", "has-lookbook", photoSide === "start" && "photo-start"]} data-niche={nichePreset.key} data-niche-hero={nichePreset.heroStyle} data-niche-motion={nichePreset.motionTemplate} data-theme-layout={themeLayout.layoutKey} data-product-stage={themeLayout.stagePreset}>
-    <div class:list={["hero-photo", !photo && "is-fallback"]}>
-      {photo ? (
+  <div class:list={["hero-grid", photo && "has-lookbook", photoSide === "start" && "photo-start"]} data-niche={nichePreset.key} data-niche-hero={nichePreset.heroStyle} data-niche-motion={nichePreset.motionTemplate} data-theme-layout={themeLayout.layoutKey} data-product-stage={themeLayout.stagePreset}>
+    {photo && (
+      <div class="hero-photo">
         <div class="hero-photo-frame">
           <Image
             src={photo.src}
@@ -96,19 +96,12 @@ const isPerfumeMaison = nichePreset.key === "perfume";
           />
           <div class="hero-photo-vignette" aria-hidden="true" />
         </div>
-      ) : (
-        <div class="hero-lookbook-fallback" aria-hidden="true">
-          <div class="hero-lookbook-card">
-            <span class="hero-lookbook-monogram">{store.config.name}</span>
-            <span class="hero-lookbook-rule" />
-          </div>
+        <div class="hero-trust-badge">
+          <Icon name="heroicons:check-badge" class="hero-trust-icon" aria-hidden="true" />
+          <span>{content.trust2Title} • {content.trust1Title}</span>
         </div>
-      )}
-      <div class="hero-trust-badge">
-        <Icon name="heroicons:check-badge" class="hero-trust-icon" aria-hidden="true" />
-        <span>{content.trust2Title} • {content.trust1Title}</span>
       </div>
-    </div>
+    )}
     <div class="hero-copy">
       <div class="hero-retail-badge">
         <Icon name="heroicons:truck" class="hero-trust-icon flip-rtl" aria-hidden="true" />
