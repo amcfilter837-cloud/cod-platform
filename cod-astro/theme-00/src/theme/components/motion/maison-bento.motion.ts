@@ -7,11 +7,12 @@ export const MAISON_VIEWPORT = {
 
 export const MAISON_SPRING: Transition = {
   type: "spring",
-  stiffness: 260,
-  damping: 26,
+  stiffness: 310,
+  damping: 30,
+  mass: 0.9,
 };
 
-export function createMaisonStageVariants(reducedMotion: boolean): Variants {
+export function createMaisonAngleVariants(reducedMotion: boolean): Variants {
   if (reducedMotion) {
     return {
       initial: { opacity: 1 },

@@ -26,7 +26,11 @@ import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
 import { arMaisonBentoMotion } from "@/theme/content/ar/maison-bento-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
-import { MAISON_SPRING, MAISON_VIEWPORT } from "./maison-bento.motion";
+import {
+  MAISON_SPRING,
+  MAISON_VIEWPORT,
+  createMaisonAngleVariants,
+} from "./maison-bento.motion";
 
 export interface MaisonBentoVariantItem {
   id: string;
@@ -217,6 +221,11 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
       return [];
     }
   });
+
+  const angleVariants = useMemo(
+    () => createMaisonAngleVariants(reduceMotion),
+    [reduceMotion],
+  );
 
   const safeImageIdx = images.length > 0 ? activeImageIdx % images.length : 0;
   const activeImage = images[safeImageIdx] ?? null;
@@ -722,11 +731,11 @@ export const MaisonBentoMotion: React.FC<MaisonBentoMotionProps> = ({
                       key={activeImage}
                       src={activeImage}
                       alt={fallbackPrimary.name}
-                      initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
-                      transition={{ duration: reduceMotion ? 0 : 0.22 }}
-                      className="h-full w-full object-cover"
+                      variants={angleVariants}
+                      initial="initial"
+                      animate="animate"
+                      exit="exit"
+                      className="maison-mannequin-image"
                     />
                   </AnimatePresence>
                 )}

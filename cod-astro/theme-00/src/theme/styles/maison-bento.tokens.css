@@ -1,16 +1,18 @@
 [data-template="maison-bento"] {
-  --maison-bg: #F6F4EF;
-  --maison-surface: #FFFFFF;
-  --maison-stone: #EDE9E0;
-  --maison-ink: #18181B;
-  --maison-muted: #6B7280;
-  --maison-border: rgba(24, 24, 27, 0.1);
-  --maison-radius-bento: 24px;
+  --maison-bg-canvas: #F6F5F2;
+  --maison-surface-card: #FFFFFF;
+  --maison-surface-subtle: #EFECE6;
+  --maison-border-hairline: #E4DFD7;
+  --maison-ink-primary: #1C1B19;
+  --maison-ink-secondary: #635F58;
+  --maison-accent-dark: #1C1B19;
+  --maison-accent-soft: #E9E5DD;
+  --maison-radius-card: 24px;
   --maison-radius-pill: 999px;
-  --maison-stage-min-h: clamp(320px, 56vh, 620px);
+  --maison-mannequin-min-h: clamp(320px, 56vh, 620px);
 }
 
-[data-template="maison-bento"] .maison-product-image {
+[data-template="maison-bento"] .maison-mannequin-image {
   width: 100%;
   height: 100%;
   object-fit: contain;

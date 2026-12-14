@@ -1,15 +1,49 @@
 export interface MaisonBentoContent {
   brandName: string;
   searchPlaceholder: string;
-  favoritesLabel: string;
-  cartLabel: string;
-  fitFeedbackLabel: string;
-  angles: {
-    front: string;
-    back: string;
-    side: string;
-    onModel: string;
-    detail: string;
+  filters: {
+    allCategoriesLabel: string;
+    clearFiltersLabel: string;
+    colorLabel: string;
+    sizeLabel: string;
+  };
+  viewer: {
+    angles: {
+      front: string;
+      back: string;
+      side: string;
+      onModel: string;
+      detail: string;
+    };
+    favoriteLabel: string;
+    addToCartLabel: string;
+    scarcityBadge: string;
+  };
+  feedback: {
+    reviewsTitle: string;
+    fitFeedbackTitle: string;
+    fitTrueToSize: string;
+  };
+  bundles: {
+    title: string;
+    inheritLabel: string;
+    customLabel: string;
+    disabledLabel: string;
+  };
+  cod: {
+    wilayaPlaceholder: string;
+    communePlaceholder: string;
+    domicileLabel: string;
+    stopDeskLabel: string;
+    currencyCode: "DZD";
+    phonePlaceholder: string;
+    invalidPhoneMessage: string;
+    submitOrderLabel: string;
+    postOrderSummaryTitle: string;
+  };
+  quickBar: {
+    homeLabel: string;
+    contactLabel: string;
   };
 }
 

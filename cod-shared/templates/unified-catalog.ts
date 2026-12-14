@@ -31,11 +31,12 @@ export interface MaisonBentoConfig {
     smartSearch: boolean;
     categoryNavigation: boolean;
     instantFilters: boolean;
-    ghostMannequinAngles: readonly ["front", "back", "side", "on-model", "detail"];
+    ghostMannequinViewer: boolean;
+    viewerAngles: Array<"front" | "back" | "side" | "on-model" | "detail">;
     colorAndSizeSelection: boolean;
     reviewsAndFitFeedback: boolean;
-    favoritesToggle: boolean;
-    shoppingCartDrawer: boolean;
+    favoritesAndCart: boolean;
+    instantStateSyncNoReload: true;
     quantityBundles: "inherit" | "custom" | "disabled";
     scarcityIndicator: boolean;
     cod69Wilayas: true;
@@ -55,11 +56,12 @@ export const MAISON_BENTO_TEMPLATE: MaisonBentoConfig = {
     smartSearch: true,
     categoryNavigation: true,
     instantFilters: true,
-    ghostMannequinAngles: ["front", "back", "side", "on-model", "detail"],
+    ghostMannequinViewer: true,
+    viewerAngles: ["front", "back", "side", "on-model", "detail"],
     colorAndSizeSelection: true,
     reviewsAndFitFeedback: true,
-    favoritesToggle: true,
-    shoppingCartDrawer: true,
+    favoritesAndCart: true,
+    instantStateSyncNoReload: true,
     quantityBundles: "inherit",
     scarcityIndicator: true,
     cod69Wilayas: true,
