@@ -39,6 +39,9 @@ import type { FitnessMotionStrings } from "./types/fitness-motion";
 import type { MaisonBentoMotionStrings } from "./types/maison-bento-motion";
 import type { NarsAtelierMotionStrings } from "./types/nars-atelier-motion";
 import type { Streetwear3dMotionStrings } from "./types/streetwear-3d-motion";
+import type { FormeHoodiesMotionStrings } from "./types/forme-hoodies-motion";
+import type { HandbagsPedestalMotionStrings } from "./types/handbags-pedestal-motion";
+import type { EyewearOneFrameMotionStrings } from "./types/eyewear-one-frame-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -71,4 +74,7 @@ export type StoreFrontContent = HomeStrings &
   FitnessMotionStrings &
   MaisonBentoMotionStrings &
   NarsAtelierMotionStrings &
-  Streetwear3dMotionStrings;
+  Streetwear3dMotionStrings &
+  FormeHoodiesMotionStrings &
+  HandbagsPedestalMotionStrings &
+  EyewearOneFrameMotionStrings;

@@ -37,6 +37,9 @@ import { arFitnessMotion } from "./ar/fitness-motion";
 import { arMaisonBentoMotion } from "./ar/maison-bento-motion";
 import { arNarsAtelierMotion } from "./ar/nars-atelier-motion";
 import { arStreetwear3dMotion } from "./ar/streetwear-3d-motion";
+import { arFormeHoodiesMotion } from "./ar/forme-hoodies-motion";
+import { arHandbagsPedestalMotion } from "./ar/handbags-pedestal-motion";
+import { arEyewearOneFrameMotion } from "./ar/eyewear-one-frame-motion";
 import { enCart } from "./en/cart";
 import { enContact } from "./en/contact";
 import { enCoupon } from "./en/coupon";
@@ -69,6 +72,9 @@ import { enFitnessMotion } from "./en/fitness-motion";
 import { enMaisonBentoMotion } from "./en/maison-bento-motion";
 import { enNarsAtelierMotion } from "./en/nars-atelier-motion";
 import { enStreetwear3dMotion } from "./en/streetwear-3d-motion";
+import { enFormeHoodiesMotion } from "./en/forme-hoodies-motion";
+import { enHandbagsPedestalMotion } from "./en/handbags-pedestal-motion";
+import { enEyewearOneFrameMotion } from "./en/eyewear-one-frame-motion";
 import { frCart } from "./fr/cart";
 import { frContact } from "./fr/contact";
 import { frCoupon } from "./fr/coupon";
@@ -101,6 +107,9 @@ import { frFitnessMotion } from "./fr/fitness-motion";
 import { frMaisonBentoMotion } from "./fr/maison-bento-motion";
 import { frNarsAtelierMotion } from "./fr/nars-atelier-motion";
 import { frStreetwear3dMotion } from "./fr/streetwear-3d-motion";
+import { frFormeHoodiesMotion } from "./fr/forme-hoodies-motion";
+import { frHandbagsPedestalMotion } from "./fr/handbags-pedestal-motion";
+import { frEyewearOneFrameMotion } from "./fr/eyewear-one-frame-motion";
 
 type Packs = readonly [object, object, object];
 
@@ -141,6 +150,9 @@ const AREAS: readonly [key: string, ar: string, fr: string, en: string, packs: P
   ["maison-bento-motion", "عرض ميزون بينتو", "Maison Bento", "Maison Bento", [arMaisonBentoMotion, frMaisonBentoMotion, enMaisonBentoMotion]],
   ["nars-atelier-motion", "أتيليه نارس", "Nars Atelier", "Nars Atelier", [arNarsAtelierMotion, frNarsAtelierMotion, enNarsAtelierMotion]],
   ["streetwear-3d-motion", "ستريت وير ثلاثي الأبعاد", "Streetwear 3D", "Streetwear 3D", [arStreetwear3dMotion, frStreetwear3dMotion, enStreetwear3dMotion]],
+  ["forme-hoodies-motion", "فورم هوديز", "Forme Hoodies", "Forme Hoodies", [arFormeHoodiesMotion, frFormeHoodiesMotion, enFormeHoodiesMotion]],
+  ["handbags-pedestal-motion", "منصة الحقائب الفاخرة", "Handbags Pedestal", "Handbags Pedestal", [arHandbagsPedestalMotion, frHandbagsPedestalMotion, enHandbagsPedestalMotion]],
+  ["eyewear-one-frame-motion", "نظارات ون فريم", "Eyewear One Frame", "Eyewear One Frame", [arEyewearOneFrameMotion, frEyewearOneFrameMotion, enEyewearOneFrameMotion]],
 ];
 
 const groups: ContentGroup[] = AREAS.map(([key, ar, fr, en, packs]) => ({

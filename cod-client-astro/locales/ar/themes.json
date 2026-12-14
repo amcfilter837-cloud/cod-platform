@@ -22,6 +22,9 @@
     "stage_maison_bento": "بينتو 4 زوايا",
     "stage_nars_atelier": "استوديو نارس للجمال",
     "stage_streetwear_3d": "منصة ستريت وير 3D",
+    "stage_forme_hoodies": "منصة فورم هوديز 3D",
+    "stage_handbags_pedestal": "منصة الحقائب السينمائية",
+    "stage_eyewear_one_frame": "منصة نظارات ون فريم",
     "unified_title": "كتالوج القوالب والمجالات الموحد",
     "unified_desc": "جميع قوالب الواجهة، المجالات المتخصصة، وقوالب COD الأساسية في قائمة واحدة موحدة. فعّل أي عنصر بنقرة واحدة ليُحفظ فوراً في قاعدة البيانات وينطبق على المتجر وصفحات /lp/<slug>.",
     "filter_all": "الكل",
@@ -39,7 +42,12 @@
     "active_badge": "مفعّل",
     "empty_search": "لا توجد قوالب أو مجالات مطابقة لبحثك.",
     "niche_activated": "تم تفعيل مجال المتجر في قاعدة البيانات.",
-    "lp_stage_note": "يُطبق على المتجر وصفحات /lp/<slug>"
+    "lp_stage_note": "يُطبق على المتجر وصفحات /lp/<slug>",
+    "motion_mode_label": "وضع منصة الحركة",
+    "motion_mode_cine_storyboard": "ستوري بورد سينمائي",
+    "motion_mode_editorial": "تحريري كلاسيكي",
+    "motion_mode_3d_stage": "منصة ثلاثية الأبعاد",
+    "motion_mode_updated": "تم تحديث وضع منصة الحركة."
   },
   "studio": {
     "title": "استوديو ووكارت",

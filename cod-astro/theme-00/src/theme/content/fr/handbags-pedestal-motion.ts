@@ -1,0 +1,26 @@
+import type { HandbagsPedestalMotionStrings } from "../types/handbags-pedestal-motion";
+
+export const frHandbagsPedestalMotion: HandbagsPedestalMotionStrings = {
+  handbagsPedestalEyebrow: "Piédestal Maroquinerie",
+  handbagsPedestalBackdropLabel: "MAISON",
+  handbagsPedestalPanelDescent: "Descente Studio",
+  handbagsPedestalPanelHardware: "Macro Fermoir",
+  handbagsPedestalPanelLeather: "Grain du Cuir",
+  handbagsPedestalPanelSilhouette: "Vue Architecturale",
+  handbagsPedestalPrevAria: "Vue précédente du sac",
+  handbagsPedestalNextAria: "Vue suivante du sac",
+  handbagsPedestalZoomAria: "Agrandir l'image du sac",
+  handbagsPedestalCloseZoomAria: "Fermer le zoom",
+  handbagsPedestalBundleTitle: "Choisissez le coffret et la quantité",
+  handbagsPedestalSummaryTitle: "Récapitulatif",
+  handbagsPedestalSummaryTotal: "Total",
+  handbagsPedestalSummarySaved: "Économie",
+  handbagsPedestalOrderCta: "Commander — Paiement à la livraison",
+  handbagsPedestalCodBadge: "Livraison 69 Wilayas · Paiement à la réception",
+  handbagsPedestalCatalogTitle: "Autres pièces de la collection",
+  handbagsPedestalFilterAll: "Tout",
+  handbagsPedestalViewProduct: "Voir le sac",
+  handbagsPedestalCraftCue: "Cuir pleine fleur · Finitions main",
+  handbagsPedestalHardwareCue: "Fermoir architectural doré brossé",
+  handbagsPedestalDeliveryCue: "Vérification avant paiement à la livraison",
+};

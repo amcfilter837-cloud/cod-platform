@@ -8,7 +8,7 @@ import { z } from "@hono/zod-openapi";
 import { ProductCategoryRowSchema } from "./products";
 import { MediaDeliverySchema, MediaImageSchema } from "./media";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
-import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
+import { STOREFRONT_MOTION_MODES, STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
 import { NICHE_PRESET_KEYS } from "../../../../cod-shared/templates/niche-presets";
 
 /** A store language (`cod-shared/i18n/locales.ts`). */
@@ -55,6 +55,7 @@ export const StoreSchema = z
      }),
       storefrontTemplate: z.enum(STOREFRONT_TEMPLATES).openapi({ description: "The storefront presentation mode", example: "auto_motion" }),
      storeSector: z.enum(NICHE_PRESET_KEYS).openapi({ description: "The active niche design preset / store sector", example: "apparel" }),
+     motionMode: z.enum(STOREFRONT_MOTION_MODES).default("cine-storyboard").openapi({ description: "The storefront motion presentation mode", example: "cine-storyboard" }),
     lang: StoreLocaleEnum.openapi({
       description: "The store's primary language: its storefront language and first fallback",
       example: "ar",
@@ -558,6 +559,10 @@ export const StoreConfigSchema = z
     storeSector: z.enum(NICHE_PRESET_KEYS).default("apparel").openapi({
       description: "The active niche design preset / store sector",
       example: "apparel",
+    }),
+    motionMode: z.enum(STOREFRONT_MOTION_MODES).default("cine-storyboard").openapi({
+      description: "The storefront motion presentation mode",
+      example: "cine-storyboard",
     }),
     whatsappNumber: z.string(),
     facebookUrl: z.string(),

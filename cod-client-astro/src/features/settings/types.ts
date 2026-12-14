@@ -1,7 +1,10 @@
 import type { MediaImage } from "../../../../cod-shared/media/model";
 import type { StoreLocale } from "../../../../cod-shared/i18n/locales";
 import type { LocaleRow, StoreLanguage } from "../../../../cod-shared/stores/settings";
-import type { StorefrontTemplateKey } from "../../../../cod-shared/templates/vitrine-360";
+import type {
+  StorefrontMotionMode,
+  StorefrontTemplateKey,
+} from "../../../../cod-shared/templates/solene-3d-ring";
 import type { NichePresetKey } from "../../../../cod-shared/templates/niche-presets";
 
 export type { StoreLanguage };
@@ -18,6 +21,7 @@ export interface StoreConfig {
   themeId: string;
   storefrontTemplate: StorefrontTemplateKey;
   storeSector: NichePresetKey;
+  motionMode?: StorefrontMotionMode;
   /** The primary language: the storefront's language and first fallback. */
   lang: StoreLang;
   /** Every language the store has added, primary first, published or not. */
@@ -49,6 +53,7 @@ export type UpdateStoreData = Partial<
      | "themeId"
      | "storefrontTemplate"
      | "storeSector"
+     | "motionMode"
     | "lang"
     | "currencySymbol"
     | "metaTitle"

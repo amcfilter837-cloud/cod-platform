@@ -1,0 +1,26 @@
+import type { HandbagsPedestalMotionStrings } from "../types/handbags-pedestal-motion";
+
+export const enHandbagsPedestalMotion: HandbagsPedestalMotionStrings = {
+  handbagsPedestalEyebrow: "Atelier Leather Pedestal",
+  handbagsPedestalBackdropLabel: "MAISON",
+  handbagsPedestalPanelDescent: "Studio Descent",
+  handbagsPedestalPanelHardware: "Hardware Macro",
+  handbagsPedestalPanelLeather: "Leather Grain",
+  handbagsPedestalPanelSilhouette: "Architectural View",
+  handbagsPedestalPrevAria: "Previous handbag view",
+  handbagsPedestalNextAria: "Next handbag view",
+  handbagsPedestalZoomAria: "Zoom handbag image",
+  handbagsPedestalCloseZoomAria: "Close zoom",
+  handbagsPedestalBundleTitle: "Select Edition & Quantity",
+  handbagsPedestalSummaryTitle: "Order Summary",
+  handbagsPedestalSummaryTotal: "Total",
+  handbagsPedestalSummarySaved: "You Save",
+  handbagsPedestalOrderCta: "Order Now — Cash on Delivery",
+  handbagsPedestalCodBadge: "69-Wilaya Delivery · Cash on Delivery",
+  handbagsPedestalCatalogTitle: "More Leather Editions",
+  handbagsPedestalFilterAll: "All",
+  handbagsPedestalViewProduct: "View Bag",
+  handbagsPedestalCraftCue: "Full-grain calfskin · Hand-painted edges",
+  handbagsPedestalHardwareCue: "Brushed gold-tone architectural clasp",
+  handbagsPedestalDeliveryCue: "Inspection before payment on delivery",
+};

@@ -23,6 +23,9 @@ export type ShowcaseType =
   | "maison_bento"
   | "nars_atelier"
   | "streetwear_3d"
+  | "forme_hoodies"
+  | "handbags_pedestal"
+  | "eyewear_one_frame"
   | "fitness"
   | "grid";
 
@@ -50,6 +53,9 @@ export type MotionShowcaseComponentName =
   | "MaisonBentoMotion"
   | "NarsAtelierMotion"
   | "Streetwear3dMotion"
+  | "FormeHoodiesMotion"
+  | "HandbagsPedestalMotion"
+  | "EyewearOneFrameMotion"
   | "FitnessMotion";
 
 export interface MotionBadgeLabel {
@@ -134,6 +140,9 @@ export const SHOWCASE_COMPONENT_MAP: Record<ShowcaseType, MotionShowcaseComponen
   maison_bento: "MaisonBentoMotion",
   nars_atelier: "NarsAtelierMotion",
   streetwear_3d: "Streetwear3dMotion",
+  forme_hoodies: "FormeHoodiesMotion",
+  handbags_pedestal: "HandbagsPedestalMotion",
+  eyewear_one_frame: "EyewearOneFrameMotion",
   fitness: "FitnessMotion",
   grid: "EditorialShowcaseMotion",
 };
@@ -189,6 +198,9 @@ export function resolveCategoryShowcaseType(
   if (c.includes("dropso_editorial_dtc") || c.includes("dropso-editorial-dtc")) return "dropso_editorial_dtc";
   if (c.includes("maison_bento") || c.includes("maison-bento")) return "maison_bento";
   if (c.includes("nars_atelier") || c.includes("nars-atelier")) return "nars_atelier";
+  if (c.includes("forme_hoodies") || c.includes("forme-hoodies") || c.includes("hoodie") || c.includes("هودي")) return "forme_hoodies";
+  if (c.includes("handbags_pedestal") || c.includes("handbags-pedestal") || c.includes("handbag") || c.includes("sac à main") || c.includes("حقيبة يد")) return "handbags_pedestal";
+  if (c.includes("eyewear_one_frame") || c.includes("eyewear-one-frame")) return "eyewear_one_frame";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (

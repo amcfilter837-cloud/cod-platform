@@ -2,6 +2,12 @@ import type { StoreConfig } from "@wocart/storefront";
 import { resolveEffectiveTemplate } from "@/theme/utils/motion-surface";
 
 export const THEME_LAYOUT_KEYS = [
+  "handbags-pedestal",
+  "forme-hoodies",
+  "streetwear-3d",
+  "nars-atelier",
+  "maison-bento",
+  "eyewear-one-frame",
   "cosmos-boutique",
   "vitrine-360",
   "hale-try-on",
@@ -9,9 +15,6 @@ export const THEME_LAYOUT_KEYS = [
   "urban-studio",
   "velvetica-dark",
   "dropso",
-  "maison-bento",
-  "nars-atelier",
-  "streetwear-3d",
   "auto_motion",
 ] as const;
 
@@ -25,7 +28,10 @@ export type ProductStagePreset =
   | "dtc-minimal"
   | "maison-bento"
   | "nars-atelier"
-  | "streetwear-3d";
+  | "streetwear-3d"
+  | "forme-hoodies"
+  | "handbags-pedestal"
+  | "eyewear-one-frame";
 
 export interface ThemeStageVars {
   bg: string;
@@ -94,11 +100,23 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   beauty_perfumes_salons: "nars-atelier",
   "streetwear-3d": "streetwear-3d",
   streetwear_3d: "streetwear-3d",
-  streetwear: "streetwear-3d",
-  fashion: "streetwear-3d",
-  apparel: "streetwear-3d",
-  "casual-streetwear": "streetwear-3d",
-  casual_streetwear: "streetwear-3d",
+  streetwear: "forme-hoodies",
+  fashion: "forme-hoodies",
+  apparel: "forme-hoodies",
+  "casual-streetwear": "forme-hoodies",
+  casual_streetwear: "forme-hoodies",
+  "forme-hoodies": "forme-hoodies",
+  forme_hoodies: "forme-hoodies",
+  forme: "forme-hoodies",
+  hoodies: "forme-hoodies",
+  hoodie: "forme-hoodies",
+  "handbags-pedestal": "handbags-pedestal",
+  handbags_pedestal: "handbags-pedestal",
+  handbags: "handbags-pedestal",
+  handbag: "handbags-pedestal",
+  "eyewear-one-frame": "eyewear-one-frame",
+  eyewear_one_frame: "eyewear-one-frame",
+  "one-frame": "eyewear-one-frame",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",
 };
@@ -274,6 +292,57 @@ export const THEME_LAYOUT_PRESETS: Record<ThemeLayoutKey, ThemeLayoutPreset> = {
       accent: "#CCFF00",
     },
   },
+  "forme-hoodies": {
+    layoutKey: "forme-hoodies",
+    stagePreset: "forme-hoodies",
+    isDark: false,
+    cardAspect: "3 / 4",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#F7F6F3",
+      surface: "#FFFFFF",
+      border: "rgba(17, 17, 17, 0.12)",
+      spotlight: "radial-gradient(circle at 50% 44%, #FFFFFF 0%, #F7F6F3 70%, #ECE9E2 100%)",
+      frameRadius: "1.25rem",
+      frameShadow: "0 22px 50px -20px rgba(17, 17, 17, 0.14)",
+      ink: "#111111",
+      accent: "#111111",
+    },
+  },
+  "handbags-pedestal": {
+    layoutKey: "handbags-pedestal",
+    stagePreset: "handbags-pedestal",
+    isDark: false,
+    cardAspect: "3 / 4",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#F5EFE6",
+      surface: "#FFFDF9",
+      border: "rgba(31, 26, 23, 0.12)",
+      spotlight: "radial-gradient(circle at 50% 44%, #FFFDF9 0%, #F5EFE6 72%, #E6D8C5 100%)",
+      frameRadius: "1.25rem",
+      frameShadow: "0 22px 50px -20px rgba(31, 26, 23, 0.14)",
+      ink: "#1F1A17",
+      accent: "#C46D45",
+    },
+  },
+  "eyewear-one-frame": {
+    layoutKey: "eyewear-one-frame",
+    stagePreset: "eyewear-one-frame",
+    isDark: false,
+    cardAspect: "4 / 3",
+    galleryShape: "square",
+    stageVars: {
+      bg: "#FFFFFF",
+      surface: "#F8F8F7",
+      border: "rgba(17, 17, 17, 0.12)",
+      spotlight: "radial-gradient(circle at 50% 44%, #FFFFFF 0%, #F8F8F7 72%, #EFEFEF 100%)",
+      frameRadius: "0.75rem",
+      frameShadow: "0 20px 44px -20px rgba(17, 17, 17, 0.12)",
+      ink: "#111111",
+      accent: "#111111",
+    },
+  },
   auto_motion: {
     layoutKey: "auto_motion",
     stagePreset: "dtc-minimal",
@@ -318,7 +387,7 @@ export function resolveStoreThemeLayout(
     const cfg = config as StoreConfig & { storeSector?: string };
     const nicheCandidate = url.searchParams.get("niche") ?? cfg.storeSector;
     const nicheLayoutKey = nicheCandidate ? resolveThemeLayoutKey(nicheCandidate) : null;
-    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d") {
+    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame") {
       return THEME_LAYOUT_PRESETS[nicheLayoutKey];
     }
   }

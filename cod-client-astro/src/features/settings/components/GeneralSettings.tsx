@@ -92,6 +92,24 @@ const TEMPLATE_VISUALS: Record<
     accent: "#CCFF00",
     badgeText: "3D STAGE",
   },
+  forme_hoodies: {
+    previewParam: "forme-hoodies",
+    gradient: "from-[#F7F6F3] via-[#EBE9E4] to-[#111111]",
+    accent: "#8B1E24",
+    badgeText: "FORME 3D",
+  },
+  handbags_pedestal: {
+    previewParam: "handbags-pedestal",
+    gradient: "from-[#F5EFE6] via-[#FFFDF9] to-[#C46D45]",
+    accent: "#C46D45",
+    badgeText: "PEDESTAL",
+  },
+  eyewear_one_frame: {
+    previewParam: "eyewear-one-frame",
+    gradient: "from-[#FFFFFF] via-[#F8F8F7] to-[#111111]",
+    accent: "#111111",
+    badgeText: "OPTICS",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

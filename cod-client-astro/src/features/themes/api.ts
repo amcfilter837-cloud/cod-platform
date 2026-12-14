@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import type { StorefrontMotionMode } from "../../../../cod-shared/templates/solene-3d-ring";
 import type { UnifiedCatalogEntry } from "../../../../cod-shared/templates/unified-catalog";
 import type {
   ThemeMeta,
@@ -15,6 +16,7 @@ interface DataEnvelope<T> {
   activeThemeId?: string;
   activeStorefrontTemplate?: string;
   activeStoreSector?: string;
+  activeMotionMode?: StorefrontMotionMode;
   catalog?: UnifiedCatalogEntry[];
   source?: string;
 }
@@ -31,6 +33,7 @@ export async function listThemes(): Promise<{
   activeThemeId: string;
   activeStorefrontTemplate?: string;
   activeStoreSector?: string;
+  activeMotionMode?: StorefrontMotionMode;
   catalog?: UnifiedCatalogEntry[];
 }> {
   const res = await apiFetch<DataEnvelope<ThemeMeta[]>>("/api/themes");
@@ -39,6 +42,7 @@ export async function listThemes(): Promise<{
     activeThemeId: res.activeThemeId || "theme-00",
     activeStorefrontTemplate: res.activeStorefrontTemplate,
     activeStoreSector: res.activeStoreSector,
+    activeMotionMode: res.activeMotionMode,
     catalog: res.catalog,
   };
 }

@@ -1,0 +1,24 @@
+export type HandbagsPedestalMotionStrings = {
+  handbagsPedestalEyebrow: string;
+  handbagsPedestalBackdropLabel: string;
+  handbagsPedestalPanelDescent: string;
+  handbagsPedestalPanelHardware: string;
+  handbagsPedestalPanelLeather: string;
+  handbagsPedestalPanelSilhouette: string;
+  handbagsPedestalPrevAria: string;
+  handbagsPedestalNextAria: string;
+  handbagsPedestalZoomAria: string;
+  handbagsPedestalCloseZoomAria: string;
+  handbagsPedestalBundleTitle: string;
+  handbagsPedestalSummaryTitle: string;
+  handbagsPedestalSummaryTotal: string;
+  handbagsPedestalSummarySaved: string;
+  handbagsPedestalOrderCta: string;
+  handbagsPedestalCodBadge: string;
+  handbagsPedestalCatalogTitle: string;
+  handbagsPedestalFilterAll: string;
+  handbagsPedestalViewProduct: string;
+  handbagsPedestalCraftCue: string;
+  handbagsPedestalHardwareCue: string;
+  handbagsPedestalDeliveryCue: string;
+};

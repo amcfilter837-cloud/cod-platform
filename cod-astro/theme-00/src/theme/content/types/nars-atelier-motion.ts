@@ -19,4 +19,11 @@ export type NarsAtelierMotionStrings = {
   narsAtelierFormulaCue: string;
   narsAtelierFinishCue: string;
   narsAtelierDeliveryCue: string;
+  narsAtelierModeCine: string;
+  narsAtelierModeEditorial: string;
+  narsAtelierCinePlayAria: string;
+  narsAtelierCinePauseAria: string;
+  narsAtelierCineCameraZoom: string;
+  narsAtelierCineCameraOrbit: string;
+  narsAtelierCineCameraPan: string;
 };

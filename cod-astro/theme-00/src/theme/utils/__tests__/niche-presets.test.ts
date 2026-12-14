@@ -55,11 +55,13 @@ describe("niche-presets optionSchema", () => {
     expect((NICHE_PRESET_KEYS as readonly string[]).includes("streetwear-3d")).toBe(true);
     expect(resolveNichePresetKey("streetwear-3d")).toBe("streetwear-3d");
     expect(resolveNichePresetKey("streetwear_3d")).toBe("streetwear-3d");
-    expect(resolveNichePresetKey("streetwear")).toBe("streetwear-3d");
-    expect(resolveNichePresetKey("casual-streetwear")).toBe("streetwear-3d");
+    expect(resolveNichePresetKey("streetwear")).toBe("forme-hoodies");
+    expect(resolveNichePresetKey("casual-streetwear")).toBe("forme-hoodies");
     expect(getNichePreset("streetwear-3d")).toBeDefined();
-    expect(getNichePreset("fashion").motionTemplate).toBe("streetwear_3d");
-    expect(getNichePreset("apparel").motionTemplate).toBe("streetwear_3d");
+    expect(getNichePreset("fashion").motionTemplate).toBe("forme_hoodies");
+    expect(getNichePreset("apparel").motionTemplate).toBe("forme_hoodies");
+    expect(getNichePreset("streetwear").motionTemplate).toBe("forme_hoodies");
+    expect(getNichePreset("hoodies").motionTemplate).toBe("forme_hoodies");
     const preset = getNichePreset("streetwear-3d");
     expect(preset.isDark).toBe(true);
     expect(preset.bg).toBe("#090A0D");
@@ -68,6 +70,20 @@ describe("niche-presets optionSchema", () => {
     expect(preset.optionSchema.primary.kind).toBe("size");
     expect(preset.optionSchema.primary.defaultValues).toEqual(["XS", "S", "M", "L", "XL", "XXL"]);
     expect(preset.optionSchema.secondary?.kind).toBe("color");
+  });
+
+  it("registers forme-hoodies with light #F7F6F3 surface, #111111 ink, and forme_hoodies motion", () => {
+    expect((NICHE_PRESET_KEYS as readonly string[]).includes("forme-hoodies")).toBe(true);
+    expect(resolveNichePresetKey("forme-hoodies")).toBe("forme-hoodies");
+    expect(resolveNichePresetKey("forme_hoodies")).toBe("forme-hoodies");
+    expect(resolveNichePresetKey("hoodies")).toBe("forme-hoodies");
+    const preset = getNichePreset("forme-hoodies");
+    expect(preset.isDark).toBe(false);
+    expect(preset.bg).toBe("#F7F6F3");
+    expect(preset.ink).toBe("#111111");
+    expect(preset.motionTemplate).toBe("forme_hoodies");
+    expect(preset.optionSchema.primary.defaultValues).toEqual(["XS", "S", "M", "L", "XL", "XXL"]);
+    expect(preset.optionSchema.secondary?.defaultValues).toEqual(["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"]);
   });
 
   it("defines complete localized optionSchema and motionTemplate for every niche", () => {

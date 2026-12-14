@@ -30,14 +30,15 @@ describe("theme-stage resolver", () => {
     expect(resolveThemeLayoutKey("perfume")).toBe("nars-atelier");
     expect(resolveThemeLayoutKey("streetwear-3d")).toBe("streetwear-3d");
     expect(resolveThemeLayoutKey("streetwear_3d")).toBe("streetwear-3d");
-    expect(resolveThemeLayoutKey("streetwear")).toBe("streetwear-3d");
-    expect(resolveThemeLayoutKey("fashion")).toBe("streetwear-3d");
-    expect(resolveThemeLayoutKey("apparel")).toBe("streetwear-3d");
-    expect(resolveThemeLayoutKey("casual-streetwear")).toBe("streetwear-3d");
+    expect(resolveThemeLayoutKey("streetwear")).toBe("forme-hoodies");
+    expect(resolveThemeLayoutKey("fashion")).toBe("forme-hoodies");
+    expect(resolveThemeLayoutKey("apparel")).toBe("forme-hoodies");
+    expect(resolveThemeLayoutKey("casual-streetwear")).toBe("forme-hoodies");
+    expect(resolveThemeLayoutKey("hoodies")).toBe("forme-hoodies");
     expect(resolveThemeLayoutKey("auto_motion")).toBe("auto_motion");
   });
 
-  it("binds fashion and apparel niches to streetwear-3d by default while respecting explicit templates", () => {
+  it("binds fashion, apparel, streetwear, and hoodies niches to forme-hoodies by default while respecting explicit templates", () => {
     const baseCfg = {
       id: "store-1",
       name: "Fashion Test",
@@ -47,11 +48,23 @@ describe("theme-stage resolver", () => {
 
     expect(
       resolveStoreThemeLayout(new URL("https://example.com/?niche=fashion"), baseCfg).layoutKey,
-    ).toBe("streetwear-3d");
+    ).toBe("forme-hoodies");
     expect(
       resolveStoreThemeLayout(
         new URL("https://example.com/"),
         { ...baseCfg, storeSector: "apparel" } as StoreConfig,
+      ).layoutKey,
+    ).toBe("forme-hoodies");
+    expect(
+      resolveStoreThemeLayout(new URL("https://example.com/?niche=streetwear"), baseCfg).layoutKey,
+    ).toBe("forme-hoodies");
+    expect(
+      resolveStoreThemeLayout(new URL("https://example.com/?niche=hoodies"), baseCfg).layoutKey,
+    ).toBe("forme-hoodies");
+    expect(
+      resolveStoreThemeLayout(
+        new URL("https://example.com/?niche=fashion&template=streetwear-3d"),
+        baseCfg,
       ).layoutKey,
     ).toBe("streetwear-3d");
     expect(
@@ -95,6 +108,27 @@ describe("theme-stage resolver", () => {
     expect(THEME_LAYOUT_PRESETS["streetwear-3d"].isDark).toBe(true);
     expect(THEME_LAYOUT_PRESETS["streetwear-3d"].stageVars.bg).toBe("#090A0D");
     expect(THEME_LAYOUT_PRESETS["streetwear-3d"].stageVars.accent).toBe("#CCFF00");
+    expect(resolveThemeLayoutKey("forme-hoodies")).toBe("forme-hoodies");
+    expect(resolveThemeLayoutKey("forme_hoodies")).toBe("forme-hoodies");
+    expect(THEME_LAYOUT_PRESETS["forme-hoodies"].stagePreset).toBe("forme-hoodies");
+    expect(THEME_LAYOUT_PRESETS["forme-hoodies"].isDark).toBe(false);
+    expect(THEME_LAYOUT_PRESETS["forme-hoodies"].stageVars.bg).toBe("#F7F6F3");
+    expect(THEME_LAYOUT_PRESETS["forme-hoodies"].stageVars.ink).toBe("#111111");
+    expect(resolveThemeLayoutKey("handbags-pedestal")).toBe("handbags-pedestal");
+    expect(resolveThemeLayoutKey("handbags_pedestal")).toBe("handbags-pedestal");
+    expect(THEME_LAYOUT_PRESETS["handbags-pedestal"].stagePreset).toBe("handbags-pedestal");
+    expect(THEME_LAYOUT_PRESETS["handbags-pedestal"].isDark).toBe(false);
+    expect(THEME_LAYOUT_PRESETS["handbags-pedestal"].stageVars.bg).toBe("#F5EFE6");
+    expect(THEME_LAYOUT_PRESETS["handbags-pedestal"].stageVars.surface).toBe("#FFFDF9");
+    expect(THEME_LAYOUT_PRESETS["handbags-pedestal"].stageVars.accent).toBe("#C46D45");
+    expect(THEME_LAYOUT_PRESETS["handbags-pedestal"].stageVars.ink).toBe("#1F1A17");
+    expect(resolveThemeLayoutKey("eyewear-one-frame")).toBe("eyewear-one-frame");
+    expect(resolveThemeLayoutKey("eyewear_one_frame")).toBe("eyewear-one-frame");
+    expect(THEME_LAYOUT_PRESETS["eyewear-one-frame"].stagePreset).toBe("eyewear-one-frame");
+    expect(THEME_LAYOUT_PRESETS["eyewear-one-frame"].isDark).toBe(false);
+    expect(THEME_LAYOUT_PRESETS["eyewear-one-frame"].stageVars.bg).toBe("#FFFFFF");
+    expect(THEME_LAYOUT_PRESETS["eyewear-one-frame"].stageVars.surface).toBe("#F8F8F7");
+    expect(THEME_LAYOUT_PRESETS["eyewear-one-frame"].stageVars.ink).toBe("#111111");
 
     for (const key of THEME_LAYOUT_KEYS) {
       const style = themeStageStyleString(THEME_LAYOUT_PRESETS[key]);

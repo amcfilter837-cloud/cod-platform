@@ -11,7 +11,7 @@ import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import { filterOptionsForNiche, getNichePreset, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
-import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
+import type { NarsAtelierMotionMode, QuantityBundlesConfig, ScarcityOfferConfig, Streetwear3dMotionMode } from "@/theme/types";
 
 type ConfigWithTemplates = StoreConfig & {
   storefront_template?: string;
@@ -174,8 +174,8 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "nails";
   }
-  if (v === "apparel" || v === "fashion") {
-    return "streetwear_3d";
+  if (v === "apparel" || v === "fashion" || v === "streetwear" || v === "casual-streetwear" || v === "casual_streetwear") {
+    return "forme_hoodies";
   }
   if (
     v === "traditional-wear" ||
@@ -256,12 +256,33 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   }
   if (
     v === "streetwear-3d" ||
-    v === "streetwear_3d" ||
-    v === "streetwear" ||
-    v === "casual-streetwear" ||
-    v === "casual_streetwear"
+    v === "streetwear_3d"
   ) {
     return "streetwear_3d";
+  }
+  if (
+    v === "forme-hoodies" ||
+    v === "forme_hoodies" ||
+    v === "forme" ||
+    v === "hoodie" ||
+    v === "hoodies"
+  ) {
+    return "forme_hoodies";
+  }
+  if (
+    v === "handbags-pedestal" ||
+    v === "handbags_pedestal" ||
+    v === "handbags" ||
+    v === "handbag"
+  ) {
+    return "handbags_pedestal";
+  }
+  if (
+    v === "eyewear-one-frame" ||
+    v === "eyewear_one_frame" ||
+    v === "one-frame"
+  ) {
+    return "eyewear_one_frame";
   }
   return null;
 }
@@ -270,6 +291,15 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   if (!text) return null;
   if (/trousseau|lingerie|pyjama|pajama|nuisette|satin|جهاز العروس|تجهيزات العروس|لانجري|بيجاما|روب ساتان|ساتان/i.test(text)) {
     return "trousseau";
+  }
+  if (/hoodie|hoodies|forme[-_\s]?hoodies|streetwear|sweatshirt|هودي|هوديز|سويت شيرت/i.test(text)) {
+    return "forme_hoodies";
+  }
+  if (/handbags[-_\s]?pedestal|handbag|sac\s*[àa]\s*main|حقيبة\s*يد|حقائب\s*يد/i.test(text)) {
+    return "handbags_pedestal";
+  }
+  if (/eyewear[-_\s]?one[-_\s]?frame|one[-_\s]?frame/i.test(text)) {
+    return "eyewear_one_frame";
   }
   if (/traditional|caftan|abaya|karakou|gandoura|jebba|عباية|قفطان|قندورة|كاراكو|جبة|تقليدي/i.test(text)) {
     return "apparel";
@@ -316,6 +346,40 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   return null;
 }
 
+export function resolveNarsMotionMode(url: URL, config: StoreConfig): NarsAtelierMotionMode {
+  const param = (url.searchParams.get("motionMode") ?? url.searchParams.get("motion") ?? "").trim().toLowerCase();
+  const cfg = config as ConfigWithTemplates & { motionMode?: unknown };
+  const saved =
+    typeof cfg.themeSettings?.motionMode === "string"
+      ? cfg.themeSettings.motionMode.trim().toLowerCase()
+      : typeof cfg.motionMode === "string"
+        ? cfg.motionMode.trim().toLowerCase()
+        : "";
+  const candidate = param || saved;
+  if (candidate === "editorial") return "editorial";
+  if (candidate === "cine-storyboard" || candidate === "storyboard" || candidate === "cine_storyboard") {
+    return "cine-storyboard";
+  }
+  return "cine-storyboard";
+}
+
+export function resolveStreetwear3dMotionMode(url: URL, config: StoreConfig): Streetwear3dMotionMode {
+  const param = (url.searchParams.get("motionMode") ?? url.searchParams.get("motion") ?? "").trim().toLowerCase();
+  const cfg = config as ConfigWithTemplates & { motionMode?: unknown };
+  const saved =
+    typeof cfg.themeSettings?.motionMode === "string"
+      ? cfg.themeSettings.motionMode.trim().toLowerCase()
+      : typeof cfg.motionMode === "string"
+        ? cfg.motionMode.trim().toLowerCase()
+        : "";
+  const candidate = param || saved;
+  if (candidate === "3d-stage" || candidate === "3d_stage" || candidate === "3d") return "3d-stage";
+  if (candidate === "cine-storyboard" || candidate === "storyboard" || candidate === "cine_storyboard") {
+    return "cine-storyboard";
+  }
+  return "cine-storyboard";
+}
+
 export function resolveMotionTemplateKey(params: {
   url: URL;
   config: StoreConfig;
@@ -328,7 +392,10 @@ export function resolveMotionTemplateKey(params: {
     (templateParam ||
       fromTemplate === "maison_bento" ||
       fromTemplate === "nars_atelier" ||
-      fromTemplate === "streetwear_3d") &&
+      fromTemplate === "streetwear_3d" ||
+      fromTemplate === "forme_hoodies" ||
+      fromTemplate === "handbags_pedestal" ||
+      fromTemplate === "eyewear_one_frame") &&
     fromTemplate &&
     fromTemplate !== "editorial"
   ) {
@@ -610,7 +677,7 @@ export function buildMotionPayload(params: {
     };
   }
 
-  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d") {
+  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame") {
     const view = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
     const nichePreset = resolveStoreNichePreset(url, config);
     const filteredOptions = primaryProduct
@@ -637,6 +704,10 @@ export function buildMotionPayload(params: {
     });
     return {
       nicheKey: nichePreset.key,
+      motionMode:
+        template === "streetwear_3d"
+          ? resolveStreetwear3dMotionMode(url, config)
+          : resolveNarsMotionMode(url, config),
       storeName: config.name,
       homeHref: href("/"),
       catalogHref: href(storefrontPath("catalog")),

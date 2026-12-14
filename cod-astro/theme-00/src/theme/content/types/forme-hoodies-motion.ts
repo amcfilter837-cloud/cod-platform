@@ -1,0 +1,24 @@
+export type FormeHoodiesMotionStrings = {
+  formeHoodiesEyebrow: string;
+  formeHoodiesBackdropLabel: string;
+  formeHoodiesAngleFront: string;
+  formeHoodiesAngleBack: string;
+  formeHoodiesAngleModel: string;
+  formeHoodiesAngleDetail: string;
+  formeHoodiesPrevAria: string;
+  formeHoodiesNextAria: string;
+  formeHoodiesZoomAria: string;
+  formeHoodiesCloseZoomAria: string;
+  formeHoodiesBundleTitle: string;
+  formeHoodiesSummaryTitle: string;
+  formeHoodiesSummaryTotal: string;
+  formeHoodiesSummarySaved: string;
+  formeHoodiesOrderCta: string;
+  formeHoodiesCodBadge: string;
+  formeHoodiesCatalogTitle: string;
+  formeHoodiesFilterAll: string;
+  formeHoodiesViewProduct: string;
+  formeHoodiesFitCue: string;
+  formeHoodiesFabricCue: string;
+  formeHoodiesExchangeCue: string;
+};

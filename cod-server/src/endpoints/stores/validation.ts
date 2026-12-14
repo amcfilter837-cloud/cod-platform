@@ -1,6 +1,20 @@
 import { z } from "zod";
 import { STORE_LOCALES } from "../../../../cod-shared/i18n/locales";
-import { STOREFRONT_TEMPLATES } from "../../../../cod-shared/templates/solene-3d-ring";
+import {
+  STOREFRONT_MOTION_MODES,
+  STOREFRONT_TEMPLATES,
+  type StorefrontMotionMode,
+} from "../../../../cod-shared/templates/solene-3d-ring";
+
+const MOTION_MODE_ALIASES: Record<string, StorefrontMotionMode> = {
+  "cine-storyboard": "cine-storyboard",
+  storyboard: "cine-storyboard",
+  cine_storyboard: "cine-storyboard",
+  editorial: "editorial",
+  "3d-stage": "3d-stage",
+  "3d_stage": "3d-stage",
+  "3d": "3d-stage",
+};
 import { NICHE_PRESET_KEYS, resolveNichePresetKey } from "../../../../cod-shared/templates/niche-presets";
 
 const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[number]> = {
@@ -23,6 +37,16 @@ const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[
   "streetwear-3d": "streetwear_3d",
   streetwear: "streetwear_3d",
   "casual-streetwear": "streetwear_3d",
+  "forme-hoodies": "forme_hoodies",
+  forme: "forme_hoodies",
+  hoodies: "forme_hoodies",
+  hoodie: "forme_hoodies",
+  "handbags-pedestal": "handbags_pedestal",
+  handbags: "handbags_pedestal",
+  handbag: "handbags_pedestal",
+  "eyewear-one-frame": "eyewear_one_frame",
+  eyewear_one_frame: "eyewear_one_frame",
+  "one-frame": "eyewear_one_frame",
   "cosmos-boutique": "cosmos_boutique",
   "auto-motion": "auto_motion",
   "auto-parts": "cosmos_boutique",
@@ -61,6 +85,16 @@ export const updateStoreSchema = z.object({
     .preprocess(
       (v) => (typeof v === "string" ? resolveNichePresetKey(v) : v),
       z.enum(NICHE_PRESET_KEYS),
+    )
+    .optional(),
+  motionMode: z
+    .preprocess(
+      (v) => {
+        if (typeof v !== "string") return v;
+        const normalized = v.trim().toLowerCase();
+        return normalized in MOTION_MODE_ALIASES ? MOTION_MODE_ALIASES[normalized] : normalized;
+      },
+      z.enum(STOREFRONT_MOTION_MODES),
     )
     .optional(),
   /** The logo's Media Key, from a completed upload; null removes it. */

@@ -1,0 +1,26 @@
+import type { FormeHoodiesMotionStrings } from "../types/forme-hoodies-motion";
+
+export const arFormeHoodiesMotion: FormeHoodiesMotionStrings = {
+  formeHoodiesEyebrow: "ستوديو فورم هوديز",
+  formeHoodiesBackdropLabel: "FORME",
+  formeHoodiesAngleFront: "أمامي",
+  formeHoodiesAngleBack: "خلفي",
+  formeHoodiesAngleModel: "على العارض",
+  formeHoodiesAngleDetail: "التفاصيل",
+  formeHoodiesPrevAria: "عرض الهودي السابق",
+  formeHoodiesNextAria: "عرض الهودي التالي",
+  formeHoodiesZoomAria: "تكبير صورة الهودي",
+  formeHoodiesCloseZoomAria: "إغلاق التكبير",
+  formeHoodiesBundleTitle: "اختر الباقة والكمية",
+  formeHoodiesSummaryTitle: "ملخص الطلب",
+  formeHoodiesSummaryTotal: "الإجمالي",
+  formeHoodiesSummarySaved: "وفّرت",
+  formeHoodiesOrderCta: "اطلب الآن — الدفع عند الاستلام",
+  formeHoodiesCodBadge: "توصيل 69 ولاية · الدفع عند الاستلام",
+  formeHoodiesCatalogTitle: "ألوان وإصدارات أخرى",
+  formeHoodiesFilterAll: "الكل",
+  formeHoodiesViewProduct: "عرض الهودي",
+  formeHoodiesFitCue: "قصة بوكسي مريحة · أكتاف منسدلة",
+  formeHoodiesFabricCue: "قطن ثقيل 460 غرام مبطن",
+  formeHoodiesExchangeCue: "استبدال المقاس متاح عند الاستلام",
+};

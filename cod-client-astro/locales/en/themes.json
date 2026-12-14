@@ -22,6 +22,9 @@
     "stage_maison_bento": "Bento 4-Angle",
     "stage_nars_atelier": "Nars Atelier Studio",
     "stage_streetwear_3d": "Streetwear 3D Stage",
+    "stage_forme_hoodies": "Forme Hoodies 3D Stage",
+    "stage_handbags_pedestal": "Handbags Pedestal Cine-Stage",
+    "stage_eyewear_one_frame": "Eyewear One Frame Style-Switch",
     "unified_title": "Unified Templates & Niches Catalog",
     "unified_desc": "All storefront templates, specialized niches, and base COD themes in one catalog. Activate any entry in one click to update D1, your storefront, and /lp/<slug>.",
     "filter_all": "All",
@@ -39,7 +42,12 @@
     "active_badge": "Active",
     "empty_search": "No templates or niches match your search.",
     "niche_activated": "Store niche activated in D1.",
-    "lp_stage_note": "Applies to Storefront & /lp/<slug>"
+    "lp_stage_note": "Applies to Storefront & /lp/<slug>",
+    "motion_mode_label": "Motion Stage Mode",
+    "motion_mode_cine_storyboard": "Cine-Storyboard",
+    "motion_mode_editorial": "Editorial",
+    "motion_mode_3d_stage": "3D Stage",
+    "motion_mode_updated": "Motion stage mode updated."
   },
   "studio": {
     "title": "Theme Studio",

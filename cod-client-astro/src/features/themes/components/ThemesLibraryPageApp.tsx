@@ -41,9 +41,13 @@ import {
   type UnifiedCatalogKind,
 } from "../../../../../cod-shared/templates/unified-catalog";
 import {
+  DEFAULT_STOREFRONT_MOTION_MODE,
   DEFAULT_STOREFRONT_TEMPLATE,
+  STOREFRONT_MOTION_MODES,
   STOREFRONT_TEMPLATE_REGISTRY,
+  normalizeStorefrontMotionMode,
   normalizeStorefrontTemplate,
+  type StorefrontMotionMode,
   type StorefrontTemplateKey,
 } from "../../../../../cod-shared/templates/solene-3d-ring";
 
@@ -64,6 +68,8 @@ function ThemesLibraryContent() {
   const [activeThemeId, setActiveThemeId] = useState<StorefrontThemeId>("theme-00");
   const [activeTemplate, setActiveTemplate] = useState<StorefrontTemplateKey>(DEFAULT_STOREFRONT_TEMPLATE);
   const [activeNiche, setActiveNiche] = useState<NichePresetKey>("apparel");
+  const [activeMotionMode, setActiveMotionMode] = useState<StorefrontMotionMode>(DEFAULT_STOREFRONT_MOTION_MODE);
+  const [isUpdatingMotionMode, setIsUpdatingMotionMode] = useState(false);
   const [catalogEntries, setCatalogEntries] = useState<UnifiedCatalogEntry[]>(() => getUnifiedTemplatesCatalog());
   const [catalogFilter, setCatalogFilter] = useState<"all" | UnifiedCatalogKind>("all");
   const [catalogSearch, setCatalogSearch] = useState("");
@@ -93,6 +99,11 @@ function ThemesLibraryContent() {
             }
             setActiveTemplate(normalizeStorefrontTemplate(store.storefrontTemplate));
             setActiveNiche(resolveNichePresetKey(store.storeSector));
+            if (store.motionMode) {
+              setActiveMotionMode(normalizeStorefrontMotionMode(store.motionMode));
+            } else if (themesRes?.activeMotionMode) {
+              setActiveMotionMode(normalizeStorefrontMotionMode(themesRes.activeMotionMode));
+            }
             setStoreDomain(store.domain ?? null);
             if (store.name) setStoreName(store.name);
             if (store.lang === "fr" || store.lang === "en" || store.lang === "ar") {
@@ -114,6 +125,20 @@ function ThemesLibraryContent() {
       cancelled = true;
     };
   }, []);
+
+  const handleToggleMotionMode = async (mode: StorefrontMotionMode) => {
+    if (isUpdatingMotionMode || activeMotionMode === mode) return;
+    setIsUpdatingMotionMode(true);
+    try {
+      await saveMyStore({ motionMode: mode });
+      setActiveMotionMode(mode);
+      notify.success(t("library.motion_mode_updated"));
+    } catch (err: any) {
+      notify.error(err?.message || t("library.switching"));
+    } finally {
+      setIsUpdatingMotionMode(false);
+    }
+  };
 
   const handleActivateEntry = async (entry: UnifiedCatalogEntry) => {
     if (activatingEntryId) return;
@@ -294,9 +319,9 @@ function ThemesLibraryContent() {
               </Badge>
             </div>
 
-            <h2 className="font-bold text-xl">{activeMeta.name.ar || activeMeta.name.en}</h2>
+            <h2 className="font-bold text-xl">{activeMeta.name[locale] || activeMeta.name.ar || activeMeta.name.en}</h2>
             <p className="max-w-2xl text-muted-foreground text-sm leading-relaxed">
-              {activeMeta.description.ar || activeMeta.description.en}
+              {activeMeta.description[locale] || activeMeta.description.ar || activeMeta.description.en}
             </p>
 
             {/* Palette dots */}
@@ -310,6 +335,38 @@ function ThemesLibraryContent() {
                 />
               ))}
             </div>
+
+            {/* Motion Stage Mode Toggle */}
+            <div className="flex flex-wrap items-center gap-2 pt-1" data-testid="themes-motion-mode-toggle">
+              <span className="font-medium text-muted-foreground text-xs">{t("library.motion_mode_label")}:</span>
+              <div className="inline-flex rounded-lg border border-border bg-background p-0.5">
+                {STOREFRONT_MOTION_MODES.map((mode) => {
+                  const selected = activeMotionMode === mode;
+                  const label =
+                    mode === "cine-storyboard"
+                      ? t("library.motion_mode_cine_storyboard")
+                      : mode === "3d-stage"
+                        ? t("library.motion_mode_3d_stage")
+                        : t("library.motion_mode_editorial");
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      disabled={isUpdatingMotionMode}
+                      onClick={() => handleToggleMotionMode(mode)}
+                      data-testid={`themes-motion-mode-${mode}`}
+                      className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                        selected
+                          ? "bg-primary text-primary-foreground shadow-2xs"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -320,7 +377,7 @@ function ThemesLibraryContent() {
               </Button>
             </a>
             <a
-              href={`${storefrontBaseUrl}/?template=${encodeURIComponent(activeTemplateMeta.previewParam)}`}
+              href={`${storefrontBaseUrl}/?template=${encodeURIComponent(activeTemplateMeta.previewParam)}&motionMode=${encodeURIComponent(activeMotionMode)}`}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="themes-active-live-preview"
@@ -386,7 +443,7 @@ function ThemesLibraryContent() {
                 (entry.kind === "theme" && activeThemeId === entry.key);
               const isActivating = activatingEntryId === entry.id;
               const stageLabel = t(`library.stage_${entry.stagePreset.replace(/-/g, "_")}`);
-              const previewHref = `${storefrontBaseUrl}/${entry.previewQuery}`;
+              const previewHref = `${storefrontBaseUrl}/${entry.previewQuery}&motionMode=${encodeURIComponent(activeMotionMode)}`;
               const optionAxes = [
                 entry.optionSchema.primary,
                 ...(entry.optionSchema.secondary ? [entry.optionSchema.secondary] : []),

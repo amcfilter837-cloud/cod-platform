@@ -1,0 +1,26 @@
+import type { FormeHoodiesMotionStrings } from "../types/forme-hoodies-motion";
+
+export const frFormeHoodiesMotion: FormeHoodiesMotionStrings = {
+  formeHoodiesEyebrow: "Studio Forme Hoodies",
+  formeHoodiesBackdropLabel: "FORME",
+  formeHoodiesAngleFront: "Face",
+  formeHoodiesAngleBack: "Dos",
+  formeHoodiesAngleModel: "Porté",
+  formeHoodiesAngleDetail: "Détails",
+  formeHoodiesPrevAria: "Vue précédente du hoodie",
+  formeHoodiesNextAria: "Vue suivante du hoodie",
+  formeHoodiesZoomAria: "Agrandir l'image du hoodie",
+  formeHoodiesCloseZoomAria: "Fermer le zoom",
+  formeHoodiesBundleTitle: "Choisissez le pack et la quantité",
+  formeHoodiesSummaryTitle: "Récapitulatif",
+  formeHoodiesSummaryTotal: "Total",
+  formeHoodiesSummarySaved: "Économie",
+  formeHoodiesOrderCta: "Commander — Paiement à la livraison",
+  formeHoodiesCodBadge: "Livraison 69 Wilayas · Paiement à la réception",
+  formeHoodiesCatalogTitle: "Autres coloris & drops",
+  formeHoodiesFilterAll: "Tout",
+  formeHoodiesViewProduct: "Voir le hoodie",
+  formeHoodiesFitCue: "Coupe boxy ample · Épaules tombantes",
+  formeHoodiesFabricCue: "Molleton épais 460gsm brossé",
+  formeHoodiesExchangeCue: "Échange de taille disponible à la livraison",
+};

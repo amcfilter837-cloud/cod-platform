@@ -19,4 +19,11 @@ export type Streetwear3dMotionStrings = {
   streetwear3dFitCue: string;
   streetwear3dFabricCue: string;
   streetwear3dExchangeCue: string;
+  streetwear3dModeCine: string;
+  streetwear3dModeStage: string;
+  streetwear3dCinePlayAria: string;
+  streetwear3dCinePauseAria: string;
+  streetwear3dCineCameraZoom: string;
+  streetwear3dCineCameraOrbit: string;
+  streetwear3dCineCameraPan: string;
 };

@@ -195,8 +195,8 @@ describe("Error response structure", () => {
 });
 
 describe("storeSector niche presets & option schemas", () => {
-  it("accepts all 25 active niches and keeps auto-parts normalized to general", () => {
-    expect(NICHE_PRESET_KEYS).toHaveLength(25);
+  it("accepts all 28 active niches and keeps auto-parts normalized to general", () => {
+    expect(NICHE_PRESET_KEYS).toHaveLength(28);
     expect((NICHE_PRESET_KEYS as readonly string[]).includes("auto-parts")).toBe(false);
     for (const niche of [
       "traditional-wear",
@@ -208,6 +208,9 @@ describe("storeSector niche presets & option schemas", () => {
       "maison-bento",
       "nars-atelier",
       "streetwear-3d",
+      "forme-hoodies",
+      "handbags-pedestal",
+      "eyewear-one-frame",
     ] as const) {
       expect(NICHE_PRESET_KEYS).toContain(niche);
     }
@@ -226,5 +229,16 @@ describe("storeSector niche presets & option schemas", () => {
     expect(updateStoreSchema.parse({ storefrontTemplate: "maison-bento" }).storefrontTemplate).toBe("maison_bento");
     expect(updateStoreSchema.parse({ storefrontTemplate: "nars-atelier" }).storefrontTemplate).toBe("nars_atelier");
     expect(updateStoreSchema.parse({ storefrontTemplate: "streetwear-3d" }).storefrontTemplate).toBe("streetwear_3d");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "forme-hoodies" }).storefrontTemplate).toBe("forme_hoodies");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "handbags-pedestal" }).storefrontTemplate).toBe("handbags_pedestal");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "eyewear-one-frame" }).storefrontTemplate).toBe("eyewear_one_frame");
+    expect(updateStoreSchema.parse({ motionMode: "cine-storyboard" }).motionMode).toBe("cine-storyboard");
+    expect(updateStoreSchema.parse({ motionMode: "storyboard" }).motionMode).toBe("cine-storyboard");
+    expect(updateStoreSchema.parse({ motionMode: "cine_storyboard" }).motionMode).toBe("cine-storyboard");
+    expect(updateStoreSchema.parse({ motionMode: "editorial" }).motionMode).toBe("editorial");
+    expect(updateStoreSchema.parse({ motionMode: "3d-stage" }).motionMode).toBe("3d-stage");
+    expect(updateStoreSchema.parse({ motionMode: "3d_stage" }).motionMode).toBe("3d-stage");
+    expect(updateStoreSchema.parse({ motionMode: "3d" }).motionMode).toBe("3d-stage");
+    expect(updateStoreSchema.safeParse({ motionMode: "invalid-mode" }).success).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 /// <reference types="vitest/globals" />
 
 import type { StoreConfig } from "@wocart/storefront";
-import { resolveEffectiveTemplate, resolveMotionTemplateKey } from "../motion-surface";
+import { resolveEffectiveTemplate, resolveMotionTemplateKey, resolveNarsMotionMode, resolveStreetwear3dMotionMode } from "../motion-surface";
 import { resolveStoreNichePreset } from "../niche-presets";
 
 const baseConfig = {
@@ -78,7 +78,7 @@ describe("motion-surface fashion + maison-bento resolution", () => {
     ).toBe("nars_atelier");
   });
 
-  it("resolves streetwear_3d when template=streetwear-3d or streetwear/casual-streetwear niche is used", () => {
+  it("resolves forme_hoodies for fashion/apparel/streetwear/hoodies and streetwear_3d when explicitly requested", () => {
     const urlWithParams = new URL("https://example.com/products/boxy-hoodie?niche=streetwear&template=streetwear-3d");
     const effective = resolveEffectiveTemplate({ url: urlWithParams, config: baseConfig });
     expect(effective).toBe("streetwear-3d");
@@ -89,7 +89,7 @@ describe("motion-surface fashion + maison-bento resolution", () => {
         effectiveTemplate: effective,
       }),
     ).toBe("streetwear_3d");
-    expect(resolveStoreNichePreset(urlWithParams, baseConfig).key).toBe("streetwear-3d");
+    expect(resolveStoreNichePreset(urlWithParams, baseConfig).key).toBe("forme-hoodies");
 
     const sectorCfg = { ...baseConfig, storeSector: "casual-streetwear" } as StoreConfig;
     const lpUrl = new URL("https://example.com/lp/oversized-tee");
@@ -99,7 +99,7 @@ describe("motion-surface fashion + maison-bento resolution", () => {
         config: sectorCfg,
         effectiveTemplate: resolveEffectiveTemplate({ url: lpUrl, config: sectorCfg }),
       }),
-    ).toBe("streetwear_3d");
+    ).toBe("forme_hoodies");
 
     const fashionUrl = new URL("https://example.com/products/cargo-pant?niche=fashion");
     expect(
@@ -108,7 +108,7 @@ describe("motion-surface fashion + maison-bento resolution", () => {
         config: baseConfig,
         effectiveTemplate: resolveEffectiveTemplate({ url: fashionUrl, config: baseConfig }),
       }),
-    ).toBe("streetwear_3d");
+    ).toBe("forme_hoodies");
 
     const apparelSectorCfg = { ...baseConfig, storeSector: "apparel" } as StoreConfig;
     expect(
@@ -117,7 +117,36 @@ describe("motion-surface fashion + maison-bento resolution", () => {
         config: apparelSectorCfg,
         effectiveTemplate: resolveEffectiveTemplate({ url: lpUrl, config: apparelSectorCfg }),
       }),
-    ).toBe("streetwear_3d");
+    ).toBe("forme_hoodies");
+
+    const handbagsUrl = new URL("https://example.com/products/terracotta-tote?template=handbags-pedestal");
+    expect(
+      resolveMotionTemplateKey({
+        url: handbagsUrl,
+        config: baseConfig,
+        effectiveTemplate: resolveEffectiveTemplate({ url: handbagsUrl, config: baseConfig }),
+      }),
+    ).toBe("handbags_pedestal");
+    expect(resolveStoreNichePreset(handbagsUrl, baseConfig).key).toBe("handbags-pedestal");
+
+    const eyewearUrl = new URL("https://example.com/products/one-frame?template=eyewear-one-frame");
+    expect(
+      resolveMotionTemplateKey({
+        url: eyewearUrl,
+        config: baseConfig,
+        effectiveTemplate: resolveEffectiveTemplate({ url: eyewearUrl, config: baseConfig }),
+      }),
+    ).toBe("eyewear_one_frame");
+    expect(resolveStoreNichePreset(eyewearUrl, baseConfig).key).toBe("eyewear-one-frame");
+
+    const hoodiesSectorCfg = { ...baseConfig, storeSector: "hoodies" } as StoreConfig;
+    expect(
+      resolveMotionTemplateKey({
+        url: lpUrl,
+        config: hoodiesSectorCfg,
+        effectiveTemplate: resolveEffectiveTemplate({ url: lpUrl, config: hoodiesSectorCfg }),
+      }),
+    ).toBe("forme_hoodies");
 
     const explicitMaisonCfg = {
       ...baseConfig,
@@ -142,5 +171,53 @@ describe("motion-surface fashion + maison-bento resolution", () => {
         effectiveTemplate: "auto-parts",
       }),
     ).toBe("editorial");
+  });
+
+  it("resolves forme_hoodies when template=forme-hoodies or forme-hoodies niche is used", () => {
+    const urlWithTemplate = new URL("https://example.com/products/boxy-hoodie?template=forme-hoodies");
+    const effective = resolveEffectiveTemplate({ url: urlWithTemplate, config: baseConfig });
+    expect(effective).toBe("forme-hoodies");
+    expect(
+      resolveMotionTemplateKey({
+        url: urlWithTemplate,
+        config: baseConfig,
+        effectiveTemplate: effective,
+      }),
+    ).toBe("forme_hoodies");
+    expect(resolveStoreNichePreset(urlWithTemplate, baseConfig).key).toBe("forme-hoodies");
+  });
+
+  it("resolves cine-storyboard and editorial motion modes from URL or themeSettings", () => {
+    const defaultUrl = new URL("https://example.com/products/oud-elixir");
+    expect(resolveNarsMotionMode(defaultUrl, baseConfig)).toBe("cine-storyboard");
+
+    const editorialCfg = {
+      ...baseConfig,
+      themeSettings: { motionMode: "editorial" },
+    } as unknown as StoreConfig;
+    expect(resolveNarsMotionMode(defaultUrl, editorialCfg)).toBe("editorial");
+
+    const storyboardCfg = {
+      ...baseConfig,
+      themeSettings: { motionMode: "storyboard" },
+    } as unknown as StoreConfig;
+    expect(resolveNarsMotionMode(defaultUrl, storyboardCfg)).toBe("cine-storyboard");
+
+    const queryOverrideUrl = new URL("https://example.com/products/oud-elixir?motionMode=storyboard");
+    expect(resolveNarsMotionMode(queryOverrideUrl, editorialCfg)).toBe("cine-storyboard");
+  });
+
+  it("resolves streetwear-3d cine-storyboard and 3d-stage motion modes", () => {
+    const defaultUrl = new URL("https://example.com/products/boxy-hoodie");
+    expect(resolveStreetwear3dMotionMode(defaultUrl, baseConfig)).toBe("cine-storyboard");
+
+    const stageCfg = {
+      ...baseConfig,
+      themeSettings: { motionMode: "3d-stage" },
+    } as unknown as StoreConfig;
+    expect(resolveStreetwear3dMotionMode(defaultUrl, stageCfg)).toBe("3d-stage");
+
+    const queryOverrideUrl = new URL("https://example.com/products/boxy-hoodie?motionMode=storyboard");
+    expect(resolveStreetwear3dMotionMode(queryOverrideUrl, stageCfg)).toBe("cine-storyboard");
   });
 });

@@ -21,4 +21,11 @@ export const frStreetwear3dMotion: Streetwear3dMotionStrings = {
   streetwear3dFitCue: "Coupe streetwear oversize maîtrisée",
   streetwear3dFabricCue: "Coton épais premium · Finition durable",
   streetwear3dExchangeCue: "Échange de taille à la livraison",
+  streetwear3dModeCine: "Ciné-Scène",
+  streetwear3dModeStage: "Scène 3D",
+  streetwear3dCinePlayAria: "Lancer la séquence studio",
+  streetwear3dCinePauseAria: "Mettre en pause la séquence",
+  streetwear3dCineCameraZoom: "Zoom",
+  streetwear3dCineCameraOrbit: "Orbite",
+  streetwear3dCineCameraPan: "Panoramique",
 };

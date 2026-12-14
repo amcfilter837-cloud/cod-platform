@@ -45,6 +45,7 @@ const listThemesRoute = defineRoute({
           activeThemeId: z.string(),
           activeStorefrontTemplate: z.string().optional(),
           activeStoreSector: z.string().optional(),
+          activeMotionMode: z.string().optional(),
           catalog: z.array(z.record(z.string(), z.unknown())).optional(),
         }),
       ),

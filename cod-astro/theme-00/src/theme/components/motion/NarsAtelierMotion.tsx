@@ -4,9 +4,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Film,
   Flame,
   Layers,
   Maximize2,
+  Pause,
+  Play,
   ShieldCheck,
   Sparkles,
   Star,
@@ -16,7 +19,7 @@ import {
 import { formatCurrency } from "@/theme/utils/money";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import type { StoreFrontContent } from "@/theme/content/types";
-import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
+import type { NarsAtelierMotionMode, QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
 import { arNarsAtelierMotion } from "@/theme/content/ar/nars-atelier-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
@@ -84,6 +87,7 @@ export interface NarsAtelierMotionProps {
   currency?: string;
   storeName?: string;
   nicheKey?: string;
+  motionMode?: NarsAtelierMotionMode;
   homeHref?: string;
   catalogHref?: string;
   quantityBundles?: QuantityBundlesConfig | null;
@@ -112,6 +116,44 @@ const ATELIER_SPRING = {
   stiffness: 320,
   damping: 30,
 } as const;
+
+type CineCameraPreset = "zoom" | "orbit" | "pan";
+const CINE_CAMERA_SEQUENCE: readonly CineCameraPreset[] = ["zoom", "orbit", "pan"];
+
+function getCineMotionProps(camera: CineCameraPreset, reduceMotion: boolean, isRTL: boolean) {
+  if (reduceMotion) {
+    return {
+      initial: false as const,
+      animate: { opacity: 1 },
+      exit: undefined,
+      transition: { duration: 0 },
+    };
+  }
+  if (camera === "orbit") {
+    const dir = isRTL ? -1 : 1;
+    return {
+      initial: { opacity: 0, rotateY: -6 * dir, scale: 0.98 },
+      animate: { opacity: 1, rotateY: [-4 * dir, 2 * dir, 0], y: [4, -2, 0], scale: 1 },
+      exit: { opacity: 0, rotateY: 6 * dir },
+      transition: { duration: 1.5, ease: "easeOut" as const },
+    };
+  }
+  if (camera === "pan") {
+    const dir = isRTL ? -1 : 1;
+    return {
+      initial: { opacity: 0, x: 14 * dir },
+      animate: { opacity: 1, x: [10 * dir, -4 * dir, 0] },
+      exit: { opacity: 0, x: -14 * dir },
+      transition: { duration: 1.35, ease: "easeOut" as const },
+    };
+  }
+  return {
+    initial: { opacity: 0, scale: 0.96 },
+    animate: { opacity: 1, scale: [0.98, 1.03, 1] },
+    exit: { opacity: 0, scale: 0.98 },
+    transition: { duration: 1.4, ease: "easeOut" as const },
+  };
+}
 
 const ATELIER_SURFACE_STYLE: React.CSSProperties = {
   background: "var(--theme-stage-surface, var(--niche-surface, var(--clr-surface)))",
@@ -170,6 +212,7 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
   currency = "DZD",
   storeName = "",
   nicheKey,
+  motionMode = "cine-storyboard",
   quantityBundles = null,
   scarcityOffer = null,
 }) => {
@@ -200,12 +243,38 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [variantImageOverride, setVariantImageOverride] = useState<string | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
+  const [activeMode, setActiveMode] = useState<NarsAtelierMotionMode>(motionMode);
+  const [isStoryboardPlaying, setIsStoryboardPlaying] = useState(true);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [selectedBundleIdx, setSelectedBundleIdx] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string>("__all__");
 
   const safeImageIdx = images.length > 0 ? activeImageIdx % images.length : 0;
   const activeImage = variantImageOverride ?? images[safeImageIdx] ?? null;
+  const activeCamera: CineCameraPreset = CINE_CAMERA_SEQUENCE[safeImageIdx % CINE_CAMERA_SEQUENCE.length] ?? "zoom";
+  const isCineStoryboard = activeMode === "cine-storyboard";
+
+  useEffect(() => {
+    setActiveMode(motionMode);
+  }, [motionMode]);
+
+  useEffect(() => {
+    if (!isCineStoryboard || !isStoryboardPlaying || reduceMotion || isZoomed || images.length <= 1) return;
+    const interval = window.setInterval(() => {
+      setVariantImageOverride(null);
+      setActiveImageIdx((prev) => (prev + 1) % images.length);
+    }, 3400);
+    return () => window.clearInterval(interval);
+  }, [isCineStoryboard, isStoryboardPlaying, reduceMotion, isZoomed, images.length]);
+
+  const cameraLabels: Record<CineCameraPreset, string> = useMemo(
+    () => ({
+      zoom: c.narsAtelierCineCameraZoom,
+      orbit: c.narsAtelierCineCameraOrbit,
+      pan: c.narsAtelierCineCameraPan,
+    }),
+    [c.narsAtelierCineCameraZoom, c.narsAtelierCineCameraOrbit, c.narsAtelierCineCameraPan],
+  );
 
   const angleLabels = useMemo(
     () => [
@@ -511,26 +580,58 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
               className="lg:col-span-7 min-w-0 flex flex-col gap-3"
             >
               <div
+                data-motion-mode={activeMode}
                 className="relative aspect-[4/4.3] sm:aspect-[3/4] max-h-[54vh] sm:max-h-[72vh] w-full overflow-hidden border"
-                style={{
-                  background: "var(--theme-stage-spotlight, var(--clr-plate))",
-                  borderColor: "var(--theme-stage-border, var(--clr-border))",
-                  borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
-                  boxShadow: "none",
-                }}
+                style={
+                  isCineStoryboard
+                    ? {
+                        background: "var(--theme-stage-bg, var(--clr-bg))",
+                        borderColor: "var(--theme-stage-border, var(--clr-border))",
+                        borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                        boxShadow: "none",
+                        perspective: "900px",
+                      }
+                    : {
+                        background: "var(--theme-stage-spotlight, var(--clr-plate))",
+                        borderColor: "var(--theme-stage-border, var(--clr-border))",
+                        borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                        boxShadow: "none",
+                      }
+                }
               >
+                {isCineStoryboard && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-8 bottom-3 h-2.5 border-b-2 opacity-20"
+                    style={{
+                      borderColor: "var(--theme-stage-ink, var(--clr-ink))",
+                      background: "var(--theme-stage-spotlight, var(--clr-plate))",
+                      borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                    }}
+                  />
+                )}
                 {activeImage && (
                   <AnimatePresence mode="wait" initial={false}>
-                    <motion.img
-                      key={activeImage}
-                      src={activeImage}
-                      alt={fallbackPrimary.name}
-                      initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.985 }}
-                      transition={ATELIER_SPRING}
-                      className="h-full w-full object-cover"
-                    />
+                    {isCineStoryboard ? (
+                      <motion.img
+                        key={`cine-${activeImage}-${activeCamera}`}
+                        src={activeImage}
+                        alt={fallbackPrimary.name}
+                        {...getCineMotionProps(activeCamera, reduceMotion, isRTL)}
+                        className="relative z-10 h-full w-full object-contain p-4 sm:p-8"
+                      />
+                    ) : (
+                      <motion.img
+                        key={activeImage}
+                        src={activeImage}
+                        alt={fallbackPrimary.name}
+                        initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.985 }}
+                        transition={ATELIER_SPRING}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
                   </AnimatePresence>
                 )}
 
@@ -538,7 +639,7 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
                   type="button"
                   onClick={() => setIsZoomed(true)}
                   aria-label={c.narsAtelierZoomAria}
-                  className="absolute bottom-3 end-3 inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center rounded-full border transition-transform hover:scale-105"
+                  className="absolute bottom-3 end-3 z-20 inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center rounded-full border transition-transform hover:scale-105"
                   style={{
                     background: "var(--theme-stage-bg, var(--clr-bg))",
                     borderColor: "var(--theme-stage-border, var(--clr-border))",
@@ -553,11 +654,12 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
                     <button
                       type="button"
                       onClick={() => {
+                        setIsStoryboardPlaying(false);
                         setVariantImageOverride(null);
                         setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length);
                       }}
                       aria-label={c.narsAtelierPrevAngleAria}
-                      className="absolute top-1/2 start-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center rounded-full border transition-opacity hover:opacity-80"
+                      className="absolute top-1/2 start-3 z-20 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center rounded-full border transition-opacity hover:opacity-80"
                       style={{
                         background: "var(--theme-stage-bg, var(--clr-bg))",
                         borderColor: "var(--theme-stage-border, var(--clr-border))",
@@ -569,11 +671,12 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
                     <button
                       type="button"
                       onClick={() => {
+                        setIsStoryboardPlaying(false);
                         setVariantImageOverride(null);
                         setActiveImageIdx((prev) => (prev + 1) % images.length);
                       }}
                       aria-label={c.narsAtelierNextAngleAria}
-                      className="absolute top-1/2 end-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center rounded-full border transition-opacity hover:opacity-80"
+                      className="absolute top-1/2 end-3 z-20 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center rounded-full border transition-opacity hover:opacity-80"
                       style={{
                         background: "var(--theme-stage-bg, var(--clr-bg))",
                         borderColor: "var(--theme-stage-border, var(--clr-border))",
@@ -583,6 +686,99 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-pressed={isCineStoryboard ? "true" : "false"}
+                    onClick={() => setActiveMode("cine-storyboard")}
+                    className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                    style={
+                      isCineStoryboard
+                        ? {
+                            borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                            background: "var(--theme-stage-accent, var(--clr-primary))",
+                            color: "var(--niche-accent-fg, var(--clr-on-primary))",
+                            borderColor: "var(--theme-stage-accent, var(--clr-primary))",
+                          }
+                        : {
+                            borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                            background: "var(--theme-stage-surface, var(--clr-surface))",
+                            color: "var(--niche-muted, var(--clr-muted))",
+                            borderColor: "var(--theme-stage-border, var(--clr-border))",
+                          }
+                    }
+                  >
+                    <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{c.narsAtelierModeCine}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={!isCineStoryboard ? "true" : "false"}
+                    onClick={() => setActiveMode("editorial")}
+                    className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                    style={
+                      !isCineStoryboard
+                        ? {
+                            borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                            background: "var(--theme-stage-accent, var(--clr-primary))",
+                            color: "var(--niche-accent-fg, var(--clr-on-primary))",
+                            borderColor: "var(--theme-stage-accent, var(--clr-primary))",
+                          }
+                        : {
+                            borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                            background: "var(--theme-stage-surface, var(--clr-surface))",
+                            color: "var(--niche-muted, var(--clr-muted))",
+                            borderColor: "var(--theme-stage-border, var(--clr-border))",
+                          }
+                    }
+                  >
+                    <span>{c.narsAtelierModeEditorial}</span>
+                  </button>
+                </div>
+
+                {isCineStoryboard && (
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider"
+                      style={{
+                        borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                        borderColor: "var(--theme-stage-border, var(--clr-border))",
+                        background: "var(--theme-stage-surface, var(--clr-surface))",
+                        color: "var(--niche-muted, var(--clr-muted))",
+                      }}
+                    >
+                      <span>{cameraLabels[activeCamera]}</span>
+                      {images.length > 1 && (
+                        <span dir="ltr">
+                          {safeImageIdx + 1}/{images.length}
+                        </span>
+                      )}
+                    </span>
+                    {images.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setIsStoryboardPlaying((prev) => !prev)}
+                        aria-label={isStoryboardPlaying ? c.narsAtelierCinePauseAria : c.narsAtelierCinePlayAria}
+                        className="inline-flex min-h-[44px] min-w-[44px] h-11 w-11 touch-manipulation items-center justify-center border transition-colors"
+                        style={{
+                          borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                          borderColor: "var(--theme-stage-border, var(--clr-border))",
+                          background: "var(--theme-stage-bg, var(--clr-bg))",
+                          color: "var(--theme-stage-ink, var(--clr-ink))",
+                        }}
+                      >
+                        {isStoryboardPlaying ? (
+                          <Pause className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Play className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
 
@@ -596,6 +792,7 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
                         key={`switcher-${idx}`}
                         type="button"
                         onClick={() => {
+                          setIsStoryboardPlaying(false);
                           setVariantImageOverride(null);
                           setActiveImageIdx(idx);
                         }}
@@ -618,7 +815,7 @@ export const NarsAtelierMotion: React.FC<NarsAtelierMotionProps> = ({
                         <img
                           src={img}
                           alt={fallbackPrimary.name}
-                          className="h-11 w-11 object-cover"
+                          className={`h-11 w-11 ${isCineStoryboard ? "object-contain p-0.5" : "object-cover"}`}
                           style={{ borderRadius: "var(--theme-stage-radius, var(--radius-panel))" }}
                           loading="lazy"
                         />

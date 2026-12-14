@@ -4,7 +4,9 @@ import {
   resolveNichePresetKey,
 } from "../../../../cod-shared/templates/niche-presets";
 import {
+  STOREFRONT_MOTION_MODES,
   STOREFRONT_TEMPLATES,
+  normalizeStorefrontMotionMode,
   normalizeStorefrontTemplate,
 } from "../../../../cod-shared/templates/solene-3d-ring";
 import {
@@ -22,6 +24,51 @@ describe("unified templates & niches catalog", () => {
     expect(catalog).toHaveLength(expectedCount);
     expect(new Set(catalog.map((e) => e.id)).size).toBe(expectedCount);
 
+    expect(STOREFRONT_TEMPLATES.slice(0, 5)).toEqual([
+      "handbags_pedestal",
+      "forme_hoodies",
+      "streetwear_3d",
+      "nars_atelier",
+      "maison_bento",
+    ]);
+    expect(NICHE_PRESET_KEYS.slice(0, 5)).toEqual([
+      "handbags-pedestal",
+      "forme-hoodies",
+      "streetwear-3d",
+      "nars-atelier",
+      "maison-bento",
+    ]);
+    expect(catalog.slice(0, 5).map((e) => e.id)).toEqual([
+      "template:handbags_pedestal",
+      "template:forme_hoodies",
+      "template:streetwear_3d",
+      "template:nars_atelier",
+      "template:maison_bento",
+    ]);
+    expect(catalog.slice(0, 5).map((e) => e.stagePreset)).toEqual([
+      "handbags-pedestal",
+      "forme-hoodies",
+      "streetwear-3d",
+      "nars-atelier",
+      "maison-bento",
+    ]);
+    expect(catalog.slice(STOREFRONT_TEMPLATES.length, STOREFRONT_TEMPLATES.length + 6).map((e) => e.id)).toEqual([
+      "theme:theme-00",
+      "theme:theme-01",
+      "theme:theme-02",
+      "theme:theme-03",
+      "theme:theme-04",
+      "theme:theme-05",
+    ]);
+    const nicheStart = STOREFRONT_TEMPLATES.length + STOREFRONT_THEMES.length;
+    expect(catalog.slice(nicheStart, nicheStart + 5).map((e) => e.id)).toEqual([
+      "niche:handbags-pedestal",
+      "niche:forme-hoodies",
+      "niche:streetwear-3d",
+      "niche:nars-atelier",
+      "niche:maison-bento",
+    ]);
+
     for (const entry of catalog) {
       expect(entry.title.ar.length).toBeGreaterThan(0);
       expect(entry.title.en.length).toBeGreaterThan(0);
@@ -35,10 +82,132 @@ describe("unified templates & niches catalog", () => {
       expect(entry.stagePreset.length).toBeGreaterThan(0);
     }
 
+    const maisonTemplate = catalog.find((e) => e.id === "template:maison_bento");
+    expect(maisonTemplate?.stagePreset).toBe("maison-bento");
+    expect(maisonTemplate?.previewQuery).toBe("?template=maison-bento");
+    expect(maisonTemplate?.linkedNiches).toContain("maison-bento");
+
     const narsTemplate = catalog.find((e) => e.id === "template:nars_atelier");
     expect(narsTemplate?.stagePreset).toBe("nars-atelier");
+    expect(narsTemplate?.previewQuery).toBe("?template=nars-atelier");
+    expect(narsTemplate?.linkedNiches).toContain("nars-atelier");
+
     const streetwearTemplate = catalog.find((e) => e.id === "template:streetwear_3d");
     expect(streetwearTemplate?.stagePreset).toBe("streetwear-3d");
+    expect(streetwearTemplate?.previewQuery).toBe("?template=streetwear-3d");
+    expect(streetwearTemplate?.linkedNiches).toContain("streetwear-3d");
+
+    const formeTemplate = catalog.find((e) => e.id === "template:forme_hoodies");
+    expect(formeTemplate?.stagePreset).toBe("forme-hoodies");
+    expect(formeTemplate?.previewQuery).toBe("?template=forme-hoodies");
+    expect(formeTemplate?.linkedNiches).toContain("forme-hoodies");
+    expect(formeTemplate?.linkedNiches).toContain("apparel");
+    expect(formeTemplate?.linkedNiches).toContain("streetwear-3d");
+    expect(formeTemplate?.motionComponent).toBe("FormeHoodiesMotion");
+    expect(formeTemplate?.motionBadge.en).toContain("Framer Motion");
+    expect(formeTemplate?.swatches).toEqual([
+      "#111111",
+      "#F7F6F3",
+      "#A8A29E",
+      "#2E4233",
+      "#C2B29F",
+      "#8B1E24",
+    ]);
+    expect(formeTemplate?.optionSchema.primary.kind).toBe("size");
+    expect(formeTemplate?.optionSchema.primary.defaultValues).toEqual([
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+    ]);
+    expect(formeTemplate?.optionSchema.secondary?.kind).toBe("color");
+    expect(formeTemplate?.optionSchema.secondary?.defaultValues).toEqual([
+      "OBSIDIAN",
+      "BONE",
+      "STONE",
+      "FOREST",
+      "SAND",
+      "CRIMSON",
+    ]);
+    expect(formeTemplate?.optionSchema.relevantKinds).toEqual(["size", "color", "edition"]);
+
+    const formeNiche = catalog.find((e) => e.id === "niche:forme-hoodies");
+    expect(formeNiche?.linkedTemplate).toBe("forme_hoodies");
+    expect(formeNiche?.stagePreset).toBe("forme-hoodies");
+    expect(formeNiche?.previewQuery).toBe("?niche=forme-hoodies");
+
+    const handbagsTemplate = catalog.find((e) => e.id === "template:handbags_pedestal");
+    expect(handbagsTemplate?.stagePreset).toBe("handbags-pedestal");
+    expect(handbagsTemplate?.previewQuery).toBe("?template=handbags-pedestal");
+    expect(handbagsTemplate?.linkedNiches).toContain("handbags-pedestal");
+    expect(handbagsTemplate?.linkedNiches).toContain("accessories");
+    expect(handbagsTemplate?.linkedNiches).toContain("apparel");
+    expect(handbagsTemplate?.motionComponent).toBe("HandbagsPedestalMotion");
+    expect(handbagsTemplate?.motionBadge.en).toContain("Framer Motion");
+    expect(handbagsTemplate?.swatches).toEqual([
+      "#F5EFE6",
+      "#FFFDF9",
+      "#C46D45",
+      "#1F1A17",
+      "#E6D8C5",
+      "#8C4A2B",
+    ]);
+    expect(handbagsTemplate?.optionSchema.primary.kind).toBe("size");
+    expect(handbagsTemplate?.optionSchema.primary.defaultValues).toEqual(["Mini", "Medium", "Tote"]);
+    expect(handbagsTemplate?.optionSchema.secondary?.kind).toBe("color");
+    expect(handbagsTemplate?.optionSchema.secondary?.defaultValues).toEqual([
+      "IVORY",
+      "TERRACOTTA",
+      "SAND",
+      "ESPRESSO",
+      "TAUPE",
+      "NOIR",
+    ]);
+    expect(handbagsTemplate?.optionSchema.relevantKinds).toEqual([
+      "size",
+      "color",
+      "finish",
+      "edition",
+    ]);
+
+    const handbagsNiche = catalog.find((e) => e.id === "niche:handbags-pedestal");
+    expect(handbagsNiche?.linkedTemplate).toBe("handbags_pedestal");
+    expect(handbagsNiche?.stagePreset).toBe("handbags-pedestal");
+    expect(handbagsNiche?.previewQuery).toBe("?niche=handbags-pedestal");
+
+    const eyewearTemplate = catalog.find((e) => e.id === "template:eyewear_one_frame");
+    expect(eyewearTemplate?.stagePreset).toBe("eyewear-one-frame");
+    expect(eyewearTemplate?.previewQuery).toBe("?template=eyewear-one-frame");
+    expect(eyewearTemplate?.linkedNiches).toContain("eyewear-one-frame");
+    expect(eyewearTemplate?.linkedNiches).toContain("eyewear");
+    expect(eyewearTemplate?.motionComponent).toBe("EyewearOneFrameMotion");
+    expect(eyewearTemplate?.motionBadge.en).toContain("Framer Motion");
+    expect(eyewearTemplate?.swatches).toEqual([
+      "#FFFFFF",
+      "#F8F8F7",
+      "#111111",
+      "#3F3F46",
+      "#D4D4D8",
+      "#09090B",
+    ]);
+
+    const eyewearNiche = catalog.find((e) => e.id === "niche:eyewear-one-frame");
+    expect(eyewearNiche?.linkedTemplate).toBe("eyewear_one_frame");
+    expect(eyewearNiche?.stagePreset).toBe("eyewear-one-frame");
+    expect(eyewearNiche?.previewQuery).toBe("?niche=eyewear-one-frame");
+
+    for (const nicheKey of ["maison-bento", "nars-atelier", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame"] as const) {
+      const nicheEntry = catalog.find((e) => e.id === `niche:${nicheKey}`);
+      expect(nicheEntry).toBeDefined();
+      expect(nicheEntry?.previewQuery).toBe(`?niche=${nicheKey}`);
+    }
+
+    expect(STOREFRONT_MOTION_MODES).toEqual(["cine-storyboard", "editorial", "3d-stage"]);
+    expect(normalizeStorefrontMotionMode("editorial")).toBe("editorial");
+    expect(normalizeStorefrontMotionMode("3d-stage")).toBe("3d-stage");
+    expect(normalizeStorefrontMotionMode("cine-storyboard")).toBe("cine-storyboard");
   });
 
   it("keeps auto-parts and spare-parts copy permanently removed and normalized", () => {

@@ -35,6 +35,9 @@ import { enFitnessMotion } from "./fitness-motion";
 import { enMaisonBentoMotion } from "./maison-bento-motion";
 import { enNarsAtelierMotion } from "./nars-atelier-motion";
 import { enStreetwear3dMotion } from "./streetwear-3d-motion";
+import { enFormeHoodiesMotion } from "./forme-hoodies-motion";
+import { enHandbagsPedestalMotion } from "./handbags-pedestal-motion";
+import { enEyewearOneFrameMotion } from "./eyewear-one-frame-motion";
 
 export const en: StoreFrontContent = {
   ...enHome,
@@ -69,4 +72,7 @@ export const en: StoreFrontContent = {
   ...enMaisonBentoMotion,
   ...enNarsAtelierMotion,
   ...enStreetwear3dMotion,
+  ...enFormeHoodiesMotion,
+  ...enHandbagsPedestalMotion,
+  ...enEyewearOneFrameMotion,
 };

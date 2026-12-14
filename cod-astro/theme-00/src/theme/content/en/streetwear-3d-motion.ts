@@ -21,4 +21,11 @@ export const enStreetwear3dMotion: Streetwear3dMotionStrings = {
   streetwear3dFitCue: "Boxy streetwear fit · True to size",
   streetwear3dFabricCue: "Heavyweight cotton · High-density print",
   streetwear3dExchangeCue: "Size exchange available on delivery",
+  streetwear3dModeCine: "Cine-Stage",
+  streetwear3dModeStage: "3D Stage",
+  streetwear3dCinePlayAria: "Play studio sequence",
+  streetwear3dCinePauseAria: "Pause studio sequence",
+  streetwear3dCineCameraZoom: "Zoom",
+  streetwear3dCineCameraOrbit: "Orbit",
+  streetwear3dCineCameraPan: "Slide",
 };

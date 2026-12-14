@@ -21,4 +21,11 @@ export const arNarsAtelierMotion: NarsAtelierMotionStrings = {
   narsAtelierFormulaCue: "تركيبة فاخرة عالية الثبات",
   narsAtelierFinishCue: "تغطية مخملية طبيعية ومريحة",
   narsAtelierDeliveryCue: "توصيل سريع مع معاينة عند الاستلام",
+  narsAtelierModeCine: "سينما ستوديو",
+  narsAtelierModeEditorial: "كلاسيكي",
+  narsAtelierCinePlayAria: "تشغيل العرض السينمائي",
+  narsAtelierCinePauseAria: "إيقاف العرض السينمائي",
+  narsAtelierCineCameraZoom: "تقريب",
+  narsAtelierCineCameraOrbit: "دوران",
+  narsAtelierCineCameraPan: "انسياب",
 };

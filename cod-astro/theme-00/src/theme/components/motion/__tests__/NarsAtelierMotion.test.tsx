@@ -113,4 +113,31 @@ describe("NarsAtelierMotion mobile 375px & beauty COD stage", () => {
     expect(customHtml).toContain("ثنائي التوفير");
     expect(customHtml).toContain("-15%");
   });
+
+  it("renders cine-storyboard studio pedestal mode with object-contain and editorial toggle", () => {
+    const cineHtml = renderToStaticMarkup(
+      <NarsAtelierMotion
+        product={beautyProduct}
+        isRTL={true}
+        currency="DZD"
+        motionMode="cine-storyboard"
+      />,
+    );
+    expect(cineHtml).toContain('data-motion-mode="cine-storyboard"');
+    expect(cineHtml).toContain("object-contain");
+    expect(cineHtml).toContain("سينما ستوديو");
+    expect(cineHtml).toContain("كلاسيكي");
+    expect(cineHtml).toContain("1/3");
+
+    const editorialHtml = renderToStaticMarkup(
+      <NarsAtelierMotion
+        product={beautyProduct}
+        isRTL={false}
+        currency="DZD"
+        motionMode="editorial"
+      />,
+    );
+    expect(editorialHtml).toContain('data-motion-mode="editorial"');
+    expect(editorialHtml).toContain("object-cover");
+  });
 });

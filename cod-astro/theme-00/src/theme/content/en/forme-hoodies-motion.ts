@@ -1,0 +1,26 @@
+import type { FormeHoodiesMotionStrings } from "../types/forme-hoodies-motion";
+
+export const enFormeHoodiesMotion: FormeHoodiesMotionStrings = {
+  formeHoodiesEyebrow: "Forme Hoodies Studio",
+  formeHoodiesBackdropLabel: "FORME",
+  formeHoodiesAngleFront: "Front",
+  formeHoodiesAngleBack: "Back",
+  formeHoodiesAngleModel: "On Model",
+  formeHoodiesAngleDetail: "Details",
+  formeHoodiesPrevAria: "Previous hoodie view",
+  formeHoodiesNextAria: "Next hoodie view",
+  formeHoodiesZoomAria: "Zoom hoodie image",
+  formeHoodiesCloseZoomAria: "Close zoom",
+  formeHoodiesBundleTitle: "Select Pack & Quantity",
+  formeHoodiesSummaryTitle: "Order Summary",
+  formeHoodiesSummaryTotal: "Total",
+  formeHoodiesSummarySaved: "You Save",
+  formeHoodiesOrderCta: "Order Now — Cash on Delivery",
+  formeHoodiesCodBadge: "69-Wilaya Delivery · Cash on Delivery",
+  formeHoodiesCatalogTitle: "More Colorways & Drops",
+  formeHoodiesFilterAll: "All",
+  formeHoodiesViewProduct: "View Hoodie",
+  formeHoodiesFitCue: "Relaxed boxy cut · Dropped shoulder",
+  formeHoodiesFabricCue: "Heavyweight 460gsm brushed fleece",
+  formeHoodiesExchangeCue: "Free size exchange on delivery",
+};

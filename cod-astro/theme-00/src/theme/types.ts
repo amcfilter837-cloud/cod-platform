@@ -30,6 +30,10 @@ export interface ProductBundleFields {
   quantityBundles?: QuantityBundlesConfig | null;
 }
 
+export type NarsAtelierMotionMode = "editorial" | "cine-storyboard";
+
+export type Streetwear3dMotionMode = "3d-stage" | "cine-storyboard";
+
 export interface StoreBundleFields {
   quantityBundles?: QuantityBundlesConfig | null;
   themeSettings?: Record<string, unknown> | null;

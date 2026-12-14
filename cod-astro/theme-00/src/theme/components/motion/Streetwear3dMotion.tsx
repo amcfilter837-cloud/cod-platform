@@ -4,9 +4,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Film,
   Flame,
   Layers,
   Maximize2,
+  Pause,
+  Play,
   RefreshCw,
   Ruler,
   ShieldCheck,
@@ -18,7 +21,7 @@ import {
 import { formatAmount } from "@/theme/utils/money";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import type { StoreFrontContent } from "@/theme/content/types";
-import type { QuantityBundlesConfig, ScarcityOfferConfig } from "@/theme/types";
+import type { QuantityBundlesConfig, ScarcityOfferConfig, Streetwear3dMotionMode } from "@/theme/types";
 import { arStreetwear3dMotion } from "@/theme/content/ar/streetwear-3d-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
@@ -85,6 +88,7 @@ export interface Streetwear3dMotionProps {
   isRTL?: boolean;
   currency?: string;
   storeName?: string;
+  motionMode?: Streetwear3dMotionMode;
   homeHref?: string;
   catalogHref?: string;
   quantityBundles?: QuantityBundlesConfig | null;
@@ -113,6 +117,44 @@ const STREETWEAR_SPRING = {
   stiffness: 280,
   damping: 26,
 } as const;
+
+type CineCameraPreset = "zoom" | "orbit" | "pan";
+const CINE_CAMERA_SEQUENCE: readonly CineCameraPreset[] = ["zoom", "orbit", "pan"];
+
+function getCineMotionProps(camera: CineCameraPreset, reduceMotion: boolean, isRTL: boolean) {
+  if (reduceMotion) {
+    return {
+      initial: false as const,
+      animate: { opacity: 1 },
+      exit: undefined,
+      transition: { duration: 0 },
+    };
+  }
+  if (camera === "orbit") {
+    const dir = isRTL ? -1 : 1;
+    return {
+      initial: { opacity: 0, rotateY: -6 * dir, scale: 0.98 },
+      animate: { opacity: 1, rotateY: [-4 * dir, 2 * dir, 0], y: [4, -2, 0], scale: 1 },
+      exit: { opacity: 0, rotateY: 6 * dir },
+      transition: { duration: 1.5, ease: "easeOut" as const },
+    };
+  }
+  if (camera === "pan") {
+    const dir = isRTL ? -1 : 1;
+    return {
+      initial: { opacity: 0, x: 14 * dir },
+      animate: { opacity: 1, x: [10 * dir, -4 * dir, 0] },
+      exit: { opacity: 0, x: -14 * dir },
+      transition: { duration: 1.35, ease: "easeOut" as const },
+    };
+  }
+  return {
+    initial: { opacity: 0, scale: 0.96 },
+    animate: { opacity: 1, scale: [0.98, 1.03, 1] },
+    exit: { opacity: 0, scale: 0.98 },
+    transition: { duration: 1.4, ease: "easeOut" as const },
+  };
+}
 
 const STAGE_SURFACE_STYLE: React.CSSProperties = {
   background: "var(--theme-stage-surface, var(--niche-surface, var(--clr-surface)))",
@@ -196,6 +238,7 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
   isRTL = true,
   currency = "DZD",
   storeName = "",
+  motionMode = "cine-storyboard",
   quantityBundles = null,
   scarcityOffer = null,
 }) => {
@@ -225,16 +268,41 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
   );
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
+  const [activeMode, setActiveMode] = useState<Streetwear3dMotionMode>(motionMode);
+  const [isStoryboardPlaying, setIsStoryboardPlaying] = useState(true);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [selectedBundleIdx, setSelectedBundleIdx] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string>("__all__");
 
   const safeImageIdx = images.length > 0 ? activeImageIdx % images.length : 0;
   const activeImage = images[safeImageIdx] ?? null;
+  const activeCamera: CineCameraPreset = CINE_CAMERA_SEQUENCE[safeImageIdx % CINE_CAMERA_SEQUENCE.length] ?? "zoom";
+  const isCineStoryboard = activeMode === "cine-storyboard";
   const prevImageIdx = images.length > 1 ? (safeImageIdx - 1 + images.length) % images.length : null;
   const nextImageIdx = images.length > 1 ? (safeImageIdx + 1) % images.length : null;
   const prevImage = prevImageIdx !== null ? images[prevImageIdx] ?? null : null;
   const nextImage = nextImageIdx !== null ? images[nextImageIdx] ?? null : null;
+
+  useEffect(() => {
+    setActiveMode(motionMode);
+  }, [motionMode]);
+
+  useEffect(() => {
+    if (!isCineStoryboard || !isStoryboardPlaying || reduceMotion || isZoomed || images.length <= 1) return;
+    const interval = window.setInterval(() => {
+      setActiveImageIdx((prev) => (prev + 1) % images.length);
+    }, 3400);
+    return () => window.clearInterval(interval);
+  }, [isCineStoryboard, isStoryboardPlaying, reduceMotion, isZoomed, images.length]);
+
+  const cameraLabels: Record<CineCameraPreset, string> = useMemo(
+    () => ({
+      zoom: c.streetwear3dCineCameraZoom,
+      orbit: c.streetwear3dCineCameraOrbit,
+      pan: c.streetwear3dCineCameraPan,
+    }),
+    [c.streetwear3dCineCameraZoom, c.streetwear3dCineCameraOrbit, c.streetwear3dCineCameraPan],
+  );
 
   const angleLabels = useMemo(
     () => [
@@ -579,18 +647,34 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
               </div>
 
               <div
+                data-motion-mode={activeMode}
                 className="relative flex min-h-[240px] items-center justify-center overflow-hidden overflow-x-clip border p-2.5 sm:min-h-[400px] sm:p-5"
                 style={{
                   background: "var(--theme-stage-spotlight, var(--theme-stage-surface))",
                   borderColor: "var(--theme-stage-border, var(--clr-border))",
                   borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
-                  perspective: "1200px",
+                  perspective: isCineStoryboard ? "900px" : "1200px",
                 }}
               >
-                {prevImage && prevImageIdx !== null && (
+                {isCineStoryboard && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-8 bottom-3 h-2.5 border-b-2 opacity-20"
+                    style={{
+                      borderColor: "var(--theme-stage-ink, var(--clr-ink))",
+                      background: "var(--theme-stage-surface, var(--clr-surface))",
+                      borderRadius: "var(--theme-stage-radius, var(--radius-panel))",
+                    }}
+                  />
+                )}
+
+                {!isCineStoryboard && prevImage && prevImageIdx !== null && (
                   <motion.button
                     type="button"
-                    onClick={() => setActiveImageIdx(prevImageIdx)}
+                    onClick={() => {
+                      setIsStoryboardPlaying(false);
+                      setActiveImageIdx(prevImageIdx);
+                    }}
                     aria-label={c.streetwear3dPrevAngleAria}
                     animate={{ rotateY: isRTL ? -16 : 16, scale: 0.86 }}
                     whileHover={reduceMotion ? undefined : { scale: 0.9, opacity: 0.85 }}
@@ -610,33 +694,54 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
                   </motion.button>
                 )}
 
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {activeImage ? (
-                    <motion.div
-                      key={`${activeImage}-${safeImageIdx}`}
-                      initial={reduceMotion ? false : { opacity: 0, scale: 0.94, rotateY: isRTL ? -8 : 8 }}
-                      animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95, rotateY: isRTL ? 8 : -8 }}
-                      transition={STREETWEAR_SPRING}
-                      className="relative z-20 flex h-[220px] max-h-[240px] w-full max-w-[190px] items-center justify-center overflow-hidden sm:h-auto sm:max-h-[420px] sm:max-w-[340px]"
-                      style={{
-                        borderRadius: "var(--theme-stage-radius, var(--radius-card))",
-                        aspectRatio: "3 / 4",
-                      }}
-                    >
-                      <img
-                        src={activeImage}
-                        alt={fallbackPrimary.name}
-                        className="h-full w-full object-contain drop-shadow-2xl"
-                      />
-                    </motion.div>
+                    isCineStoryboard ? (
+                      <motion.div
+                        key={`cine-${activeImage}-${safeImageIdx}-${activeCamera}`}
+                        {...getCineMotionProps(activeCamera, reduceMotion, isRTL)}
+                        className="relative z-20 flex h-[220px] max-h-[240px] w-full max-w-[190px] items-center justify-center overflow-hidden sm:h-auto sm:max-h-[420px] sm:max-w-[340px]"
+                        style={{
+                          borderRadius: "var(--theme-stage-radius, var(--radius-card))",
+                          aspectRatio: "3 / 4",
+                        }}
+                      >
+                        <img
+                          src={activeImage}
+                          alt={fallbackPrimary.name}
+                          className="h-full w-full object-contain drop-shadow-2xl"
+                        />
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key={`${activeImage}-${safeImageIdx}`}
+                        initial={reduceMotion ? false : { opacity: 0, scale: 0.94, rotateY: isRTL ? -8 : 8 }}
+                        animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95, rotateY: isRTL ? 8 : -8 }}
+                        transition={STREETWEAR_SPRING}
+                        className="relative z-20 flex h-[220px] max-h-[240px] w-full max-w-[190px] items-center justify-center overflow-hidden sm:h-auto sm:max-h-[420px] sm:max-w-[340px]"
+                        style={{
+                          borderRadius: "var(--theme-stage-radius, var(--radius-card))",
+                          aspectRatio: "3 / 4",
+                        }}
+                      >
+                        <img
+                          src={activeImage}
+                          alt={fallbackPrimary.name}
+                          className="h-full w-full object-contain drop-shadow-2xl"
+                        />
+                      </motion.div>
+                    )
                   ) : null}
                 </AnimatePresence>
 
-                {nextImage && nextImageIdx !== null && (
+                {!isCineStoryboard && nextImage && nextImageIdx !== null && (
                   <motion.button
                     type="button"
-                    onClick={() => setActiveImageIdx(nextImageIdx)}
+                    onClick={() => {
+                      setIsStoryboardPlaying(false);
+                      setActiveImageIdx(nextImageIdx);
+                    }}
                     aria-label={c.streetwear3dNextAngleAria}
                     animate={{ rotateY: isRTL ? 16 : -16, scale: 0.86 }}
                     whileHover={reduceMotion ? undefined : { scale: 0.9, opacity: 0.85 }}
@@ -677,7 +782,10 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
                   <div className="absolute bottom-2.5 start-2.5 z-30 flex items-center gap-1.5 sm:bottom-3 sm:start-3">
                     <button
                       type="button"
-                      onClick={() => setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length)}
+                      onClick={() => {
+                        setIsStoryboardPlaying(false);
+                        setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length);
+                      }}
                       aria-label={c.streetwear3dPrevAngleAria}
                       className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center border backdrop-blur-md transition-transform active:scale-95"
                       style={{
@@ -690,7 +798,10 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => setActiveImageIdx((prev) => (prev + 1) % images.length)}
+                      onClick={() => {
+                        setIsStoryboardPlaying(false);
+                        setActiveImageIdx((prev) => (prev + 1) % images.length);
+                      }}
                       aria-label={c.streetwear3dNextAngleAria}
                       className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center border backdrop-blur-md transition-transform active:scale-95"
                       style={{
@@ -705,6 +816,66 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
                 )}
               </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-pressed={isCineStoryboard ? "true" : "false"}
+                    onClick={() => setActiveMode("cine-storyboard")}
+                    className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors"
+                    style={isCineStoryboard ? ACTIVE_PILL_STYLE : INACTIVE_PILL_STYLE}
+                  >
+                    <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{c.streetwear3dModeCine}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={!isCineStoryboard ? "true" : "false"}
+                    onClick={() => setActiveMode("3d-stage")}
+                    className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors"
+                    style={!isCineStoryboard ? ACTIVE_PILL_STYLE : INACTIVE_PILL_STYLE}
+                  >
+                    <span>{c.streetwear3dModeStage}</span>
+                  </button>
+                </div>
+
+                {isCineStoryboard && (
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider"
+                      style={{
+                        borderRadius: "var(--radius-pill)",
+                        borderColor: "var(--theme-stage-border, var(--clr-border))",
+                        background: "var(--theme-stage-surface, var(--clr-surface))",
+                        color: "var(--theme-stage-ink, var(--clr-ink))",
+                      }}
+                    >
+                      <span>{cameraLabels[activeCamera]}</span>
+                      {images.length > 1 && (
+                        <span dir="ltr">
+                          {safeImageIdx + 1}/{images.length}
+                        </span>
+                      )}
+                    </span>
+                    {images.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setIsStoryboardPlaying((prev) => !prev)}
+                        aria-label={isStoryboardPlaying ? c.streetwear3dCinePauseAria : c.streetwear3dCinePlayAria}
+                        className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center border transition-colors"
+                        style={INACTIVE_PILL_STYLE}
+                      >
+                        {isStoryboardPlaying ? (
+                          <Pause className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Play className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
               {images.length > 0 && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -715,7 +886,10 @@ export const Streetwear3dMotion: React.FC<Streetwear3dMotionProps> = ({
                         <button
                           key={`${imgUrl}-${idx}`}
                           type="button"
-                          onClick={() => setActiveImageIdx(idx)}
+                          onClick={() => {
+                            setIsStoryboardPlaying(false);
+                            setActiveImageIdx(idx);
+                          }}
                           className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center gap-1.5 border px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-all"
                           style={isCurrent ? ACTIVE_PILL_STYLE : INACTIVE_PILL_STYLE}
                         >

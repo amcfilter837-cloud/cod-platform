@@ -21,4 +21,11 @@ export const frNarsAtelierMotion: NarsAtelierMotionStrings = {
   narsAtelierFormulaCue: "Formule haute pigmentation longue tenue",
   narsAtelierFinishCue: "Fini velours léger et naturel",
   narsAtelierDeliveryCue: "Livraison rapide avec vérification à la réception",
+  narsAtelierModeCine: "Ciné-Scène",
+  narsAtelierModeEditorial: "Éditorial",
+  narsAtelierCinePlayAria: "Lancer la séquence studio",
+  narsAtelierCinePauseAria: "Mettre en pause la séquence",
+  narsAtelierCineCameraZoom: "Zoom",
+  narsAtelierCineCameraOrbit: "Orbite",
+  narsAtelierCineCameraPan: "Panoramique",
 };

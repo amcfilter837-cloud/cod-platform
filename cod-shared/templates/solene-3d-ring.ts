@@ -7,22 +7,44 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "handbags_pedestal",
+  "forme_hoodies",
+  "streetwear_3d",
+  "nars_atelier",
+  "maison_bento",
+  "eyewear_one_frame",
   "cosmos_boutique",
-  "auto_motion",
-  "hale_editorial_tryon",
   "vitrine_360_showroom",
+  "hale_editorial_tryon",
   "solene_3d_ring",
   "urban_studio_editorial",
   "velvetica_dark_lookbook",
   "dropso_editorial_dtc",
-  "maison_bento",
-  "nars_atelier",
-  "streetwear_3d",
+  "auto_motion",
 ] as const;
 
 export type StorefrontTemplateKey = (typeof STOREFRONT_TEMPLATES)[number];
 
 export const DEFAULT_STOREFRONT_TEMPLATE: StorefrontTemplateKey = "auto_motion";
+
+export const STOREFRONT_MOTION_MODES = ["cine-storyboard", "editorial", "3d-stage"] as const;
+
+export type StorefrontMotionMode = (typeof STOREFRONT_MOTION_MODES)[number];
+
+export const DEFAULT_STOREFRONT_MOTION_MODE: StorefrontMotionMode = "cine-storyboard";
+
+export function normalizeStorefrontMotionMode(value: unknown): StorefrontMotionMode {
+  if (typeof value !== "string") return DEFAULT_STOREFRONT_MOTION_MODE;
+  const normalized = value.trim().toLowerCase();
+  if (normalized === "editorial") return "editorial";
+  if (normalized === "3d-stage" || normalized === "3d_stage" || normalized === "3d") {
+    return "3d-stage";
+  }
+  if (normalized === "cine-storyboard" || normalized === "storyboard" || normalized === "cine_storyboard") {
+    return "cine-storyboard";
+  }
+  return DEFAULT_STOREFRONT_MOTION_MODE;
+}
 
 export type ProductImageStagePreset =
   | "velvet-spotlight"
@@ -32,7 +54,10 @@ export type ProductImageStagePreset =
   | "dtc-minimal"
   | "maison-bento"
   | "nars-atelier"
-  | "streetwear-3d";
+  | "streetwear-3d"
+  | "forme-hoodies"
+  | "handbags-pedestal"
+  | "eyewear-one-frame";
 
 export interface StorefrontTemplateMeta {
   key: StorefrontTemplateKey;
@@ -256,6 +281,63 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "Streetwear3dMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  forme_hoodies: {
+    key: "forme_hoodies",
+    previewParam: "forme-hoodies",
+    stagePreset: "forme-hoodies",
+    label: {
+      ar: "فورم هوديز — منصة عرض 3D أفقية",
+      fr: "Forme Hoodies — Scène 3D Horizontale",
+      en: "Forme Hoodies — Horizontal 3D Stage",
+    },
+    description: {
+      ar: "واجهة عرض ثلاثية الأبعاد أفقية للهوديز الفاخرة (#F7F6F3 / #111111 / #8B1E24) مع 4 زوايا تفاعلية، منتقي المقاسات والألوان، وحزم التوفير COD.",
+      fr: "Scène 3D horizontale pour hoodies premium (#F7F6F3 / #111111 / #8B1E24) avec 4 angles interactifs, sélection tailles/coloris et commande COD directe.",
+      en: "Horizontal 3D hoodie stage (#F7F6F3 / #111111 / #8B1E24) with 4 interactive angles, size/colorway quick-select, bundle builder, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "FormeHoodiesMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
+  handbags_pedestal: {
+    key: "handbags_pedestal",
+    previewParam: "handbags-pedestal",
+    stagePreset: "handbags-pedestal",
+    label: {
+      ar: "منصة الحقائب الفاخرة — عرض سينمائي متتابع",
+      fr: "Handbags Pedestal — Scène Cinématique Luxe",
+      en: "Handbags Pedestal — Luxury Cine-Stage",
+    },
+    description: {
+      ar: "منصة عرض حجرية دافئة (#F5EFE6 / #FFFDF9 / #C46D45) للحقائب الفاخرة مع انتقالات سينمائية متعددة الزوايا، منتقي الألوان والأحجام، وطلب COD مباشر.",
+      fr: "Piédestal minéral chaud (#F5EFE6 / #FFFDF9 / #C46D45) pour sacs de luxe avec transitions cinématiques multi-angles, choix coloris/formats et commande COD.",
+      en: "Warm stone pedestal (#F5EFE6 / #FFFDF9 / #C46D45) for luxury handbags with sequential multi-angle cine-stage transitions, colorway/size quick-select, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "HandbagsPedestalMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
+  eyewear_one_frame: {
+    key: "eyewear_one_frame",
+    previewParam: "eyewear-one-frame",
+    stagePreset: "eyewear-one-frame",
+    label: {
+      ar: "نظارات ون فريم — تبديل الستايل",
+      fr: "Eyewear One Frame — Style-Switch",
+      en: "Eyewear One Frame — Style-Switch Stage",
+    },
+    description: {
+      ar: "استوديو نظارات أبيض نقي (#FFFFFF / #F8F8F7 / #111111) مع تبديل فوري للستايل (DEFAULT / BUSINESS / STREET / ACTIVE / COUTURE)، زوايا متعددة بدون قص، وطلب COD مباشر.",
+      fr: "Studio optique épuré (#FFFFFF / #F8F8F7 / #111111) avec sélecteur de style (DEFAULT / BUSINESS / STREET / ACTIVE / COUTURE), vues multi-angles nettes et commande COD.",
+      en: "Crisp studio eyewear stage (#FFFFFF / #F8F8F7 / #111111) with Style-Switch modes (DEFAULT / BUSINESS / STREET / ACTIVE / COUTURE), unobstructed multi-angle views, and direct COD checkout.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "EyewearOneFrameMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
 };
 
 export function isStorefrontTemplate(value: unknown): value is StorefrontTemplateKey {
@@ -272,6 +354,9 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "maison-bento" || value === "maison") return "maison_bento";
   if (value === "nars-atelier" || value === "nars" || value === "beauty") return "nars_atelier";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
+  if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
+  if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";
+  if (value === "eyewear-one-frame" || value === "eyewear_one_frame" || value === "one-frame") return "eyewear_one_frame";
   if (value === "cosmos-boutique" || value === "auto-parts" || value === "auto_parts") return "cosmos_boutique";
   if (value === "auto-motion") return "auto_motion";
   return isStorefrontTemplate(value) ? value : DEFAULT_STOREFRONT_TEMPLATE;

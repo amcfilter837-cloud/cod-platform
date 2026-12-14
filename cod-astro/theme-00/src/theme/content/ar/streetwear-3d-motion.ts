@@ -21,4 +21,11 @@ export const arStreetwear3dMotion: Streetwear3dMotionStrings = {
   streetwear3dFitCue: "قصة أوفر سايز ستريت وير مضبوطة",
   streetwear3dFabricCue: "قطن ثقيل الجودة · طباعة متينة",
   streetwear3dExchangeCue: "إمكانية التبديل عند الاستلام",
+  streetwear3dModeCine: "سينما ستوديو",
+  streetwear3dModeStage: "منصة 3D",
+  streetwear3dCinePlayAria: "تشغيل العرض السينمائي",
+  streetwear3dCinePauseAria: "إيقاف العرض السينمائي",
+  streetwear3dCineCameraZoom: "تقريب",
+  streetwear3dCineCameraOrbit: "دوران",
+  streetwear3dCineCameraPan: "انسياب",
 };

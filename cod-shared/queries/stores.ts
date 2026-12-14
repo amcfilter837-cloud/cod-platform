@@ -2,12 +2,18 @@ import { and, eq, notInArray } from "drizzle-orm";
 import { storeContentOverrides, storeLocales, storeSettings, storeThemeSettings, stores } from "../db/schema";
 import type { AppDb } from "../db/client";
 import type { LocaleRow } from "../stores/settings";
-import { normalizeStorefrontTemplate, type StorefrontTemplateKey } from "../templates/solene-3d-ring";
+import {
+  normalizeStorefrontMotionMode,
+  normalizeStorefrontTemplate,
+  type StorefrontMotionMode,
+  type StorefrontTemplateKey,
+} from "../templates/solene-3d-ring";
 import { resolveNichePresetKey, type NichePresetKey } from "../templates/niche-presets";
 
 type StoreUpdate = Partial<typeof stores.$inferInsert> & {
   storefrontTemplate?: StorefrontTemplateKey;
   storeSector?: NichePresetKey | string;
+  motionMode?: StorefrontMotionMode;
 };
 type BatchStatement = Parameters<AppDb["batch"]>[0][number];
 
@@ -19,19 +25,42 @@ export async function getStore(db: AppDb) {
 export async function getStorePresentation(
   db: AppDb,
   storeId: string,
-): Promise<{ storefrontTemplate: StorefrontTemplateKey; storeSector: NichePresetKey } | undefined> {
-  const row = await db
-    .select({
-      storefrontTemplate: storeSettings.storefrontTemplate,
-      storeSector: storeSettings.storeSector,
-    })
-    .from(storeSettings)
-    .where(eq(storeSettings.storeId, storeId))
-    .get();
+): Promise<{ storefrontTemplate: StorefrontTemplateKey; storeSector: NichePresetKey; motionMode: StorefrontMotionMode } | undefined> {
+  const [row, storeRow] = await Promise.all([
+    db
+      .select({
+        storefrontTemplate: storeSettings.storefrontTemplate,
+        storeSector: storeSettings.storeSector,
+      })
+      .from(storeSettings)
+      .where(eq(storeSettings.storeId, storeId))
+      .get(),
+    db
+      .select({ themeId: stores.themeId })
+      .from(stores)
+      .where(eq(stores.id, storeId))
+      .get(),
+  ]);
   if (!row) return undefined;
+  const themeKey = storeRow?.themeId || "theme-00";
+  const themeSettingsRow = await db
+    .select({ values: storeThemeSettings.values })
+    .from(storeThemeSettings)
+    .where(and(eq(storeThemeSettings.storeId, storeId), eq(storeThemeSettings.themeKey, themeKey)))
+    .get();
+  let parsedMotionMode: unknown;
+  if (themeSettingsRow?.values) {
+    try {
+      const parsed = JSON.parse(themeSettingsRow.values) as Record<string, unknown>;
+      parsedMotionMode = parsed.motionMode;
+    } catch {
+      // Ignore malformed JSON
+    }
+  }
   return {
     storefrontTemplate: normalizeStorefrontTemplate(row.storefrontTemplate),
     storeSector: row.storeSector ? resolveNichePresetKey(row.storeSector) : "apparel",
+    motionMode: normalizeStorefrontMotionMode(parsedMotionMode),
   };
 }
 
@@ -55,7 +84,7 @@ export async function updateStore(
   locales: readonly LocaleRow[] | null = null,
 ) {
   const now = new Date().toISOString();
-  const { storefrontTemplate, storeSector, ...storeData } = data;
+  const { storefrontTemplate, storeSector, motionMode, ...storeData } = data;
   const statements: BatchStatement[] = [
     db.update(stores).set({ ...storeData, updatedAt: now }).where(eq(stores.id, storeId)),
   ];
@@ -70,6 +99,46 @@ export async function updateStore(
         .onConflictDoUpdate({
           target: storeSettings.storeId,
           set: settingsPatch,
+        }),
+    );
+  }
+  if (motionMode !== undefined) {
+    const storeRow = storeData.themeId
+      ? { themeId: storeData.themeId }
+      : await db.select({ themeId: stores.themeId }).from(stores).where(eq(stores.id, storeId)).get();
+    const targetThemeKey = storeRow?.themeId || "theme-00";
+    const existingThemeSettings = await db
+      .select({ values: storeThemeSettings.values })
+      .from(storeThemeSettings)
+      .where(and(eq(storeThemeSettings.storeId, storeId), eq(storeThemeSettings.themeKey, targetThemeKey)))
+      .get();
+    let mergedValues: Record<string, unknown> = {};
+    if (existingThemeSettings?.values) {
+      try {
+        const parsed = JSON.parse(existingThemeSettings.values);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          mergedValues = parsed as Record<string, unknown>;
+        }
+      } catch {
+        // Ignore malformed JSON
+      }
+    }
+    const serializedValues = JSON.stringify({
+      ...mergedValues,
+      motionMode: normalizeStorefrontMotionMode(motionMode),
+    });
+    statements.push(
+      db
+        .insert(storeThemeSettings)
+        .values({
+          storeId,
+          themeKey: targetThemeKey,
+          values: serializedValues,
+          updatedAt: now,
+        })
+        .onConflictDoUpdate({
+          target: [storeThemeSettings.storeId, storeThemeSettings.themeKey],
+          set: { values: serializedValues, updatedAt: now },
         }),
     );
   }

@@ -1,0 +1,26 @@
+import type { HandbagsPedestalMotionStrings } from "../types/handbags-pedestal-motion";
+
+export const arHandbagsPedestalMotion: HandbagsPedestalMotionStrings = {
+  handbagsPedestalEyebrow: "منصة الحقائب الفاخرة",
+  handbagsPedestalBackdropLabel: "MAISON",
+  handbagsPedestalPanelDescent: "هبوط الاستوديو",
+  handbagsPedestalPanelHardware: "تفاصيل الإبزيم",
+  handbagsPedestalPanelLeather: "ملمس الجلد",
+  handbagsPedestalPanelSilhouette: "إطلالة معمارية",
+  handbagsPedestalPrevAria: "عرض الحقيبة السابق",
+  handbagsPedestalNextAria: "عرض الحقيبة التالي",
+  handbagsPedestalZoomAria: "تكبير صورة الحقيبة",
+  handbagsPedestalCloseZoomAria: "إغلاق التكبير",
+  handbagsPedestalBundleTitle: "اختر الباقة والكمية",
+  handbagsPedestalSummaryTitle: "ملخص الطلب",
+  handbagsPedestalSummaryTotal: "الإجمالي",
+  handbagsPedestalSummarySaved: "وفّرت",
+  handbagsPedestalOrderCta: "اطلب الآن — الدفع عند الاستلام",
+  handbagsPedestalCodBadge: "توصيل 69 ولاية · الدفع عند الاستلام",
+  handbagsPedestalCatalogTitle: "إصدارات أخرى من المجموعة",
+  handbagsPedestalFilterAll: "الكل",
+  handbagsPedestalViewProduct: "عرض الحقيبة",
+  handbagsPedestalCraftCue: "جلد طبيعي فاخر · حواف مصقولة يدوياً",
+  handbagsPedestalHardwareCue: "إبزيم معماري مطلي بالذهب المصقول",
+  handbagsPedestalDeliveryCue: "معاينة الطلب قبل الدفع عند الاستلام",
+};

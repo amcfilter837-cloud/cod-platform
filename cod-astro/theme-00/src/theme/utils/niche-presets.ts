@@ -2,6 +2,12 @@ import type { StoreConfig } from "@wocart/storefront";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
+  "handbags-pedestal",
+  "forme-hoodies",
+  "streetwear-3d",
+  "nars-atelier",
+  "maison-bento",
+  "eyewear-one-frame",
   "apparel",
   "traditional-wear",
   "perfume",
@@ -24,9 +30,6 @@ export const NICHE_PRESET_KEYS = [
   "gifts",
   "skincare",
   "nails",
-  "maison-bento",
-  "nars-atelier",
-  "streetwear-3d",
 ] as const;
 
 export type NichePresetKey = (typeof NICHE_PRESET_KEYS)[number];
@@ -394,6 +397,52 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
     relevantKinds: ["size", "color", "edition"],
     showQuickSelectOnCard: true,
   },
+  "forme-hoodies": {
+    primary: {
+      kind: "size",
+      labels: { ar: "المقاس", fr: "Taille", en: "Size" },
+      defaultValues: ["XS", "S", "M", "L", "XL", "XXL"],
+      hasSizeGuide: true,
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "اللون", fr: "Coloris", en: "Colorway" },
+      defaultValues: ["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "handbags-pedestal": {
+    primary: {
+      kind: "size",
+      labels: { ar: "الحجم", fr: "Format", en: "Size" },
+      defaultValues: ["Mini", "Medium", "Tote"],
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "اللون", fr: "Coloris", en: "Colorway" },
+      defaultValues: ["IVORY", "TERRACOTTA", "SAND", "ESPRESSO", "TAUPE", "NOIR"],
+      isSwatch: true,
+    },
+    relevantKinds: ["size", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "eyewear-one-frame": {
+    primary: {
+      kind: "frame",
+      labels: { ar: "مقاس الإطار", fr: "Taille Monture", en: "Frame Fit" },
+      defaultValues: ["48-20", "50-21", "52-22"],
+    },
+    secondary: {
+      kind: "color",
+      labels: { ar: "الموديل / اللون", fr: "Modèle / Coloris", en: "Model / Colorway" },
+      defaultValues: ["DEFAULT", "BUSINESS", "STREET", "ACTIVE", "COUTURE"],
+      isSwatch: true,
+    },
+    relevantKinds: ["frame", "size", "color", "finish", "edition"],
+    showQuickSelectOnCard: true,
+  },
   general: {
     primary: {
       kind: "size",
@@ -434,7 +483,7 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     radius: "0.5rem",
     cardAspect: "3 / 4",
     heroStyle: "editorial-split",
-    motionTemplate: "streetwear_3d",
+    motionTemplate: "forme_hoodies",
   },
   "traditional-wear": {
     key: "traditional-wear",
@@ -820,6 +869,54 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     heroStyle: "kinetic-dark",
     motionTemplate: "streetwear_3d",
   },
+  "forme-hoodies": {
+    key: "forme-hoodies",
+    isDark: false,
+    bg: "#F7F6F3",
+    surface: "#FFFFFF",
+    ink: "#111111",
+    muted: "#52525B",
+    accent: "#111111",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#8B1E24",
+    border: "rgba(17, 17, 17, 0.12)",
+    radius: "1.25rem",
+    cardAspect: "3 / 4",
+    heroStyle: "editorial-split",
+    motionTemplate: "forme_hoodies",
+  },
+  "handbags-pedestal": {
+    key: "handbags-pedestal",
+    isDark: false,
+    bg: "#F5EFE6",
+    surface: "#FFFDF9",
+    ink: "#1F1A17",
+    muted: "#6B5E54",
+    accent: "#C46D45",
+    accentFg: "#FFFDF9",
+    accentSecondary: "#8C4A2B",
+    border: "rgba(31, 26, 23, 0.12)",
+    radius: "1.25rem",
+    cardAspect: "3 / 4",
+    heroStyle: "editorial-split",
+    motionTemplate: "handbags_pedestal",
+  },
+  "eyewear-one-frame": {
+    key: "eyewear-one-frame",
+    isDark: false,
+    bg: "#FFFFFF",
+    surface: "#F8F8F7",
+    ink: "#111111",
+    muted: "#52525B",
+    accent: "#111111",
+    accentFg: "#FFFFFF",
+    accentSecondary: "#3F3F46",
+    border: "rgba(17, 17, 17, 0.12)",
+    radius: "0.75rem",
+    cardAspect: "4 / 3",
+    heroStyle: "editorial-split",
+    motionTemplate: "eyewear_one_frame",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -987,9 +1084,21 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   beauty: "nars-atelier",
   "streetwear-3d": "streetwear-3d",
   streetwear_3d: "streetwear-3d",
-  streetwear: "streetwear-3d",
-  "casual-streetwear": "streetwear-3d",
-  casual_streetwear: "streetwear-3d",
+  streetwear: "forme-hoodies",
+  "casual-streetwear": "forme-hoodies",
+  casual_streetwear: "forme-hoodies",
+  "forme-hoodies": "forme-hoodies",
+  forme_hoodies: "forme-hoodies",
+  forme: "forme-hoodies",
+  hoodie: "forme-hoodies",
+  hoodies: "forme-hoodies",
+  "handbags-pedestal": "handbags-pedestal",
+  handbags_pedestal: "handbags-pedestal",
+  handbags: "handbags-pedestal",
+  handbag: "handbags-pedestal",
+  "eyewear-one-frame": "eyewear-one-frame",
+  eyewear_one_frame: "eyewear-one-frame",
+  "one-frame": "eyewear-one-frame",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1009,7 +1118,11 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   }
   if (/maison[-_\s]?bento|maison\b/i.test(normalized)) return "maison-bento";
   if (/nars[-_\s]?atelier|nars\b/i.test(normalized)) return "nars-atelier";
-  if (/streetwear[-_\s]?3d|streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "streetwear-3d";
+  if (/forme[-_\s]?hoodies|forme\b|hoodie/i.test(normalized)) return "forme-hoodies";
+  if (/handbags[-_\s]?pedestal|handbag|sac\s*[àa]\s*main|حقيبة\s*يد|حقائب/i.test(normalized)) return "handbags-pedestal";
+  if (/eyewear[-_\s]?one[-_\s]?frame|one[-_\s]?frame/i.test(normalized)) return "eyewear-one-frame";
+  if (/streetwear[-_\s]?3d/i.test(normalized)) return "streetwear-3d";
+  if (/streetwear|casual[-_\s]?streetwear|ستريت\s*وير/i.test(normalized)) return "forme-hoodies";
   if (/beauty|beauté|جمال/.test(normalized)) return "nars-atelier";
   if (/perfume|parfum|عطر|عطور/.test(normalized)) return "perfume";
   if (/traditional|caftan|abaya|karakou|gandoura|jebba|عباية|قفطان|قندورة|كاراكو|جبة|تقليدي/.test(normalized)) return "traditional-wear";

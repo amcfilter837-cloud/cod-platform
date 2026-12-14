@@ -91,6 +91,12 @@ export function StudioInspector({
     const bodyFont = themeSettings.bodyFont || "Readex Pro";
     const radius = themeSettings.radius || "soft";
     const buttonStyle = themeSettings.buttonStyle || "solid";
+    const motionMode =
+      themeSettings.motionMode === "editorial"
+        ? "editorial"
+        : themeSettings.motionMode === "3d-stage"
+          ? "3d-stage"
+          : "cine-storyboard";
 
     const setSetting = (key: string, value: any) => {
       onUpdateThemeSettings({ ...themeSettings, [key]: value });
@@ -223,6 +229,20 @@ export function StudioInspector({
                 <option value="soft">{t("studio.radius_soft")}</option>
                 <option value="lg">{t("studio.radius_lg")}</option>
                 <option value="full">{t("studio.radius_full")}</option>
+              </Select>
+            </div>
+
+            <div>
+              <label className="mb-1 block font-medium text-muted-foreground">{t("library.motion_mode_label")}</label>
+              <Select
+                value={motionMode}
+                onChange={(e) => setSetting("motionMode", e.target.value)}
+                size="sm"
+                className="w-full text-xs"
+              >
+                <option value="cine-storyboard">{t("library.motion_mode_cine_storyboard")}</option>
+                <option value="editorial">{t("library.motion_mode_editorial")}</option>
+                <option value="3d-stage">{t("library.motion_mode_3d_stage")}</option>
               </Select>
             </div>
           </div>

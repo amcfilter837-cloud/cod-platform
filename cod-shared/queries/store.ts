@@ -6,7 +6,7 @@
  */
 
 import { servedCurrencySymbol } from "../i18n/currency";
-import { normalizeStorefrontTemplate } from "../templates/solene-3d-ring";
+import { normalizeStorefrontMotionMode, normalizeStorefrontTemplate } from "../templates/solene-3d-ring";
 import { resolveNichePresetKey } from "../templates/niche-presets";
 import { MAX_ORDER_NUMBER_DRAWS, drawOrderNumber, isOrderNumberCollision } from "../lib/order-number";
 import { safeLikeTerm } from "./search";
@@ -208,6 +208,7 @@ export async function getStoreConfig(
         id: stores.id,
         name: stores.name,
         domain: stores.domain,
+        themeId: stores.themeId,
         logoKey: stores.logoKey,
         lang: stores.lang,
         currency: stores.currency,
@@ -229,7 +230,7 @@ export async function getStoreConfig(
   if (!store) return null;
   const languages = storeLanguages(store.lang, localeRows);
   const served = servedLocale(request.locale, languages);
-  const [tracking, otpRow, turnstileRow, pages, contact, overrideRows, themeSettings, storeTranslations, widgetTranslations, settingsRow] = await Promise.all([
+  const [tracking, otpRow, turnstileRow, pages, contact, overrideRows, themeSettings, fallbackThemeSettings, storeTranslations, widgetTranslations, settingsRow] = await Promise.all([
     // Which pixel this storefront loads is resolved in one place for every
     // sender — see queries/tracking-config.ts. The public accessor cannot
     // return the Conversions API token, which is what keeps it out of the
@@ -253,6 +254,7 @@ export async function getStoreConfig(
     getPublicContact(db, storeId),
     request.theme === undefined ? [] : listContentOverrides(db, storeId, request.theme),
     request.theme === undefined ? {} : getThemeSettings(db, storeId, request.theme),
+    request.theme === undefined && store.themeId ? getThemeSettings(db, storeId, store.themeId) : Promise.resolve(undefined),
     served.translate === null ? [] : listTranslations(db, "store", [storeId], served.translate),
     served.translate === null ? [] : listTranslations(db, "whatsappWidget", [storeId], served.translate),
     db
@@ -317,6 +319,10 @@ export async function getStoreConfig(
      supportPhone: settingsRow?.supportPhone ?? "",
      storefrontTemplate: normalizeStorefrontTemplate(settingsRow?.storefrontTemplate),
      storeSector: settingsRow?.storeSector ? resolveNichePresetKey(settingsRow.storeSector) : "apparel",
+     motionMode: normalizeStorefrontMotionMode(
+       (themeSettings as Record<string, unknown>)?.motionMode ??
+         (fallbackThemeSettings as Record<string, unknown> | undefined)?.motionMode,
+     ),
     checkoutForm: parseCheckoutFormPolicy(store.checkoutFormJson),
     // Null whenever there is nothing to render — switched off, no number, or a
     // number that no longer normalises. The theme holds one rule about this

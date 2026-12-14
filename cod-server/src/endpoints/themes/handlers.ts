@@ -17,7 +17,10 @@ import {
   listThemePublications,
   type SaveThemeDraftInput,
 } from "../../../../cod-shared/queries/themes";
-import { normalizeStorefrontTemplate } from "../../../../cod-shared/templates/solene-3d-ring";
+import {
+  normalizeStorefrontMotionMode,
+  normalizeStorefrontTemplate,
+} from "../../../../cod-shared/templates/solene-3d-ring";
 import { resolveNichePresetKey } from "../../../../cod-shared/templates/niche-presets";
 import { getUnifiedTemplatesCatalog } from "../../../../cod-shared/templates/unified-catalog";
 import { NotFoundError, ValidationError } from "@/lib/errors/classes";
@@ -151,6 +154,7 @@ export async function listThemes(c: Context<AppContext>) {
       : undefined;
   const activeStorefrontTemplate = normalizeStorefrontTemplate(presentation?.storefrontTemplate);
   const activeStoreSector = resolveNichePresetKey(presentation?.storeSector);
+  const activeMotionMode = normalizeStorefrontMotionMode(presentation?.motionMode);
   const catalog = getUnifiedTemplatesCatalog();
 
   return c.json(
@@ -160,6 +164,7 @@ export async function listThemes(c: Context<AppContext>) {
       activeThemeId,
       activeStorefrontTemplate,
       activeStoreSector,
+      activeMotionMode,
       catalog,
     },
     200,

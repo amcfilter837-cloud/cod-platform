@@ -23,7 +23,7 @@ import {
 } from "./solene-3d-ring";
 
 export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly StorefrontTemplateKey[]> = {
-  apparel: ["streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
+  apparel: ["forme_hoodies", "streetwear_3d", "maison_bento", "hale_editorial_tryon", "urban_studio_editorial", "velvetica_dark_lookbook", "auto_motion"],
   "traditional-wear": ["hale_editorial_tryon", "velvetica_dark_lookbook", "auto_motion"],
   perfume: ["nars_atelier", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   electronics: ["dropso_editorial_dtc", "vitrine_360_showroom", "auto_motion"],
@@ -34,11 +34,11 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   wellness: ["dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
   cosmetics: ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
-  eyewear: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  eyewear: ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
   food: ["dropso_editorial_dtc", "auto_motion"],
   footwear: ["streetwear_3d", "urban_studio_editorial", "auto_motion", "cosmos_boutique"],
-  accessories: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
+  accessories: ["handbags_pedestal", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   general: ["auto_motion", "cosmos_boutique"],
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
@@ -48,6 +48,9 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "maison-bento": ["maison_bento", "hale_editorial_tryon", "auto_motion"],
   "nars-atelier": ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "streetwear-3d": ["streetwear_3d", "maison_bento", "urban_studio_editorial", "auto_motion"],
+  "forme-hoodies": ["forme_hoodies", "streetwear_3d", "maison_bento", "auto_motion"],
+  "handbags-pedestal": ["handbags_pedestal", "solene_3d_ring", "maison_bento", "auto_motion"],
+  "eyewear-one-frame": ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -62,6 +65,9 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   maison_bento: ["maison-bento", "apparel", "streetwear-3d"],
   nars_atelier: ["nars-atelier", "cosmetics", "skincare", "nails", "perfume"],
   streetwear_3d: ["streetwear-3d", "apparel", "footwear"],
+  forme_hoodies: ["forme-hoodies", "apparel", "streetwear-3d"],
+  handbags_pedestal: ["handbags-pedestal", "accessories", "apparel"],
+  eyewear_one_frame: ["eyewear-one-frame", "eyewear", "accessories", "apparel"],
 };
 
 export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]> = {
@@ -76,11 +82,14 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   maison_bento: ["#F6F4EF", "#FFFFFF", "#18181B", "#EDE9E0"],
   nars_atelier: ["#FFFFFF", "#FAFAFA", "#0A0A0A", "#E5E5E5"],
   streetwear_3d: ["#090A0D", "#12141A", "#F8FAFC", "#CCFF00"],
+  forme_hoodies: ["#111111", "#F7F6F3", "#A8A29E", "#2E4233", "#C2B29F", "#8B1E24"],
+  handbags_pedestal: ["#F5EFE6", "#FFFDF9", "#C46D45", "#1F1A17", "#E6D8C5", "#8C4A2B"],
+  eyewear_one_frame: ["#FFFFFF", "#F8F8F7", "#111111", "#3F3F46", "#D4D4D8", "#09090B"],
 };
 
 export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NichePresetKey[]> = {
   "theme-00": ["general", "home-decor", "gifts"],
-  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d"],
+  "theme-01": ["apparel", "footwear", "traditional-wear", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
   "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
@@ -131,6 +140,9 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "maison-bento": { ar: "ميزون بينتو التحريري", fr: "Maison Bento Éditorial", en: "Maison Bento Editorial" },
   "nars-atelier": { ar: "أتيليه نارس للجمال", fr: "Nars Atelier Beauté", en: "Nars Atelier Beauty" },
   "streetwear-3d": { ar: "ستريت وير 3D", fr: "Streetwear 3D", en: "Streetwear 3D" },
+  "forme-hoodies": { ar: "فورم هوديز", fr: "Forme Hoodies", en: "Forme Hoodies" },
+  "handbags-pedestal": { ar: "منصة الحقائب الفاخرة", fr: "Sacs sur Piédestal", en: "Handbags Pedestal" },
+  "eyewear-one-frame": { ar: "نظارات ون فريم", fr: "Eyewear One Frame", en: "Eyewear One Frame" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";
@@ -176,6 +188,29 @@ export function getUnifiedTemplatesCatalog(): UnifiedCatalogEntry[] {
     });
   }
 
+  for (const themeId of STOREFRONT_THEMES) {
+    const meta = STOREFRONT_THEME_REGISTRY[themeId];
+    const linkedNiches = BASE_THEME_LINKED_NICHES[themeId];
+    const primaryNiche = linkedNiches[0] ?? "general";
+    const recommendedTemplate = NICHE_RECOMMENDED_TEMPLATES[primaryNiche]?.[0] ?? "auto_motion";
+
+    entries.push({
+      id: `theme:${themeId}`,
+      kind: "theme",
+      key: themeId,
+      title: meta.name,
+      description: meta.description,
+      linkedNiches,
+      linkedTemplate: recommendedTemplate,
+      swatches: BASE_THEME_PALETTES[themeId],
+      optionSchema: NICHE_OPTION_SCHEMAS[primaryNiche],
+      motionBadge: meta.motionBadge,
+      motionComponent: meta.motionComponent,
+      stagePreset: BASE_THEME_STAGE_PRESET[themeId],
+      previewQuery: `?theme=${encodeURIComponent(themeId)}`,
+    });
+  }
+
   for (const nicheKey of NICHE_PRESET_KEYS) {
     const preset = NICHE_DESIGN_PRESETS[nicheKey];
     const recommendedTemplates = NICHE_RECOMMENDED_TEMPLATES[nicheKey];
@@ -200,29 +235,6 @@ export function getUnifiedTemplatesCatalog(): UnifiedCatalogEntry[] {
       motionComponent: preset.motionComponent,
       stagePreset: templateMeta.stagePreset,
       previewQuery: `?niche=${encodeURIComponent(nicheKey)}`,
-    });
-  }
-
-  for (const themeId of STOREFRONT_THEMES) {
-    const meta = STOREFRONT_THEME_REGISTRY[themeId];
-    const linkedNiches = BASE_THEME_LINKED_NICHES[themeId];
-    const primaryNiche = linkedNiches[0] ?? "general";
-    const recommendedTemplate = NICHE_RECOMMENDED_TEMPLATES[primaryNiche]?.[0] ?? "auto_motion";
-
-    entries.push({
-      id: `theme:${themeId}`,
-      kind: "theme",
-      key: themeId,
-      title: meta.name,
-      description: meta.description,
-      linkedNiches,
-      linkedTemplate: recommendedTemplate,
-      swatches: BASE_THEME_PALETTES[themeId],
-      optionSchema: NICHE_OPTION_SCHEMAS[primaryNiche],
-      motionBadge: meta.motionBadge,
-      motionComponent: meta.motionComponent,
-      stagePreset: BASE_THEME_STAGE_PRESET[themeId],
-      previewQuery: `?theme=${encodeURIComponent(themeId)}`,
     });
   }
 
