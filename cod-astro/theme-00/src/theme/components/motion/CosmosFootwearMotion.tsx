@@ -7,9 +7,9 @@ import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
 import { arCosmosFootwearMotion } from "@/theme/content/ar/cosmos-footwear-motion";
 import {
-  COSMOS_FOOTWEAR_SPRING,
-  COSMOS_FOOTWEAR_VIEWPORT,
-  createCosmosFootwearVariants,
+  COSMOS_TRANSITION,
+  COSMOS_VIEWPORT,
+  createCosmosCardVariants,
 } from "./cosmos-footwear.motion";
 
 export interface CosmosFootwearVariantItem {
@@ -106,7 +106,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
   scarcityOffer = null,
 }) => {
   const reduceMotion = useReducedMotion() ?? false;
-  const stageVariants = useMemo(() => createCosmosFootwearVariants(reduceMotion), [reduceMotion]);
+  const stageVariants = useMemo(() => createCosmosCardVariants(reduceMotion), [reduceMotion]);
 
   const c = useMemo(
     () => ({ ...arOffers, ...arOrderForm, ...arCosmosFootwearMotion, ...content }),
@@ -320,16 +320,16 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
       data-cosmos-footwear-stage="true"
       className="w-full max-w-full overflow-x-clip font-sans touch-manipulation"
       style={{
-        background: "var(--cf-bg-canvas)",
-        color: "var(--cf-ink-primary)",
+        background: "var(--cosmos-bg-canvas)",
+        color: "var(--cosmos-ink-primary)",
       }}
     >
       {/* Promotional Announcement Bar */}
       <div
         className="w-full px-4 py-2 text-center text-xs font-semibold tracking-wide"
         style={{
-          background: "var(--cf-accent-primary)",
-          color: "var(--cf-accent-fg)",
+          background: "var(--cosmos-accent-primary)",
+          color: "var(--cosmos-accent-fg)",
         }}
       >
         {c.cfAnnouncementText}
@@ -337,11 +337,11 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
 
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-5 sm:py-7 space-y-6">
         {/* Top Navigation: Store Identity, Search, Favorites, Bag */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: "var(--cf-border-hairline)" }}>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: "var(--cosmos-border-hairline)" }}>
           <a
             href={homeHref}
             className="text-lg sm:text-xl font-black tracking-tight truncate"
-            style={{ color: "var(--cf-ink-primary)" }}
+            style={{ color: "var(--cosmos-ink-primary)" }}
           >
             {storeName}
           </a>
@@ -360,9 +360,9 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                 aria-label={c.cfSearchPlaceholder}
                 className="w-full rounded-full border py-1.5 ps-8 pe-3 text-xs outline-none"
                 style={{
-                  background: "var(--cf-surface-card)",
-                  borderColor: "var(--cf-border-hairline)",
-                  color: "var(--cf-ink-primary)",
+                  background: "var(--cosmos-surface-card)",
+                  borderColor: "var(--cosmos-border-hairline)",
+                  color: "var(--cosmos-ink-primary)",
                 }}
               />
             </div>
@@ -373,8 +373,8 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
               aria-label={c.cfFavoritesLabel}
               className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
               style={{
-                background: "var(--cf-surface-card)",
-                borderColor: "var(--cf-border-hairline)",
+                background: "var(--cosmos-surface-card)",
+                borderColor: "var(--cosmos-border-hairline)",
               }}
             >
               <Heart
@@ -390,8 +390,8 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
               aria-label={c.cfBagLabel}
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold"
               style={{
-                background: "var(--cf-accent-primary)",
-                color: "var(--cf-accent-fg)",
+                background: "var(--cosmos-accent-primary)",
+                color: "var(--cosmos-accent-fg)",
               }}
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
@@ -428,9 +428,9 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
             aria-label={c.cfSortNewest}
             className="rounded-full border px-3 py-1.5 text-xs font-semibold outline-none"
             style={{
-              background: "var(--cf-surface-card)",
-              borderColor: "var(--cf-border-hairline)",
-              color: "var(--cf-ink-primary)",
+              background: "var(--cosmos-surface-card)",
+              borderColor: "var(--cosmos-border-hairline)",
+              color: "var(--cosmos-ink-primary)",
             }}
           >
             <option value="newest">{c.cfSortNewest}</option>
@@ -451,20 +451,20 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   initial="initial"
                   whileInView="animate"
                   exit="exit"
-                  viewport={COSMOS_FOOTWEAR_VIEWPORT}
+                  viewport={COSMOS_VIEWPORT}
                   className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border p-4"
                   style={{
-                    background: "var(--cf-surface-card)",
-                    borderColor: "var(--cf-border-hairline)",
-                    borderRadius: "var(--cf-radius-card)",
-                    minHeight: "var(--cf-stage-min-h)",
+                    background: "var(--cosmos-surface-card)",
+                    borderColor: "var(--cosmos-border-hairline)",
+                    borderRadius: "var(--cosmos-radius-card)",
+                    minHeight: "var(--cosmos-stage-min-h)",
                   }}
                 >
                   {currentImage && (
                     <img
                       src={currentImage}
                       alt={primary.name}
-                      className="cf-footwear-image"
+                      className="cosmos-product-image"
                       loading="eager"
                     />
                   )}
@@ -483,16 +483,16 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                         aria-pressed={selected}
                         className="h-16 w-16 overflow-hidden rounded-xl border p-1"
                         style={{
-                          background: "var(--cf-surface-card)",
+                          background: "var(--cosmos-surface-card)",
                           borderColor: selected
-                            ? "var(--cf-accent-primary)"
-                            : "var(--cf-border-hairline)",
+                            ? "var(--cosmos-accent-primary)"
+                            : "var(--cosmos-border-hairline)",
                         }}
                       >
                         <img
                           src={img}
                           alt={primary.name}
-                          className="cf-footwear-image"
+                          className="cosmos-product-image"
                           loading="lazy"
                         />
                       </button>
@@ -506,13 +506,13 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={COSMOS_FOOTWEAR_VIEWPORT}
-              transition={COSMOS_FOOTWEAR_SPRING}
+              viewport={COSMOS_VIEWPORT}
+              transition={COSMOS_TRANSITION}
               className="lg:col-span-5 min-w-0 border p-5 sm:p-6 space-y-5"
               style={{
-                background: "var(--cf-surface-card)",
-                borderColor: "var(--cf-border-hairline)",
-                borderRadius: "var(--cf-radius-card)",
+                background: "var(--cosmos-surface-card)",
+                borderColor: "var(--cosmos-border-hairline)",
+                borderRadius: "var(--cosmos-radius-card)",
               }}
             >
               <div className="space-y-2">
@@ -520,8 +520,8 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   <span
                     className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
                     style={{
-                      borderColor: "var(--cf-border-hairline)",
-                      color: "var(--cf-ink-muted)",
+                      borderColor: "var(--cosmos-border-hairline)",
+                      color: "var(--cosmos-ink-secondary)",
                     }}
                   >
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -530,7 +530,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   {scarcityOffer?.enabled && (
                     <span
                       className="text-xs font-bold"
-                      style={{ color: "var(--cf-accent-sale)" }}
+                      style={{ color: "var(--cosmos-accent-secondary)" }}
                     >
                       {c.cfScarcityBadge}
                     </span>
@@ -548,7 +548,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   {typeof comparePrice === "number" && comparePrice > unitPrice && (
                     <span
                       className="text-sm line-through"
-                      style={{ color: "var(--cf-ink-muted)" }}
+                      style={{ color: "var(--cosmos-ink-secondary)" }}
                       dir="ltr"
                     >
                       {formatAmount(comparePrice, currency)}
@@ -624,8 +624,8 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                         className="flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold"
                         style={{
                           borderColor: active
-                            ? "var(--cf-accent-primary)"
-                            : "var(--cf-border-hairline)",
+                            ? "var(--cosmos-accent-primary)"
+                            : "var(--cosmos-border-hairline)",
                         }}
                       >
                         <span>{tier.label || `x${tier.quantity}`}</span>
@@ -643,8 +643,8 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   onClick={handleAddToBag}
                   className="flex-1 min-w-[180px] rounded-full py-3 px-5 text-xs font-black uppercase tracking-wider disabled:opacity-50"
                   style={{
-                    background: "var(--cf-accent-primary)",
-                    color: "var(--cf-accent-fg)",
+                    background: "var(--cosmos-accent-primary)",
+                    color: "var(--cosmos-accent-fg)",
                   }}
                 >
                   {isInStock ? c.cfAddToBagLabel : c.cfOutOfStockLabel}
@@ -652,7 +652,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                 <a
                   href={catalogHref}
                   className="rounded-full border px-4 py-3 text-xs font-bold"
-                  style={{ borderColor: "var(--cf-border-hairline)" }}
+                  style={{ borderColor: "var(--cosmos-border-hairline)" }}
                 >
                   {c.cfAllCategoriesLabel}
                 </a>
@@ -667,9 +667,9 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
             <div
               className="rounded-2xl border p-8 text-center text-sm"
               style={{
-                background: "var(--cf-surface-card)",
-                borderColor: "var(--cf-border-hairline)",
-                color: "var(--cf-ink-muted)",
+                background: "var(--cosmos-surface-card)",
+                borderColor: "var(--cosmos-border-hairline)",
+                color: "var(--cosmos-ink-secondary)",
               }}
             >
               {c.cfEmptyCatalogLabel}
@@ -681,23 +681,23 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   key={item.id}
                   className="group flex flex-col overflow-hidden border p-2.5"
                   style={{
-                    background: "var(--cf-surface-card)",
-                    borderColor: "var(--cf-border-hairline)",
-                    borderRadius: "var(--cf-radius-card)",
+                    background: "var(--cosmos-surface-card)",
+                    borderColor: "var(--cosmos-border-hairline)",
+                    borderRadius: "var(--cosmos-radius-card)",
                   }}
                 >
                   <div
                     className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border"
                     style={{
-                      background: "var(--cf-surface-muted)",
-                      borderColor: "var(--cf-border-hairline)",
+                      background: "var(--cosmos-surface-subtle)",
+                      borderColor: "var(--cosmos-border-hairline)",
                     }}
                   >
                     {item.image && (
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="cf-footwear-image"
+                        className="cosmos-product-image"
                         loading="lazy"
                       />
                     )}
@@ -706,7 +706,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                     <a
                       href={item.href ?? "#"}
                       className="line-clamp-2 text-xs font-bold"
-                      style={{ color: "var(--cf-ink-primary)" }}
+                      style={{ color: "var(--cosmos-ink-primary)" }}
                     >
                       {item.name}
                     </a>
@@ -748,17 +748,17 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
               initial={reduceMotion ? { opacity: 1 } : { x: isRTL ? "-100%" : "100%" }}
               animate={{ x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { x: isRTL ? "-100%" : "100%" }}
-              transition={COSMOS_FOOTWEAR_SPRING}
+              transition={COSMOS_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               className="flex h-full w-full max-w-md flex-col justify-between p-5 shadow-2xl"
               style={{
-                background: "var(--cf-surface-card)",
-                color: "var(--cf-ink-primary)",
+                background: "var(--cosmos-surface-card)",
+                color: "var(--cosmos-ink-primary)",
               }}
             >
               <div
                 className="flex items-center justify-between border-b pb-4"
-                style={{ borderColor: "var(--cf-border-hairline)" }}
+                style={{ borderColor: "var(--cosmos-border-hairline)" }}
               >
                 <h2 className="text-base font-black">{c.cfBagLabel}</h2>
                 <button
@@ -766,7 +766,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   onClick={() => setBagOpen(false)}
                   aria-label={c.cfCloseBagLabel}
                   className="rounded-full border p-1.5"
-                  style={{ borderColor: "var(--cf-border-hairline)" }}
+                  style={{ borderColor: "var(--cosmos-border-hairline)" }}
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -780,7 +780,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                     <div
                       key={`${item.id}-${item.size}-${item.shade}-${idx}`}
                       className="flex items-center justify-between gap-3 rounded-xl border p-3"
-                      style={{ borderColor: "var(--cf-border-hairline)" }}
+                      style={{ borderColor: "var(--cosmos-border-hairline)" }}
                     >
                       <div className="min-w-0">
                         <p className="text-xs font-bold truncate">{item.name}</p>
@@ -802,7 +802,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                           }
                           aria-label="-"
                           className="rounded-full border p-1"
-                          style={{ borderColor: "var(--cf-border-hairline)" }}
+                          style={{ borderColor: "var(--cosmos-border-hairline)" }}
                         >
                           <Minus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -820,7 +820,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                           }
                           aria-label="+"
                           className="rounded-full border p-1"
-                          style={{ borderColor: "var(--cf-border-hairline)" }}
+                          style={{ borderColor: "var(--cosmos-border-hairline)" }}
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -832,7 +832,7 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
 
               <div
                 className="border-t pt-4 space-y-3"
-                style={{ borderColor: "var(--cf-border-hairline)" }}
+                style={{ borderColor: "var(--cosmos-border-hairline)" }}
               >
                 <div className="flex items-center justify-between text-sm font-bold">
                   <span>{c.totalLabel ?? c.cfBagLabel}</span>
@@ -843,8 +843,8 @@ export const CosmosFootwearMotion: React.FC<CosmosFootwearMotionProps> = ({
                   onClick={() => setBagOpen(false)}
                   className="block w-full rounded-full py-3 text-center text-xs font-black uppercase tracking-wider"
                   style={{
-                    background: "var(--cf-accent-primary)",
-                    color: "var(--cf-accent-fg)",
+                    background: "var(--cosmos-accent-primary)",
+                    color: "var(--cosmos-accent-fg)",
                   }}
                 >
                   {c.cfAddToBagLabel}

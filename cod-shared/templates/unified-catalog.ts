@@ -22,7 +22,7 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
-export type CosmosFootwearCategory =
+export type CosmosFootwearNavKey =
   | "men"
   | "women"
   | "kids"
@@ -37,14 +37,17 @@ export interface CosmosFootwearConfig {
   id: "cosmos-footwear";
   name: string;
   tier: "modern";
-  layout: "premium-footwear-storefront";
+  layout: "footwear-editorial-storefront";
   features: {
-    storeScopedCatalogOnly: true;
     announcementBar: boolean;
-    megaMenuCategories: CosmosFootwearCategory[];
-    searchSortFilter: boolean;
-    favoritesAndBagDrawer: boolean;
-    variantColorAndSizeStock: boolean;
+    megaMenuCategories: CosmosFootwearNavKey[];
+    heroAndFeaturedCollections: boolean;
+    newArrivalsBestSellersDiscounted: boolean;
+    productDetailsGalleryAndStock: boolean;
+    searchFilterSortAndFavorites: boolean;
+    liveStoreCustomizationAndPreview: boolean;
+    usesExistingPlatformModelsAndOrders: true;
+    noHardcodedDemoProducts: true;
     quantityBundles: "inherit" | "custom" | "disabled";
     scarcityIndicator: boolean;
     cod69Wilayas: true;
@@ -59,9 +62,8 @@ export const COSMOS_FOOTWEAR_TEMPLATE: CosmosFootwearConfig = {
   id: "cosmos-footwear",
   name: "COSMOS — Premium Footwear",
   tier: "modern",
-  layout: "premium-footwear-storefront",
+  layout: "footwear-editorial-storefront",
   features: {
-    storeScopedCatalogOnly: true,
     announcementBar: true,
     megaMenuCategories: [
       "men",
@@ -74,9 +76,13 @@ export const COSMOS_FOOTWEAR_TEMPLATE: CosmosFootwearConfig = {
       "new-arrivals",
       "sale",
     ],
-    searchSortFilter: true,
-    favoritesAndBagDrawer: true,
-    variantColorAndSizeStock: true,
+    heroAndFeaturedCollections: true,
+    newArrivalsBestSellersDiscounted: true,
+    productDetailsGalleryAndStock: true,
+    searchFilterSortAndFavorites: true,
+    liveStoreCustomizationAndPreview: true,
+    usesExistingPlatformModelsAndOrders: true,
+    noHardcodedDemoProducts: true,
     quantityBundles: "inherit",
     scarcityIndicator: true,
     cod69Wilayas: true,

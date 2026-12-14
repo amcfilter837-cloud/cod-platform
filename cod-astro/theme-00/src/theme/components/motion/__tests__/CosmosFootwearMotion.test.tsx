@@ -89,7 +89,7 @@ describe("CosmosFootwearMotion store-scoped footwear & 69-Wilaya COD storefront"
     );
 
     expect(html).toContain('data-template="cosmos-footwear"');
-    expect(html).toContain("cf-footwear-image");
+    expect(html).toContain("cosmos-product-image");
     expect(html).toContain("overflow-x-clip");
     expect(html).toContain("min-w-0");
     expect(html).toContain("MY FOOTWEAR STORE");

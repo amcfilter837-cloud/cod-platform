@@ -1,8 +1,12 @@
 export interface CosmosFootwearContent {
-  brandName: string;
-  announcementText: string;
-  searchPlaceholder: string;
-  allCategoriesLabel: string;
+  brandFallbackName: string;
+  announcementFallback: string;
+  header: {
+    searchPlaceholder: string;
+    accountLabel: string;
+    favoritesLabel: string;
+    cartLabel: string;
+  };
   megaMenu: {
     men: string;
     women: string;
@@ -14,23 +18,23 @@ export interface CosmosFootwearContent {
     newArrivals: string;
     sale: string;
   };
-  sort: {
-    newest: string;
-    priceAsc: string;
-    priceDesc: string;
+  sections: {
+    featuredCollectionsTitle: string;
+    newArrivalsTitle: string;
+    bestSellersTitle: string;
+    discountedTitle: string;
+    seasonalCollectionsTitle: string;
   };
-  actions: {
-    favoritesLabel: string;
-    bagLabel: string;
-    addToBagLabel: string;
-    closeBagLabel: string;
-    bagEmptyLabel: string;
+  product: {
+    colorLabel: string;
+    sizeLabel: string;
     inStockLabel: string;
     outOfStockLabel: string;
+    addToCartLabel: string;
+    favoriteToggleLabel: string;
+    sortLabel: string;
+    filterResetLabel: string;
     scarcityBadge: string;
-    sizeLabel: string;
-    colorLabel: string;
-    emptyCatalogLabel: string;
   };
   bundles: {
     title: string;
