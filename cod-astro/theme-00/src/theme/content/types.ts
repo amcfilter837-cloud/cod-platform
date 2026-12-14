@@ -48,6 +48,7 @@ import type { MuseSalonMotionStrings } from "./types/muse-salon-motion";
 import type { NarsSingleScreenMotionStrings } from "./types/nars-single-screen-motion";
 import type { Streetwear3dSliderMotionStrings } from "./types/streetwear-3d-slider-motion";
 import type { CosmosFootwearMotionStrings } from "./types/cosmos-footwear-motion";
+import type { BrumeSkincareMotionStrings } from "./types/brume-skincare-motion";
 
 export type StoreFrontContent = HomeStrings &
   LayoutStrings &
@@ -89,4 +90,5 @@ export type StoreFrontContent = HomeStrings &
   MuseSalonMotionStrings &
   NarsSingleScreenMotionStrings &
   Streetwear3dSliderMotionStrings &
-  CosmosFootwearMotionStrings;
+  CosmosFootwearMotionStrings &
+  BrumeSkincareMotionStrings;

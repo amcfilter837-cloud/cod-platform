@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
+  "brume-skincare",
   "cosmos-footwear",
   "streetwear-3d-slider",
   "maison-bento",
@@ -524,6 +525,20 @@ export const NICHE_OPTION_SCHEMAS: Record<NichePresetKey, NicheOptionSchema> = {
       isSwatch: true,
     },
     relevantKinds: ["size", "color", "edition"],
+    showQuickSelectOnCard: true,
+  },
+  "brume-skincare": {
+    primary: {
+      kind: "volume",
+      labels: { ar: "الحجم", fr: "Contenance", en: "Volume" },
+      defaultValues: ["30 ml", "50 ml", "100 ml", "150 ml"],
+    },
+    secondary: {
+      kind: "edition",
+      labels: { ar: "النوع", fr: "Formule", en: "Formula" },
+      defaultValues: ["Serum", "Cream", "Cleanser", "Moisturizer", "Oil", "Lotion"],
+    },
+    relevantKinds: ["volume", "edition", "finish"],
     showQuickSelectOnCard: true,
   },
   "cosmos-footwear": {
@@ -1112,6 +1127,22 @@ export const NICHE_BASE_PRESETS: Record<NichePresetKey, Omit<NichePreset, "optio
     heroStyle: "editorial-split",
     motionTemplate: "cosmos_footwear",
   },
+  "brume-skincare": {
+    key: "brume-skincare",
+    isDark: false,
+    bg: "#F6E7B4",
+    surface: "#FFFDF8",
+    ink: "#2F1E18",
+    muted: "#5E4B42",
+    accent: "#2F1E18",
+    accentFg: "#FFFDF8",
+    accentSecondary: "#6B705C",
+    border: "rgba(47, 30, 24, 0.16)",
+    radius: "999px",
+    cardAspect: "4 / 5",
+    heroStyle: "editorial-split",
+    motionTemplate: "brume_skincare",
+  },
 };
 
 export const NICHE_PRESETS: Record<NichePresetKey, NichePreset> = Object.fromEntries(
@@ -1309,6 +1340,9 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   streetwear_3d_slider: "streetwear-3d-slider",
   "cosmos-footwear": "cosmos-footwear",
   cosmos_footwear: "cosmos-footwear",
+  "brume-skincare": "brume-skincare",
+  brume_skincare: "brume-skincare",
+  brume: "brume-skincare",
   editorial: "general",
   editorial_general: "general",
   editorial_showcase: "general",
@@ -1335,6 +1369,7 @@ export function resolveNichePresetKey(input?: string | null): NichePresetKey {
   if (/atelier[-_\s]?editorial|\batelier\b/i.test(normalized)) return "atelier-editorial";
   if (/muse[-_\s]?salon|\bmuse\b/i.test(normalized)) return "muse-salon";
   if (/nars[-_\s]?single[-_\s]?screen/i.test(normalized)) return "nars-single-screen";
+  if (/brume[-_\s]?skincare|\bbrume\b/i.test(normalized)) return "brume-skincare";
   if (/cosmos[-_\s]?footwear/i.test(normalized)) return "cosmos-footwear";
   if (/streetwear[-_\s]?3d[-_\s]?slider/i.test(normalized)) return "streetwear-3d-slider";
   if (/streetwear[-_\s]?3d/i.test(normalized)) return "streetwear-3d";

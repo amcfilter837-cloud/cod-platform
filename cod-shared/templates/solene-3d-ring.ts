@@ -7,6 +7,7 @@ import {
 export const SOLENE_TEMPLATE_SLUG = "solene-3d-ring-lookbook" as const;
 
 export const STOREFRONT_TEMPLATES = [
+  "brume_skincare",
   "cosmos_footwear",
   "streetwear_3d_slider",
   "maison_bento",
@@ -63,6 +64,7 @@ export type ProductImageStagePreset =
   | "streetwear-3d"
   | "streetwear-3d-slider"
   | "cosmos-footwear"
+  | "brume-skincare"
   | "forme-hoodies"
   | "handbags-pedestal"
   | "eyewear-one-frame"
@@ -274,6 +276,25 @@ export const STOREFRONT_TEMPLATE_REGISTRY: Record<StorefrontTemplateKey, Storefr
     motionComponent: "NarsAtelierMotion",
     motionBadge: FRAMER_MOTION_BADGE,
   },
+  brume_skincare: {
+    key: "brume_skincare",
+    previewParam: "brume-skincare",
+    stagePreset: "brume-skincare",
+    label: {
+      ar: "بروم — العناية الفاخرة بالبشرة",
+      fr: "BRUME — Soins de la Peau",
+      en: "BRUME — Luxury Skincare",
+    },
+    description: {
+      ar: "واجهة عناية بالبشرة فاخرة لستة مستحضرات بخلفيات جوية متغيرة، شريط مصغرات سفلي مع تشغيل/إيقاف، درج سلة مع شريط التوصيل المجاني، وأقسام تحريرية مع COD لـ 69 ولاية.",
+      fr: "Boutique soins du visage éditoriale à 6 soins, arrière-plans atmosphériques, lecture/pause, tiroir panier avec seuil livraison gratuite et COD 69 wilayas.",
+      en: "Editorial skincare storefront for 6 ritual slots with atmospheric palettes, play/pause carousel, slide-out bag with free-delivery threshold, and 69-Wilaya COD.",
+    },
+    direction: { ar: "rtl", fr: "ltr", en: "ltr" },
+    motionEnabled: true,
+    motionComponent: "BrumeSkincareMotion",
+    motionBadge: FRAMER_MOTION_BADGE,
+  },
   cosmos_footwear: {
     key: "cosmos_footwear",
     previewParam: "cosmos-footwear",
@@ -479,6 +500,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "dropso-editorial-dtc" || value === "dropso") return "dropso_editorial_dtc";
   if (value === "maison-bento" || value === "maison") return "maison_bento";
   if (value === "nars-atelier" || value === "nars" || value === "beauty") return "nars_atelier";
+  if (value === "brume-skincare" || value === "brume_skincare" || value === "brume") return "brume_skincare";
   if (value === "cosmos-footwear" || value === "cosmos_footwear") return "cosmos_footwear";
   if (value === "streetwear-3d-slider" || value === "streetwear_3d_slider") return "streetwear_3d_slider";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";

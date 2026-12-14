@@ -323,6 +323,13 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   ) {
     return "cosmos_footwear";
   }
+  if (
+    v === "brume-skincare" ||
+    v === "brume_skincare" ||
+    v === "brume"
+  ) {
+    return "brume_skincare";
+  }
   return null;
 }
 
@@ -348,6 +355,9 @@ function matchNicheFromKeywords(text: string): NicheMotionTemplate | null {
   }
   if (/muse[-_\s]?salon/i.test(text)) {
     return "muse_salon";
+  }
+  if (/brume[-_\s]?skincare|\bbrume\b/i.test(text)) {
+    return "brume_skincare";
   }
   if (/cosmos[-_\s]?footwear/i.test(text)) {
     return "cosmos_footwear";
@@ -458,7 +468,8 @@ export function resolveMotionTemplateKey(params: {
       fromTemplate === "muse_salon" ||
       fromTemplate === "nars_single_screen" ||
       fromTemplate === "streetwear_3d_slider" ||
-      fromTemplate === "cosmos_footwear") &&
+      fromTemplate === "cosmos_footwear" ||
+      fromTemplate === "brume_skincare") &&
     fromTemplate &&
     fromTemplate !== "editorial"
   ) {
@@ -740,7 +751,7 @@ export function buildMotionPayload(params: {
     };
   }
 
-  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "streetwear_3d_slider" || template === "cosmos_footwear" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
+  if (template === "maison_bento" || template === "nars_atelier" || template === "streetwear_3d" || template === "streetwear_3d_slider" || template === "cosmos_footwear" || template === "brume_skincare" || template === "forme_hoodies" || template === "handbags_pedestal" || template === "eyewear_one_frame" || template === "sole_bento" || template === "atelier_editorial" || template === "muse_salon" || template === "nars_single_screen") {
     const view = primaryProduct ? getProductView(primaryProduct as ProductDetail) : null;
     const nichePreset = resolveStoreNichePreset(url, config);
     const filteredOptions = primaryProduct

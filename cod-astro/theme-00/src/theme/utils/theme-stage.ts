@@ -2,6 +2,7 @@ import type { StoreConfig } from "@wocart/storefront";
 import { resolveEffectiveTemplate } from "@/theme/utils/motion-surface";
 
 export const THEME_LAYOUT_KEYS = [
+  "brume-skincare",
   "cosmos-footwear",
   "streetwear-3d-slider",
   "maison-bento",
@@ -43,7 +44,8 @@ export type ProductStagePreset =
   | "muse-salon"
   | "nars-single-screen"
   | "streetwear-3d-slider"
-  | "cosmos-footwear";
+  | "cosmos-footwear"
+  | "brume-skincare";
 
 export interface ThemeStageVars {
   bg: string;
@@ -144,6 +146,9 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   streetwear_3d_slider: "streetwear-3d-slider",
   "cosmos-footwear": "cosmos-footwear",
   cosmos_footwear: "cosmos-footwear",
+  "brume-skincare": "brume-skincare",
+  brume_skincare: "brume-skincare",
+  brume: "brume-skincare",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",
 };
@@ -472,6 +477,23 @@ export const THEME_LAYOUT_PRESETS: Record<ThemeLayoutKey, ThemeLayoutPreset> = {
       accent: "#141414",
     },
   },
+  "brume-skincare": {
+    layoutKey: "brume-skincare",
+    stagePreset: "brume-skincare",
+    isDark: false,
+    cardAspect: "4 / 5",
+    galleryShape: "portrait",
+    stageVars: {
+      bg: "#F6E7B4",
+      surface: "#FFFDF8",
+      border: "rgba(47, 30, 24, 0.16)",
+      spotlight: "#FBF7EE",
+      frameRadius: "24px",
+      frameShadow: "none",
+      ink: "#2F1E18",
+      accent: "#2F1E18",
+    },
+  },
   auto_motion: {
     layoutKey: "auto_motion",
     stagePreset: "dtc-minimal",
@@ -516,7 +538,7 @@ export function resolveStoreThemeLayout(
     const cfg = config as StoreConfig & { storeSector?: string };
     const nicheCandidate = url.searchParams.get("niche") ?? cfg.storeSector;
     const nicheLayoutKey = nicheCandidate ? resolveThemeLayoutKey(nicheCandidate) : null;
-    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "streetwear-3d-slider" || nicheLayoutKey === "cosmos-footwear" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame" || nicheLayoutKey === "sole-bento" || nicheLayoutKey === "atelier-editorial" || nicheLayoutKey === "muse-salon" || nicheLayoutKey === "nars-single-screen") {
+    if (nicheLayoutKey === "nars-atelier" || nicheLayoutKey === "streetwear-3d" || nicheLayoutKey === "streetwear-3d-slider" || nicheLayoutKey === "cosmos-footwear" || nicheLayoutKey === "brume-skincare" || nicheLayoutKey === "forme-hoodies" || nicheLayoutKey === "handbags-pedestal" || nicheLayoutKey === "eyewear-one-frame" || nicheLayoutKey === "sole-bento" || nicheLayoutKey === "atelier-editorial" || nicheLayoutKey === "muse-salon" || nicheLayoutKey === "nars-single-screen") {
       return THEME_LAYOUT_PRESETS[nicheLayoutKey];
     }
   }

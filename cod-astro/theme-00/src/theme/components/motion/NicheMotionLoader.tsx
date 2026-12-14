@@ -27,6 +27,7 @@ const MuseSalonMotion = lazy(() => import("./MuseSalonMotion"));
 const NarsSingleScreenMotion = lazy(() => import("./NarsSingleScreenMotion"));
 const Streetwear3dSliderMotion = lazy(() => import("./Streetwear3dSliderMotion"));
 const CosmosFootwearMotion = lazy(() => import("./CosmosFootwearMotion"));
+const BrumeSkincareMotion = lazy(() => import("./BrumeSkincareMotion"));
 const MotionShowcase = lazy(() => import("./MotionShowcase"));
 
 export type NicheMotionTemplate =
@@ -62,7 +63,8 @@ export type NicheMotionTemplate =
   | "muse_salon"
   | "nars_single_screen"
   | "streetwear_3d_slider"
-  | "cosmos_footwear";
+  | "cosmos_footwear"
+  | "brume_skincare";
 
 export interface NicheMotionLoaderProps {
   template: NicheMotionTemplate;
@@ -260,6 +262,20 @@ export default function NicheMotionLoader({
         )}
         {template === "cosmos_footwear" && (
           <CosmosFootwearMotion
+            isRTL={isRTL}
+            content={content}
+            currency={currency}
+            product={(payload.product as never) ?? null}
+            products={(payload.products as never[]) ?? []}
+            storeName={String(payload.storeName ?? "")}
+            homeHref={String(payload.homeHref ?? "/")}
+            catalogHref={String(payload.catalogHref ?? "/products")}
+            quantityBundles={(payload.quantityBundles as never) ?? null}
+            scarcityOffer={(payload.scarcityOffer as never) ?? null}
+          />
+        )}
+        {template === "brume_skincare" && (
+          <BrumeSkincareMotion
             isRTL={isRTL}
             content={content}
             currency={currency}

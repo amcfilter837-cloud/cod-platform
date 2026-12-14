@@ -2876,6 +2876,7 @@ export const storeSettings = sqliteTable("store_settings", {
       "nars_single_screen",
       "streetwear_3d_slider",
       "cosmos_footwear",
+      "brume_skincare",
     ],
   }).notNull().default("auto_motion"),
   storeSector: text("store_sector").notNull().default("apparel"),

@@ -44,6 +44,7 @@ import { arMuseSalonMotion } from "./muse-salon-motion";
 import { arNarsSingleScreenMotion } from "./nars-single-screen-motion";
 import { arStreetwear3dSliderMotion } from "./streetwear-3d-slider-motion";
 import { arCosmosFootwearMotion } from "./cosmos-footwear-motion";
+import { arBrumeSkincareMotion } from "./brume-skincare-motion";
 
 export const ar: StoreFrontContent = {
   ...arHome,
@@ -87,4 +88,5 @@ export const ar: StoreFrontContent = {
   ...arNarsSingleScreenMotion,
   ...arStreetwear3dSliderMotion,
   ...arCosmosFootwearMotion,
+  ...arBrumeSkincareMotion,
 };

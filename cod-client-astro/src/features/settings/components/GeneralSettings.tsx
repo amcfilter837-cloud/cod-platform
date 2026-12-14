@@ -146,6 +146,12 @@ const TEMPLATE_VISUALS: Record<
     accent: "#B45309",
     badgeText: "COSMOS",
   },
+  brume_skincare: {
+    previewParam: "brume-skincare",
+    gradient: "from-[#F6E7B4] via-[#DCEAF5] to-[#3B241B]",
+    accent: "#3B241B",
+    badgeText: "BRUME",
+  },
 };
 
 /** Who the store is, wherever it shows: its name, its logo, its theme, how it writes prices, and its address on the web. */

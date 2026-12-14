@@ -22,6 +22,69 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export type BrumeSkincareSlot =
+  | "face-serum"
+  | "face-cream"
+  | "cleanser"
+  | "face-moisturizer"
+  | "facial-oil"
+  | "body-lotion";
+
+export interface BrumeSkincareConfig {
+  id: "brume-skincare";
+  name: string;
+  tier: "modern";
+  layout: "editorial-skincare-showcase";
+  features: {
+    sixSkincareSlots: BrumeSkincareSlot[];
+    atmosphericColorwayBackgrounds: boolean;
+    playPauseToggle: boolean;
+    touchMouseKeyboardNav: boolean;
+    ingredientPills: boolean;
+    slideOutBagWithFreeDeliveryThreshold: boolean;
+    explicitDemoCheckoutLabel: boolean;
+    editorialSections: Array<"philosophy" | "ingredients" | "routine" | "collections" | "product-info">;
+    quantityBundles: "inherit" | "custom" | "disabled";
+    scarcityIndicator: boolean;
+    cod69Wilayas: true;
+    shippingModes: Array<"domicile" | "stop-desk">;
+    currency: "DZD";
+    priceDirection: "ltr";
+    floatingQuickBarBottomLeft: true;
+  };
+}
+
+export const BRUME_SKINCARE_TEMPLATE: BrumeSkincareConfig = {
+  id: "brume-skincare",
+  name: "BRUME — Luxury Skincare",
+  tier: "modern",
+  layout: "editorial-skincare-showcase",
+  features: {
+    sixSkincareSlots: [
+      "face-serum",
+      "face-cream",
+      "cleanser",
+      "face-moisturizer",
+      "facial-oil",
+      "body-lotion",
+    ],
+    atmosphericColorwayBackgrounds: true,
+    playPauseToggle: true,
+    touchMouseKeyboardNav: true,
+    ingredientPills: true,
+    slideOutBagWithFreeDeliveryThreshold: true,
+    explicitDemoCheckoutLabel: true,
+    editorialSections: ["philosophy", "ingredients", "routine", "collections", "product-info"],
+    quantityBundles: "inherit",
+    scarcityIndicator: true,
+    cod69Wilayas: true,
+    shippingModes: ["domicile", "stop-desk"],
+    currency: "DZD",
+    priceDirection: "ltr",
+    floatingQuickBarBottomLeft: true,
+  },
+};
+
 export type CosmosFootwearNavKey =
   | "men"
   | "women"
@@ -420,8 +483,8 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   gaming: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
   "home-decor": ["vitrine_360_showroom", "auto_motion", "cosmos_boutique"],
   fitness: ["urban_studio_editorial", "dropso_editorial_dtc", "auto_motion"],
-  wellness: ["muse_salon", "dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
-  cosmetics: ["nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  wellness: ["brume_skincare", "muse_salon", "dropso_editorial_dtc", "auto_motion", "cosmos_boutique"],
+  cosmetics: ["brume_skincare", "nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   watches: ["solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   eyewear: ["eyewear_one_frame", "solene_3d_ring", "vitrine_360_showroom", "auto_motion"],
   kids: ["auto_motion", "cosmos_boutique"],
@@ -432,7 +495,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   trousseau: ["velvetica_dark_lookbook", "hale_editorial_tryon", "auto_motion"],
   bridal: ["hale_editorial_tryon", "solene_3d_ring", "auto_motion"],
   gifts: ["dropso_editorial_dtc", "auto_motion"],
-  skincare: ["nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
+  skincare: ["brume_skincare", "nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   nails: ["nars_single_screen", "muse_salon", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "maison-bento": ["maison_bento", "hale_editorial_tryon", "auto_motion"],
   "nars-atelier": ["nars_atelier", "dropso_editorial_dtc", "auto_motion"],
@@ -446,6 +509,7 @@ export const NICHE_RECOMMENDED_TEMPLATES: Record<NichePresetKey, readonly Storef
   "nars-single-screen": ["nars_single_screen", "nars_atelier", "dropso_editorial_dtc", "auto_motion"],
   "streetwear-3d-slider": ["streetwear_3d_slider", "forme_hoodies", "streetwear_3d", "maison_bento", "auto_motion"],
   "cosmos-footwear": ["cosmos_footwear", "sole_bento", "urban_studio_editorial", "auto_motion"],
+  "brume-skincare": ["brume_skincare", "nars_single_screen", "muse_salon", "nars_atelier", "auto_motion"],
 };
 
 export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly NichePresetKey[]> = {
@@ -461,6 +525,7 @@ export const TEMPLATE_LINKED_NICHES: Record<StorefrontTemplateKey, readonly Nich
   nars_atelier: ["nars-atelier", "cosmetics", "skincare", "nails", "perfume"],
   streetwear_3d_slider: ["streetwear-3d-slider", "apparel", "forme-hoodies", "streetwear-3d"],
   cosmos_footwear: ["cosmos-footwear", "footwear", "apparel", "general"],
+  brume_skincare: ["brume-skincare", "skincare", "cosmetics", "wellness"],
   streetwear_3d: ["streetwear-3d", "apparel", "footwear"],
   forme_hoodies: ["forme-hoodies", "apparel", "streetwear-3d"],
   handbags_pedestal: ["handbags-pedestal", "accessories", "apparel"],
@@ -484,6 +549,7 @@ export const TEMPLATE_SWATCHES: Record<StorefrontTemplateKey, readonly string[]>
   nars_atelier: ["#FFFFFF", "#FAFAFA", "#0A0A0A", "#E5E5E5"],
   streetwear_3d_slider: ["#0D0D0F", "#F4F2EE", "#A8A29E", "#24382B", "#C6B6A0", "#8B1E24"],
   cosmos_footwear: ["#FAF9F6", "#FFFFFF", "#141414", "#B45309"],
+  brume_skincare: ["#F6E7B4", "#DCEAF5", "#FBF7EE", "#F3D3C4", "#D8DEC9", "#3B241B"],
   streetwear_3d: ["#090A0D", "#12141A", "#F8FAFC", "#CCFF00"],
   forme_hoodies: ["#111111", "#F7F6F3", "#A8A29E", "#2E4233", "#C2B29F", "#8B1E24"],
   handbags_pedestal: ["#F5EFE6", "#FFFDF9", "#C46D45", "#1F1A17", "#E6D8C5", "#8C4A2B"],
@@ -498,7 +564,7 @@ export const BASE_THEME_LINKED_NICHES: Record<StorefrontThemeId, readonly NicheP
   "theme-00": ["cosmos-footwear", "general", "home-decor", "gifts"],
   "theme-01": ["apparel", "footwear", "traditional-wear", "cosmos-footwear", "streetwear-3d-slider", "streetwear-3d", "forme-hoodies", "handbags-pedestal", "eyewear-one-frame", "sole-bento", "atelier-editorial"],
   "theme-02": ["electronics", "home-appliances", "gaming"],
-  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails", "muse-salon", "nars-single-screen"],
+  "theme-03": ["cosmetics", "skincare", "perfume", "wellness", "nails", "brume-skincare", "muse-salon", "nars-single-screen"],
   "theme-04": ["general", "electronics", "home-appliances", "fitness"],
   "theme-05": ["gifts", "fitness", "wellness", "food"],
 };
@@ -556,6 +622,7 @@ export const NICHE_PRESET_LABELS: Record<NichePresetKey, { ar: string; fr: strin
   "nars-single-screen": { ar: "نارس بيور ديزاير", fr: "Nars Pure Desire", en: "Nars Single Screen" },
   "streetwear-3d-slider": { ar: "ستريت وير 3D سلايدر", fr: "Streetwear 3D Slider", en: "Streetwear 3D Slider" },
   "cosmos-footwear": { ar: "كوزموس — متجر الأحذية الفاخرة", fr: "COSMOS — Chaussures Premium", en: "COSMOS — Premium Footwear" },
+  "brume-skincare": { ar: "بروم — العناية الفاخرة بالبشرة", fr: "BRUME — Soins de la Peau", en: "BRUME — Luxury Skincare" },
 };
 
 export type UnifiedCatalogKind = "template" | "niche" | "theme";
