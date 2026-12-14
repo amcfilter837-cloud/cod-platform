@@ -1,22 +1,22 @@
 export interface Streetwear3dSliderContent {
   brandName: string;
-  eyebrow: string;
-  prevSlideLabel: string;
-  nextSlideLabel: string;
-  sizeLabel: string;
-  colorwayLabel: string;
-  addToBagLabel: string;
-  bagDrawerTitle: string;
-  bagEmptyLabel: string;
-  closeBagLabel: string;
-  scarcityBadge: string;
   colorways: {
-    obsidian: string;
-    bone: string;
-    stone: string;
-    forest: string;
-    sand: string;
-    crimson: string;
+    OBSIDIAN: string;
+    BONE: string;
+    STONE: string;
+    FOREST: string;
+    SAND: string;
+    CRIMSON: string;
+  };
+  controls: {
+    previousLabel: string;
+    nextLabel: string;
+    sizeLabel: string;
+    colorLabel: string;
+    addToBagLabel: string;
+    openCartLabel: string;
+    closeCartLabel: string;
+    scarcityBadge: string;
   };
   bundles: {
     title: string;

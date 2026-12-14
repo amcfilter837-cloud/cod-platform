@@ -57,7 +57,7 @@ describe("Streetwear3dSliderMotion single-screen 3D slider & 375px COD stage", (
     );
 
     expect(html).toContain('data-template="streetwear-3d-slider"');
-    expect(html).toContain("streetwear-slider-image");
+    expect(html).toContain("sw-hoodie-image");
     expect(html).toContain("overflow-x-clip");
     expect(html).toContain("min-w-0");
     expect(html).toContain("OBSIDIAN");

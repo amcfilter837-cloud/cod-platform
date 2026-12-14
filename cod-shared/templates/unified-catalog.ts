@@ -22,19 +22,29 @@ import {
   type StorefrontTemplateKey,
 } from "./solene-3d-ring";
 
+export type StreetwearHoodieColorway =
+  | "OBSIDIAN"
+  | "BONE"
+  | "STONE"
+  | "FOREST"
+  | "SAND"
+  | "CRIMSON";
+
 export interface Streetwear3dSliderConfig {
   id: "streetwear-3d-slider";
   name: string;
   tier: "modern";
   layout: "single-screen-3d-slider";
   features: {
-    singleViewportZeroScrollClutter: true;
-    infinite3dHorizontalSlider: boolean;
-    sixHoodieColorways: Array<"OBSIDIAN" | "BONE" | "STONE" | "FOREST" | "SAND" | "CRIMSON">;
-    dragSwipeAndKeyboardNav: boolean;
-    colorwayReactiveBackgrounds: boolean;
-    slideOutBagDrawer: boolean;
+    singleViewportDesktop: true;
     noAutoSlideshow: true;
+    infinite3dHorizontalSlider: boolean;
+    colorways: StreetwearHoodieColorway[];
+    dragSwipeAndKeyboardNav: boolean;
+    springPhysicsAndParallax: boolean;
+    dynamicColorwayBackground: boolean;
+    sizeAndColorSelection: boolean;
+    addToBagAndSlideOutCart: boolean;
     quantityBundles: "inherit" | "custom" | "disabled";
     scarcityIndicator: boolean;
     cod69Wilayas: true;
@@ -51,13 +61,15 @@ export const STREETWEAR_3D_SLIDER_TEMPLATE: Streetwear3dSliderConfig = {
   tier: "modern",
   layout: "single-screen-3d-slider",
   features: {
-    singleViewportZeroScrollClutter: true,
-    infinite3dHorizontalSlider: true,
-    sixHoodieColorways: ["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"],
-    dragSwipeAndKeyboardNav: true,
-    colorwayReactiveBackgrounds: true,
-    slideOutBagDrawer: true,
+    singleViewportDesktop: true,
     noAutoSlideshow: true,
+    infinite3dHorizontalSlider: true,
+    colorways: ["OBSIDIAN", "BONE", "STONE", "FOREST", "SAND", "CRIMSON"],
+    dragSwipeAndKeyboardNav: true,
+    springPhysicsAndParallax: true,
+    dynamicColorwayBackground: true,
+    sizeAndColorSelection: true,
+    addToBagAndSlideOutCart: true,
     quantityBundles: "inherit",
     scarcityIndicator: true,
     cod69Wilayas: true,

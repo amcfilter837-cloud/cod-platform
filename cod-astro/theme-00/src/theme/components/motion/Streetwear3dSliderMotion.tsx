@@ -7,9 +7,9 @@ import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
 import { arStreetwear3dSliderMotion } from "@/theme/content/ar/streetwear-3d-slider-motion";
 import {
-  STREETWEAR_SLIDER_SPRING,
-  STREETWEAR_SLIDER_VIEWPORT,
-  createStreetwearSliderVariants,
+  STREETWEAR_SPRING,
+  STREETWEAR_VIEWPORT,
+  createStreetwearSlideVariants,
 } from "./streetwear-3d-slider.motion";
 
 export interface Streetwear3dSliderVariantItem {
@@ -116,7 +116,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
   scarcityOffer = null,
 }) => {
   const reduceMotion = useReducedMotion() ?? false;
-  const stageVariants = useMemo(() => createStreetwearSliderVariants(reduceMotion), [reduceMotion]);
+  const stageVariants = useMemo(() => createStreetwearSlideVariants(reduceMotion), [reduceMotion]);
 
   const c = useMemo(
     () => ({ ...arOffers, ...arOrderForm, ...arStreetwear3dSliderMotion, ...content }),
@@ -283,8 +283,8 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
       data-streetwear-3d-slider-stage="true"
       className="relative w-full max-w-full overflow-x-clip py-5 sm:py-8 transition-colors duration-300 touch-manipulation"
       style={{
-        background: "var(--sws-active-bg)",
-        color: "var(--sws-active-ink)",
+        background: "var(--sw-bg-active)",
+        color: "var(--sw-ink-primary)",
       }}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 space-y-5">
@@ -294,13 +294,13 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
             <a
               href={homeHref}
               className="text-sm sm:text-base font-black tracking-widest uppercase truncate"
-              style={{ color: "var(--sws-active-ink)" }}
+              style={{ color: "var(--sw-ink-primary)" }}
             >
               {storeName || c.swsEyebrow}
             </a>
             <span
               className="hidden sm:inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
-              style={{ borderColor: "var(--sws-border-hairline)" }}
+              style={{ borderColor: "var(--sw-border-hairline)" }}
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>{c.swsEyebrow}</span>
@@ -311,7 +311,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
             {scarcityEnabled && (
               <span
                 className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold"
-                style={{ borderColor: "var(--sws-border-hairline)" }}
+                style={{ borderColor: "var(--sw-border-hairline)" }}
               >
                 {c.swsScarcityBadge}
               </span>
@@ -322,9 +322,9 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
               aria-label={c.swsBagDrawerTitle}
               className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-transform active:scale-95"
               style={{
-                borderColor: "var(--sws-border-hairline)",
-                background: activeSlide.isLight ? "var(--sws-ink-dark)" : "var(--sws-ink-light)",
-                color: activeSlide.isLight ? "var(--sws-ink-light)" : "var(--sws-ink-dark)",
+                borderColor: "var(--sw-border-hairline)",
+                background: "var(--sw-cta-bg)",
+                color: "var(--sw-cta-ink)",
               }}
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
@@ -347,11 +347,11 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                   className="hidden sm:flex w-28 lg:w-36 shrink-0 flex-col items-center opacity-45 hover:opacity-80 transition-opacity focus:outline-none"
                   style={{ transform: "perspective(900px) rotateY(16deg) scale(0.84)" }}
                 >
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[var(--sws-radius-card)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[var(--sw-radius-card)]">
                     <img
                       src={prevSlide.image}
                       alt={fallbackPrimary?.name ?? prevSlide.key}
-                      className="streetwear-slider-image"
+                      className="sw-hoodie-image"
                       loading="lazy"
                     />
                   </div>
@@ -367,22 +367,22 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                     initial="initial"
                     whileInView="animate"
                     exit="exit"
-                    viewport={STREETWEAR_SLIDER_VIEWPORT}
+                    viewport={STREETWEAR_VIEWPORT}
                     drag={reduceMotion ? false : "x"}
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.18}
                     onDragEnd={handleDragEnd}
-                    className="relative flex aspect-[3/4] w-full cursor-grab active:cursor-grabbing items-center justify-center overflow-hidden rounded-[var(--sws-radius-card)] border"
+                    className="relative flex aspect-[3/4] w-full cursor-grab active:cursor-grabbing items-center justify-center overflow-hidden rounded-[var(--sw-radius-card)] border"
                     style={{
-                      borderColor: "var(--sws-border-hairline)",
-                      minHeight: "var(--sws-stage-min-h)",
+                      borderColor: "var(--sw-border-hairline)",
+                      minHeight: "var(--sw-stage-min-h)",
                     }}
                   >
                     {activeSlide.image && (
                       <img
                         src={activeSlide.image}
                         alt={fallbackPrimary?.name ?? activeSlide.key}
-                        className="streetwear-slider-image"
+                        className="sw-hoodie-image"
                         loading="eager"
                       />
                     )}
@@ -399,11 +399,11 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                   className="hidden sm:flex w-28 lg:w-36 shrink-0 flex-col items-center opacity-45 hover:opacity-80 transition-opacity focus:outline-none"
                   style={{ transform: "perspective(900px) rotateY(-16deg) scale(0.84)" }}
                 >
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[var(--sws-radius-card)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[var(--sw-radius-card)]">
                     <img
                       src={nextSlide.image}
                       alt={fallbackPrimary?.name ?? nextSlide.key}
-                      className="streetwear-slider-image"
+                      className="sw-hoodie-image"
                       loading="lazy"
                     />
                   </div>
@@ -419,7 +419,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                   onClick={goPrev}
                   aria-label={c.swsPrevSlideLabel}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-transform active:scale-95"
-                  style={{ borderColor: "var(--sws-border-hairline)" }}
+                  style={{ borderColor: "var(--sw-border-hairline)" }}
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -428,7 +428,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                   onClick={goNext}
                   aria-label={c.swsNextSlideLabel}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-transform active:scale-95"
-                  style={{ borderColor: "var(--sws-border-hairline)" }}
+                  style={{ borderColor: "var(--sw-border-hairline)" }}
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -446,8 +446,8 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                       aria-pressed={isActive}
                       className="h-2 rounded-full transition-all"
                       style={{
-                        width: isActive ? "var(--sws-radius-card)" : "0.5rem",
-                        background: "var(--sws-active-ink)",
+                        width: isActive ? "var(--sw-radius-card)" : "0.5rem",
+                        background: "var(--sw-ink-primary)",
                         opacity: isActive ? 1 : 0.3,
                       }}
                     />
@@ -461,8 +461,8 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={STREETWEAR_SLIDER_VIEWPORT}
-            transition={STREETWEAR_SLIDER_SPRING}
+            viewport={STREETWEAR_VIEWPORT}
+            transition={STREETWEAR_SPRING}
             className="lg:col-span-5 min-w-0 space-y-5"
           >
             <div className="space-y-2">
@@ -501,10 +501,10 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                       onClick={() => setActiveIndex(idx)}
                       aria-label={slide.key}
                       aria-pressed={selected}
-                      data-sws-swatch={slide.key}
+                      data-sw-swatch={slide.key}
                       className="h-8 w-8 rounded-full border-2 transition-transform"
                       style={{
-                        borderColor: selected ? "var(--sws-active-ink)" : "var(--sws-border-hairline)",
+                        borderColor: selected ? "var(--sw-ink-primary)" : "var(--sw-border-hairline)",
                         transform: selected ? "scale(1.12)" : "scale(1)",
                       }}
                     />
@@ -528,10 +528,10 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                       type="button"
                       onClick={() => setSelectedSize(sz)}
                       aria-pressed={active}
-                      data-sws-size-active={active ? "true" : "false"}
+                      data-sw-size-active={active ? "true" : "false"}
                       className="rounded-xl border py-2 text-xs font-bold transition-colors"
                       style={{
-                        borderColor: "var(--sws-border-hairline)",
+                        borderColor: "var(--sw-border-hairline)",
                       }}
                     >
                       {sz}
@@ -554,7 +554,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                       aria-pressed={active}
                       className="flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold"
                       style={{
-                        borderColor: active ? activeSlide.inkToken : "var(--sws-border-hairline)",
+                        borderColor: active ? "var(--sw-ink-primary)" : "var(--sw-border-hairline)",
                       }}
                     >
                       <span>{tier.label || `x${tier.quantity}`}</span>
@@ -572,8 +572,8 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                 onClick={handleAddToBag}
                 className="flex-1 min-w-[200px] rounded-full py-3.5 px-6 text-sm font-black tracking-widest uppercase transition-transform active:scale-95"
                 style={{
-                  background: activeSlide.isLight ? "var(--sws-ink-dark)" : "var(--sws-ink-light)",
-                  color: activeSlide.isLight ? "var(--sws-ink-light)" : "var(--sws-ink-dark)",
+                  background: "var(--sw-cta-bg)",
+                  color: "var(--sw-cta-ink)",
                 }}
               >
                 {c.swsAddToBagLabel}
@@ -581,7 +581,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
               <a
                 href={catalogHref}
                 className="rounded-full border px-5 py-3.5 text-xs font-bold uppercase tracking-wider"
-                style={{ borderColor: "var(--sws-border-hairline)" }}
+                style={{ borderColor: "var(--sw-border-hairline)" }}
               >
                 {c.swsBagDrawerTitle}
               </a>
@@ -604,15 +604,15 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
               initial={reduceMotion ? { opacity: 1 } : { x: isRTL ? "-100%" : "100%" }}
               animate={{ x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { x: isRTL ? "-100%" : "100%" }}
-              transition={STREETWEAR_SLIDER_SPRING}
+              transition={STREETWEAR_SPRING}
               onClick={(e) => e.stopPropagation()}
               className="flex h-full w-full max-w-md flex-col justify-between p-5 shadow-2xl"
               style={{
-                background: "var(--sws-surface-card)",
-                color: "var(--sws-ink-light)",
+                background: "var(--sw-bg-active)",
+                color: "var(--sw-ink-primary)",
               }}
             >
-              <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: "var(--sws-border-hairline)" }}>
+              <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: "var(--sw-border-hairline)" }}>
                 <h2 className="text-base font-black uppercase tracking-wider">
                   {c.swsBagDrawerTitle}
                 </h2>
@@ -621,7 +621,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                   onClick={() => setBagOpen(false)}
                   aria-label={c.swsCloseBagLabel}
                   className="rounded-full border p-1.5"
-                  style={{ borderColor: "var(--sws-border-hairline)" }}
+                  style={{ borderColor: "var(--sw-border-hairline)" }}
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -635,7 +635,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                     <div
                       key={`${item.colorway}-${item.size}-${idx}`}
                       className="flex items-center justify-between gap-3 rounded-xl border p-3"
-                      style={{ borderColor: "var(--sws-border-hairline)" }}
+                      style={{ borderColor: "var(--sw-border-hairline)" }}
                     >
                       <div className="min-w-0">
                         <p className="text-xs font-bold uppercase truncate">
@@ -659,7 +659,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                           }
                           aria-label="-"
                           className="rounded-full border p-1"
-                          style={{ borderColor: "var(--sws-border-hairline)" }}
+                          style={{ borderColor: "var(--sw-border-hairline)" }}
                         >
                           <Minus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -677,7 +677,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                           }
                           aria-label="+"
                           className="rounded-full border p-1"
-                          style={{ borderColor: "var(--sws-border-hairline)" }}
+                          style={{ borderColor: "var(--sw-border-hairline)" }}
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -687,7 +687,7 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                 )}
               </div>
 
-              <div className="border-t pt-4 space-y-3" style={{ borderColor: "var(--sws-border-hairline)" }}>
+              <div className="border-t pt-4 space-y-3" style={{ borderColor: "var(--sw-border-hairline)" }}>
                 <div className="flex items-center justify-between text-sm font-bold">
                   <span>{c.totalLabel ?? c.swsBagDrawerTitle}</span>
                   <span dir="ltr">{formatAmount(totalBagAmount, currency)}</span>
@@ -697,8 +697,8 @@ export const Streetwear3dSliderMotion: React.FC<Streetwear3dSliderMotionProps> =
                   onClick={() => setBagOpen(false)}
                   className="block w-full rounded-full py-3 text-center text-xs font-black uppercase tracking-widest"
                   style={{
-                    background: "var(--sws-ink-light)",
-                    color: "var(--sws-ink-dark)",
+                    background: "var(--sw-cta-bg)",
+                    color: "var(--sw-cta-ink)",
                   }}
                 >
                   {c.swsAddToBagLabel}
