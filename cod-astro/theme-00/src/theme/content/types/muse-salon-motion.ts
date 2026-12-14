@@ -1,6 +1,6 @@
 export interface MuseSalonContent {
   brandName: string;
-  tabs: {
+  nav: {
     hair: string;
     manicure: string;
     pedicure: string;
@@ -13,26 +13,34 @@ export interface MuseSalonContent {
     reviews: string;
     contacts: string;
   };
-  durationLabel: string;
-  defaultDuration: string;
-  specialistLabel: string;
-  toneLabel: string;
-  scarcityBadge: string;
-  bundlesTitle: string;
-  bundleSavePrefix: string;
-  bundlePopular: string;
-  bundleFreeShipping: string;
-  bookCta: string;
-  codNote: string;
-  prevAngleAria: string;
-  nextAngleAria: string;
-  angleResult: string;
-  angleProcess: string;
-  angleDetail: string;
-  specialistsNote: string;
-  portfolioNote: string;
-  reviewsNote: string;
-  contactsNote: string;
+  serviceMeta: {
+    durationLabel: string;
+    specialistLabel: string;
+    galleryLabel: string;
+    bookNowLabel: string;
+    scarcityBadge: string;
+  };
+  bundles: {
+    title: string;
+    inheritLabel: string;
+    customLabel: string;
+    disabledLabel: string;
+  };
+  cod: {
+    wilayaPlaceholder: string;
+    communePlaceholder: string;
+    domicileLabel: string;
+    stopDeskLabel: string;
+    currencyCode: "DZD";
+    phonePlaceholder: string;
+    invalidPhoneMessage: string;
+    submitOrderLabel: string;
+    postOrderSummaryTitle: string;
+  };
+  quickBar: {
+    homeLabel: string;
+    contactLabel: string;
+  };
 }
 
 export type MuseSalonMotionStrings = {

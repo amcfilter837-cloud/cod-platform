@@ -5,7 +5,7 @@ export const MUSE_VIEWPORT = {
   amount: "some" as const,
 };
 
-export const MUSE_SPRING: Transition = {
+export const MUSE_SPRING_TRANSITION: Transition = {
   type: "spring",
   stiffness: 260,
   damping: 26,
@@ -22,8 +22,8 @@ export function createMuseStageVariants(reducedMotion: boolean): Variants {
   }
 
   return {
-    initial: { opacity: 0, scale: 0.985, y: 8 },
-    animate: { opacity: 1, scale: 1, y: 0, transition: MUSE_SPRING },
-    exit: { opacity: 0, scale: 0.99, y: -6, transition: { duration: 0.2 } },
+    initial: { opacity: 0, scale: 0.985, y: 10 },
+    animate: { opacity: 1, scale: 1, y: 0, transition: MUSE_SPRING_TRANSITION },
+    exit: { opacity: 0, scale: 0.985, y: -8, transition: { duration: 0.2 } },
   };
 }

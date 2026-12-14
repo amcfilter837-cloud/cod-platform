@@ -26,25 +26,27 @@ export interface MuseSalonConfig {
   id: "muse-salon";
   name: string;
   tier: "modern";
-  layout: "three-column-bento";
-  tabs: readonly [
-    "hair",
-    "manicure",
-    "pedicure",
-    "makeup",
-    "brows",
-    "lashes",
-    "skincare",
-    "specialists",
-    "portfolio",
-    "reviews",
-    "contacts",
-  ];
+  layout: "single-screen-three-column-bento";
   features: {
-    noPageReloads: true;
+    verticalCategoryNav: boolean;
+    categories: Array<
+      | "hair"
+      | "manicure"
+      | "pedicure"
+      | "makeup"
+      | "brows"
+      | "lashes"
+      | "skincare"
+      | "specialists"
+      | "portfolio"
+      | "reviews"
+      | "contacts"
+    >;
+    instantTabSwitchNoReload: true;
     specialistSelector: boolean;
-    durationAndPrice: boolean;
-    interactiveAngles: boolean;
+    serviceDurationAndPrice: boolean;
+    interactiveVisualGallery: boolean;
+    springTransitions: boolean;
     quantityBundles: "inherit" | "custom" | "disabled";
     scarcityIndicator: boolean;
     cod69Wilayas: true;
@@ -59,25 +61,27 @@ export const MUSE_SALON_TEMPLATE: MuseSalonConfig = {
   id: "muse-salon",
   name: "Muse Salon",
   tier: "modern",
-  layout: "three-column-bento",
-  tabs: [
-    "hair",
-    "manicure",
-    "pedicure",
-    "makeup",
-    "brows",
-    "lashes",
-    "skincare",
-    "specialists",
-    "portfolio",
-    "reviews",
-    "contacts",
-  ],
+  layout: "single-screen-three-column-bento",
   features: {
-    noPageReloads: true,
+    verticalCategoryNav: true,
+    categories: [
+      "hair",
+      "manicure",
+      "pedicure",
+      "makeup",
+      "brows",
+      "lashes",
+      "skincare",
+      "specialists",
+      "portfolio",
+      "reviews",
+      "contacts",
+    ],
+    instantTabSwitchNoReload: true,
     specialistSelector: true,
-    durationAndPrice: true,
-    interactiveAngles: true,
+    serviceDurationAndPrice: true,
+    interactiveVisualGallery: true,
+    springTransitions: true,
     quantityBundles: "inherit",
     scarcityIndicator: true,
     cod69Wilayas: true,

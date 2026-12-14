@@ -97,7 +97,7 @@ describe("MuseSalonMotion 3-column Bento & 69-Wilaya COD storefront", () => {
     expect(html).toContain('data-muse-nav-tab="portfolio"');
     expect(html).toContain('data-muse-nav-tab="reviews"');
     expect(html).toContain('data-muse-nav-tab="contacts"');
-    expect(html).toContain("muse-product-image");
+    expect(html).toContain("muse-visual-image");
     expect(html).toContain("overflow-x-clip");
     expect(html).toContain("min-w-0");
     expect(html).toContain("touch-manipulation");

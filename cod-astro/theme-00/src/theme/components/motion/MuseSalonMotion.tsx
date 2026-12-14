@@ -22,7 +22,7 @@ import { museSalonContentFr } from "@/theme/content/fr/muse-salon-motion";
 import { arOffers } from "@/theme/content/ar/offers";
 import { arOrderForm } from "@/theme/content/ar/order-form";
 import {
-  MUSE_SPRING,
+  MUSE_SPRING_TRANSITION,
   MUSE_VIEWPORT,
   createMuseStageVariants,
 } from "./muse-salon.motion";
@@ -503,7 +503,7 @@ export const MuseSalonMotion: React.FC<MuseSalonMotionProps> = ({
             initial={reduceMotion ? false : { opacity: 0, x: isRTL ? 12 : -12 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={MUSE_VIEWPORT}
-            transition={MUSE_SPRING}
+            transition={MUSE_SPRING_TRANSITION}
             aria-label={resolvedMuseContent.brandName}
             className="muse-salon-nav lg:col-span-2 p-3 flex flex-col justify-between gap-3 min-w-0"
           >
@@ -547,7 +547,7 @@ export const MuseSalonMotion: React.FC<MuseSalonMotionProps> = ({
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={MUSE_VIEWPORT}
-              transition={MUSE_SPRING}
+              transition={MUSE_SPRING_TRANSITION}
               className="muse-salon-card lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
             >
               <div className="space-y-4">
@@ -722,7 +722,7 @@ export const MuseSalonMotion: React.FC<MuseSalonMotionProps> = ({
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={MUSE_VIEWPORT}
-              transition={MUSE_SPRING}
+              transition={MUSE_SPRING_TRANSITION}
               className="muse-salon-stage lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
             >
               {/* Angle / Gallery Controls Above Image */}
@@ -789,8 +789,8 @@ export const MuseSalonMotion: React.FC<MuseSalonMotionProps> = ({
                       initial="initial"
                       animate="animate"
                       exit="exit"
-                      transition={MUSE_SPRING}
-                      className="muse-product-image max-h-[440px] select-none"
+                      transition={MUSE_SPRING_TRANSITION}
+                      className="muse-visual-image max-h-[440px] select-none"
                     />
                   )}
                 </AnimatePresence>
