@@ -10,13 +10,25 @@
  *   a component.
  */
 import { mediaImageSrcset, mediaImageUrl, pictureOf, type MediaDelivery, type PickedImage, type Picture } from "@wocart/storefront";
+import { storeServerUrl } from "@/theme/sdk";
 
 const THUMBNAIL = { width: 80, height: 80, fit: "cover", format: "auto", quality: 80 } as const;
 const QUALITY = 82;
 
+export function resolveSafeMediaUrl(src: string): string {
+  const trimmed = src.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("/media/")) {
+    return `${storeServerUrl().replace(/\/+$/, "")}${trimmed}`;
+  }
+  return trimmed;
+}
+
 /** A photo at a width, in its own shape. */
-export const imageSource = (src: string, media: MediaDelivery, width: number): string =>
-  mediaImageUrl(src, { width, fit: "scale-down", format: "auto", quality: QUALITY }, media) ?? src;
+export const imageSource = (src: string, media: MediaDelivery, width: number): string => {
+  const safeSrc = resolveSafeMediaUrl(src);
+  return mediaImageUrl(safeSrc, { width, fit: "scale-down", format: "auto", quality: QUALITY }, media) ?? safeSrc;
+};
 
 export const MOBILE_DESKTOP_WIDTHS = [420, 900] as const;
 
@@ -45,7 +57,10 @@ export const responsiveImageProps = (
 };
 
 /** A product's cart thumbnail. */
-export const thumbnailImage = (src: string, media: MediaDelivery): string => mediaImageUrl(src, THUMBNAIL, media) ?? src;
+export const thumbnailImage = (src: string, media: MediaDelivery): string => {
+  const safeSrc = resolveSafeMediaUrl(src);
+  return mediaImageUrl(safeSrc, THUMBNAIL, media) ?? safeSrc;
+};
 
 /**
  * An image the merchant chose in the editor, ready to show: an `image` field

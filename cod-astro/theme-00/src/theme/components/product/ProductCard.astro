@@ -9,6 +9,7 @@ import { getProductListView, getProductView, type Product, type ProductList } fr
 import type { ProductCardCopy } from "@/theme/bridges/island-props";
 import { Icon } from "astro-icon/components";
 import { formatAmount, formatCurrency } from "@/theme/utils/money";
+import { imageSource } from "@/theme/utils/images";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import { classifyOptionKind, isOptionRelevantForNiche, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
@@ -39,6 +40,8 @@ const optionSchema = nichePreset.optionSchema;
 const image = ("coverImage" in product ? product.coverImage : product.images[0]) ?? null;
 const productImages = "images" in product && Array.isArray(product.images) ? product.images : [];
 const hoverImage = productImages.find((img) => img.url !== image?.url) ?? null;
+const mainImageSrc = image ? imageSource(image.url, Astro.locals.store.config.media, 600) : "";
+const hoverImageSrc = hoverImage ? imageSource(hoverImage.url, Astro.locals.store.config.media, 600) : "";
 const view = "variants" in product ? getProductView(product) : getProductListView(product);
 const { hasDiscount, discountPct, isOutOfStock, isLowStock, comparePrice, basePrice } = view;
 const savingsAmount = hasDiscount && comparePrice != null && comparePrice > basePrice ? comparePrice - basePrice : 0;
@@ -78,10 +81,10 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
   data-product-stage={themeLayout.stagePreset}
 >
   <div class:list={["plate card-photo", hoverImage && "has-hover-img"]} data-product-stage={themeLayout.stagePreset}>
-    {image ? (
+    {image && mainImageSrc ? (
       <>
         <Image
-          src={image.url}
+          src={mainImageSrc}
           alt={image.altText ?? product.name}
           width={600}
           height={800}
@@ -91,10 +94,11 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
           decoding="async"
           quality={82}
           class="card-main-img"
+          onerror="this.style.display='none';this.closest('.card-photo')?.classList.add('has-broken-img');"
         />
-        {hoverImage && (
+        {hoverImage && hoverImageSrc && (
           <Image
-            src={hoverImage.url}
+            src={hoverImageSrc}
             alt=""
             width={600}
             height={800}
@@ -105,8 +109,12 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
             quality={80}
             class="card-hover-img"
             aria-hidden="true"
+            onerror="this.style.display='none';"
           />
         )}
+        <div class="card-empty card-broken-fallback" aria-hidden="true">
+          <Icon name="heroicons:photo" />
+        </div>
       </>
     ) : (
       <div class="card-empty" aria-hidden="true">
@@ -405,6 +413,8 @@ const categoryId = "categoryId" in product && product.categoryId ? product.categ
     color: var(--clr-muted);
   }
   .card-empty :global(svg) { width: 2.25rem; height: 2.25rem; }
+  .card-broken-fallback { display: none; }
+  .card-photo.has-broken-img .card-broken-fallback { display: grid; }
   .card-tags {
     position: absolute;
     top: 0.625rem;
