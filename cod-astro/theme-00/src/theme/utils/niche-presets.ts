@@ -1,4 +1,5 @@
 import type { StoreConfig } from "@wocart/storefront";
+import { findTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
 import type { NicheMotionTemplate } from "@/theme/components/motion/NicheMotionLoader";
 
 export const NICHE_PRESET_KEYS = [
@@ -1432,6 +1433,13 @@ type NicheStoreConfig = StoreConfig & {
 export function resolveStoreNichePreset(url: URL, config: StoreConfig): NichePreset {
   const nicheParam = url.searchParams.get("niche");
   if (nicheParam) return getNichePreset(nicheParam);
+
+  const themeParam = url.searchParams.get("theme") ?? url.searchParams.get("themeFolder");
+  if (themeParam) {
+    const matchedTheme = findTwentyOneTheme(themeParam);
+    if (matchedTheme) return getNichePreset(matchedTheme.niche);
+    return getNichePreset(themeParam);
+  }
 
   const showcaseParam = url.searchParams.get("showcase") ?? url.searchParams.get("template");
   if (showcaseParam) return getNichePreset(showcaseParam);

@@ -11,6 +11,7 @@ import { buildVelveticaShowcaseData } from "@/theme/utils/velvetica-lookbook";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { resolveColorHex } from "@/theme/utils/showcase-mode";
 import { filterOptionsForNiche, getNichePreset, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
+import { resolveTwentyOneThemeTemplate } from "@/theme/utils/twenty-one-themes";
 import type { NarsAtelierMotionMode, QuantityBundlesConfig, ScarcityOfferConfig, Streetwear3dMotionMode } from "@/theme/types";
 
 type ConfigWithTemplates = StoreConfig & {
@@ -49,14 +50,18 @@ export function resolveEffectiveTemplate(params: {
   builderTemplateId?: string | null;
 }): string {
   const templateParam = params.url.searchParams.get("template");
-  const cfg = params.config as ConfigWithTemplates;
+  const themeParam = params.url.searchParams.get("theme") ?? params.url.searchParams.get("themeFolder");
+  const resolvedQueryTemplate =
+    templateParam ?? (themeParam ? resolveTwentyOneThemeTemplate(themeParam) ?? themeParam : null);
+  const cfg = params.config as ConfigWithTemplates & { themeId?: string };
   const savedTemplate =
     params.builderTemplateId ||
     cfg.storefront_template ||
     cfg.storefrontTemplate ||
     cfg.themeLayout ||
-    (typeof cfg.themeSettings?.themeLayout === "string" ? cfg.themeSettings.themeLayout : undefined);
-  return templateParam ?? params.abTemplate ?? savedTemplate ?? "cosmos_boutique";
+    (typeof cfg.themeSettings?.themeLayout === "string" ? cfg.themeSettings.themeLayout : undefined) ||
+    (cfg.themeId ? resolveTwentyOneThemeTemplate(cfg.themeId) : undefined);
+  return resolvedQueryTemplate ?? params.abTemplate ?? savedTemplate ?? "cosmos_boutique";
 }
 
 function matchNicheFromValue(value: string): NicheMotionTemplate | null {
@@ -462,7 +467,10 @@ export function resolveMotionTemplateKey(params: {
   effectiveTemplate: string;
   categoryText?: string;
 }): NicheMotionTemplate | null {
-  const templateParam = params.url.searchParams.get("template");
+  const templateParam =
+    params.url.searchParams.get("template") ||
+    params.url.searchParams.get("theme") ||
+    params.url.searchParams.get("themeFolder");
   const fromTemplate = matchNicheFromValue(params.effectiveTemplate);
   if (
     (templateParam ||

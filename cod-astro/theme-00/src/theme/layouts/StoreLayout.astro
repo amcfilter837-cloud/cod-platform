@@ -1,5 +1,21 @@
 ---
 import "@/theme/styles/global.css";
+import "../../../../theme-06/tokens.css";
+import "../../../../theme-07/tokens.css";
+import "../../../../theme-08/tokens.css";
+import "../../../../theme-09/tokens.css";
+import "../../../../theme-10/tokens.css";
+import "../../../../theme-11/tokens.css";
+import "../../../../theme-12/tokens.css";
+import "../../../../theme-13/tokens.css";
+import "../../../../theme-14/tokens.css";
+import "../../../../theme-15/tokens.css";
+import "../../../../theme-16/tokens.css";
+import "../../../../theme-17/tokens.css";
+import "../../../../theme-18/tokens.css";
+import "../../../../theme-19/tokens.css";
+import "../../../../theme-20/tokens.css";
+import "../../../../theme-21/tokens.css";
 import BaseHead from "@/theme/components/layout/BaseHead.astro";
 import Area from "@/theme/components/surface/Area.astro";
 import CartDrawer from "@/theme/components/cart/CartDrawer.astro";
@@ -16,6 +32,7 @@ import { settingsOf } from "@/theme/runtime/settings";
 import { BODY_FONT, HEADING_FONT, cardAspect, cornerRadii, schemeBackground, themeFont } from "@/theme/appearance";
 import { nichePresetStyleString, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout, themeStageStyleString } from "@/theme/utils/theme-stage";
+import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
 
 interface Props {
   title?: string;
@@ -101,6 +118,7 @@ const settings = settingsOf(store);
 const fonts = { body: themeFont(settings.font, BODY_FONT), heading: themeFont(settings.headingFont, HEADING_FONT) };
 const nichePreset = resolveStoreNichePreset(Astro.url, config);
 const themeLayout = resolveStoreThemeLayout(Astro.url, config);
+const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const effectiveCardAspect =
   nichePreset.key !== "general"
     ? nichePreset.cardAspect
@@ -143,6 +161,8 @@ const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleStri
     data-niche-hero={nichePreset.heroStyle}
     data-niche-motion={nichePreset.motionTemplate}
     data-theme-layout={themeLayout.layoutKey}
+    data-theme-folder={twentyOneTheme?.folder}
+    data-template={twentyOneTheme?.id}
     data-product-stage={themeLayout.stagePreset}
     data-card-button={settings.cardButton ? "" : undefined}
   >

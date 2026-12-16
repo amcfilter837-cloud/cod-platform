@@ -508,7 +508,7 @@ function ThemesLibraryContent() {
                     const isActivating = activatingEntryId === theme.id;
                     const previewHref = isBaseTheme
                       ? `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}&themeFolder=${encodeURIComponent(themeFolder)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`
-                      : `${storefrontBaseUrl}/?template=${encodeURIComponent(STOREFRONT_TEMPLATE_REGISTRY[templateKey].previewParam)}&themeFolder=${encodeURIComponent(themeFolder)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`;
+                      : `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}&template=${encodeURIComponent(STOREFRONT_TEMPLATE_REGISTRY[templateKey].previewParam)}&themeFolder=${encodeURIComponent(themeFolder)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`;
 
                     return (
                       <div

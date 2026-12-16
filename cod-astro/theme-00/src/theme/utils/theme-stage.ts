@@ -1,5 +1,6 @@
 import type { StoreConfig } from "@wocart/storefront";
 import { resolveEffectiveTemplate } from "@/theme/utils/motion-surface";
+import { resolveTwentyOneThemeTemplate } from "@/theme/utils/twenty-one-themes";
 
 export const THEME_LAYOUT_KEYS = [
   "brume-skincare",
@@ -537,6 +538,10 @@ export function resolveThemeLayoutKey(raw?: string | null): ThemeLayoutKey {
   if (!normalized || normalized === "auto-parts" || normalized === "auto_parts") {
     return "cosmos-boutique";
   }
+  const mappedTemplate = resolveTwentyOneThemeTemplate(normalized);
+  if (mappedTemplate && THEME_LAYOUT_ALIASES[mappedTemplate]) {
+    return THEME_LAYOUT_ALIASES[mappedTemplate];
+  }
   return THEME_LAYOUT_ALIASES[normalized] ?? "cosmos-boutique";
 }
 
@@ -552,7 +557,12 @@ export function resolveStoreThemeLayout(
     builderTemplateId: opts?.builderTemplateId,
   });
   const key = resolveThemeLayoutKey(effectiveTemplate);
-  if (key === "cosmos-boutique" && !url.searchParams.get("template")) {
+  const hasExplicitQueryTheme = Boolean(
+    url.searchParams.get("template") ||
+      url.searchParams.get("theme") ||
+      url.searchParams.get("themeFolder"),
+  );
+  if (key === "cosmos-boutique" && !hasExplicitQueryTheme) {
     const cfg = config as StoreConfig & { storeSector?: string };
     const nicheCandidate = url.searchParams.get("niche") ?? cfg.storeSector;
     const nicheLayoutKey = nicheCandidate ? resolveThemeLayoutKey(nicheCandidate) : null;

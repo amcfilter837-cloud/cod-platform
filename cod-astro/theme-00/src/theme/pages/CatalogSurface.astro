@@ -12,6 +12,7 @@ import {
 } from "@/theme/utils/motion-surface";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
+import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
 import { listingCatalog } from "@/theme/catalog/families/listing";
 import { message } from "@/theme/content/messages";
 
@@ -32,6 +33,7 @@ const effectiveTemplate = resolveEffectiveTemplate({
 const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
   abTemplate: abAssignment?.template,
 });
+const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const resolvedMotionTemplate = resolveMotionTemplateKey({
   url: Astro.url,
   config,
@@ -85,6 +87,8 @@ const motionPayload = resolvedMotionTemplate
       data-ab-variant={abAssignment?.variant}
       data-template-variant={abAssignment?.variant ?? effectiveTemplate}
       data-theme-layout={themeLayout.layoutKey}
+      data-theme-folder={twentyOneTheme?.folder}
+      data-template={twentyOneTheme?.id}
       data-product-stage={themeLayout.stagePreset}
     >
       <div class="page-wrap">

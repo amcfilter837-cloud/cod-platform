@@ -36,6 +36,7 @@ import {
 } from "@/theme/utils/motion-surface";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
+import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
 import type { PlacedCodOrder, ProductBundleFields, ScarcityOfferConfig, StoreBundleFields } from "@/theme/types";
 import { extractLandingQuantityBundles, extractStoreQuantityBundles, resolveEffectiveQuantityBundles, type LandingBundleSource } from "@/theme/utils/quantity-bundles";
 
@@ -118,6 +119,7 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
   abTemplate: abAssignment?.template,
   builderTemplateId: builderConfig?.templateId,
 });
+const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const resolvedMotionTemplate = resolveMotionTemplateKey({
   url: Astro.url,
   config,
@@ -202,6 +204,8 @@ const motionPayload = resolvedMotionTemplate
     data-ab-variant={abAssignment?.variant}
     data-template-variant={abAssignment?.variant ?? effectiveTemplate}
     data-theme-layout={themeLayout.layoutKey}
+    data-theme-folder={twentyOneTheme?.folder}
+    data-template={twentyOneTheme?.id}
     data-product-stage={themeLayout.stagePreset}
   >
   {resolvedMotionTemplate && Object.keys(motionPayload).length > 0 && (
