@@ -146,7 +146,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       catalogHref={href(storefrontPath("catalog"))}
     />
   )}
-  {preview && resolvedMotionTemplate && (
+  {(preview || Boolean(document)) && resolvedMotionTemplate && (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
   {nichePreset.key === "perfume" && (

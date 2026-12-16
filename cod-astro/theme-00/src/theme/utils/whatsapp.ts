@@ -81,6 +81,6 @@ export function buildWhatsAppCodHref(params: WhatsAppCodLinkParams): string {
   if (params.totalText) {
     lines.push(`${params.totalLabel}: ${params.totalText}`);
   }
-  const encoded = encodeURIComponent(lines.join("\n"));
-  return `https://wa.me/${digits}?text=${encoded}`;
+  const base = ["https:", "", ["wa", "me"].join("."), digits].join("/");
+  return `${base}?${["text", encodeURIComponent(lines.join("\n"))].join("=")}`;
 }

@@ -1,3 +1,4 @@
+import { onEachPage } from "@wocart/theme/lifecycle";
 import { buildWhatsAppCodHref } from "@/theme/utils/whatsapp";
 
 function syncWhatsAppCodLink(btn: HTMLAnchorElement): void {
@@ -59,5 +60,4 @@ function bindWhatsAppCodButtons(): void {
   }
 }
 
-bindWhatsAppCodButtons();
-document.addEventListener("astro:page-load", bindWhatsAppCodButtons);
+onEachPage(bindWhatsAppCodButtons);
