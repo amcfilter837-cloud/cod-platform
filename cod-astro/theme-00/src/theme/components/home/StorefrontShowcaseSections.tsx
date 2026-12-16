@@ -197,7 +197,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                   >
                     {sectionsCopy.nicheFilter.eyebrow}
                   </span>
-                  <div className="flex flex-wrap items-center gap-2 min-w-0" data-testid="storefront-niche-filter">
+                  <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 min-w-0 pb-1" data-testid="storefront-niche-filter">
                     <button
                       type="button"
                       onClick={() => {
@@ -205,7 +205,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                         setSelectedCategory("__all__");
                       }}
                       aria-pressed={selectedNiche === "__all__"}
-                      className="rounded-full border px-4 py-1.5 text-xs font-bold transition-colors"
+                      className="min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors"
                       style={{
                         background: "var(--niche-surface, var(--clr-surface))",
                         color: "var(--niche-ink, var(--clr-ink))",
@@ -223,7 +223,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                           setSelectedCategory("__all__");
                         }}
                         aria-pressed={selectedNiche === n.slug}
-                        className="rounded-full border px-4 py-1.5 text-xs font-bold transition-colors"
+                        className="min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors"
                         style={{
                           background: "var(--niche-surface, var(--clr-surface))",
                           color: "var(--niche-ink, var(--clr-ink))",
@@ -237,12 +237,12 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-2 min-w-0" data-testid="storefront-category-filter">
+              <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 min-w-0 pb-1" data-testid="storefront-category-filter">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("__all__")}
                   aria-pressed={selectedCategory === "__all__"}
-                  className="rounded-full border px-4 py-1.5 text-xs font-bold transition-colors"
+                  className="min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors"
                   style={{
                     background: "var(--niche-surface, var(--clr-surface))",
                     color: "var(--niche-ink, var(--clr-ink))",
@@ -259,7 +259,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                       type="button"
                       onClick={() => setSelectedCategory(cat.slug)}
                       aria-pressed={active}
-                      className="rounded-full border px-4 py-1.5 text-xs font-bold transition-colors"
+                      className="min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors"
                       style={{
                         background: "var(--niche-surface, var(--clr-surface))",
                         color: "var(--niche-ink, var(--clr-ink))",

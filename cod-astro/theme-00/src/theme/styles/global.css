@@ -1361,11 +1361,18 @@ body[data-theme-layout]:not([data-theme-layout="cosmos-boutique"]) {
 .waybill .form-input,
 .waybill select.form-input,
 .waybill textarea.form-input {
+  min-height: 3rem;
   background: var(--order-surface, var(--clr-surface));
   color: var(--order-ink, var(--clr-ink));
   border-color: var(--order-border, var(--clr-border));
   border-radius: calc(var(--order-radius, var(--radius-input)) * 0.75);
   transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .waybill .form-input:focus-visible,
