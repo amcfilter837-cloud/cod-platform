@@ -10,23 +10,37 @@
  *   a component.
  */
 import { mediaImageSrcset, mediaImageUrl, pictureOf, type MediaDelivery, type PickedImage, type Picture } from "@wocart/storefront";
-import { storeServerUrl } from "@/theme/sdk";
 
 const THUMBNAIL = { width: 80, height: 80, fit: "cover", format: "auto", quality: 80 } as const;
 const QUALITY = 82;
+const DEFAULT_MEDIA_SERVER = "https://partix-server.amcfilter837.workers.dev";
 
-export function resolveSafeMediaUrl(src: string): string {
+export function resolveSafeMediaUrl(src: string, media?: MediaDelivery): string {
   const trimmed = src.trim();
   if (!trimmed) return "";
   if (trimmed.startsWith("/media/")) {
-    return `${storeServerUrl().replace(/\/+$/, "")}${trimmed}`;
+    const mediaOrigin =
+      media && "origin" in media && typeof (media as { origin?: unknown }).origin === "string"
+        ? (media as { origin: string }).origin.replace(/\/+$/, "")
+        : "";
+    if (mediaOrigin.startsWith("http")) {
+      return mediaOrigin.endsWith("/media")
+        ? `${mediaOrigin}${trimmed.slice("/media".length)}`
+        : `${mediaOrigin}${trimmed}`;
+    }
+    const envOrigin =
+      (typeof process !== "undefined" && process.env?.COD_SERVER_URL
+        ? process.env.COD_SERVER_URL
+        : DEFAULT_MEDIA_SERVER
+      ).replace(/\/+$/, "");
+    return `${envOrigin}${trimmed}`;
   }
   return trimmed;
 }
 
 /** A photo at a width, in its own shape. */
 export const imageSource = (src: string, media: MediaDelivery, width: number): string => {
-  const safeSrc = resolveSafeMediaUrl(src);
+  const safeSrc = resolveSafeMediaUrl(src, media);
   return mediaImageUrl(safeSrc, { width, fit: "scale-down", format: "auto", quality: QUALITY }, media) ?? safeSrc;
 };
 
@@ -58,7 +72,7 @@ export const responsiveImageProps = (
 
 /** A product's cart thumbnail. */
 export const thumbnailImage = (src: string, media: MediaDelivery): string => {
-  const safeSrc = resolveSafeMediaUrl(src);
+  const safeSrc = resolveSafeMediaUrl(src, media);
   return mediaImageUrl(safeSrc, THUMBNAIL, media) ?? safeSrc;
 };
 

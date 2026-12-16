@@ -1,9 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("@/theme/sdk", () => ({
-  storeServerUrl: () => "https://partix-server.amcfilter837.workers.dev",
-}));
-
+import { describe, expect, it } from "vitest";
 import { resolveSafeMediaUrl } from "../images";
 
 describe("resolveSafeMediaUrl", () => {
