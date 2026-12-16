@@ -119,8 +119,8 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
       data-storefront-showcase-sections="true"
       className="w-full max-w-full overflow-x-clip py-8 sm:py-12"
       style={{
-        background: "var(--niche-bg, var(--clr-bg))",
-        color: "var(--niche-ink, var(--clr-ink))",
+        background: "var(--theme-stage-bg, var(--niche-bg, var(--clr-bg)))",
+        color: "var(--theme-stage-ink, var(--niche-ink, var(--clr-ink)))",
       }}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 space-y-10">
@@ -307,12 +307,12 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                     <a
                       key={item.id}
                       href={item.href}
-                      className="group flex flex-col overflow-hidden border p-2.5 transition-transform hover:-translate-y-0.5 min-w-0"
+                      className="group flex flex-col overflow-hidden border p-2.5 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.985] min-w-0"
                       style={{
-                        background: "var(--niche-surface, var(--clr-surface))",
-                        borderColor: "var(--niche-border, var(--clr-border))",
-                        borderRadius: "var(--niche-radius, var(--radius-panel))",
-                        color: "var(--niche-ink, var(--clr-ink))",
+                        background: "var(--theme-stage-surface, var(--niche-surface, var(--clr-surface)))",
+                        borderColor: "var(--theme-stage-border, var(--niche-border, var(--clr-border)))",
+                        borderRadius: "var(--theme-stage-radius, var(--niche-radius, var(--radius-panel)))",
+                        color: "var(--theme-stage-ink, var(--niche-ink, var(--clr-ink)))",
                       }}
                     >
                       <div

@@ -1336,6 +1336,52 @@ body[data-niche] .wc-scheme {
   --r-media: var(--niche-radius);
   --r-button: var(--niche-radius);
   --card-aspect: var(--niche-card-aspect);
+  --order-bg: var(--theme-stage-bg, var(--niche-bg));
+  --order-surface: var(--theme-stage-surface, var(--niche-surface));
+  --order-border: var(--theme-stage-border, var(--niche-border));
+  --order-radius: var(--theme-stage-radius, var(--niche-radius));
+  --order-shadow: var(--theme-stage-shadow, var(--shadow-md));
+  --order-ink: var(--theme-stage-ink, var(--niche-ink));
+  --order-accent: var(--theme-stage-accent, var(--niche-accent));
+  --order-accent-fg: var(--niche-accent-fg);
+}
+
+body[data-theme-layout]:not([data-theme-layout="cosmos-boutique"]) {
+  --clr-bg: var(--theme-stage-bg, var(--niche-bg));
+  --clr-surface: var(--theme-stage-surface, var(--niche-surface));
+  --clr-border: var(--theme-stage-border, var(--niche-border));
+  --clr-ink: var(--theme-stage-ink, var(--niche-ink));
+  --clr-primary: var(--theme-stage-accent, var(--niche-accent));
+  --clr-accent: var(--theme-stage-accent, var(--niche-accent));
+  --r-panel: var(--theme-stage-radius, var(--niche-radius));
+  --r-media: var(--theme-stage-radius, var(--niche-radius));
+  --r-button: var(--theme-stage-radius, var(--niche-radius));
+}
+
+.waybill .form-input,
+.waybill select.form-input,
+.waybill textarea.form-input {
+  background: var(--order-surface, var(--clr-surface));
+  color: var(--order-ink, var(--clr-ink));
+  border-color: var(--order-border, var(--clr-border));
+  border-radius: calc(var(--order-radius, var(--radius-input)) * 0.75);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.waybill .form-input:focus-visible,
+.waybill select.form-input:focus-visible,
+.waybill textarea.form-input:focus-visible {
+  outline: none;
+  border-color: var(--order-accent, var(--clr-primary));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--order-accent, var(--clr-primary)) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waybill .form-input,
+  .waybill select.form-input,
+  .waybill textarea.form-input {
+    transition: none;
+  }
 }
 
 body[data-niche-hero="velvet-atelier"] .hero-photo-frame,
