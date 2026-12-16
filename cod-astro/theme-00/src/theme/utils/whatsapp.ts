@@ -27,3 +27,60 @@ export function whatsappWords(content: StoreContext["content"]): WhatsAppWords {
 export function storeWhatsApp(store: Pick<StoreContext, "config" | "content">, page: WhatsAppPage, words: Partial<WhatsAppWords> = {}): WhatsAppContact | null {
   return whatsAppContact(store.config, page, { ...whatsappWords(store.content), ...words });
 }
+
+export function extractWhatsAppPhone(waHref: string | null | undefined): string {
+  if (!waHref) return "";
+  try {
+    const u = new URL(waHref);
+    return u.pathname.replace(/^\/+/, "").replace(/[^\d]/g, "");
+  } catch {
+    return "";
+  }
+}
+
+export interface WhatsAppCodLinkParams {
+  phoneDigits: string;
+  greeting: string;
+  productLabel: string;
+  productName: string;
+  variantLabel?: string;
+  bundleLabel: string;
+  quantityText: string;
+  deliveryLabel: string;
+  deliveryMethod: string;
+  wilayaLabel: string;
+  wilayaText?: string;
+  communeText?: string;
+  customerName?: string;
+  customerPhone?: string;
+  totalLabel: string;
+  totalText: string;
+}
+
+export function buildWhatsAppCodHref(params: WhatsAppCodLinkParams): string {
+  const digits = params.phoneDigits.replace(/[^\d]/g, "");
+  const lines: string[] = [params.greeting];
+  const itemText = params.variantLabel
+    ? `${params.productName} (${params.variantLabel})`
+    : params.productName;
+  lines.push(`${params.productLabel}: ${itemText}`);
+  if (params.quantityText) {
+    lines.push(`${params.bundleLabel}: ${params.quantityText}`);
+  }
+  if (params.deliveryMethod) {
+    lines.push(`${params.deliveryLabel}: ${params.deliveryMethod}`);
+  }
+  if (params.wilayaText || params.communeText) {
+    const place = [params.wilayaText, params.communeText].filter(Boolean).join(" - ");
+    lines.push(`${params.wilayaLabel}: ${place}`);
+  }
+  if (params.customerName || params.customerPhone) {
+    const who = [params.customerName, params.customerPhone].filter(Boolean).join(" / ");
+    lines.push(who);
+  }
+  if (params.totalText) {
+    lines.push(`${params.totalLabel}: ${params.totalText}`);
+  }
+  const encoded = encodeURIComponent(lines.join("\n"));
+  return `https://wa.me/${digits}?text=${encoded}`;
+}

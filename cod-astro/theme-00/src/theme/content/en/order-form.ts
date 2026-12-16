@@ -162,4 +162,11 @@ export const enOrderForm: OrderFormStrings = {
   lpFaqConfirmA: "You receive an instant order reference on screen, and our team calls you to confirm before dispatch.",
   lpFaqPolicyQ: "How do exchanges or returns work?",
   lpFaqPolicyA: "All exchange and return requests are handled according to the store's official return and exchange policy.",
+  waOrderCta: "Order via WhatsApp (COD)",
+  waOrderGreeting: "Hello, I would like to place a Cash on Delivery order:",
+  waOrderProductLabel: "Product",
+  waOrderBundleLabel: "Quantity / Bundle",
+  waOrderDeliveryLabel: "Delivery",
+  waOrderWilayaLabel: "Wilaya",
+  waOrderTotalLabel: "Total",
 };

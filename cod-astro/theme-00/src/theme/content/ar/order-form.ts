@@ -162,4 +162,11 @@ export const arOrderForm: OrderFormStrings = {
   lpFaqConfirmA: "يظهر لك ملخص طلبك فوراً مع رقم المرجع، ثم يتصل بك فريقنا هاتفياً لتأكيد الطلب قبل شحنه.",
   lpFaqPolicyQ: "هل يمكن الاستبدال أو الاسترجاع؟",
   lpFaqPolicyA: "تخضع طلبات الاستبدال والاسترجاع لسياسة المتجر الرسمية الموضحة في صفحة الاستبدال والاسترجاع.",
+  waOrderCta: "اطلب عبر واتساب (COD)",
+  waOrderGreeting: "مرحباً، أود تأكيد طلب الدفع عند الاستلام:",
+  waOrderProductLabel: "المنتج",
+  waOrderBundleLabel: "الكمية / الباقة",
+  waOrderDeliveryLabel: "التوصيل",
+  waOrderWilayaLabel: "الولاية",
+  waOrderTotalLabel: "المجموع",
 };

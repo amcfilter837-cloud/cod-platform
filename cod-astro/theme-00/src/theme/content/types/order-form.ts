@@ -173,4 +173,11 @@ export type OrderFormStrings = {
   lpFaqConfirmA: string;
   lpFaqPolicyQ: string;
   lpFaqPolicyA: string;
+  waOrderCta: string;
+  waOrderGreeting: string;
+  waOrderProductLabel: string;
+  waOrderBundleLabel: string;
+  waOrderDeliveryLabel: string;
+  waOrderWilayaLabel: string;
+  waOrderTotalLabel: string;
 };

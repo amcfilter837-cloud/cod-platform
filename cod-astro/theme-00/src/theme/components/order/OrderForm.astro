@@ -13,6 +13,7 @@ import { extractStoreQuantityBundles, resolveEffectiveQuantityBundles } from "@/
 import { Icon } from "astro-icon/components";
 import { schemeClass } from "@wocart/theme";
 import { publicApiBaseUrl } from "@/theme/sdk";
+import { extractWhatsAppPhone, storeWhatsApp } from "@/theme/utils/whatsapp";
 
 import VariantSelector from "./VariantSelector.astro";
 import OfferTiers from "./OfferTiers.astro";
@@ -86,6 +87,11 @@ const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
   quantityBundles,
   extractStoreQuantityBundles(Astro.locals.store.config as StoreBundleFields),
 );
+const waContact = storeWhatsApp(
+  { config: Astro.locals.store.config, content },
+  { kind: "product", product: product.name, url: Astro.url.href },
+);
+const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
 ---
 
 <!-- The order form: the product's options and offers, then the checkout panel. -->
@@ -260,6 +266,26 @@ const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
         <div class="order-secondary empty:hidden">
           <slot name="secondary-action" />
         </div>
+        {waContact && waPhoneDigits && !isOutOfStock && (
+          <a
+            href={waContact.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-cod-order-btn"
+            data-wa-cod-order
+            data-wa-phone={waPhoneDigits}
+            data-wa-greeting={content.waOrderGreeting}
+            data-wa-product-label={content.waOrderProductLabel}
+            data-wa-product-name={product.name}
+            data-wa-bundle-label={content.waOrderBundleLabel}
+            data-wa-delivery-label={content.waOrderDeliveryLabel}
+            data-wa-wilaya-label={content.waOrderWilayaLabel}
+            data-wa-total-label={content.waOrderTotalLabel}
+          >
+            <Icon name="heroicons:chat-bubble-oval-left-ellipsis" class="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>{content.waOrderCta}</span>
+          </a>
+        )}
       </div>
 
       <p class="order-reassurance">
@@ -386,6 +412,28 @@ const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
   .studio-cta :global([data-add-to-cart]) { width: 100%; }
   .order-submit { box-shadow: var(--shadow-primary); }
   .order-submit:disabled { box-shadow: none; }
+  .wa-cod-order-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
+    border-radius: var(--order-radius, var(--niche-radius, var(--radius-btn)));
+    background: var(--clr-whatsapp);
+    color: var(--clr-on-whatsapp);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    touch-action: manipulation;
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+  }
+  .wa-cod-order-btn:hover { opacity: 0.92; }
+  .wa-cod-order-btn:active { transform: scale(0.985); }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-cod-order-btn { transition: none; }
+    .wa-cod-order-btn:active { transform: none; }
+  }
   .is-cart-first .order-secondary { order: -1; }
   .is-cart-first .order-submit { background: transparent; color: var(--clr-ink); border-color: var(--clr-ink); box-shadow: none; }
   .is-cart-first .order-secondary :global([data-add-to-cart]) { background: var(--clr-primary); color: var(--clr-on-primary); border-color: var(--clr-primary); }
@@ -425,3 +473,4 @@ const effectiveQuantityBundles = resolveEffectiveQuantityBundles(
 <script src="../../scripts/color-swatch-sync.ts"></script>
 <script src="../../scripts/variant-depletion-guard.ts"></script>
 <script src="../../scripts/funnel-ab.ts"></script>
+<script src="../../scripts/whatsapp-cod.ts"></script>

@@ -162,4 +162,11 @@ export const frOrderForm: OrderFormStrings = {
   lpFaqConfirmA: "Votre référence s'affiche immédiatement et notre équipe vous contacte par téléphone pour confirmer l'envoi.",
   lpFaqPolicyQ: "Puis-je demander un échange ou un retour ?",
   lpFaqPolicyA: "Les échanges et retours sont traités conformément à la politique officielle publiée par la boutique.",
+  waOrderCta: "Commander via WhatsApp (COD)",
+  waOrderGreeting: "Bonjour, je souhaite passer une commande en paiement à la livraison :",
+  waOrderProductLabel: "Produit",
+  waOrderBundleLabel: "Quantité / Lot",
+  waOrderDeliveryLabel: "Livraison",
+  waOrderWilayaLabel: "Wilaya",
+  waOrderTotalLabel: "Total",
 };
