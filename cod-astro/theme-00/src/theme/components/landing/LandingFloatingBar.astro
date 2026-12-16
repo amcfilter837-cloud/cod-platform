@@ -1,5 +1,6 @@
 ---
 import type { StoreConfig } from "@wocart/storefront";
+import { storefrontPath } from "@wocart/storefront";
 import type { StoreFrontContent } from "@/theme/content";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 
@@ -20,9 +21,11 @@ interface Props {
 
 const { config, content, productName } = Astro.props;
 const homeHref = Astro.locals.store.href("/");
+const contactHref = Astro.locals.store.href(storefrontPath("contact"));
 const social = config.social ?? {};
 
 const supportPhone = social.supportPhone?.trim() || config.contact?.phone?.trim() || "";
+const supportEmail = config.contact?.email?.trim() || "";
 const whatsappHref =
   storeWhatsApp({ config, content }, { kind: "product", product: productName, url: Astro.url.href })?.href ?? null;
 
@@ -115,8 +118,20 @@ const socialLinks = [
           </svg>
           <span>{content.lpFloatingCall}: {supportPhone}</span>
         </a>
+      ) : supportEmail ? (
+        <a
+          href={`mailto:${supportEmail}`}
+          class="lp-floating-social-link flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors"
+        >
+          <span>{content.contactEmail}: {supportEmail}</span>
+        </a>
       ) : (
-        <p class="px-1 text-center text-xs" style="color: var(--clr-text);">{content.contactNone}</p>
+        <a
+          href={contactHref}
+          class="lp-floating-social-link flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors"
+        >
+          <span>{content.contactTitle}</span>
+        </a>
       )}
     </div>
   </div>
@@ -204,10 +219,10 @@ const socialLinks = [
     pointer-events: none;
   }
   :global(body.has-mobile-nav) .lp-floating-bar-root {
-    bottom: calc(var(--bottom-nav-height, 4rem) + var(--space-3, 0.75rem) + var(--safe-bottom, 0px));
+    bottom: calc(var(--bottom-nav-height, 4rem) + 1rem + var(--safe-bottom, 0px));
   }
   :global(body[data-sticky-cta="visible"]) .lp-floating-bar-root {
-    bottom: calc(var(--bottom-nav-height, 4rem) + var(--space-3, 0.75rem) + var(--safe-bottom, 0px));
+    bottom: calc(var(--bottom-nav-height, 4rem) + 1rem + var(--safe-bottom, 0px));
   }
   .lp-floating-pill,
   .lp-floating-popover {

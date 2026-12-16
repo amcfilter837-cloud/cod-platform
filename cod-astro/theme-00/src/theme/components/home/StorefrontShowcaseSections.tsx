@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Package, Sparkles } from "lucide-react";
 import type { StoreFrontContent } from "@/theme/content/types";
 import type { StorefrontHomeSectionsLocale } from "@/theme/content/types/storefront-home-sections";
 import { storefrontHomeSectionsAr } from "@/theme/content/ar/storefront-home-sections";
@@ -64,6 +64,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
   const reduceMotion = useReducedMotion() ?? false;
   const [selectedNiche, setSelectedNiche] = useState<string>("__all__");
   const [selectedCategory, setSelectedCategory] = useState<string>("__all__");
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const sectionsCopy = useMemo(
     () => resolveHomeSectionsLocale(locale, isRTL),
     [locale, isRTL],
@@ -302,12 +303,12 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                   {content.noProductsTitle}
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                   {filteredProducts.slice(0, 8).map((item) => (
                     <a
                       key={item.id}
                       href={item.href}
-                      className="group flex flex-col overflow-hidden border p-2.5 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.985] min-w-0"
+                      className="group flex flex-col overflow-hidden border p-3 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.985] min-w-0"
                       style={{
                         background: "var(--theme-stage-surface, var(--niche-surface, var(--clr-surface)))",
                         borderColor: "var(--theme-stage-border, var(--niche-border, var(--clr-border)))",
@@ -316,23 +317,36 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
                       }}
                     >
                       <div
-                        className="aspect-[4/5] w-full overflow-hidden rounded-xl border p-2"
+                        className="flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl border p-2.5"
                         style={{
                           background: "var(--niche-bg, var(--clr-plate))",
                           borderColor: "var(--niche-border, var(--clr-border))",
                         }}
                       >
-                        {item.image && (
+                        {item.image && !brokenImages[item.id] ? (
                           <img
                             src={item.image}
                             alt={item.name}
                             className="h-full w-full object-contain object-center"
                             loading="lazy"
+                            onError={() =>
+                              setBrokenImages((prev) =>
+                                prev[item.id] ? prev : { ...prev, [item.id]: true },
+                              )
+                            }
+                          />
+                        ) : (
+                          <Package
+                            className="h-8 w-8 opacity-35"
+                            style={{ color: "var(--niche-muted, var(--clr-muted))" }}
+                            aria-hidden="true"
                           />
                         )}
                       </div>
-                      <div className="flex flex-1 flex-col justify-between gap-1.5 pt-2.5 px-1">
-                        <span className="line-clamp-2 text-xs font-bold">{item.name}</span>
+                      <div className="flex flex-1 flex-col justify-between gap-2 pt-3 px-1">
+                        <span className="line-clamp-2 min-h-[2.25rem] text-xs font-bold leading-relaxed">
+                          {item.name}
+                        </span>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-extrabold" dir="ltr">
                             {formatAmount(item.price, displayCurrency)}
