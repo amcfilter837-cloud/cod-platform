@@ -12,6 +12,7 @@ export type LayoutStrings = {
 
   navHome: string;
   navProducts: string;
+  navAbout: string;
   /** The phone menu button's accessible name. */
   navMenu: string;
   /** The phone menu's close button. */

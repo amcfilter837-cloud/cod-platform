@@ -11,6 +11,7 @@ export const frLayout: LayoutStrings = {
 
   navHome: "Accueil",
   navProducts: "Produits",
+  navAbout: "À propos",
   navMenu: "Menu",
   navMenuClose: "Fermer le menu",
 

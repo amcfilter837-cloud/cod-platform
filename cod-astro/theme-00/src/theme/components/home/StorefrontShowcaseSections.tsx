@@ -274,7 +274,7 @@ export const StorefrontShowcaseSections: React.FC<StorefrontShowcaseSectionsProp
             </motion.div>
 
             {/* Best Sellers Grid */}
-            <div className="space-y-4">
+            <div className="space-y-4" id="best-sellers">
               <div className="space-y-1">
                 <span
                   className="block text-[11px] font-bold uppercase tracking-wider"

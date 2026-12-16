@@ -35,6 +35,15 @@ const maisonLinks = isPerfumeMaison
     ]
   : [];
 const hasMenu = links.length > 0 || maisonLinks.length > 0;
+const baseDrawerLinks = links.length > 0
+  ? links
+  : maisonLinks.map((m) => ({ ...m, active: false, external: false, children: [] }));
+const extraDrawerLinks = [
+  { label: content.bestSellersSection, href: store.href("/#best-sellers"), active: false, external: false, children: [] },
+  { label: content.navAbout, href: store.href(storefrontPath("page", { slug: "about" })), active: false, external: false, children: [] },
+  { label: content.contactTitle, href: store.href(storefrontPath("contact")), active: false, external: false, children: [] },
+].filter((extra) => !baseDrawerLinks.some((existing) => existing.href === extra.href));
+const drawerLinks = [...baseDrawerLinks, ...extraDrawerLinks];
 const centered = isPerfumeMaison || logoPosition === "center";
 ---
 
@@ -161,7 +170,7 @@ const centered = isPerfumeMaison || logoPosition === "center";
       </button>
     </div>
     <ul class="site-menu-list">
-      {(links.length > 0 ? links : maisonLinks.map((m) => ({ ...m, active: false, external: false, children: [] }))).map((link) => (
+      {drawerLinks.map((link) => (
         <li>
           <a href={link.href} aria-current={link.active ? "page" : undefined} class="site-menu-link" rel={link.external ? "noopener" : undefined}>{link.label}</a>
           {link.children.length > 0 && (

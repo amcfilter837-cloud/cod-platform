@@ -11,6 +11,7 @@ export const enLayout: LayoutStrings = {
 
   navHome: "Home",
   navProducts: "Products",
+  navAbout: "About Us",
   navMenu: "Menu",
   navMenuClose: "Close menu",
 

@@ -11,6 +11,7 @@ export const arLayout: LayoutStrings = {
 
   navHome: "الرئيسية",
   navProducts: "المنتجات",
+  navAbout: "من نحن",
   navMenu: "القائمة",
   navMenuClose: "إغلاق القائمة",
 
