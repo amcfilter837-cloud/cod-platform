@@ -1,0 +1,14 @@
+[data-theme-folder="theme-08"],
+[data-template="watches-chronograph"] {
+  --theme-stage-bg: #F4F4F2;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #DCDCD8;
+  --theme-stage-ink: #111315;
+  --theme-stage-accent: #1E293B;
+  --theme-stage-radius: 20px;
+}
+
+[data-theme-folder="theme-08"] img {
+  object-fit: contain;
+  object-position: center;
+}

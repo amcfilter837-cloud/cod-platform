@@ -1,0 +1,14 @@
+[data-theme-folder="theme-07"],
+[data-template="gifts-atelier"] {
+  --theme-stage-bg: #FDFBF7;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E9E2D8;
+  --theme-stage-ink: #1F1A17;
+  --theme-stage-accent: #5C3D2E;
+  --theme-stage-radius: 24px;
+}
+
+[data-theme-folder="theme-07"] img {
+  object-fit: contain;
+  object-position: center;
+}

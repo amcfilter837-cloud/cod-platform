@@ -1,0 +1,14 @@
+[data-theme-folder="theme-21"],
+[data-template="soie-bento"] {
+  --theme-stage-bg: #FAF6F2;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #EAE0D5;
+  --theme-stage-ink: #231B16;
+  --theme-stage-accent: #6B4F3B;
+  --theme-stage-radius: 26px;
+}
+
+[data-theme-folder="theme-21"] img {
+  object-fit: contain;
+  object-position: center;
+}

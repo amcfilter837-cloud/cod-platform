@@ -1,0 +1,16 @@
+{
+  "folder": "theme-10",
+  "id": "brume-skincare",
+  "niche": "skincare",
+  "cod69Wilayas": true,
+  "shippingModes": [
+    "domicile",
+    "stop-desk"
+  ],
+  "currency": "DZD",
+  "priceDirection": "ltr",
+  "quantityBundles": "inherit",
+  "scarcityIndicator": true,
+  "floatingQuickBarBottomLeft": true,
+  "mobileMinWidth": 375
+}

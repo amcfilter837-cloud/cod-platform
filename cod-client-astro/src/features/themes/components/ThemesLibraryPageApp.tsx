@@ -37,6 +37,7 @@ import {
 } from "../../../../../cod-shared/templates/niche-presets";
 import {
   getUnifiedTemplatesCatalog,
+  resolveThemeFolder,
   type UnifiedCatalogEntry,
   type UnifiedCatalogKind,
   type UnifiedThemeEntry,
@@ -497,6 +498,7 @@ function ThemesLibraryContent() {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {group.themes.map((theme) => {
                     const themeLabel = locale === "fr" ? theme.labelFr : locale === "en" ? theme.labelEn : theme.labelAr;
+                    const themeFolder = theme.folder ?? resolveThemeFolder(theme.id);
                     const isBaseTheme = theme.id.startsWith("theme-");
                     const templateKey = normalizeStorefrontTemplate(theme.id);
                     const nicheKey = resolveNichePresetKey(theme.niche);
@@ -505,13 +507,14 @@ function ThemesLibraryContent() {
                       : activeTemplate === templateKey && activeNiche === nicheKey;
                     const isActivating = activatingEntryId === theme.id;
                     const previewHref = isBaseTheme
-                      ? `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`
-                      : `${storefrontBaseUrl}/?template=${encodeURIComponent(STOREFRONT_TEMPLATE_REGISTRY[templateKey].previewParam)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`;
+                      ? `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}&themeFolder=${encodeURIComponent(themeFolder)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`
+                      : `${storefrontBaseUrl}/?template=${encodeURIComponent(STOREFRONT_TEMPLATE_REGISTRY[templateKey].previewParam)}&themeFolder=${encodeURIComponent(themeFolder)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`;
 
                     return (
                       <div
                         key={theme.id}
                         data-testid={`niche-theme-card-${theme.id}`}
+                        data-theme-folder={themeFolder}
                         className={`flex flex-col justify-between gap-3 rounded-xl border bg-card p-3.5 transition-all min-w-0 ${
                           isLive
                             ? "border-primary/60 shadow-sm ring-1 ring-primary/25"

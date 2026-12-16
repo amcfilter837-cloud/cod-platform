@@ -1,0 +1,14 @@
+[data-theme-folder="theme-17"],
+[data-template="bento-handbag"] {
+  --theme-stage-bg: #F9F7F4;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E7E1D9;
+  --theme-stage-ink: #1B1816;
+  --theme-stage-accent: #3F2E26;
+  --theme-stage-radius: 26px;
+}
+
+[data-theme-folder="theme-17"] img {
+  object-fit: contain;
+  object-position: center;
+}

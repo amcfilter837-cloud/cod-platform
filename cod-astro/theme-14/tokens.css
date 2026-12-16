@@ -1,0 +1,14 @@
+[data-theme-folder="theme-14"],
+[data-template="nars-single-screen"] {
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #F7F7F7;
+  --theme-stage-border: #E5E5E5;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #111111;
+  --theme-stage-radius: 0px;
+}
+
+[data-theme-folder="theme-14"] img {
+  object-fit: contain;
+  object-position: center;
+}

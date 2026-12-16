@@ -1,0 +1,14 @@
+[data-theme-folder="theme-12"],
+[data-template="streetwear-3d-slider"] {
+  --theme-stage-bg: #E8E6E1;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #D4D1CA;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #111111;
+  --theme-stage-radius: 24px;
+}
+
+[data-theme-folder="theme-12"] img {
+  object-fit: contain;
+  object-position: center;
+}

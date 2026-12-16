@@ -1,0 +1,14 @@
+[data-theme-folder="theme-06"],
+[data-template="accessories-bento"] {
+  --theme-stage-bg: #FAF9F6;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E7E5E0;
+  --theme-stage-ink: #18181B;
+  --theme-stage-accent: #18181B;
+  --theme-stage-radius: 24px;
+}
+
+[data-theme-folder="theme-06"] img {
+  object-fit: contain;
+  object-position: center;
+}

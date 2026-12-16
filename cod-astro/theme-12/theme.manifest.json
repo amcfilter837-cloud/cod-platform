@@ -1,0 +1,16 @@
+{
+  "folder": "theme-12",
+  "id": "streetwear-3d-slider",
+  "niche": "streetwear",
+  "cod69Wilayas": true,
+  "shippingModes": [
+    "domicile",
+    "stop-desk"
+  ],
+  "currency": "DZD",
+  "priceDirection": "ltr",
+  "quantityBundles": "inherit",
+  "scarcityIndicator": true,
+  "floatingQuickBarBottomLeft": true,
+  "mobileMinWidth": 375
+}

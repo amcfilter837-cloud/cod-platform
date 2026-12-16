@@ -783,11 +783,40 @@ export type CatalogThemeId =
 
 export interface UnifiedThemeEntry {
   id: CatalogThemeId;
+  folder?: string;
   labelAr: string;
   labelEn: string;
   labelFr: string;
   niche: string;
   featured: boolean;
+}
+
+export const THEME_FOLDER_BY_ID: Record<CatalogThemeId, string> = {
+  "theme-01": "theme-01",
+  "theme-02": "theme-02",
+  "theme-03": "theme-03",
+  "theme-04": "theme-04",
+  "theme-05": "theme-05",
+  "accessories-bento": "theme-06",
+  "gifts-atelier": "theme-07",
+  "watches-chronograph": "theme-08",
+  "eyewear-optical": "theme-09",
+  "brume-skincare": "theme-10",
+  "cosmos-footwear": "theme-11",
+  "streetwear-3d-slider": "theme-12",
+  "maison-bento": "theme-13",
+  "nars-single-screen": "theme-14",
+  "muse-salon": "theme-15",
+  "atelier-editorial": "theme-16",
+  "bento-handbag": "theme-17",
+  "form-minimal": "theme-18",
+  "velvetica-luxury": "theme-19",
+  "dropso-street": "theme-20",
+  "soie-bento": "theme-21",
+};
+
+export function resolveThemeFolder(id: CatalogThemeId): string {
+  return THEME_FOLDER_BY_ID[id];
 }
 
 export const TWENTY_ONE_THEMES_CATALOG: UnifiedThemeEntry[] = [

@@ -1,0 +1,14 @@
+[data-theme-folder="theme-19"],
+[data-template="velvetica-luxury"] {
+  --theme-stage-bg: #111113;
+  --theme-stage-surface: #1B1B1F;
+  --theme-stage-border: #2B2B31;
+  --theme-stage-ink: #F5F3EE;
+  --theme-stage-accent: #D4AF37;
+  --theme-stage-radius: 18px;
+}
+
+[data-theme-folder="theme-19"] img {
+  object-fit: contain;
+  object-position: center;
+}

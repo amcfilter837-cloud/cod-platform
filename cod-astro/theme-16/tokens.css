@@ -1,0 +1,14 @@
+[data-theme-folder="theme-16"],
+[data-template="atelier-editorial"] {
+  --theme-stage-bg: #FAF8F5;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E6DFD6;
+  --theme-stage-ink: #1C1917;
+  --theme-stage-accent: #4A1F28;
+  --theme-stage-radius: 0px;
+}
+
+[data-theme-folder="theme-16"] img {
+  object-fit: contain;
+  object-position: center;
+}

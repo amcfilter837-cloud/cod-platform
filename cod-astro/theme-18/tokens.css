@@ -1,0 +1,14 @@
+[data-theme-folder="theme-18"],
+[data-template="form-minimal"] {
+  --theme-stage-bg: #FAFAFA;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E5E7EB;
+  --theme-stage-ink: #111827;
+  --theme-stage-accent: #111827;
+  --theme-stage-radius: 16px;
+}
+
+[data-theme-folder="theme-18"] img {
+  object-fit: contain;
+  object-position: center;
+}

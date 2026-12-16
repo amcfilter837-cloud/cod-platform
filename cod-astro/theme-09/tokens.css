@@ -1,0 +1,14 @@
+[data-theme-folder="theme-09"],
+[data-template="eyewear-optical"] {
+  --theme-stage-bg: #F8F8F6;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E4E4E0;
+  --theme-stage-ink: #141413;
+  --theme-stage-accent: #27272A;
+  --theme-stage-radius: 22px;
+}
+
+[data-theme-folder="theme-09"] img {
+  object-fit: contain;
+  object-position: center;
+}

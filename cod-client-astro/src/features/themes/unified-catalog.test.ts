@@ -15,6 +15,8 @@ import {
 } from "../../../../cod-shared/themes/registry";
 import {
   getUnifiedTemplatesCatalog,
+  resolveThemeFolder,
+  THEME_FOLDER_BY_ID,
   TWENTY_ONE_THEMES_CATALOG,
 } from "../../../../cod-shared/templates/unified-catalog";
 import { groupThemesByNiche } from "../../../../cod-shared/templates/niche-groups";
@@ -246,5 +248,8 @@ describe("unified templates & niches catalog", () => {
       },
     ]);
     expect(autoPartsNormalized[0]?.niche).toBe("general");
+    expect(Object.keys(THEME_FOLDER_BY_ID)).toHaveLength(21);
+    expect(resolveThemeFolder("accessories-bento")).toBe("theme-06");
+    expect(resolveThemeFolder("soie-bento")).toBe("theme-21");
   });
 });

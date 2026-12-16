@@ -1,0 +1,14 @@
+[data-theme-folder="theme-13"],
+[data-template="maison-bento"] {
+  --theme-stage-bg: #F7F5F2;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E6E2DC;
+  --theme-stage-ink: #191817;
+  --theme-stage-accent: #292524;
+  --theme-stage-radius: 28px;
+}
+
+[data-theme-folder="theme-13"] img {
+  object-fit: contain;
+  object-position: center;
+}

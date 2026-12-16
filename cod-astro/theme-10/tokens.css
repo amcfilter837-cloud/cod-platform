@@ -1,0 +1,14 @@
+[data-theme-folder="theme-10"],
+[data-template="brume-skincare"] {
+  --theme-stage-bg: #FBF8F3;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E8E0D5;
+  --theme-stage-ink: #2C241E;
+  --theme-stage-accent: #4A3F35;
+  --theme-stage-radius: 28px;
+}
+
+[data-theme-folder="theme-10"] img {
+  object-fit: contain;
+  object-position: center;
+}
