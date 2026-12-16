@@ -174,6 +174,8 @@
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bottom-nav-height: 4rem;
+  --space-3: 0.75rem;
 
   /* Motion component shadows */
   --shadow-motion-kids: 0 4px 14px color-mix(in oklab, var(--clr-motion-kids) 40%, transparent);
@@ -942,7 +944,8 @@ textarea.form-input { min-height: 6rem; padding-block: 0.875rem; resize: vertica
   box-shadow: 0 -2px 10px color-mix(in oklab, var(--clr-ink) 5%, transparent);
 }
 @media (min-width: 1024px) { .mobile-nav { display: none; } }
-.has-mobile-nav { padding-bottom: calc(4rem + var(--safe-bottom)); }
+.has-mobile-nav { padding-bottom: calc(var(--bottom-nav-height, 4rem) + 5.5rem + var(--safe-bottom, 0px)); }
+@media (min-width: 1024px) { .has-mobile-nav { padding-bottom: 0; } }
 @media (min-width: 1024px) { .has-mobile-nav { padding-bottom: 0; } }
 .mobile-nav-item {
   display: flex;

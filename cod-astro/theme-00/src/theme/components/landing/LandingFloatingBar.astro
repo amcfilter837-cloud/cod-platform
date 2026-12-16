@@ -127,7 +127,7 @@ const socialLinks = [
   >
     <a
       href={homeHref}
-      class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+      class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white"
     >
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -141,7 +141,7 @@ const socialLinks = [
     <button
       type="button"
       id="lp-floating-contact-btn"
-      class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+      class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
       aria-expanded="false"
       aria-controls="lp-floating-popover"
     >
@@ -193,10 +193,10 @@ const socialLinks = [
 <style>
   .lp-floating-bar-root {
     position: fixed;
-    left: 0.75rem;
-    bottom: calc(var(--safe-bottom, 0px) + 0.75rem);
+    left: var(--space-3, 0.75rem);
+    bottom: calc(var(--space-3, 0.75rem) + var(--safe-bottom, 0px));
     max-width: calc(100vw - 1.5rem);
-    z-index: 50;
+    z-index: 44;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -204,12 +204,10 @@ const socialLinks = [
     pointer-events: none;
   }
   :global(body.has-mobile-nav) .lp-floating-bar-root {
-    display: none;
+    bottom: calc(var(--bottom-nav-height, 4rem) + var(--space-3, 0.75rem) + var(--safe-bottom, 0px));
   }
   :global(body[data-sticky-cta="visible"]) .lp-floating-bar-root {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(0.5rem);
+    bottom: calc(var(--bottom-nav-height, 4rem) + var(--space-3, 0.75rem) + var(--safe-bottom, 0px));
   }
   .lp-floating-pill,
   .lp-floating-popover {
@@ -220,14 +218,10 @@ const socialLinks = [
   .lp-floating-social-link {
     touch-action: manipulation;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .lp-floating-bar-root,
     :global(body.has-mobile-nav) .lp-floating-bar-root,
     :global(body[data-sticky-cta="visible"]) .lp-floating-bar-root {
-      display: flex;
-      opacity: 1;
-      pointer-events: none;
-      transform: none;
       left: 1rem;
       bottom: calc(var(--safe-bottom, 0px) + 1rem);
     }
