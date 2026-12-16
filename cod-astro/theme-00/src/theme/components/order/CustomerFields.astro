@@ -296,9 +296,9 @@ const wilayaOptions = WILAYAS.map((w) => ({
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.4375rem;
     padding: 0.375rem;
-    border-radius: var(--niche-radius, var(--radius-input));
-    background: var(--niche-bg, var(--clr-plate));
-    border: 1px solid var(--niche-border, var(--clr-border));
+    border-radius: var(--order-radius, var(--niche-radius, var(--radius-input)));
+    background: var(--order-bg, var(--niche-bg, var(--clr-plate)));
+    border: 1px solid var(--order-border, var(--niche-border, var(--clr-border)));
   }
   .delivery-choices.is-single { grid-template-columns: 1fr; }
   .delivery-radio-label { cursor: pointer; min-width: 0; }
@@ -394,18 +394,18 @@ const wilayaOptions = WILAYAS.map((w) => ({
   .delivery-diff[hidden] { display: none; }
   .delivery-face.is-on,
   .delivery-radio-input:checked + .delivery-face {
-    background: var(--niche-surface, var(--clr-surface));
-    color: var(--niche-ink, var(--clr-ink));
-    border-color: var(--niche-accent, var(--clr-ink));
-    box-shadow: 0 0 0 1px var(--niche-accent, var(--clr-ink)), var(--shadow-sm);
+    background: var(--order-surface, var(--niche-surface, var(--clr-surface)));
+    color: var(--order-ink, var(--niche-ink, var(--clr-ink)));
+    border-color: var(--order-accent, var(--niche-accent, var(--clr-ink)));
+    box-shadow: 0 0 0 1px var(--order-accent, var(--niche-accent, var(--clr-ink))), var(--shadow-sm);
   }
   .delivery-face.is-on :global(svg),
   .delivery-radio-input:checked + .delivery-face :global(svg) {
-    color: var(--niche-accent, var(--clr-primary));
+    color: var(--order-accent, var(--niche-accent, var(--clr-primary)));
   }
   .delivery-face.is-on .delivery-price,
-  .delivery-radio-input:checked + .delivery-face .delivery-price { color: var(--niche-ink, var(--clr-ink)); }
-  .delivery-radio-input:focus-visible + .delivery-face { outline: 2px solid var(--niche-accent, var(--clr-ink)); outline-offset: 2px; }
+  .delivery-radio-input:checked + .delivery-face .delivery-price { color: var(--order-ink, var(--niche-ink, var(--clr-ink))); }
+  .delivery-radio-input:focus-visible + .delivery-face { outline: 2px solid var(--order-accent, var(--niche-accent, var(--clr-ink))); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .delivery-face { transition: none; }
   }

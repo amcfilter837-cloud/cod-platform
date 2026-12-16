@@ -161,10 +161,10 @@ const optionEntries = Object.entries(defaultVariations);
   .cod-total {
     align-items: center;
     gap: 0.5rem 0.75rem;
-    border-radius: var(--niche-radius, var(--radius-input));
-    border: 1px solid var(--niche-border, var(--clr-border));
-    background: var(--niche-surface, var(--clr-surface));
+    border-radius: var(--order-radius, var(--niche-radius, var(--radius-input)));
+    border: 1px solid var(--order-border, var(--niche-border, var(--clr-border)));
+    background: var(--order-surface, var(--niche-surface, var(--clr-surface)));
   }
-  .cod-total-label { font-size: var(--text-sm); font-weight: 700; color: var(--niche-ink, var(--clr-ink)); }
-  .cod-total .price { font-size: clamp(1.25rem, 5vw, 1.625rem); font-weight: 800; color: var(--niche-accent, var(--clr-ink)); white-space: nowrap; }
+  .cod-total-label { font-size: var(--text-sm); font-weight: 700; color: var(--order-ink, var(--niche-ink, var(--clr-ink))); }
+  .cod-total .price { font-size: clamp(1.25rem, 5vw, 1.625rem); font-weight: 800; color: var(--order-accent, var(--niche-accent, var(--clr-ink))); white-space: nowrap; }
 </style>
