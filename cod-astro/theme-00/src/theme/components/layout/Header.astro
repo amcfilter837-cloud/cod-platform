@@ -14,6 +14,7 @@ import LanguageSwitcher from "@/theme/components/layout/LanguageSwitcher.astro";
 import { menuLinks } from "@/theme/runtime/navigation";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import type { header } from "@/theme/catalog/header/header.def";
 
 type Props = InferProps<typeof header> & { storeMenu: StoreMenu | null };
@@ -44,6 +45,36 @@ const extraDrawerLinks = [
   { label: content.contactTitle, href: store.href(storefrontPath("contact")), active: false, external: false, children: [] },
 ].filter((extra) => !baseDrawerLinks.some((existing) => existing.href === extra.href));
 const drawerLinks = [...baseDrawerLinks, ...extraDrawerLinks];
+const socialCfg = (config as typeof config & {
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    tiktok?: string | null;
+    snapchat?: string | null;
+    facebookUrl?: string | null;
+    instagramUrl?: string | null;
+    tiktokUrl?: string | null;
+    snapchatUrl?: string | null;
+  };
+}).social ?? {};
+const waDrawerContact = storeWhatsApp({ config, content }, { kind: "general", url: store.href("/") });
+const drawerSocialLinks = [
+  socialCfg.instagramUrl?.trim() || socialCfg.instagram?.trim()
+    ? { key: "instagram", label: content.socialInstagram, href: (socialCfg.instagramUrl ?? socialCfg.instagram)!.trim() }
+    : null,
+  socialCfg.facebookUrl?.trim() || socialCfg.facebook?.trim()
+    ? { key: "facebook", label: content.socialFacebook, href: (socialCfg.facebookUrl ?? socialCfg.facebook)!.trim() }
+    : null,
+  socialCfg.tiktokUrl?.trim() || socialCfg.tiktok?.trim()
+    ? { key: "tiktok", label: content.socialTiktok, href: (socialCfg.tiktokUrl ?? socialCfg.tiktok)!.trim() }
+    : null,
+  socialCfg.snapchatUrl?.trim() || socialCfg.snapchat?.trim()
+    ? { key: "snapchat", label: content.socialSnapchat, href: (socialCfg.snapchatUrl ?? socialCfg.snapchat)!.trim() }
+    : null,
+  waDrawerContact
+    ? { key: "whatsapp", label: content.lpFloatingWhatsapp, href: waDrawerContact.href }
+    : null,
+].filter((item): item is { key: string; label: string; href: string } => item !== null);
 const centered = isPerfumeMaison || logoPosition === "center";
 ---
 
@@ -185,6 +216,23 @@ const centered = isPerfumeMaison || logoPosition === "center";
         </li>
       ))}
     </ul>
+    {drawerSocialLinks.length > 0 && (
+      <div class="site-menu-social">
+        <span class="site-menu-social-title">{content.contactTitle}</span>
+        <div class="site-menu-social-list">
+          {drawerSocialLinks.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-menu-social-chip"
+            >
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
   </nav>
 )}
 
@@ -550,6 +598,36 @@ const centered = isPerfumeMaison || logoPosition === "center";
   .site-menu-sublink:active {
     background: var(--clr-plate);
     color: var(--clr-ink);
+  }
+  .site-menu-social {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--clr-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .site-menu-social-title {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--clr-muted);
+  }
+  .site-menu-social-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .site-menu-social-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-ink);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-decoration: none;
   }
   .site-header.is-maison {
     background: var(--niche-bg, var(--clr-bg));

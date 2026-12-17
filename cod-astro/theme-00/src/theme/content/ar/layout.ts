@@ -31,5 +31,6 @@ export const arLayout: LayoutStrings = {
   socialInstagram: "إنستغرام",
   socialFacebook: "فيسبوك",
   socialTiktok: "تيك توك",
+  socialSnapchat: "سناب شات",
   socialYoutube: "يوتيوب",
 };

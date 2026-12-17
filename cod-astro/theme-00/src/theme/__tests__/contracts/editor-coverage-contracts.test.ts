@@ -55,6 +55,8 @@ const SHARED_UI_LABELS = new Set([
   "socialInstagram",
   "socialFacebook",
   "socialTiktok",
+  "socialSnapchat",
+  "lpFloatingWhatsapp",
   "socialYoutube",
   // Facts about a product, worded once: stock, reviews, the saving.
   "productReviewCount",

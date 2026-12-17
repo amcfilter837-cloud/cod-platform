@@ -31,5 +31,6 @@ export const enLayout: LayoutStrings = {
   socialInstagram: "Instagram",
   socialFacebook: "Facebook",
   socialTiktok: "TikTok",
+  socialSnapchat: "Snapchat",
   socialYoutube: "YouTube",
 };

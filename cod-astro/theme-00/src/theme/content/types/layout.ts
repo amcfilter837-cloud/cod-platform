@@ -36,5 +36,6 @@ export type LayoutStrings = {
   socialInstagram: string;
   socialFacebook: string;
   socialTiktok: string;
+  socialSnapchat: string;
   socialYoutube: string;
 };
