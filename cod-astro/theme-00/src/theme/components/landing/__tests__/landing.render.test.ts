@@ -173,7 +173,8 @@ describe("high-conversion COD landing hero and floating bar", () => {
       locals,
     });
     expect(html).toContain(ar.lpFloatingHome);
-    expect(html).toContain(ar.lpFloatingContact);
+    expect(html).toContain(ar.lpFloatingHome);
+    expect(html).not.toContain("lp-floating-contact-btn");
     expect(html).toContain("min-h-11");
   });
 });

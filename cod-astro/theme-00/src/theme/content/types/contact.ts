@@ -17,11 +17,8 @@ export type ContactStrings = {
   contactPagesTitle: string;
   /** A store that wrote no way to reach it yet. */
   contactNone: string;
-  /** Floating contact bar (landing page). */
-  lpFloatingContact: string;
+  /** Floating home bar (landing page). */
   lpFloatingHome: string;
   lpFloatingAriaLabel: string;
-  lpFloatingCall: string;
-  lpFloatingFollowUs: string;
   lpFloatingWhatsapp: string;
 };
