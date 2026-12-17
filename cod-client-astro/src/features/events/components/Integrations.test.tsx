@@ -173,4 +173,15 @@ describe("the Integrations page", () => {
     expect(text()).toContain("Store API key");
     expect(host.querySelector<HTMLInputElement>('input[aria-label="Storefront API key"]')!.value).toBe("sk_store_key");
   });
+
+  it("renders Algerian carrier integrations as disconnected when unconfigured", async () => {
+    await mount();
+    expect(text()).toContain("Yalidine");
+    expect(text()).toContain("Guepex");
+    expect(text()).toContain("ZR-Express");
+    expect(text()).toContain("Ecotrack");
+    expect(text()).toContain("Noest");
+    expect(text()).toContain("DHD");
+    expect(text()).toContain("Disconnected");
+  });
 });

@@ -63,7 +63,18 @@
     "none": "No integration receives your store's events yet.",
     "load_error": "The integrations could not be loaded.",
     "add_webhook": "Add webhook",
-    "limit": "A store can have up to {max} webhooks. Delete one to add another."
+    "limit": "A store can have up to {max} webhooks. Delete one to add another.",
+    "carriers_title": "Algerian Delivery Carriers (69 Wilayas)",
+    "carriers_subtitle": "Connect carrier API credentials to enable automated tracking and sync.",
+    "carrier_connected": "Connected",
+    "carrier_disconnected": "Disconnected",
+    "carrier_manage": "Manage carriers",
+    "carrier_yalidine": "Yalidine",
+    "carrier_guepex": "Guepex",
+    "carrier_zrexpress": "ZR-Express",
+    "carrier_ecotrack": "Ecotrack",
+    "carrier_noest": "Noest",
+    "carrier_dhd": "DHD"
   },
   "status": {
     "active": "Active",

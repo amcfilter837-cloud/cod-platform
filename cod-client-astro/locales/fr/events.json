@@ -63,7 +63,18 @@
     "none": "Aucune intégration ne reçoit encore les événements de votre boutique.",
     "load_error": "Les intégrations n'ont pas pu être chargées.",
     "add_webhook": "Ajouter un webhook",
-    "limit": "Une boutique peut avoir jusqu'à {max} webhooks. Supprimez-en un pour en ajouter un autre."
+    "limit": "Une boutique peut avoir jusqu'à {max} webhooks. Supprimez-en un pour en ajouter un autre.",
+    "carriers_title": "Transporteurs algériens (69 wilayas)",
+    "carriers_subtitle": "Connectez vos clés API transporteur pour activer le suivi et la synchronisation automatiques.",
+    "carrier_connected": "Connecté",
+    "carrier_disconnected": "Non connecté",
+    "carrier_manage": "Configurer les transporteurs",
+    "carrier_yalidine": "Yalidine",
+    "carrier_guepex": "Guepex",
+    "carrier_zrexpress": "ZR-Express",
+    "carrier_ecotrack": "Ecotrack",
+    "carrier_noest": "Noest",
+    "carrier_dhd": "DHD"
   },
   "status": {
     "active": "Active",

@@ -63,7 +63,18 @@
     "none": "لا يستقبل أي تكامل أحداث متجرك بعد.",
     "load_error": "تعذّر تحميل التكاملات.",
     "add_webhook": "إضافة webhook",
-    "limit": "يمكن للمتجر أن يملك حتى {max} webhooks. احذف واحدًا لإضافة آخر."
+    "limit": "يمكن للمتجر أن يملك حتى {max} webhooks. احذف واحدًا لإضافة آخر.",
+    "carriers_title": "شركات التوصيل الجزائرية (69 ولاية)",
+    "carriers_subtitle": "اربط مفاتيح API لشركات التوصيل لتفعيل التتبع والمزامنة التلقائية.",
+    "carrier_connected": "متصل",
+    "carrier_disconnected": "غير متصل",
+    "carrier_manage": "إعداد شركات التوصيل",
+    "carrier_yalidine": "Yalidine",
+    "carrier_guepex": "Guepex",
+    "carrier_zrexpress": "ZR-Express",
+    "carrier_ecotrack": "Ecotrack",
+    "carrier_noest": "Noest",
+    "carrier_dhd": "DHD"
   },
   "status": {
     "active": "يعمل",
