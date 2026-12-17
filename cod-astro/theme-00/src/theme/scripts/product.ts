@@ -117,8 +117,12 @@ export function initProductPage(): () => void {
   const gallery   = document.getElementById("gallery");
   const dots      = document.querySelectorAll<HTMLButtonElement>(".gallery-dot");
   const thumbs    = document.querySelectorAll<HTMLButtonElement>(".gallery-thumb");
-  const submitBtn     = document.getElementById("submit-btn") as HTMLButtonElement | null;
-  const submitLabel   = submitBtn?.textContent?.trim() ?? "";
+  const submitBtn         = document.getElementById("submit-btn") as HTMLButtonElement | null;
+  const submitTextEl      = submitBtn?.querySelector<HTMLElement>("[data-submit-text]") ?? submitBtn;
+  const submitSpinnerEl   = submitBtn?.querySelector<HTMLElement>("[data-submit-spinner]") ?? null;
+  const submitLabel       = submitBtn?.dataset.submitLabel ?? submitTextEl?.textContent?.trim() ?? "";
+  const submittingLabel   = submitBtn?.dataset.submittingLabel ?? "";
+  const submitDefaultHtml = submitTextEl && submitTextEl !== submitBtn ? submitTextEl.innerHTML : null;
   const qtyPlusBtn    = document.getElementById("qty-plus") as HTMLButtonElement | null;
   const qtyStockHint  = document.getElementById("qty-stock-hint") as HTMLParagraphElement | null;
 
@@ -440,6 +444,9 @@ export function initProductPage(): () => void {
       }
     }
 
+    // 3.5 Sync live total inside the primary submit button
+    syncSubmitTotal(totalEl?.textContent ?? null);
+
     // 4. Show/hide relevant offer summary rows
     for (const offer of allOffers) {
       const row = document.getElementById(`offer-row-${offer.id}`);
@@ -478,6 +485,18 @@ export function initProductPage(): () => void {
     });
   });
 
+  function syncSubmitTotal(formattedTotal: string | null) {
+    if (!submitBtn || variantOos || submitBtn.dataset.submitting === "true") return;
+    const totalSpan = submitBtn.querySelector<HTMLElement>("[data-submit-total]");
+    const sepSpan = submitBtn.querySelector<HTMLElement>(".order-submit-sep");
+    if (!totalSpan) return;
+    const clean = formattedTotal?.trim() ?? "";
+    const hasAmount = clean.length > 0 && clean !== "…";
+    totalSpan.textContent = hasAmount ? clean : "";
+    totalSpan.hidden = !hasAmount;
+    if (sepSpan) sepSpan.hidden = !hasAmount;
+  }
+
   /**
    * Toggles the submit button between normal and out-of-stock states.
    * Called whenever the selected variant combination changes.
@@ -490,8 +509,16 @@ export function initProductPage(): () => void {
     submitBtn.style.cursor     = oos ? "not-allowed" : "";
     // A null label means the markup did not carry one: keep the server-rendered
     // text instead of inventing copy in the script.
-    if (!oos) submitBtn.textContent = submitLabel;
-    else if (outOfStockLabel != null) submitBtn.textContent = outOfStockLabel;
+    if (!oos) {
+      if (submitDefaultHtml != null && submitTextEl) {
+        submitTextEl.innerHTML = submitDefaultHtml;
+        syncSubmitTotal(document.getElementById("summary-total")?.textContent ?? null);
+      } else if (submitTextEl) {
+        submitTextEl.textContent = submitLabel;
+      }
+    } else if (outOfStockLabel != null && submitTextEl) {
+      submitTextEl.textContent = outOfStockLabel;
+    }
   }
 
   /** The order is held back while the variant is sold out or the store does not deliver there. */
@@ -843,8 +870,34 @@ export function initProductPage(): () => void {
 
   // ── SUBMIT GUARD ───────────────────────────────────────────────────────────
   const form = document.querySelector<HTMLFormElement>("form[method='POST']");
-  form?.addEventListener("submit", () => {
-    if (submitBtn) submitBtn.disabled = true;
+  function resetSubmittingState() {
+    if (!submitBtn) return;
+    delete submitBtn.dataset.submitting;
+    submitBtn.removeAttribute("aria-busy");
+    if (submitSpinnerEl) submitSpinnerEl.hidden = true;
+    syncSubmit();
+    if (!variantOos) {
+      if (submitDefaultHtml != null && submitTextEl) {
+        submitTextEl.innerHTML = submitDefaultHtml;
+        syncSubmitTotal(document.getElementById("summary-total")?.textContent ?? null);
+      } else if (submitTextEl) {
+        submitTextEl.textContent = submitLabel;
+      }
+    }
+  }
+
+  form?.addEventListener("submit", (e) => {
+    if (e.defaultPrevented) return;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.submitting = "true";
+      submitBtn.setAttribute("aria-busy", "true");
+      if (submitSpinnerEl) submitSpinnerEl.hidden = false;
+      if (submittingLabel && submitTextEl) submitTextEl.textContent = submittingLabel;
+    }
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) resetSubmittingState();
   });
 
   // The merchant's own questions, serialised into the one hidden JSON input the

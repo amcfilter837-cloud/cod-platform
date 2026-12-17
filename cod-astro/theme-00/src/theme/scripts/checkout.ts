@@ -213,7 +213,26 @@ export function initCheckout(): () => void {
     // An unknown or unavailable delivery fee adds nothing rather than guessing:
     // the shopper sees the basket total and why delivery is not in it.
     if (totalEl) {
-      totalEl.textContent = money(subtotal + (delivery !== null && Number.isFinite(delivery) ? delivery : 0));
+      const formatted = money(subtotal + (delivery !== null && Number.isFinite(delivery) ? delivery : 0));
+      totalEl.textContent = formatted;
+      if (submitBtn && submitBtn.dataset.submitting !== "true") {
+        const submitTextEl = submitBtn.querySelector<HTMLElement>("[data-submit-text]");
+        const prefix = submitBtn.dataset.submitTotalPrefix;
+        if (submitTextEl && prefix) {
+          submitTextEl.innerHTML = "";
+          const prefixSpan = document.createElement("span");
+          prefixSpan.textContent = prefix;
+          const sepSpan = document.createElement("span");
+          sepSpan.className = "order-submit-sep";
+          sepSpan.setAttribute("aria-hidden", "true");
+          sepSpan.textContent = "•";
+          const totalSpan = document.createElement("span");
+          totalSpan.setAttribute("dir", "ltr");
+          totalSpan.className = "tabular-nums";
+          totalSpan.textContent = formatted;
+          submitTextEl.append(prefixSpan, sepSpan, totalSpan);
+        }
+      }
     }
 
     renderFreeDelivery(
@@ -349,7 +368,18 @@ export function initCheckout(): () => void {
 
   form?.addEventListener(
     "submit",
-    () => {
+    (e) => {
+      if (e.defaultPrevented) return;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.submitting = "true";
+        submitBtn.setAttribute("aria-busy", "true");
+        const spinner = submitBtn.querySelector<HTMLElement>("[data-submit-spinner]");
+        const submitTextEl = submitBtn.querySelector<HTMLElement>("[data-submit-text]");
+        const submittingLabel = submitBtn.dataset.submittingLabel;
+        if (spinner) spinner.hidden = false;
+        if (submittingLabel && submitTextEl) submitTextEl.textContent = submittingLabel;
+      }
       if (itemsInput) itemsInput.value = JSON.stringify(toOrderItems());
       // The merchant's own questions, same rule: serialised at submit, so the
       // answers posted are the ones the shopper was looking at.

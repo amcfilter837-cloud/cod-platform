@@ -12,6 +12,7 @@ import type { FieldErrors, PlacedCodOrder, ProductBundleFields, QuantityBundlesC
 import { extractStoreQuantityBundles, resolveEffectiveQuantityBundles } from "@/theme/utils/quantity-bundles";
 import { Icon } from "astro-icon/components";
 import { schemeClass } from "@wocart/theme";
+import { formatCurrency } from "@/theme/utils/money";
 import { publicApiBaseUrl } from "@/theme/sdk";
 import { extractWhatsAppPhone, storeWhatsApp } from "@/theme/utils/whatsapp";
 
@@ -171,13 +172,6 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
         <span class="cod-chip"><Icon name="heroicons:banknotes" aria-hidden="true" />{content.orderCtaSubtext}</span>
       </div>
 
-      {notice && (
-        <div class="order-error" role="alert">
-          <Icon name="heroicons:exclamation-triangle" aria-hidden="true" />
-          <p>{notice}</p>
-        </div>
-      )}
-
       <div
         class="selected-color-preview flex items-center gap-3 rounded-[var(--radius-input)] border p-2.5"
         style="border-color: var(--clr-border); background: var(--clr-surface)"
@@ -251,6 +245,13 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
         content={content}
       />
 
+      {notice && (
+        <div class="order-error" role="alert">
+          <Icon name="heroicons:exclamation-triangle" aria-hidden="true" />
+          <p>{notice}</p>
+        </div>
+      )}
+
       {/* The two order actions read as one decision: the confirm button and,
           when the store sells by basket, Add to cart — in the order the
           merchant chose. */}
@@ -259,9 +260,22 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
           type="submit"
           class="btn-primary btn-lg order-submit lp-pill-submit"
           id="submit-btn"
+          data-submit-label={content.formSubmit}
+          data-submit-total-prefix={content.formSubmitWithTotal}
+          data-submitting-label={content.formSubmitting}
+          data-oos-label={content.outOfStock}
           disabled={isOutOfStock || undefined}
         >
-          {isOutOfStock ? content.outOfStock : content.formSubmit}
+          <span class="order-submit-spinner" aria-hidden="true" data-submit-spinner hidden></span>
+          <span class="order-submit-label" data-submit-text>
+            {isOutOfStock ? content.outOfStock : (
+              <>
+                <span>{content.formSubmitWithTotal}</span>
+                <span class="order-submit-sep" aria-hidden="true">•</span>
+                <span dir="ltr" class="tabular-nums" data-submit-total>{formatCurrency(basePrice, cur)}</span>
+              </>
+            )}
+          </span>
         </button>
         <div class="order-secondary empty:hidden">
           <slot name="secondary-action" />
@@ -410,8 +424,45 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
   .studio-cta :global(.order-submit),
   .studio-cta :global(.order-secondary),
   .studio-cta :global([data-add-to-cart]) { width: 100%; }
-  .order-submit { box-shadow: var(--shadow-primary); }
-  .order-submit:disabled { box-shadow: none; }
+  .order-submit {
+    min-height: 3.375rem;
+    padding-inline: 1rem;
+    border-radius: var(--order-radius, var(--niche-radius, var(--radius-btn)));
+    font-size: clamp(1rem, 4.2vw, 1.0625rem);
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--shadow-primary);
+    touch-action: manipulation;
+  }
+  .order-submit:active:not(:disabled) { transform: scale(0.98); }
+  .order-submit:disabled { opacity: 0.6; box-shadow: none; }
+  .order-submit[data-submitting="true"] { opacity: 0.85; cursor: wait; }
+  .order-submit-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .order-submit-spinner {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: var(--radius-pill);
+    border-width: 2px;
+    border-style: solid;
+    border-color: currentColor;
+    border-inline-end-color: transparent;
+    animation: order-spin 0.7s linear infinite;
+    flex: none;
+  }
+  @keyframes order-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .order-submit:active:not(:disabled) { transform: none; }
+    .order-submit-spinner { animation-duration: 1.5s; }
+  }
   .wa-cod-order-btn {
     display: inline-flex;
     align-items: center;

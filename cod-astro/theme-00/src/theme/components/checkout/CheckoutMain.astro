@@ -135,9 +135,15 @@ const turnstileEnabled = config.turnstileEnabled === true && Boolean(config.turn
         <button
           type="submit"
           id="submit-btn"
-          class="btn-primary !h-[3.75rem] w-full !text-[1.0625rem] disabled:cursor-not-allowed disabled:opacity-50"
+          data-submit-label={content.formSubmit}
+          data-submit-total-prefix={content.formSubmitWithTotal}
+          data-submitting-label={content.formSubmitting}
+          class="btn-primary order-submit !min-h-[3.375rem] w-full !px-4 !text-[clamp(1rem,4.2vw,1.0625rem)] font-bold whitespace-nowrap active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {content.formSubmit}
+          <span class="order-submit-spinner" aria-hidden="true" data-submit-spinner hidden></span>
+          <span class="order-submit-label inline-flex items-center justify-center gap-1.5 min-w-0 max-w-full overflow-hidden text-ellipsis" data-submit-text>
+            <span>{content.formSubmit}</span>
+          </span>
         </button>
 
         <p

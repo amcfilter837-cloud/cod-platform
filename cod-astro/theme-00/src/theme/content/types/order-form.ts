@@ -50,6 +50,8 @@ export type OrderFormStrings = {
   /** The phone code is missing, wrong or expired. */
   formPhoneNotVerified: string;
   formSubmit: string;
+  formSubmitWithTotal: string;
+  formSubmitting: string;
   formConfirmNote: string;
   stepCustomerInfo: string;
   stepDeliveryInfo: string;

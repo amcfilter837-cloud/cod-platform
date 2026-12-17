@@ -116,6 +116,8 @@ const SHARED_UI_LABELS = new Set([
   "formCommunePlaceholder",
   "formCommuneDisabled",
   "formSubmit",
+  "formSubmitWithTotal",
+  "formSubmitting",
   "formConfirmNote",
   // Each way to reach the store, named once.
   "contactWhatsapp",
