@@ -215,22 +215,6 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
 
       <CouponField content={content} cur={cur} couponRefusal={couponRefusal} />
 
-      <div class="form-step-badge" aria-hidden="true">
-        <span class="step-num">3</span>
-        <span>{content.stepOrderSummary}</span>
-      </div>
-
-      <OrderSummary
-        product={product}
-        basePrice={basePrice}
-        cur={cur}
-        offers={offers}
-        content={content}
-      />
-
-      {/* The two order actions read as one decision: the confirm button and,
-          when the store sells by basket, Add to cart — in the order the
-          merchant chose. */}
       <details class="gift-box rounded-[var(--radius-input)] border px-3 py-1.5" style="border-color: var(--clr-border); background: var(--clr-surface)">
         <summary class="flex min-h-11 cursor-pointer items-center text-[0.8125rem] font-bold" style="color: var(--clr-primary)">
           {content.giftToggle}
@@ -254,6 +238,22 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
         </div>
       </details>
 
+      <div class="form-step-badge" aria-hidden="true">
+        <span class="step-num">3</span>
+        <span>{content.stepOrderSummary}</span>
+      </div>
+
+      <OrderSummary
+        product={product}
+        basePrice={basePrice}
+        cur={cur}
+        offers={offers}
+        content={content}
+      />
+
+      {/* The two order actions read as one decision: the confirm button and,
+          when the store sells by basket, Add to cart — in the order the
+          merchant chose. */}
        <div class:list={["order-actions", "studio-cta", buttonOrder === "cart-first" && "is-cart-first"]}>
         <button
           type="submit"
