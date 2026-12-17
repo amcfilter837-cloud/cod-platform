@@ -293,12 +293,17 @@ const wilayaOptions = WILAYAS.map((w) => ({
   }
   .delivery-choices {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4375rem;
-    padding: 0.375rem;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.4375rem;
     border-radius: var(--order-radius, var(--niche-radius, var(--radius-input)));
     background: var(--order-bg, var(--niche-bg, var(--clr-plate)));
     border: 1px solid var(--order-border, var(--niche-border, var(--clr-border)));
+  }
+  @media (min-width: 26.25rem) {
+    .delivery-choices:not(.is-single) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .delivery-choices.is-single { grid-template-columns: 1fr; }
   .delivery-radio-label { cursor: pointer; min-width: 0; }
@@ -309,9 +314,9 @@ const wilayaOptions = WILAYAS.map((w) => ({
     align-items: center;
     justify-content: center;
     gap: 0.3125rem;
-    min-height: 5.25rem;
+    min-height: 3.75rem;
     height: 100%;
-    padding: 0.6875rem 0.5rem;
+    padding: 0.75rem 0.875rem;
     border-radius: calc(var(--niche-radius, var(--radius-input)) - 0.125rem);
     border: 1.5px solid var(--clr-clear);
     background: var(--clr-clear);
@@ -378,7 +383,7 @@ const wilayaOptions = WILAYAS.map((w) => ({
   .delivery-price-row:empty { display: none; }
   .delivery-face:hover { color: var(--niche-ink, var(--clr-ink)); }
   .delivery-face :global(svg) { width: 1.0625rem; height: 1.0625rem; flex: none; }
-  .delivery-price { font-size: 0.8125rem; font-weight: 800; color: var(--niche-muted, var(--clr-muted)); white-space: nowrap; }
+  .delivery-price { font-size: 0.8125rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--niche-muted, var(--clr-muted)); white-space: nowrap; }
   .delivery-diff {
     display: inline-flex;
     align-items: center;
@@ -394,7 +399,7 @@ const wilayaOptions = WILAYAS.map((w) => ({
   .delivery-diff[hidden] { display: none; }
   .delivery-face.is-on,
   .delivery-radio-input:checked + .delivery-face {
-    background: var(--order-surface, var(--niche-surface, var(--clr-surface)));
+    background: color-mix(in oklab, var(--order-accent, var(--niche-accent, var(--clr-primary))) 7%, var(--order-surface, var(--niche-surface, var(--clr-surface))));
     color: var(--order-ink, var(--niche-ink, var(--clr-ink)));
     border-color: var(--order-accent, var(--niche-accent, var(--clr-ink)));
     box-shadow: 0 0 0 1px var(--order-accent, var(--niche-accent, var(--clr-ink))), var(--shadow-sm);

@@ -1363,8 +1363,10 @@ body[data-theme-layout]:not([data-theme-layout="cosmos-boutique"]) {
 
 .waybill .form-input,
 .waybill select.form-input,
-.waybill textarea.form-input {
+.waybill textarea.form-input,
+.waybill .select-trigger {
   min-height: 3rem;
+  font-size: 1rem;
   background: var(--order-surface, var(--clr-surface));
   color: var(--order-ink, var(--clr-ink));
   border-color: var(--order-border, var(--clr-border));
