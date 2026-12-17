@@ -389,6 +389,20 @@ export const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
     guidHint: "Your Guepex API ID — found in dashboard → API settings",
     requiresFromWilaya: true,
   },
+  ecotrack: {
+    code: "ecotrack",
+    name: "EcoTrack",
+    nameAr: "إيكوتراك",
+    website: "https://ecotrack.dz",
+    apiEndpoint: "https://app.ecotrack.dz",
+    supportsHomeDelivery: true,
+    supportsStopDesk: true,
+    provider: "ecotrack",
+    updates: "pull",
+    requiresUserGuid: false,
+    requiresEndpoint: true,
+    endpointDefault: "https://app.ecotrack.dz",
+  },
   ...ECOTRACK_PROVIDER_ENTRIES,
 };
 

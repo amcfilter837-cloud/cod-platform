@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { PROVIDER_CONFIGS } from "@/features/delivery/types";
+import { matchesProviderQuery as matchesQuery } from "@/features/delivery/model";
 import {
   buildRateMap,
   canRetryEvent,
@@ -261,5 +263,18 @@ describe("when a company counts as connected", () => {
     expect(isCompanyConnected(company(false, true))).toBe(false);
     expect(isCompanyConnected(null)).toBe(false);
     expect(isCompanyConnected(undefined)).toBe(false);
+  });
+});
+
+describe("EcoTrack carrier registry and search matching", () => {
+  it("includes standalone EcoTrack and matches Ecotrack queries with spaces or case differences", () => {
+    expect(PROVIDER_CONFIGS.ecotrack).toBeDefined();
+    expect(PROVIDER_CONFIGS.ecotrack.provider).toBe("ecotrack");
+    expect(matchesQuery(PROVIDER_CONFIGS.ecotrack, "Ecotrack")).toBe(true);
+    expect(matchesQuery(PROVIDER_CONFIGS.ecotrack, "  Ecotrack ")).toBe(true);
+    expect(matchesQuery(PROVIDER_CONFIGS.ecotrack, "إيكوتراك")).toBe(true);
+    const anderson = Object.values(PROVIDER_CONFIGS).find((p) => p.provider === "ecotrack" && p.code !== "ecotrack");
+    expect(anderson).toBeDefined();
+    expect(matchesQuery(anderson!, "Ecotrack")).toBe(true);
   });
 });

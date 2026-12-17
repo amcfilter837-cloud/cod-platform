@@ -11,7 +11,7 @@ import { SCOPES } from "../../../../../cod-shared/rbac/scopes";
 import { listAllDeliveryCompanies } from "@/features/delivery/api";
 import type { DeliveryCompany, ProviderConfig } from "@/features/delivery/types";
 import { PROVIDER_CONFIGS } from "@/features/delivery/types";
-import { isCompanyConnected, webhookNeedsAction, webhookSetup } from "@/features/delivery/model";
+import { isCompanyConnected, matchesProviderQuery as matchesQuery, webhookNeedsAction, webhookSetup } from "@/features/delivery/model";
 import { Alert, Badge, Card, EmptyState, ListToolbar, PageHeader, SearchInput, TableSkeleton, Tabs } from "@/components/ui";
 
 type TabKey = "connected" | "available";
@@ -52,12 +52,6 @@ function Capabilities({ provider, webhookReady }: { provider: ProviderConfig; we
       ))}
     </span>
   );
-}
-
-function matchesQuery(provider: ProviderConfig, query: string): boolean {
-  if (!query) return true;
-  const haystack = `${provider.name} ${provider.nameAr} ${provider.code}`.toLowerCase();
-  return haystack.includes(query.toLowerCase());
 }
 
 function DeliveryCompaniesList() {

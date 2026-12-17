@@ -252,6 +252,23 @@ export function shippingErrorMessage(cause: unknown, t: (key: string) => string)
  * platform, and that platform's settings — Yalidine and Guepex take the
  * sender's wilaya, in their own spelling.
  */
+export function matchesProviderQuery(
+  provider: {
+    name: string;
+    nameAr: string;
+    code: string;
+    provider: string;
+    website?: string | null;
+    endpointDefault?: string | null;
+  },
+  query: string,
+): boolean {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return true;
+  const haystack = `${provider.name} ${provider.nameAr} ${provider.code} ${provider.provider} ${provider.website ?? ""} ${provider.endpointDefault ?? ""}`.toLowerCase();
+  return haystack.includes(normalized);
+}
+
 export function companySettingsFor(config: Pick<ProviderConfig, "provider" | "platform" | "requiresFromWilaya">, fromWilayaName: string) {
   const wilaya = fromWilayaName.trim();
   if (config.provider !== "yalidine") return { provider: config.provider };
