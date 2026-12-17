@@ -50,10 +50,15 @@ export class ApiError extends Error {
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const apiUrl = publicApiUrl();
+  const timeoutSignal =
+    !init.signal && typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(15_000)
+      : undefined;
   const call = () =>
     currentJwt().then((jwt) =>
       fetch(`${apiUrl}${path}`, {
         ...init,
+        signal: init.signal ?? timeoutSignal,
         credentials: "include",
         headers: {
           ...(init.headers ?? {}),
