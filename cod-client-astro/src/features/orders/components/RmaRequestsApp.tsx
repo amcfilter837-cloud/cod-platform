@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeftRight, CheckCircle2, Image as ImageIcon, RefreshCw, Search, Truck, XCircle } from "lucide-react";
+import { ArrowLeftRight, CheckCircle2, Image as ImageIcon, MessageCircle, RefreshCw, Search, Truck, XCircle } from "lucide-react";
 import { Badge, Button, Card, Dialog, Input } from "@/components/ui";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { useT } from "@/i18n/react";
@@ -34,6 +34,36 @@ function resolveMediaUrl(url: string): string {
   return `${publicApiUrl()}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
+function normalizeDzWhatsappDigits(rawPhone: string): string {
+  const digits = rawPhone.replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("213")) return digits;
+  if (digits.startsWith("0") && digits.length === 10) return `213${digits.slice(1)}`;
+  return digits;
+}
+
+function buildRmaWhatsappHref(row: RmaRequestRow, statusText: string): string | null {
+  const phoneDigits = normalizeDzWhatsappDigits(row.customerPhone);
+  if (!phoneDigits) return null;
+  const oldLabels = row.items.map((i) => i.oldVariantLabel || i.productName).filter(Boolean).join(", ");
+  const variantLabels = row.items.map((i) => i.newVariantLabel).filter(Boolean).join(", ");
+  const totalFee = Math.max(0, (row.exchangeShippingFeeDzd || 0) + (row.priceDifferenceDzd || 0));
+  if (row.returnCondition === "damaged_worn") {
+    const lines = [
+      `#${row.orderNumber} (${variantLabels || oldLabels})`,
+      statusText,
+      totalFee > 0 ? `${totalFee} DZD` : "",
+    ].filter(Boolean);
+    return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
+  const lines = [
+    `${statusText} (${row.orderNumber})`,
+    variantLabels ? variantLabels : "",
+    (row.status === "approved" || row.status === "carrier_dispatched") && totalFee > 0 ? `${totalFee} DZD` : "",
+  ].filter(Boolean);
+  return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 function RmaRequestsContent() {
   const t = useT("orders");
   const [rows, setRows] = useState<RmaRequestRow[]>([]);
@@ -42,6 +72,7 @@ function RmaRequestsContent() {
   const [search, setSearch] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [whatsappNotify, setWhatsappNotify] = useState<{ orderNumber: string; url: string } | null>(null);
   const [previewPhotos, setPreviewPhotos] = useState<string[] | null>(null);
 
   const loadData = useCallback(async () => {
@@ -65,13 +96,19 @@ function RmaRequestsContent() {
   }, [loadData]);
 
   const handleAction = async (
-    id: string,
+    row: RmaRequestRow,
     payload: Parameters<typeof updateRmaRequest>[1],
   ) => {
     try {
-      setBusyId(id);
+      setBusyId(row.id);
       setErrorMsg(null);
-      await updateRmaRequest(id, payload);
+      const res = await updateRmaRequest(row.id, payload);
+      if (res.data?.whatsappNotification?.url) {
+        setWhatsappNotify({
+          orderNumber: row.orderNumber,
+          url: res.data.whatsappNotification.url,
+        });
+      }
       await loadData();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : t("rma.action_error"));
@@ -96,6 +133,23 @@ function RmaRequestsContent() {
       {errorMsg && (
         <div className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-sm text-rose-600 dark:text-rose-400">
           {errorMsg}
+        </div>
+      )}
+
+      {whatsappNotify && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-900 dark:text-emerald-200">
+          <span>
+            {t("rma.whatsapp_ready")} <strong dir="ltr">{whatsappNotify.orderNumber}</strong>
+          </span>
+          <a
+            href={whatsappNotify.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            {t("rma.btn_whatsapp_notify")}
+          </a>
         </div>
       )}
 
@@ -234,6 +288,22 @@ function RmaRequestsContent() {
 
                       <td className="px-4 py-3 align-top">
                         <Badge tone={statusTone(row.status)}>{t(`rma.status_${row.status}`)}</Badge>
+                        {row.stockReservedAt && (
+                          <div className="mt-1">
+                            <Badge tone="info">{t("rma.stock_reserved")}</Badge>
+                          </div>
+                        )}
+                        {row.returnCondition === "damaged_worn" ? (
+                          <div className="mt-1">
+                            <Badge tone="warning">{t("rma.stock_damaged_worn")}</Badge>
+                          </div>
+                        ) : (
+                          row.stockReturnedAt && (
+                            <div className="mt-1">
+                              <Badge tone="success">{t("rma.stock_returned")}</Badge>
+                            </div>
+                          )
+                        )}
                         {row.newTrackingId && (
                           <div className="mt-1.5 text-xs text-muted-foreground">
                             <div>{t("rma.tracking_id")}:</div>
@@ -252,19 +322,19 @@ function RmaRequestsContent() {
                               <Button
                                 size="sm"
                                 disabled={isBusy}
-                                onClick={() => handleAction(row.id, { createCourierExchange: true })}
+                                onClick={() => handleAction(row, { createCourierExchange: true })}
                               >
                                 <Truck className="me-1.5 h-3.5 w-3.5" />
                                 {t("rma.btn_dispatch_exchange")}
                               </Button>
                             )}
 
-                          {row.status === "pending" && row.type === "return" && (
+                          {row.status === "pending" && (
                             <Button
                               size="sm"
                               variant="secondary"
                               disabled={isBusy}
-                              onClick={() => handleAction(row.id, { status: "approved" })}
+                              onClick={() => handleAction(row, { status: "approved" })}
                             >
                               <CheckCircle2 className="me-1.5 h-3.5 w-3.5" />
                               {t("rma.btn_approve")}
@@ -272,15 +342,26 @@ function RmaRequestsContent() {
                           )}
 
                           {(row.status === "approved" || row.status === "carrier_dispatched") && (
-                            <Button
-                              size="sm"
-                              variant="secondary"
-                              disabled={isBusy}
-                              onClick={() => handleAction(row.id, { status: "completed" })}
-                            >
-                              <CheckCircle2 className="me-1.5 h-3.5 w-3.5" />
-                              {t("rma.btn_complete")}
-                            </Button>
+                            <>
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={isBusy}
+                                onClick={() => handleAction(row, { status: "completed", returnCondition: "sellable" })}
+                              >
+                                <CheckCircle2 className="me-1.5 h-3.5 w-3.5" />
+                                {t("rma.btn_complete")}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={isBusy}
+                                onClick={() => handleAction(row, { status: "completed", returnCondition: "damaged_worn" })}
+                              >
+                                <XCircle className="me-1.5 h-3.5 w-3.5" />
+                                {t("rma.btn_complete_damaged")}
+                              </Button>
+                            </>
                           )}
 
                           {row.status === "pending" && (
@@ -288,12 +369,35 @@ function RmaRequestsContent() {
                               size="sm"
                               variant="danger"
                               disabled={isBusy}
-                              onClick={() => handleAction(row.id, { status: "rejected" })}
+                              onClick={() => handleAction(row, { status: "rejected" })}
                             >
                               <XCircle className="me-1.5 h-3.5 w-3.5" />
                               {t("rma.btn_reject")}
                             </Button>
                           )}
+
+                          {(row.status === "approved" ||
+                            row.status === "carrier_dispatched" ||
+                            row.status === "rejected" ||
+                            row.returnCondition === "damaged_worn") &&
+                            (() => {
+                              const label =
+                                row.returnCondition === "damaged_worn"
+                                  ? t("rma.stock_damaged_worn")
+                                  : t(`rma.status_${row.status}`);
+                              const waHref = buildRmaWhatsappHref(row, label);
+                              return waHref ? (
+                                <a
+                                  href={waHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 rounded-md border border-emerald-600/30 bg-emerald-600/10 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-600/20 dark:text-emerald-300"
+                                >
+                                  <MessageCircle className="h-3.5 w-3.5" />
+                                  {t("rma.btn_whatsapp_notify")}
+                                </a>
+                              ) : null;
+                            })()}
                         </div>
                       </td>
                     </tr>

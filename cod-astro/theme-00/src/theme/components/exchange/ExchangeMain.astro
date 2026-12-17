@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import type { InferProps } from "@wocart/theme";
 import Section from "@/theme/components/ui/Section.astro";
 import type { exchangeMain } from "@/theme/catalog/exchange/exchange-main.def";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
 
 type Props = Pick<InferProps<typeof exchangeMain>, "scheme" | "style"> & {
   content: Record<string, string>;
@@ -11,6 +12,7 @@ type Props = Pick<InferProps<typeof exchangeMain>, "scheme" | "style"> & {
 const { scheme, style, content: overrides } = Astro.props;
 const { config, content: baseContent } = Astro.locals.store;
 const content = { ...baseContent, ...overrides };
+const waContact = storeWhatsApp({ config, content: baseContent }, { kind: "general", url: Astro.url.href });
 
 const i18nConfig = {
   currencySymbol: config.currencySymbol,
@@ -148,6 +150,20 @@ const i18nConfig = {
       </div>
       <h2 class="exchange-card-title">{content.exchangeSuccessTitle}</h2>
       <p class="exchange-intro">{content.exchangeSuccessBody}</p>
+      {waContact && (
+        <a
+          href={waContact.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          data-exchange-wa-link
+          data-wa-base-href={waContact.href}
+          data-wa-title={content.exchangeTitle}
+        >
+          <Icon name="heroicons:chat-bubble-oval-left-ellipsis" class="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>{content.waOrderCta}</span>
+        </a>
+      )}
       <button type="button" class="btn-secondary" data-reset-btn>
         {content.exchangeAnotherOrder}
       </button>

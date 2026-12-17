@@ -1,0 +1,14 @@
+[data-theme-folder="theme-25"],
+[data-template="handbag-podium"] {
+  --theme-stage-bg: #060606;
+  --theme-stage-surface: #141414;
+  --theme-stage-border: #262626;
+  --theme-stage-ink: #FAFAFA;
+  --theme-stage-accent: #D4F542;
+  --theme-stage-radius: 24px;
+}
+
+[data-theme-folder="theme-25"] img {
+  object-fit: contain;
+  object-position: center;
+}

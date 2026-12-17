@@ -292,7 +292,7 @@ export default {
       ctx.waitUntil(runInboundCron(env));
       return;
     }
-    if (event.cron === "0 */6 * * *") {
+    if (event.cron === "0 * * * *" || event.cron === "0 */6 * * *") {
       ctx.waitUntil(resetDemoSandbox(env));
     }
     ctx.waitUntil(sweepAbandonedOrders(env));

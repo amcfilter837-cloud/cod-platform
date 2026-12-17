@@ -39,6 +39,10 @@ export interface RmaRequestRow {
   carrierCompanyId: string | null;
   carrierName: string | null;
   adminNotes: string | null;
+  stockReservedAt?: string | null;
+  stockReturnedAt?: string | null;
+  returnCondition?: "sellable" | "damaged_worn" | null;
+  inspectionNotes?: string | null;
   createdAt: string;
   updatedAt: string;
   items: RmaItemDetail[];
@@ -60,6 +64,8 @@ export async function updateRmaRequest(
     exchangeShippingFeeDzd?: number;
     carrierCompanyId?: string | null;
     createCourierExchange?: boolean;
+    returnCondition?: "sellable" | "damaged_worn";
+    inspectionNotes?: string | null;
   },
 ) {
   return apiFetch<{
@@ -70,6 +76,15 @@ export async function updateRmaRequest(
       newTrackingId: string | null;
       carrierCompanyId: string | null;
       exchangeShippingFeeDzd: number;
+      stockReservedAt?: string | null;
+      stockReturnedAt?: string | null;
+      returnCondition?: string | null;
+      inspectionNotes?: string | null;
+      whatsappNotification?: {
+        phoneDigits: string;
+        message: string;
+        url: string;
+      } | null;
     };
   }>(`/api/rma/${id}`, {
     method: "PATCH",

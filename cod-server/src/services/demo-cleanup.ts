@@ -32,7 +32,13 @@ export async function purgeExpiredDemoSandbox(
   const cutoff = new Date(now.getTime() - TWENTY_FOUR_HOURS_MS).toISOString();
   const nowIso = now.toISOString();
 
-  // Delete shipments before orders to satisfy ORDER_HAS_SHIPMENT trigger
+  // Delete driver_payment_lines and shipments before orders to satisfy FKs and ORDER_HAS_SHIPMENT trigger
+  await env.DB.prepare(
+    `DELETE FROM driver_payment_lines WHERE shipment_id IN (SELECT id FROM shipments WHERE order_id IN (SELECT id FROM orders WHERE is_demo_seed = 0 AND created_at <= ?1))`
+  )
+    .bind(cutoff)
+    .run();
+
   await env.DB.prepare(
     `DELETE FROM shipments WHERE order_id IN (SELECT id FROM orders WHERE is_demo_seed = 0 AND created_at <= ?1)`
   )
@@ -57,6 +63,12 @@ export async function purgeExpiredDemoSandbox(
     .bind(cutoff)
     .run();
 
+  const lpRes = await env.DB.prepare(
+    `DELETE FROM landing_pages WHERE is_demo_seed = 0 AND created_at <= ?1`
+  )
+    .bind(cutoff)
+    .run();
+
   await env.DB.prepare(
     `DELETE FROM product_variants WHERE product_id IN (SELECT id FROM products WHERE is_demo_seed = 0 AND created_at <= ?1)`
   )
@@ -65,12 +77,6 @@ export async function purgeExpiredDemoSandbox(
 
   const productsRes = await env.DB.prepare(
     `DELETE FROM products WHERE is_demo_seed = 0 AND created_at <= ?1`
-  )
-    .bind(cutoff)
-    .run();
-
-  const lpRes = await env.DB.prepare(
-    `DELETE FROM landing_pages WHERE is_demo_seed = 0 AND created_at <= ?1`
   )
     .bind(cutoff)
     .run();
@@ -109,13 +115,15 @@ export async function purgeExpiredDemoSandbox(
 
   await env.DB.prepare(`UPDATE store_settings SET last_demo_cleanup_at = ?1`).bind(nowIso).run();
 
-  return {
+  const report: DemoCleanupReport = {
     skipped: false,
     deletedOrders: ordersRes.meta?.changes ?? 0,
     deletedProducts: productsRes.meta?.changes ?? 0,
     deletedLandingPages: lpRes.meta?.changes ?? 0,
     deletedMediaKeys,
   };
+  console.log("[demo-cleanup]", JSON.stringify(report));
+  return report;
 }
 
 /**

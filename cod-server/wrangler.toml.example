@@ -140,6 +140,7 @@ BETTER_AUTH_URL = "http://localhost:4321/api/auth"
 WORKER_SELF_URL = "http://localhost:8787/"
 # Development allows all origins for easier testing. Production uses ALLOWED_ORIGINS.
 ALLOWED_ORIGINS = "*"
+DEMO_MODE = "false"
 
 # Production environment.
 # Deploy with `wrangler deploy --env production` after editing the values.

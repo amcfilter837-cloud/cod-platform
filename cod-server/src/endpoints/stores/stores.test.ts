@@ -248,6 +248,12 @@ describe("storeSector niche presets & option schemas", () => {
     expect(updateStoreSchema.parse({ storefrontTemplate: "brume-skincare" }).storefrontTemplate).toBe("brume_skincare");
     expect(updateStoreSchema.parse({ storefrontTemplate: "accessories-bento" }).storefrontTemplate).toBe("maison_bento");
     expect(updateStoreSchema.parse({ storefrontTemplate: "soie-bento" }).storefrontTemplate).toBe("sole_bento");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "carry-monumental" }).storefrontTemplate).toBe("handbags_pedestal");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "perfume-cinematic" }).storefrontTemplate).toBe("nars_single_screen");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "vision-eyewear" }).storefrontTemplate).toBe("eyewear_one_frame");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "handbag-podium" }).storefrontTemplate).toBe("handbags_pedestal");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "footwear-studio" }).storefrontTemplate).toBe("sole_bento");
+    expect(updateStoreSchema.parse({ storefrontTemplate: "skincare-chrome" }).storefrontTemplate).toBe("brume_skincare");
     expect(updateStoreSchema.parse({ motionMode: "cine-storyboard" }).motionMode).toBe("cine-storyboard");
     expect(updateStoreSchema.parse({ motionMode: "storyboard" }).motionMode).toBe("cine-storyboard");
     expect(updateStoreSchema.parse({ motionMode: "cine_storyboard" }).motionMode).toBe("cine-storyboard");

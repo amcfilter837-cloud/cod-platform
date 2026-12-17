@@ -21,6 +21,12 @@ const EXPECTED_IDS: ExpandedThemeId[] = [
   "velvetica-luxury",
   "dropso-street",
   "soie-bento",
+  "carry-monumental",
+  "perfume-cinematic",
+  "vision-eyewear",
+  "handbag-podium",
+  "footwear-studio",
+  "skincare-chrome",
 ];
 
 describe("twenty-one-themes trilingual content packs", () => {
@@ -30,7 +36,7 @@ describe("twenty-one-themes trilingual content packs", () => {
       expandedThemesContentEn,
       expandedThemesContentFr,
     ]) {
-      expect(Object.keys(pack.themes)).toHaveLength(16);
+      expect(Object.keys(pack.themes)).toHaveLength(22);
       for (const id of EXPECTED_IDS) {
         expect(pack.themes[id]?.id).toBe(id);
         expect(pack.themes[id]?.title.length).toBeGreaterThan(0);

@@ -14,7 +14,13 @@ export type ExpandedThemeId =
   | "form-minimal"
   | "velvetica-luxury"
   | "dropso-street"
-  | "soie-bento";
+  | "soie-bento"
+  | "carry-monumental"
+  | "perfume-cinematic"
+  | "vision-eyewear"
+  | "handbag-podium"
+  | "footwear-studio"
+  | "skincare-chrome";
 
 export interface ExpandedThemeLocaleItem {
   id: ExpandedThemeId;

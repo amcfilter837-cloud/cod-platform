@@ -1,0 +1,14 @@
+[data-theme-folder="theme-24"],
+[data-template="vision-eyewear"] {
+  --theme-stage-bg: #080D1A;
+  --theme-stage-surface: #0F172A;
+  --theme-stage-border: #1E293B;
+  --theme-stage-ink: #F1F5F9;
+  --theme-stage-accent: #38BDF8;
+  --theme-stage-radius: 22px;
+}
+
+[data-theme-folder="theme-24"] img {
+  object-fit: contain;
+  object-position: center;
+}

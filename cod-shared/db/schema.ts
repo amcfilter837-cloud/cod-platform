@@ -2607,6 +2607,10 @@ export const rmaRequests = sqliteTable("rma_requests", {
   newTrackingId: text("new_tracking_id"),
   carrierCompanyId: text("carrier_company_id").references(() => deliveryCompanies.id, { onDelete: "set null" }),
   adminNotes: text("admin_notes"),
+  stockReservedAt: text("stock_reserved_at"),
+  stockReturnedAt: text("stock_returned_at"),
+  returnCondition: text("return_condition"),
+  inspectionNotes: text("inspection_notes"),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 }, (t) => ({

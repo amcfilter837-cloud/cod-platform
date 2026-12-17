@@ -248,6 +248,26 @@ if (root) {
         }),
       });
       if (!res.ok) throw new Error("submit_failed");
+      const waLink = root.querySelector<HTMLAnchorElement>("[data-exchange-wa-link]");
+      if (waLink && waLink.dataset.waBaseHref) {
+        const prefix = waLink.dataset.waTitle ?? "";
+        const selectedText = selectedItems
+          .map((item) => {
+            const row = itemsList.querySelector<HTMLElement>(`.exchange-item-row[data-item-id="${item.orderItemId}"]`);
+            const select = row?.querySelector<HTMLSelectElement>("[data-variant-select]");
+            return select?.selectedOptions[0]?.textContent?.trim() ?? "";
+          })
+          .filter(Boolean)
+          .join(", ");
+        const msg = [prefix, activeOrder.orderNumber, selectedText].filter(Boolean).join(" — ");
+        try {
+          const url = new URL(waLink.dataset.waBaseHref);
+          url.searchParams.set("text", msg);
+          waLink.href = url.toString();
+        } catch {
+          waLink.href = waLink.dataset.waBaseHref;
+        }
+      }
       formStep.hidden = true;
       successStep.hidden = false;
     } catch {
@@ -268,4 +288,17 @@ if (root) {
     successStep.hidden = true;
     lookupStep.hidden = false;
   });
+
+  if (typeof window !== "undefined") {
+    const params = new URLSearchParams(window.location.search);
+    const qOrder = params.get("order")?.trim() ?? "";
+    const qPhone = params.get("phone")?.trim() ?? "";
+    const orderInput = lookupForm.querySelector<HTMLInputElement>('input[name="orderNumber"]');
+    const phoneInput = lookupForm.querySelector<HTMLInputElement>('input[name="phone"]');
+    if (orderInput && qOrder) orderInput.value = qOrder;
+    if (phoneInput && qPhone) phoneInput.value = qPhone;
+    if (qOrder && qPhone) {
+      lookupForm.requestSubmit();
+    }
+  }
 }

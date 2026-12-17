@@ -512,6 +512,12 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "velvetica-luxury" || value === "velvetica_luxury") return "velvetica_dark_lookbook";
   if (value === "dropso-street" || value === "dropso_street") return "dropso_editorial_dtc";
   if (value === "soie-bento" || value === "soie_bento") return "sole_bento";
+  if (value === "carry-monumental" || value === "carry_monumental") return "handbags_pedestal";
+  if (value === "perfume-cinematic" || value === "perfume_cinematic") return "nars_single_screen";
+  if (value === "vision-eyewear" || value === "vision_eyewear") return "eyewear_one_frame";
+  if (value === "handbag-podium" || value === "handbag_podium") return "handbags_pedestal";
+  if (value === "footwear-studio" || value === "footwear_studio") return "sole_bento";
+  if (value === "skincare-chrome" || value === "skincare_chrome") return "brume_skincare";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";

@@ -15,6 +15,7 @@ import {
   rmaItems,
   rmaRequests,
   shipments,
+  stores,
   RMA_STATUSES,
   RMA_TYPES,
 } from "../../../../cod-shared/db/schema";
@@ -34,6 +35,118 @@ function formatVariationsTitle(variationsJson: string): string {
   }
 }
 
+function normalizeDzWhatsappDigits(rawPhone: string): string {
+  const digits = rawPhone.replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("213")) return digits;
+  if (digits.startsWith("0") && digits.length === 10) return `213${digits.slice(1)}`;
+  return digits;
+}
+
+function buildRmaWhatsappNotification(params: {
+  lang: string;
+  phone: string;
+  customerName: string;
+  orderNumber: string;
+  status: string;
+  type: string;
+  oldLabel: string;
+  requestedLabel: string;
+  returnCondition: string | null;
+  shippingFeeDzd: number;
+  priceDifferenceDzd: number;
+  adminNotes: string | null;
+}): { phoneDigits: string; message: string; url: string } | null {
+  const isDamagedReturn = params.returnCondition === "damaged_worn";
+  if (
+    !isDamagedReturn &&
+    params.status !== "approved" &&
+    params.status !== "carrier_dispatched" &&
+    params.status !== "rejected"
+  ) {
+    return null;
+  }
+  const phoneDigits = normalizeDzWhatsappDigits(params.phone);
+  if (!phoneDigits) return null;
+
+  const isApproved = params.status === "approved" || params.status === "carrier_dispatched";
+  const totalFee = Math.max(0, (params.shippingFeeDzd || 0) + (params.priceDifferenceDzd || 0));
+  const lang = params.lang === "en" || params.lang === "fr" ? params.lang : "ar";
+
+  let message = "";
+  if (isDamagedReturn) {
+    const newVar = params.requestedLabel ? ` (${params.requestedLabel})` : "";
+    const oldVar = params.oldLabel || params.requestedLabel || "";
+    if (lang === "ar") {
+      const feeLine = totalFee > 0 ? `رسوم التوصيل/الفارق: ${totalFee} DZD` : "";
+      message = [
+        `مرحباً ${params.customerName}، بخصوص طلب التبديل رقم #${params.orderNumber}${newVar}.`,
+        `بعد فحص القطعة المرتجعة (${oldVar})، تبيّن وجود تلف أو أثر استعمال، ولذلك لا يمكن إرجاعها إلى المخزون القابل للبيع أو إتمام التبديل وفق سياسة التبديل.`,
+        feeLine,
+        "إذا كان لديك استفسار أو ترغب في إرسال توضيح أو صورة، يسعدنا مساعدتك عبر هذا الرقم.",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    } else if (lang === "fr") {
+      const feeLine = totalFee > 0 ? `Frais de livraison / différence : ${totalFee} DZD` : "";
+      message = [
+        `Bonjour ${params.customerName}, concernant votre demande d'échange #${params.orderNumber}${newVar}.`,
+        `Après vérification de l'article retourné (${oldVar}), nous avons constaté des traces d'usage ou de dommage, ce qui ne permet pas sa remise en stock vendable ni la validation de l'échange selon notre politique d'échange.`,
+        feeLine,
+        "Pour toute question ou précision, vous pouvez nous répondre directement ici.",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    } else {
+      const feeLine = totalFee > 0 ? `Delivery / difference fee: ${totalFee} DZD` : "";
+      message = [
+        `Hello ${params.customerName}, regarding your exchange request #${params.orderNumber}${newVar}.`,
+        `After inspecting the returned item (${oldVar}), we found damage or signs of wear, so it cannot be returned to sellable stock or approved for exchange under our exchange policy.`,
+        feeLine,
+        "Feel free to reply here if you have any questions or need more details.",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }
+  } else if (lang === "ar") {
+    const actionLabel = params.type === "exchange" ? "التبديل" : "الاسترجاع";
+    const statusLabel = isApproved ? `تمت الموافقة على طلب ${actionLabel}` : `تعذّرت الموافقة على طلب ${actionLabel}`;
+    const parts = [
+      `مرحباً، ${statusLabel} الخاص بطلبك رقم ${params.orderNumber}.`,
+      params.requestedLabel ? `الاختيار المطلوب: ${params.requestedLabel}` : "",
+      isApproved && totalFee > 0 ? `رسوم التوصيل/الفارق: ${totalFee} DZD` : isApproved ? "بدون رسوم إضافية" : "",
+      params.adminNotes ? `ملاحظة: ${params.adminNotes}` : "",
+    ].filter(Boolean);
+    message = parts.join("\n");
+  } else if (lang === "fr") {
+    const actionLabel = params.type === "exchange" ? "d'échange" : "de retour";
+    const statusLabel = isApproved ? `Votre demande ${actionLabel} a été approuvée` : `Votre demande ${actionLabel} a été refusée`;
+    const parts = [
+      `Bonjour, ${statusLabel} pour la commande ${params.orderNumber}.`,
+      params.requestedLabel ? `Variante demandée : ${params.requestedLabel}` : "",
+      isApproved && totalFee > 0 ? `Frais de livraison / différence : ${totalFee} DZD` : "",
+      params.adminNotes ? `Note : ${params.adminNotes}` : "",
+    ].filter(Boolean);
+    message = parts.join("\n");
+  } else {
+    const actionLabel = params.type === "exchange" ? "exchange" : "return";
+    const statusLabel = isApproved ? `Your ${actionLabel} request has been approved` : `Your ${actionLabel} request was declined`;
+    const parts = [
+      `Hello, ${statusLabel} for order ${params.orderNumber}.`,
+      params.requestedLabel ? `Requested option: ${params.requestedLabel}` : "",
+      isApproved && totalFee > 0 ? `Delivery / difference fee: ${totalFee} DZD` : "",
+      params.adminNotes ? `Note: ${params.adminNotes}` : "",
+    ].filter(Boolean);
+    message = parts.join("\n");
+  }
+
+  return {
+    phoneDigits,
+    message,
+    url: `https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}`,
+  };
+}
+
 const listQuerySchema = z.object({
   status: z.enum(RMA_STATUSES).optional(),
   type: z.enum(RMA_TYPES).optional(),
@@ -46,6 +159,9 @@ const patchBodySchema = z.object({
   exchangeShippingFeeDzd: z.number().int().min(0).optional(),
   carrierCompanyId: z.string().trim().min(1).optional().nullable(),
   createCourierExchange: z.boolean().optional(),
+  returnCondition: z.enum(["sellable", "damaged_worn"]).optional(),
+  inspectionNotes: z.string().trim().max(1000).optional().nullable(),
+  allowOutOfStockOverride: z.boolean().optional(),
 });
 
 const idParamSchema = z.object({ id: z.string().min(1) });
@@ -91,6 +207,10 @@ const listRoute = defineRoute({
         carrierCompanyId: rmaRequests.carrierCompanyId,
         carrierName: deliveryCompanies.name,
         adminNotes: rmaRequests.adminNotes,
+        stockReservedAt: rmaRequests.stockReservedAt,
+        stockReturnedAt: rmaRequests.stockReturnedAt,
+        returnCondition: rmaRequests.returnCondition,
+        inspectionNotes: rmaRequests.inspectionNotes,
         createdAt: rmaRequests.createdAt,
         updatedAt: rmaRequests.updatedAt,
       })
@@ -305,16 +425,106 @@ const patchRoute = defineRoute({
       nextStatus = "carrier_dispatched";
     }
 
-    // Automatically adjust stock when transitioning into `completed`
-    if (nextStatus === "completed" && rma.status !== "completed") {
-      const stockStatements = [];
+    const now = new Date().toISOString();
+    const stockStatements: unknown[] = [];
+    let nextStockReservedAt = rma.stockReservedAt ?? null;
+    let nextStockReturnedAt = rma.stockReturnedAt ?? null;
+
+    // 1. Reserve replacement stock once when an exchange is approved/dispatched/completed
+    const shouldReserve =
+      rma.type === "exchange" &&
+      (nextStatus === "approved" || nextStatus === "carrier_dispatched" || nextStatus === "completed") &&
+      !nextStockReservedAt;
+
+    if (shouldReserve) {
       for (const item of items) {
-        if (item.oldVariantId) {
+        if (item.newVariantId) {
+          const variant = await db
+            .select({ id: productVariants.id, inventory: productVariants.inventory })
+            .from(productVariants)
+            .where(eq(productVariants.id, item.newVariantId))
+            .get();
+          if (variant && variant.inventory !== null && variant.inventory < item.quantity && !body.allowOutOfStockOverride) {
+            throw new BusinessLogicError(
+              "Requested replacement variant is out of stock",
+              ERROR_CODES.INSUFFICIENT_STOCK,
+            );
+          }
+          stockStatements.push(
+            db
+              .update(productVariants)
+              .set({ inventory: sql`MAX(0, COALESCE(${productVariants.inventory}, 0) - ${item.quantity})` })
+              .where(eq(productVariants.id, item.newVariantId)),
+          );
+        } else if (item.productId) {
+          const prod = await db
+            .select({ id: products.id, inventory: products.inventory })
+            .from(products)
+            .where(eq(products.id, item.productId))
+            .get();
+          if (prod && prod.inventory !== null && prod.inventory < item.quantity && !body.allowOutOfStockOverride) {
+            throw new BusinessLogicError(
+              "Requested replacement product is out of stock",
+              ERROR_CODES.INSUFFICIENT_STOCK,
+            );
+          }
+          stockStatements.push(
+            db
+              .update(products)
+              .set({ inventory: sql`MAX(0, COALESCE(${products.inventory}, 0) - ${item.quantity})` })
+              .where(eq(products.id, item.productId)),
+          );
+        }
+      }
+      nextStockReservedAt = now;
+    }
+
+    // 2. Return original variant stock once when marked completed (only if sellable)
+    const nextReturnCondition =
+      nextStatus === "completed"
+        ? (body.returnCondition ?? rma.returnCondition ?? "sellable")
+        : (body.returnCondition ?? rma.returnCondition ?? null);
+    const nextInspectionNotes =
+      body.inspectionNotes !== undefined ? body.inspectionNotes : rma.inspectionNotes;
+    const shouldReturn = nextStatus === "completed" && rma.status !== "completed" && !nextStockReturnedAt;
+    if (shouldReturn) {
+      if (nextReturnCondition === "sellable") {
+        for (const item of items) {
+          if (item.oldVariantId) {
+            stockStatements.push(
+              db
+                .update(productVariants)
+                .set({ inventory: sql`COALESCE(${productVariants.inventory}, 0) + ${item.quantity}` })
+                .where(eq(productVariants.id, item.oldVariantId)),
+            );
+          } else if (item.productId) {
+            stockStatements.push(
+              db
+                .update(products)
+                .set({ inventory: sql`COALESCE(${products.inventory}, 0) + ${item.quantity}` })
+                .where(eq(products.id, item.productId)),
+            );
+          }
+        }
+      }
+      nextStockReturnedAt = now;
+    }
+
+    // 3. Release reserved replacement stock if rejected before completion
+    const shouldRelease =
+      rma.type === "exchange" &&
+      nextStatus === "rejected" &&
+      Boolean(nextStockReservedAt) &&
+      !nextStockReturnedAt;
+
+    if (shouldRelease) {
+      for (const item of items) {
+        if (item.newVariantId) {
           stockStatements.push(
             db
               .update(productVariants)
               .set({ inventory: sql`COALESCE(${productVariants.inventory}, 0) + ${item.quantity}` })
-              .where(eq(productVariants.id, item.oldVariantId)),
+              .where(eq(productVariants.id, item.newVariantId)),
           );
         } else if (item.productId) {
           stockStatements.push(
@@ -324,42 +534,59 @@ const patchRoute = defineRoute({
               .where(eq(products.id, item.productId)),
           );
         }
-
-        if (rma.type === "exchange") {
-          if (item.newVariantId) {
-            stockStatements.push(
-              db
-                .update(productVariants)
-                .set({ inventory: sql`MAX(0, COALESCE(${productVariants.inventory}, 0) - ${item.quantity})` })
-                .where(eq(productVariants.id, item.newVariantId)),
-            );
-          } else if (item.productId) {
-            stockStatements.push(
-              db
-                .update(products)
-                .set({ inventory: sql`MAX(0, COALESCE(${products.inventory}, 0) - ${item.quantity})` })
-                .where(eq(products.id, item.productId)),
-            );
-          }
-        }
       }
-      if (stockStatements.length > 0) {
-        await db.batch(stockStatements as [typeof stockStatements[0], ...typeof stockStatements]);
-      }
+      nextStockReservedAt = null;
     }
 
-    const now = new Date().toISOString();
-    await db
+    const nextAdminNotes = body.adminNotes !== undefined ? body.adminNotes : rma.adminNotes;
+    const updateRmaStmt = db
       .update(rmaRequests)
       .set({
         status: nextStatus,
-        adminNotes: body.adminNotes !== undefined ? body.adminNotes : rma.adminNotes,
+        adminNotes: nextAdminNotes,
         exchangeShippingFeeDzd: nextShippingFee,
         newTrackingId: nextTrackingId,
         carrierCompanyId: nextCarrierCompanyId,
+        stockReservedAt: nextStockReservedAt,
+        stockReturnedAt: nextStockReturnedAt,
+        returnCondition: nextReturnCondition,
+        inspectionNotes: nextInspectionNotes,
         updatedAt: now,
       })
       .where(eq(rmaRequests.id, rma.id));
+
+    await db.batch([...stockStatements, updateRmaStmt] as unknown as Parameters<typeof db.batch>[0]);
+
+    const storeRow = await db.select({ lang: stores.lang }).from(stores).get();
+    const requestedLabels: string[] = [];
+    const newVarIds = items.map((i) => i.newVariantId).filter((v): v is string => Boolean(v));
+    if (newVarIds.length > 0) {
+      const newVars = await db
+        .select({ id: productVariants.id, variations: productVariants.variations })
+        .from(productVariants)
+        .where(inArray(productVariants.id, newVarIds))
+        .all();
+      for (const nv of newVars) {
+        const label = formatVariationsTitle(nv.variations);
+        if (label) requestedLabels.push(label);
+      }
+    }
+
+    const oldLabels = items.map((i) => i.oldVariantLabel || i.productName).filter(Boolean);
+    const whatsappNotification = buildRmaWhatsappNotification({
+      lang: storeRow?.lang ?? "ar",
+      phone: order.phone,
+      customerName: order.customerName,
+      orderNumber: order.orderNumber,
+      status: nextStatus,
+      type: rma.type,
+      oldLabel: oldLabels.join(", "),
+      requestedLabel: requestedLabels.join(", "),
+      returnCondition: nextReturnCondition,
+      shippingFeeDzd: nextShippingFee,
+      priceDifferenceDzd: rma.priceDifferenceDzd,
+      adminNotes: nextAdminNotes,
+    });
 
     return c.json(
       {
@@ -370,6 +597,11 @@ const patchRoute = defineRoute({
           newTrackingId: nextTrackingId,
           carrierCompanyId: nextCarrierCompanyId,
           exchangeShippingFeeDzd: nextShippingFee,
+          stockReservedAt: nextStockReservedAt,
+          stockReturnedAt: nextStockReturnedAt,
+          returnCondition: nextReturnCondition,
+          inspectionNotes: nextInspectionNotes,
+          whatsappNotification,
         },
       },
       200,

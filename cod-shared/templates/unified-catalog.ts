@@ -779,7 +779,13 @@ export type CatalogThemeId =
   | "form-minimal"
   | "velvetica-luxury"
   | "dropso-street"
-  | "soie-bento";
+  | "soie-bento"
+  | "carry-monumental"
+  | "perfume-cinematic"
+  | "vision-eyewear"
+  | "handbag-podium"
+  | "footwear-studio"
+  | "skincare-chrome";
 
 export interface UnifiedThemeEntry {
   id: CatalogThemeId;
@@ -813,6 +819,12 @@ export const THEME_FOLDER_BY_ID: Record<CatalogThemeId, string> = {
   "velvetica-luxury": "theme-19",
   "dropso-street": "theme-20",
   "soie-bento": "theme-21",
+  "carry-monumental": "theme-22",
+  "perfume-cinematic": "theme-23",
+  "vision-eyewear": "theme-24",
+  "handbag-podium": "theme-25",
+  "footwear-studio": "theme-26",
+  "skincare-chrome": "theme-27",
 };
 
 export function resolveThemeFolder(id: CatalogThemeId): string {
@@ -836,6 +848,12 @@ export const TWENTY_ONE_THEMES_CATALOG: UnifiedThemeEntry[] = [
   { id: "velvetica-luxury", labelAr: "Velvetica", labelEn: "Velvetica", labelFr: "Velvetica", niche: "luxury", featured: true },
   { id: "dropso-street", labelAr: "Dropso", labelEn: "Dropso", labelFr: "Dropso", niche: "street-drops", featured: true },
   { id: "soie-bento", labelAr: "Soie Bento", labelEn: "Soie Bento", labelFr: "Soie Bento", niche: "silk-fashion", featured: true },
+  { id: "carry-monumental", labelAr: "Carry Monumental", labelEn: "Carry Monumental", labelFr: "Carry Monumental", niche: "handbags", featured: true },
+  { id: "perfume-cinematic", labelAr: "Perfume Cinematic", labelEn: "Perfume Cinematic", labelFr: "Perfume Cinematic", niche: "perfume", featured: true },
+  { id: "vision-eyewear", labelAr: "Vision Eyewear", labelEn: "Vision Eyewear", labelFr: "Vision Eyewear", niche: "eyewear", featured: true },
+  { id: "handbag-podium", labelAr: "Handbag Podium", labelEn: "Handbag Podium", labelFr: "Handbag Podium", niche: "handbags", featured: true },
+  { id: "footwear-studio", labelAr: "Footwear Studio", labelEn: "Footwear Studio", labelFr: "Footwear Studio", niche: "footwear", featured: true },
+  { id: "skincare-chrome", labelAr: "Skincare Chrome", labelEn: "Skincare Chrome", labelFr: "Skincare Chrome", niche: "skincare", featured: true },
   { id: "theme-01", labelAr: "Theme 01", labelEn: "Theme 01", labelFr: "Theme 01", niche: "fashion", featured: false },
   { id: "theme-02", labelAr: "Theme 02", labelEn: "Theme 02", labelFr: "Theme 02", niche: "electronics", featured: false },
   { id: "theme-03", labelAr: "Theme 03", labelEn: "Theme 03", labelFr: "Theme 03", niche: "cosmetics", featured: false },

@@ -237,6 +237,12 @@ export function resolveCategoryShowcaseType(
   if (c.includes("form-minimal") || c.includes("form_minimal")) return "forme_hoodies";
   if (c.includes("velvetica-luxury") || c.includes("velvetica_luxury")) return "velvetica_dark_lookbook";
   if (c.includes("soie-bento") || c.includes("soie_bento")) return "sole_bento";
+  if (c.includes("carry-monumental") || c.includes("carry_monumental")) return "handbags_pedestal";
+  if (c.includes("perfume-cinematic") || c.includes("perfume_cinematic")) return "nars_single_screen";
+  if (c.includes("vision-eyewear") || c.includes("vision_eyewear")) return "eyewear_one_frame";
+  if (c.includes("handbag-podium") || c.includes("handbag_podium")) return "handbags_pedestal";
+  if (c.includes("footwear-studio") || c.includes("footwear_studio")) return "sole_bento";
+  if (c.includes("skincare-chrome") || c.includes("skincare_chrome")) return "brume_skincare";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (

@@ -29,6 +29,12 @@ export const TWENTY_ONE_THEMES_REGISTRY: readonly TwentyOneThemeEntry[] = [
   { id: "velvetica-luxury", folder: "theme-19", niche: "luxury", templateKey: "velvetica_dark_lookbook" },
   { id: "dropso-street", folder: "theme-20", niche: "street-drops", templateKey: "dropso_editorial_dtc" },
   { id: "soie-bento", folder: "theme-21", niche: "silk-fashion", templateKey: "sole_bento" },
+  { id: "carry-monumental", folder: "theme-22", niche: "handbags", templateKey: "handbags_pedestal" },
+  { id: "perfume-cinematic", folder: "theme-23", niche: "perfume", templateKey: "nars_single_screen" },
+  { id: "vision-eyewear", folder: "theme-24", niche: "eyewear", templateKey: "eyewear_one_frame" },
+  { id: "handbag-podium", folder: "theme-25", niche: "handbags", templateKey: "handbags_pedestal" },
+  { id: "footwear-studio", folder: "theme-26", niche: "footwear", templateKey: "sole_bento" },
+  { id: "skincare-chrome", folder: "theme-27", niche: "skincare", templateKey: "brume_skincare" },
 ] as const;
 
 const BY_ID_OR_FOLDER = new Map<string, TwentyOneThemeEntry>();

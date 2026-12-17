@@ -344,6 +344,12 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   if (v === "velvetica-luxury" || v === "velvetica_luxury") return "velvetica";
   if (v === "dropso-street" || v === "dropso_street") return "dropso";
   if (v === "soie-bento" || v === "soie_bento") return "sole_bento";
+  if (v === "carry-monumental" || v === "carry_monumental") return "handbags_pedestal";
+  if (v === "perfume-cinematic" || v === "perfume_cinematic") return "nars_single_screen";
+  if (v === "vision-eyewear" || v === "vision_eyewear") return "eyewear_one_frame";
+  if (v === "handbag-podium" || v === "handbag_podium") return "handbags_pedestal";
+  if (v === "footwear-studio" || v === "footwear_studio") return "sole_bento";
+  if (v === "skincare-chrome" || v === "skincare_chrome") return "brume_skincare";
   return null;
 }
 

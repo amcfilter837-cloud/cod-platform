@@ -1,0 +1,14 @@
+[data-theme-folder="theme-27"],
+[data-template="skincare-chrome"] {
+  --theme-stage-bg: #EBF3FA;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #CBD8E6;
+  --theme-stage-ink: #0B1B33;
+  --theme-stage-accent: #0EA5E9;
+  --theme-stage-radius: 24px;
+}
+
+[data-theme-folder="theme-27"] img {
+  object-fit: contain;
+  object-position: center;
+}

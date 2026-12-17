@@ -1,0 +1,14 @@
+[data-theme-folder="theme-23"],
+[data-template="perfume-cinematic"] {
+  --theme-stage-bg: #0B0708;
+  --theme-stage-surface: #140B0E;
+  --theme-stage-border: #3A1520;
+  --theme-stage-ink: #F7F2EF;
+  --theme-stage-accent: #9E1B32;
+  --theme-stage-radius: 20px;
+}
+
+[data-theme-folder="theme-23"] img {
+  object-fit: contain;
+  object-position: center;
+}

@@ -123,8 +123,17 @@ const pagePath = store.href(storefrontPath("trackOrder"));
       </section>
 
       <div class="track-actions">
+        {order.stage === "delivered" && (
+          <a
+            class="btn-primary"
+            href={store.href(`/exchange?order=${encodeURIComponent(order.orderNumber)}&phone=${encodeURIComponent(asked.phone)}`)}
+          >
+            <Icon name="heroicons:arrow-path" aria-hidden="true" />
+            {content.exchangeTitle}
+          </a>
+        )}
         {whatsapp && (
-          <a class="btn-primary" href={whatsapp.href} target="_blank" rel="noopener noreferrer"><Icon name="heroicons:chat-bubble-left" aria-hidden="true" />{whatsapp.orderButtonLabel}</a>
+          <a class={order.stage === "delivered" ? "btn-secondary" : "btn-primary"} href={whatsapp.href} target="_blank" rel="noopener noreferrer"><Icon name="heroicons:chat-bubble-left" aria-hidden="true" />{whatsapp.orderButtonLabel}</a>
         )}
         <a class="btn-secondary" href={pagePath}>{content.trackAnother}</a>
       </div>
