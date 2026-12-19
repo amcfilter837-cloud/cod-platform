@@ -76,7 +76,7 @@ export function DashboardLayoutSwitcherCard() {
           </Alert>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {(
             [
               {
@@ -102,6 +102,14 @@ export function DashboardLayoutSwitcherCard() {
                 swatchBg: "bg-[#FAF9F6]",
                 swatchBar: "bg-[#F4EFEA]",
                 swatchAccent: "bg-[#F1641E]",
+              },
+              {
+                id: "amazon" as const,
+                title: "Amazon Style",
+                desc: "High-density #EAEDED canvas, navy #131921/#232F3E shell, amber #FF9900 accent.",
+                swatchBg: "bg-[#EAEDED]",
+                swatchBar: "bg-[#232F3E]",
+                swatchAccent: "bg-[#FF9900]",
               },
             ]
           ).map((option) => {

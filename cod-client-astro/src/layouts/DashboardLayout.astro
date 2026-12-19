@@ -20,7 +20,7 @@ const { title } = Astro.props;
       try {
         var mode = localStorage.getItem("partix:dashboard_layout");
         document.documentElement.dataset.dashboardLayout =
-          mode === "shopify" || mode === "etsy" ? mode : "classic";
+          mode === "shopify" || mode === "etsy" || mode === "amazon" ? mode : "classic";
       } catch (_e) {
         document.documentElement.dataset.dashboardLayout = "classic";
       }
@@ -51,6 +51,25 @@ const { title } = Astro.props;
       --border: #E8E1D9;
       --primary: #F1641E;
       --foreground: #222222;
+    }
+    [data-dashboard-layout="amazon"] {
+      --background: #EAEDED;
+      --sidebar: #232F3E;
+      --sidebar-active: #131921;
+      --sidebar-border: #37475A;
+      --card: #FFFFFF;
+      --subtle: #F3F3F3;
+      --border: #D5D9D9;
+      --primary: #FF9900;
+      --foreground: #0F1111;
+    }
+    [data-dashboard-layout="amazon"] [data-frame="topbar"] {
+      background-color: #131921;
+      color: #FFFFFF;
+    }
+    [data-dashboard-layout="amazon"] [data-frame="sidebar"] {
+      background-color: #232F3E;
+      color: #FFFFFF;
     }
   </style>
   <div class="flex h-[100dvh] overflow-hidden bg-background text-foreground">
