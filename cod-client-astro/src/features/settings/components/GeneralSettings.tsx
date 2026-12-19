@@ -851,9 +851,11 @@ export function GeneralSettings({
           })}
         </div>
       </FieldRow>
-      <FieldRow label={t("store.logo_label")} help={t("store.logo_hint")}>
-        <ImageUploader value={logo} onChange={setLogo} alt={name} shape="logo" />
-      </FieldRow>
+      <div id="store-logo" className="scroll-mt-20">
+        <FieldRow label={t("store.logo_label")} help={t("store.logo_hint")}>
+          <ImageUploader value={logo} onChange={setLogo} alt={name} shape="logo" />
+        </FieldRow>
+      </div>
       <FieldRow label={t("store.currency_symbol_label")} help={t("store.currency_symbol_hint")}>
         <Input
           value={currencySymbol}

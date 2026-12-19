@@ -68,11 +68,15 @@ function StoreBlock() {
 
   return (
     <div className="flex shrink-0 items-center gap-2 border-b border-sidebar-border px-3 py-2">
-      <a href="/settings" className="shrink-0 rounded-xl" aria-label={store.name}>
+      <a
+        href="/settings#store-logo"
+        className="grid size-11 shrink-0 place-items-center rounded-xl transition-transform hover:opacity-90 active:scale-[0.97]"
+        aria-label={store.name}
+      >
         {store.logo ? (
-          <img src={store.logo.url} alt="" className="size-9 rounded-xl bg-card object-contain shadow-card" />
+          <img src={store.logo.url} alt="" className="size-10 rounded-xl bg-card object-contain p-0.5 shadow-card" />
         ) : (
-          <span className="grid size-9 place-items-center rounded-xl bg-[var(--tone-magic-bg)] text-sm font-semibold text-[var(--tone-magic-text)] shadow-[inset_0_0_0_1px_var(--tone-magic-border)]">
+          <span className="grid size-10 place-items-center rounded-xl bg-[var(--tone-magic-bg)] text-sm font-semibold text-[var(--tone-magic-text)] shadow-[inset_0_0_0_1px_var(--tone-magic-border)]">
             {initials || "·"}
           </span>
         )}
