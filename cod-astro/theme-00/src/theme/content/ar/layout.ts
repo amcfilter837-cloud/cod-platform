@@ -33,4 +33,8 @@ export const arLayout: LayoutStrings = {
   socialTiktok: "تيك توك",
   socialSnapchat: "سناب شات",
   socialYoutube: "يوتيوب",
+  socialX: "إكس",
+  socialTelegram: "تيليجرام",
+  socialWhatsapp: "واتساب",
+  socialBarLabel: "العملة وحسابات التواصل الاجتماعي",
 };

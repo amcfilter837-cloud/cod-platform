@@ -33,4 +33,8 @@ export const enLayout: LayoutStrings = {
   socialTiktok: "TikTok",
   socialSnapchat: "Snapchat",
   socialYoutube: "YouTube",
+  socialX: "X",
+  socialTelegram: "Telegram",
+  socialWhatsapp: "WhatsApp",
+  socialBarLabel: "Currency and social media channels",
 };

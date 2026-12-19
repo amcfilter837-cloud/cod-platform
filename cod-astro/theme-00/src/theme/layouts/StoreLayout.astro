@@ -30,6 +30,7 @@ import QuickOrderModal from "@/theme/components/product/QuickOrderModal.astro";
 import MobileNav from "@/theme/components/layout/MobileNav.astro";
 import WhatsAppWidget from "@/theme/components/chat/WhatsAppWidget.astro";
 import LandingFloatingBar from "@/theme/components/landing/LandingFloatingBar.astro";
+import SocialButtonBar from "@/theme/components/layout/SocialButtonBar.astro";
 import { alternateLinks, canonicalUrl, matchStorefrontPath, showsWidgetOn, type WhatsAppPage } from "@wocart/storefront";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { message } from "@/theme/content/messages";
@@ -180,6 +181,8 @@ const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleStri
     </main>
 
     {footer && <Area area="footer" />}
+
+    <SocialButtonBar config={config} content={content} />
 
     {/* One drawer per page, outside the main flow so its fixed positioning is
         never trapped by a transformed ancestor. Rendered only when the cart is

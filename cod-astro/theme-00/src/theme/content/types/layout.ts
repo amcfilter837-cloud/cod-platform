@@ -38,4 +38,8 @@ export type LayoutStrings = {
   socialTiktok: string;
   socialSnapchat: string;
   socialYoutube: string;
+  socialX: string;
+  socialTelegram: string;
+  socialWhatsapp: string;
+  socialBarLabel: string;
 };

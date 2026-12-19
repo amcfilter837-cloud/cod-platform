@@ -33,4 +33,8 @@ export const frLayout: LayoutStrings = {
   socialTiktok: "TikTok",
   socialSnapchat: "Snapchat",
   socialYoutube: "YouTube",
+  socialX: "X",
+  socialTelegram: "Telegram",
+  socialWhatsapp: "WhatsApp",
+  socialBarLabel: "Devise et réseaux sociaux",
 };

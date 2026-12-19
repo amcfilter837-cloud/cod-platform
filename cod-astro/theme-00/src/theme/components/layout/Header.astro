@@ -15,6 +15,7 @@ import { menuLinks } from "@/theme/runtime/navigation";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
+import { resolveSocialBarLinks } from "@/theme/utils/social-bar";
 import type { header } from "@/theme/catalog/header/header.def";
 
 type Props = InferProps<typeof header> & { storeMenu: StoreMenu | null };
@@ -45,36 +46,8 @@ const extraDrawerLinks = [
   { label: content.contactTitle, href: store.href(storefrontPath("contact")), active: false, external: false, children: [] },
 ].filter((extra) => !baseDrawerLinks.some((existing) => existing.href === extra.href));
 const drawerLinks = [...baseDrawerLinks, ...extraDrawerLinks];
-const socialCfg = (config as typeof config & {
-  social?: {
-    facebook?: string | null;
-    instagram?: string | null;
-    tiktok?: string | null;
-    snapchat?: string | null;
-    facebookUrl?: string | null;
-    instagramUrl?: string | null;
-    tiktokUrl?: string | null;
-    snapchatUrl?: string | null;
-  };
-}).social ?? {};
 const waDrawerContact = storeWhatsApp({ config, content }, { kind: "general", url: store.href("/") });
-const drawerSocialLinks = [
-  socialCfg.instagramUrl?.trim() || socialCfg.instagram?.trim()
-    ? { key: "instagram", label: content.socialInstagram, href: (socialCfg.instagramUrl ?? socialCfg.instagram)!.trim() }
-    : null,
-  socialCfg.facebookUrl?.trim() || socialCfg.facebook?.trim()
-    ? { key: "facebook", label: content.socialFacebook, href: (socialCfg.facebookUrl ?? socialCfg.facebook)!.trim() }
-    : null,
-  socialCfg.tiktokUrl?.trim() || socialCfg.tiktok?.trim()
-    ? { key: "tiktok", label: content.socialTiktok, href: (socialCfg.tiktokUrl ?? socialCfg.tiktok)!.trim() }
-    : null,
-  socialCfg.snapchatUrl?.trim() || socialCfg.snapchat?.trim()
-    ? { key: "snapchat", label: content.socialSnapchat, href: (socialCfg.snapchatUrl ?? socialCfg.snapchat)!.trim() }
-    : null,
-  waDrawerContact
-    ? { key: "whatsapp", label: content.lpFloatingWhatsapp, href: waDrawerContact.href }
-    : null,
-].filter((item): item is { key: string; label: string; href: string } => item !== null);
+const drawerSocialLinks = resolveSocialBarLinks(config, content, waDrawerContact?.href ?? null);
 const centered = isPerfumeMaison || logoPosition === "center";
 ---
 
