@@ -36,6 +36,19 @@
   z-index: 40;
 }
 
+[data-theme-folder="theme-29"] .btn-primary {
+  background-color: var(--etsy-terracotta);
+  color: var(--etsy-terracotta-ink);
+  border-radius: var(--theme-stage-radius-pill);
+}
+
+[data-theme-folder="theme-29"] .header-search-input,
+[data-theme-folder="theme-29"] input[type="search"] {
+  border-radius: var(--theme-stage-radius-pill);
+  border-color: var(--theme-stage-border);
+  min-height: var(--theme-stage-touch-min);
+}
+
 [data-theme-folder="theme-29"] .etsy-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
