@@ -65,7 +65,7 @@ function Performance({ activity, range }: { activity: OrderActivity; range: Acti
           const body = (
             <>
               <span className={`text-sm ${selected ? "text-foreground" : "text-muted-foreground"}`}>{cell.label}</span>
-              <span className="mt-1.5 block truncate text-xl font-semibold leading-tight tracking-tight tabular-nums text-foreground sm:text-2xl">{cell.value}</span>
+              <span dir="ltr" className="mt-1.5 block truncate text-xl font-semibold leading-tight tracking-tight tabular-nums text-foreground sm:text-2xl">{cell.value}</span>
               {cell.change !== null && (
                 <span className="mt-1 block">
                   <Change value={cell.change} />
@@ -127,51 +127,57 @@ function MerchantGreeting({
   const t = useT("dashboard");
   const hour = new Date().getHours();
   const greetingKey = hour < 12 ? "greeting_morning" : hour < 18 ? "greeting_general" : "greeting_evening";
-  const displayName = name ? name.split(" ")[0] : "";
+  const displayName = name.trim();
   const greeting = t(`header.${greetingKey}`, { name: displayName });
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-card via-card to-subtle p-5 shadow-card sm:p-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+    <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-card via-card to-subtle p-4 shadow-card sm:p-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-2xl">
             {greeting}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
             {t("header.action_items_title")}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <a
             href="/orders?view=to_confirm"
-            className="inline-flex items-center gap-2 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-700 transition-transform hover:scale-[1.02] active:scale-[0.98] dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300"
+            className="flex min-h-[44px] min-w-0 flex-col items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 px-2 py-2 text-center text-amber-700 transition-transform hover:scale-[1.02] active:scale-[0.98] dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300 sm:flex-row sm:gap-2 sm:px-3"
           >
-            <span className="size-2 rounded-full bg-amber-500 animate-pulse" aria-hidden="true" />
-            <span>{t("header.today_to_confirm")}</span>
-            <span className="rounded-md bg-amber-500/20 px-1.5 py-0.5 text-[11px] font-bold tabular-nums">
+            <span dir="ltr" className="text-base font-bold leading-none tabular-nums sm:text-sm">
               {toConfirm}
+            </span>
+            <span className="mt-1 max-w-full truncate text-[11px] font-semibold leading-tight sm:mt-0 sm:text-xs">
+              {t("header.today_to_confirm")}
             </span>
           </a>
 
           <a
             href="/orders?view=on_the_way"
-            className="inline-flex items-center gap-2 rounded-xl border border-sky-500/20 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-700 transition-transform hover:scale-[1.02] active:scale-[0.98] dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-300"
+            className="flex min-h-[44px] min-w-0 flex-col items-center justify-center rounded-xl border border-sky-500/20 bg-sky-500/10 px-2 py-2 text-center text-sky-700 transition-transform hover:scale-[1.02] active:scale-[0.98] dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-300 sm:flex-row sm:gap-2 sm:px-3"
           >
-            <span className="size-2 rounded-full bg-sky-500" aria-hidden="true" />
-            <span>{t("header.today_on_way")}</span>
-            <span className="rounded-md bg-sky-500/20 px-1.5 py-0.5 text-[11px] font-bold tabular-nums">
+            <span dir="ltr" className="text-base font-bold leading-none tabular-nums sm:text-sm">
               {outForDelivery}
+            </span>
+            <span className="mt-1 max-w-full truncate text-[11px] font-semibold leading-tight sm:mt-0 sm:text-xs">
+              {t("header.today_on_way")}
             </span>
           </a>
 
-          <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
-            <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            <span>{t("header.today_delivered")}</span>
-            <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[11px] font-bold tabular-nums">
+          <a
+            href="/orders?view=delivered"
+            className="flex min-h-[44px] min-w-0 flex-col items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-2 py-2 text-center text-emerald-700 transition-transform hover:scale-[1.02] active:scale-[0.98] dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300 sm:flex-row sm:gap-2 sm:px-3"
+          >
+            <span dir="ltr" className="max-w-full truncate text-base font-bold leading-none tabular-nums sm:text-sm">
               {deliveredCount > 0 ? formatMoney(deliveredRevenue, locale) : `${deliveredCount}`}
             </span>
-          </div>
+            <span className="mt-1 max-w-full truncate text-[11px] font-semibold leading-tight sm:mt-0 sm:text-xs">
+              {t("header.today_delivered")}
+            </span>
+          </a>
         </div>
       </div>
     </div>
@@ -237,7 +243,7 @@ function DashboardOverview() {
       subtitle={next}
       actions={
         canScope(identity, "orders:create") ? (
-          <LinkButton href="/orders/new">
+          <LinkButton href="/orders/new" className="hidden sm:inline-flex">
             <Plus size={15} aria-hidden="true" />
             {t("recent_orders.new_order")}
           </LinkButton>
@@ -310,7 +316,7 @@ function DashboardOverview() {
   const deliveredRevenue = summary.orderValue;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 pb-24 sm:space-y-5 sm:pb-6">
       <MerchantGreeting
         name={identity?.user.name ?? ""}
         toConfirm={views.to_confirm}
