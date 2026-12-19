@@ -1,0 +1,12 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { DashboardLayoutSwitcherCard } from "@/features/settings/components/DashboardLayoutSwitcherCard";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+  <div data-auth-gate="required" hidden class="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
+    <DashboardLayoutSwitcherCard client:only="react" />
+  </div>
+</DashboardLayout>
