@@ -29,7 +29,6 @@ import CartDrawer from "@/theme/components/cart/CartDrawer.astro";
 import QuickOrderModal from "@/theme/components/product/QuickOrderModal.astro";
 import MobileNav from "@/theme/components/layout/MobileNav.astro";
 import WhatsAppWidget from "@/theme/components/chat/WhatsAppWidget.astro";
-import LandingFloatingBar from "@/theme/components/landing/LandingFloatingBar.astro";
 import SocialButtonBar from "@/theme/components/layout/SocialButtonBar.astro";
 import { alternateLinks, canonicalUrl, matchStorefrontPath, showsWidgetOn, type WhatsAppPage } from "@wocart/storefront";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
@@ -209,7 +208,6 @@ const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleStri
     )}
 
     {!hideMobileNav && <MobileNav content={content} />}
-    {!hideFloatingBar && <LandingFloatingBar config={config} content={content} productName={(whatsappPage.kind === "product" ? whatsappPage.product : config.name) ?? ""} />}
     <QuickOrderModal content={content} currency={config.currencySymbol} />
     <script>
       import { storefrontTracking } from "@wocart/storefront";

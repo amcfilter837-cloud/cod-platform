@@ -61,6 +61,12 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
     color: var(--niche-muted, var(--clr-text));
     border-top: 1px solid var(--niche-border, var(--clr-hairline, var(--clr-border)));
     padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: calc(6rem + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+  @media (min-width: 768px) {
+    .site-footer {
+      padding-bottom: clamp(2rem, 4vw, 3rem);
+    }
   }
   .footer-grid {
     display: grid;
