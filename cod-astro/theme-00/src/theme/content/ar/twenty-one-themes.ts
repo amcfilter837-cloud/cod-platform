@@ -156,6 +156,13 @@ export const expandedThemesContentAr: ExpandedThemesContent = {
       ctaLabel: "اطلب الآن",
       scarcityBadge: "كمية محدودة متوفرة",
     },
+    "elan-botanical": {
+      id: "elan-botanical",
+      title: "Elan Botanical",
+      subtitle: "واجهة عناية بالبشرة نباتية ببطاقتي بنتو فاتحتين وإطار أسود مع تفاصيل قابلة للتوسيع",
+      ctaLabel: "اطلب الآن",
+      scarcityBadge: "كمية محدودة متوفرة",
+    },
   },
   bundles: {
     title: "عروض الكميات",

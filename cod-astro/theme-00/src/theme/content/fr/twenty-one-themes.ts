@@ -156,6 +156,13 @@ export const expandedThemesContentFr: ExpandedThemesContent = {
       ctaLabel: "Commander",
       scarcityBadge: "Stock limité disponible",
     },
+    "elan-botanical": {
+      id: "elan-botanical",
+      title: "Elan Botanical",
+      subtitle: "Vitrine Bento botanique double carte encadrée de noir avec détails extensibles",
+      ctaLabel: "Commander",
+      scarcityBadge: "Stock limité disponible",
+    },
   },
   bundles: {
     title: "Offres par quantité",

@@ -785,7 +785,8 @@ export type CatalogThemeId =
   | "vision-eyewear"
   | "handbag-podium"
   | "footwear-studio"
-  | "skincare-chrome";
+  | "skincare-chrome"
+  | "elan-botanical";
 
 export interface UnifiedThemeEntry {
   id: CatalogThemeId;
@@ -825,6 +826,7 @@ export const THEME_FOLDER_BY_ID: Record<CatalogThemeId, string> = {
   "handbag-podium": "theme-25",
   "footwear-studio": "theme-26",
   "skincare-chrome": "theme-27",
+  "elan-botanical": "theme-28",
 };
 
 export function resolveThemeFolder(id: CatalogThemeId): string {
@@ -854,6 +856,7 @@ export const TWENTY_ONE_THEMES_CATALOG: UnifiedThemeEntry[] = [
   { id: "handbag-podium", labelAr: "Handbag Podium", labelEn: "Handbag Podium", labelFr: "Handbag Podium", niche: "handbags", featured: true },
   { id: "footwear-studio", labelAr: "Footwear Studio", labelEn: "Footwear Studio", labelFr: "Footwear Studio", niche: "footwear", featured: true },
   { id: "skincare-chrome", labelAr: "Skincare Chrome", labelEn: "Skincare Chrome", labelFr: "Skincare Chrome", niche: "skincare", featured: true },
+  { id: "elan-botanical", labelAr: "Elan Botanical", labelEn: "Elan Botanical", labelFr: "Elan Botanical", niche: "skincare", featured: true },
   { id: "theme-01", labelAr: "Theme 01", labelEn: "Theme 01", labelFr: "Theme 01", niche: "fashion", featured: false },
   { id: "theme-02", labelAr: "Theme 02", labelEn: "Theme 02", labelFr: "Theme 02", niche: "electronics", featured: false },
   { id: "theme-03", labelAr: "Theme 03", labelEn: "Theme 03", labelFr: "Theme 03", niche: "cosmetics", featured: false },

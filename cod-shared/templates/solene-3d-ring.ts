@@ -518,6 +518,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "handbag-podium" || value === "handbag_podium") return "handbags_pedestal";
   if (value === "footwear-studio" || value === "footwear_studio") return "sole_bento";
   if (value === "skincare-chrome" || value === "skincare_chrome") return "brume_skincare";
+  if (value === "elan-botanical" || value === "elan_botanical") return "brume_skincare";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";

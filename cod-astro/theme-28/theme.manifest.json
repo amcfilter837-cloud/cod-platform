@@ -1,0 +1,23 @@
+{
+  "folder": "theme-28",
+  "id": "elan-botanical",
+  "niche": "skincare",
+  "layout": "dual-card-bento",
+  "cod69Wilayas": true,
+  "shippingModes": [
+    "domicile",
+    "stop-desk"
+  ],
+  "currency": "DZD",
+  "priceDirection": "ltr",
+  "quantityBundles": [
+    "inherit",
+    "custom",
+    "disabled"
+  ],
+  "defaultQuantityBundle": "inherit",
+  "scarcityIndicator": true,
+  "floatingQuickBarBottomLeft": true,
+  "floatingQuickBarContact": false,
+  "mobileMinWidth": 375
+}

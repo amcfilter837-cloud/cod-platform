@@ -1,0 +1,3 @@
+# theme-28 — Elan Botanical (`elan-botanical`)
+
+Dual-card botanical skincare Bento showcase framed in deep black with two oversized rounded light Bento cards (ivory & champagne), a centered overlapping `object-contain` uploaded product photo (zero text overlays on images), botanical palette tokens (ivory, olive, forest green, champagne), vertical thumbnail switcher, size/volume selector pills (`min-height: 44px`, `flex-wrap`), expandable product details, live `DZD` pricing (`dir="ltr"`, `tabular-nums`), and rounded dark purchase CTA wired to 69-Wilaya Algerian COD (`Domicile` / `Stop-Desk`, quantity bundles `inherit`/`custom`/`disabled`, toggleable scarcity indicator, phone validation, WhatsApp `wa.me`, and post-order summary).

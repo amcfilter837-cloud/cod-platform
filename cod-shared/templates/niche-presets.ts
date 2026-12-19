@@ -1418,6 +1418,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   footwear_studio: "sole-bento",
   "skincare-chrome": "brume-skincare",
   skincare_chrome: "brume-skincare",
+  "elan-botanical": "brume-skincare",
+  elan_botanical: "brume-skincare",
   "cosmos-footwear": "cosmos-footwear",
   cosmos_footwear: "cosmos-footwear",
   "streetwear-3d-slider": "streetwear-3d-slider",

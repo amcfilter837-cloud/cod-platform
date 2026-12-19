@@ -67,6 +67,8 @@ const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[
   footwear_studio: "sole_bento",
   "skincare-chrome": "brume_skincare",
   skincare_chrome: "brume_skincare",
+  "elan-botanical": "brume_skincare",
+  elan_botanical: "brume_skincare",
   "cosmos-footwear": "cosmos_footwear",
   cosmos_footwear: "cosmos_footwear",
   "streetwear-3d-slider": "streetwear_3d_slider",

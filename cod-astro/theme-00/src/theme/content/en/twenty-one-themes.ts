@@ -156,6 +156,13 @@ export const expandedThemesContentEn: ExpandedThemesContent = {
       ctaLabel: "Order Now",
       scarcityBadge: "Limited stock available",
     },
+    "elan-botanical": {
+      id: "elan-botanical",
+      title: "Elan Botanical",
+      subtitle: "Dual-card botanical skincare Bento showcase framed in black with expandable details",
+      ctaLabel: "Order Now",
+      scarcityBadge: "Limited stock available",
+    },
   },
   bundles: {
     title: "Quantity Bundles",

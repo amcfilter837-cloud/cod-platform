@@ -20,7 +20,8 @@ export type ExpandedThemeId =
   | "vision-eyewear"
   | "handbag-podium"
   | "footwear-studio"
-  | "skincare-chrome";
+  | "skincare-chrome"
+  | "elan-botanical";
 
 export interface ExpandedThemeLocaleItem {
   id: ExpandedThemeId;

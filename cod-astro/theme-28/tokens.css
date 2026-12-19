@@ -1,0 +1,244 @@
+[data-theme-folder="theme-28"],
+[data-template="elan-botanical"] {
+  --elan-frame: #090B09;
+  --elan-ivory: #F6F3EC;
+  --elan-olive: #5D6B4A;
+  --elan-forest: #1C2B20;
+  --elan-champagne: #ECE5D6;
+  --elan-champagne-border: #D8C8A6;
+  --elan-ink: #111510;
+  --elan-muted: #525B4B;
+  --elan-cta-ink: #F6F3EC;
+
+  --theme-stage-bg: var(--elan-frame);
+  --theme-stage-surface: var(--elan-ivory);
+  --theme-stage-surface-alt: var(--elan-champagne);
+  --theme-stage-border: var(--elan-champagne-border);
+  --theme-stage-ink: var(--elan-ink);
+  --theme-stage-muted: var(--elan-muted);
+  --theme-stage-accent: var(--elan-olive);
+  --theme-stage-cta: var(--elan-forest);
+  --theme-stage-cta-ink: var(--elan-cta-ink);
+  --theme-stage-radius: 32px;
+  --theme-stage-radius-pill: 9999px;
+  --theme-stage-radius-thumb: 16px;
+  --theme-stage-space-frame: clamp(12px, 2.5vw, 24px);
+  --theme-stage-space-gap: clamp(12px, 2vw, 20px);
+  --theme-stage-space-card: clamp(20px, 3vw, 36px);
+  --theme-stage-touch-min: 44px;
+}
+
+[data-theme-folder="theme-28"] img,
+[data-template="elan-botanical"] img {
+  object-fit: contain;
+  object-position: center;
+}
+
+[data-theme-folder="theme-28"] .elan-bento-frame {
+  background-color: var(--theme-stage-bg);
+  padding: var(--theme-stage-space-frame);
+  overflow-x: clip;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-theme-folder="theme-28"] .elan-bento-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--theme-stage-space-gap);
+  max-width: 1280px;
+  margin-inline: auto;
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  [data-theme-folder="theme-28"] .elan-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+[data-theme-folder="theme-28"] .elan-bento-card {
+  position: relative;
+  border-radius: var(--theme-stage-radius);
+  padding: var(--theme-stage-space-card);
+  border: 1px solid var(--theme-stage-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--theme-stage-space-gap);
+  min-width: 0;
+  color: var(--theme-stage-ink);
+}
+
+[data-theme-folder="theme-28"] .elan-bento-card--ivory {
+  background-color: var(--theme-stage-surface);
+}
+
+[data-theme-folder="theme-28"] .elan-bento-card--champagne {
+  background-color: var(--theme-stage-surface-alt);
+}
+
+[data-theme-folder="theme-28"] .elan-product-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 220px;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  [data-theme-folder="theme-28"] .elan-product-stage {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    width: min(44%, 420px);
+    margin-inline: auto;
+    z-index: 2;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+[data-theme-folder="theme-28"] .elan-product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+[data-theme-folder="theme-28"] .elan-thumb-rail {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-self: flex-end;
+}
+
+@media (min-width: 900px) {
+  [data-theme-folder="theme-28"] .elan-thumb-rail {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+[data-theme-folder="theme-28"] .elan-thumb-btn {
+  width: 56px;
+  height: 56px;
+  min-width: var(--theme-stage-touch-min);
+  min-height: var(--theme-stage-touch-min);
+  padding: 4px;
+  border-radius: var(--theme-stage-radius-thumb);
+  border: 1px solid var(--theme-stage-border);
+  background-color: var(--theme-stage-surface);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+[data-theme-folder="theme-28"] .elan-thumb-btn[aria-pressed="true"] {
+  border-color: var(--theme-stage-cta);
+  box-shadow: 0 0 0 2px var(--theme-stage-accent);
+}
+
+[data-theme-folder="theme-28"] .elan-variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-theme-folder="theme-28"] .elan-variant-pill {
+  min-height: var(--theme-stage-touch-min);
+  padding-inline: 16px;
+  padding-block: 8px;
+  border-radius: var(--theme-stage-radius-pill);
+  border: 1px solid var(--theme-stage-border);
+  background-color: var(--theme-stage-surface);
+  color: var(--theme-stage-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme-folder="theme-28"] .elan-variant-pill[aria-pressed="true"] {
+  background-color: var(--theme-stage-cta);
+  color: var(--theme-stage-cta-ink);
+  border-color: var(--theme-stage-cta);
+}
+
+[data-theme-folder="theme-28"] .elan-price-dzd {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--theme-stage-ink);
+}
+
+[data-theme-folder="theme-28"] .elan-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--theme-stage-touch-min);
+  width: 100%;
+  padding-inline: 28px;
+  padding-block: 12px;
+  border-radius: var(--theme-stage-radius-pill);
+  border: 1px solid var(--theme-stage-cta);
+  background-color: var(--theme-stage-cta);
+  color: var(--theme-stage-cta-ink);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+[data-theme-folder="theme-28"] .elan-cta-pill:hover {
+  opacity: 0.92;
+}
+
+[data-theme-folder="theme-28"] .elan-details-accordion {
+  border-top: 1px solid var(--theme-stage-border);
+  padding-top: 12px;
+}
+
+[data-theme-folder="theme-28"] .elan-details-accordion summary {
+  min-height: var(--theme-stage-touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--theme-stage-ink);
+  list-style: none;
+}
+
+[data-theme-folder="theme-28"] .elan-scarcity-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding-inline: 12px;
+  padding-block: 6px;
+  border-radius: var(--theme-stage-radius-pill);
+  background-color: var(--theme-stage-surface-alt);
+  border: 1px solid var(--theme-stage-border);
+  color: var(--theme-stage-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+[data-theme-folder="theme-28"] .elan-editorial-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--theme-stage-ink);
+}
+
+[data-theme-folder="theme-28"] .elan-editorial-subtitle {
+  margin: 0;
+  color: var(--theme-stage-muted);
+  line-height: 1.5;
+}
