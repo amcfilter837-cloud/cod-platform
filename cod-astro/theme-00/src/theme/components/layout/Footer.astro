@@ -29,6 +29,7 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
     <div class="footer-base">
       <p>&copy; <span class="num">{year}</span> {config.name}. {content.footerRights}</p>
       <nav class="footer-legal" aria-label={content.footerQuickLinks}>
+        <a href={Astro.locals.store.href("/exchange")}>{content.exchangeCardCta}</a>
         <a href={Astro.locals.store.href("/policies/privacy")}>{content.footerPrivacy}</a>
         <a href={Astro.locals.store.href("/policies/returns")}>{content.footerReturns}</a>
         <a href={Astro.locals.store.href("/policies/terms")}>{content.footerTerms}</a>
@@ -37,6 +38,7 @@ const columns = hasBlocks(blocks, "columns") || isPreview(blocks);
       <div class="footer-trust-strip">
         <p class="footer-pay">
           <Icon name="heroicons:banknotes" aria-hidden="true" />
+          <span class="tabular-nums" dir="ltr">{config.currency ?? "DZD"}</span>
           <span>{content.trust1Title}</span>
         </p>
         <p class="footer-pay">

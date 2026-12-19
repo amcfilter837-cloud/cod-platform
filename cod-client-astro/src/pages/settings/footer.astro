@@ -1,0 +1,12 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { FooterBuilderCard } from "@/features/settings/components/FooterBuilderCard";
+---
+
+<DashboardLayout>
+  <PageSkeleton gate="required" />
+  <div data-auth-gate="required" hidden class="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
+    <FooterBuilderCard client:only="react" />
+  </div>
+</DashboardLayout>
