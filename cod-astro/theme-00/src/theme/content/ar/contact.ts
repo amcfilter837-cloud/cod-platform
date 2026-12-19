@@ -16,5 +16,4 @@ export const arContact: ContactStrings = {
   contactNone: "لم يضف المتجر بعد طريقة للتواصل معه.",
   lpFloatingHome: "الرئيسية",
   lpFloatingAriaLabel: "تنقل سريع",
-  lpFloatingWhatsapp: "واتساب",
 };

@@ -6,7 +6,7 @@ import { FooterBuilderCard } from "@/features/settings/components/FooterBuilderC
 
 <DashboardLayout>
   <PageSkeleton gate="required" />
-  <div data-auth-gate="required" hidden class="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
+  <div data-auth-gate="required" hidden>
     <FooterBuilderCard client:only="react" />
   </div>
 </DashboardLayout>

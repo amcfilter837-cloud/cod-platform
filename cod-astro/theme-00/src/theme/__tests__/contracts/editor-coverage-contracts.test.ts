@@ -51,12 +51,12 @@ const SHARED_UI_LABELS = new Set([
   "footerReturns",
   "footerTerms",
   "footerAbout",
+  "exchangeCardCta",
+  "trackTitle",
   // A social link's accessible name when the merchant gave it none.
   "socialInstagram",
   "socialFacebook",
   "socialTiktok",
-  "socialSnapchat",
-  "lpFloatingWhatsapp",
   "socialYoutube",
   // Facts about a product, worded once: stock, reviews, the saving.
   "productReviewCount",

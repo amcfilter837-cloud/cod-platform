@@ -72,7 +72,7 @@ export function FooterBuilderCard() {
         ...config.columns,
         {
           id: makeId("col"),
-          title: { ar: "قسم جديد", en: "New Column", fr: "Nouvelle colonne" },
+          title: { ar: t("footer_builder.new_column"), en: t("footer_builder.new_column"), fr: t("footer_builder.new_column") },
           order: config.columns.length,
           visible: true,
           links: [],
@@ -115,7 +115,7 @@ export function FooterBuilderCard() {
         ...col.links,
         {
           id: makeId("lnk"),
-          label: { ar: "رابط جديد", en: "New Link", fr: "Nouveau lien" },
+          label: { ar: t("footer_builder.new_link"), en: t("footer_builder.new_link"), fr: t("footer_builder.new_link") },
           href: "/",
           openInNewTab: false,
           visible: true,
@@ -137,18 +137,18 @@ export function FooterBuilderCard() {
   const activeSocial = getActiveFooterSocialEntries(config.social);
 
   return (
-    <form onSubmit={handleSave} className="space-y-6">
+    <form onSubmit={handleSave} className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
       <Card>
         <div className="space-y-4">
-          <h2 className="text-base font-semibold">Footer Builder</h2>
+          <h2 className="text-base font-semibold">{t("footer_builder.title")}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {(
               [
-                ["enabled", "Enabled"],
-                ["showLogo", "Show logo"],
-                ["showDescription", "Show description"],
-                ["showLanguageCurrency", "Show DZD / Language"],
-                ["showSocialBar", "Show social bar"],
+                ["enabled", t("footer_builder.enabled")],
+                ["showLogo", t("footer_builder.show_logo")],
+                ["showDescription", t("footer_builder.show_description")],
+                ["showLanguageCurrency", t("footer_builder.show_currency")],
+                ["showSocialBar", t("footer_builder.show_social")],
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="flex min-h-[44px] items-center gap-2 rounded-lg border border-border px-3 text-sm">
@@ -161,7 +161,7 @@ export function FooterBuilderCard() {
                 <span>{label}</span>
               </label>
             ))}
-            <Field label="Columns (1–4)">
+            <Field label={t("footer_builder.columns_count")}>
               <Input
                 type="number"
                 min={1}
@@ -183,10 +183,10 @@ export function FooterBuilderCard() {
       <Card>
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">Columns & Links</h3>
+            <h3 className="text-sm font-semibold">{t("footer_builder.columns_title")}</h3>
             <Button type="button" variant="secondary" onClick={addColumn} disabled={saving}>
               <Plus size={16} />
-              <span>Add column</span>
+              <span>{t("footer_builder.add_column")}</span>
             </Button>
           </div>
 
@@ -302,7 +302,7 @@ export function FooterBuilderCard() {
                 ))}
                 <Button type="button" variant="secondary" onClick={() => addLink(colIdx)}>
                   <Plus size={14} />
-                  <span>Add link</span>
+                  <span>{t("footer_builder.add_link")}</span>
                 </Button>
               </div>
             </div>
@@ -312,9 +312,9 @@ export function FooterBuilderCard() {
 
       <Card>
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold">Contact & Exchange Link</h3>
+          <h3 className="text-sm font-semibold">{t("footer_builder.contact_title")}</h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <Field label="Phone">
+            <Field label={t("footer_builder.phone")}>
               <Input
                 dir="ltr"
                 value={config.contact.phone}
@@ -323,7 +323,7 @@ export function FooterBuilderCard() {
                 }
               />
             </Field>
-            <Field label="Email">
+            <Field label={t("footer_builder.email")}>
               <Input
                 dir="ltr"
                 value={config.contact.email}
@@ -332,7 +332,7 @@ export function FooterBuilderCard() {
                 }
               />
             </Field>
-            <Field label="Address">
+            <Field label={t("footer_builder.address")}>
               <Input
                 value={config.contact.address}
                 onChange={(e) =>
@@ -340,7 +340,7 @@ export function FooterBuilderCard() {
                 }
               />
             </Field>
-            <Field label="Working Hours">
+            <Field label={t("footer_builder.working_hours")}>
               <Input
                 value={config.contact.workingHours}
                 onChange={(e) =>
@@ -362,9 +362,9 @@ export function FooterBuilderCard() {
                   })
                 }
               />
-              <span>Show Exchange Request Link (/exchange)</span>
+              <span>{t("footer_builder.show_exchange")}</span>
             </label>
-            <Field label="Exchange Link Href">
+            <Field label={t("footer_builder.exchange_href")}>
               <Input
                 dir="ltr"
                 value={config.contact.exchangeLinkHref}
@@ -400,7 +400,7 @@ export function FooterBuilderCard() {
 
       <Card>
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold">Social Links (Auto-hide when empty)</h3>
+          <h3 className="text-sm font-semibold">{t("footer_builder.social_title")}</h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {SOCIAL_KEYS.map((key) => (
               <Field key={key} label={key.toUpperCase()}>

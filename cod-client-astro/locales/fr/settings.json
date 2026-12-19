@@ -471,5 +471,41 @@
     "wilaya_col": "Wilaya",
     "home_col": "À Domicile (DZD)",
     "desk_col": "Point relais / Stop-Desk (DZD)"
+  },
+  "layout_switcher": {
+    "title": "Style du tableau de bord",
+    "subtitle": "Choisissez parmi 7 styles d'interface par boutique.",
+    "classic_desc": "Barre latérale classique et disposition des cartes existantes.",
+    "shopify_desc": "Fond neutre clair, barre nette et pilules contrastées.",
+    "etsy_desc": "Fond ivoire chaleureux, style éditorial et accent terre cuite.",
+    "amazon_desc": "Interface opérationnelle dense, barre bleu nuit et accent ambre.",
+    "stripe_desc": "Fond blanc pur, bordures fines et accent indigo.",
+    "noon_desc": "Fond blanc lumineux compatible RTL et accent jaune.",
+    "apple_desc": "Interface translucide épurée avec typographie apaisée."
+  },
+  "footer_builder": {
+    "title": "Éditeur de pied de page",
+    "enabled": "Activé",
+    "show_logo": "Afficher le logo",
+    "show_description": "Afficher la description",
+    "show_currency": "Afficher devise et langue",
+    "show_social": "Afficher les réseaux sociaux",
+    "columns_count": "Colonnes (1–4)",
+    "columns_title": "Colonnes et liens",
+    "add_column": "Ajouter une colonne",
+    "add_link": "Ajouter un lien",
+    "visible": "Visible",
+    "show": "Afficher",
+    "new_column": "Nouvelle colonne",
+    "new_link": "Nouveau lien",
+    "contact_title": "Contact et lien d'échange",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "address": "Adresse",
+    "working_hours": "Horaires",
+    "show_exchange": "Afficher le lien d'échange",
+    "exchange_href": "URL du lien d'échange",
+    "social_title": "Réseaux sociaux",
+    "preview_title": "Aperçu"
   }
 }

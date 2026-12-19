@@ -20,5 +20,4 @@ export type ContactStrings = {
   /** Floating home bar (landing page). */
   lpFloatingHome: string;
   lpFloatingAriaLabel: string;
-  lpFloatingWhatsapp: string;
 };

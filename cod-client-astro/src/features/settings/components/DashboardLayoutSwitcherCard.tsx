@@ -56,6 +56,7 @@ export function DashboardLayoutSwitcherCard() {
   if (loading) return <div className="h-48 shimmer rounded-xl" />;
 
   return (
+    <div className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
     <Card>
       <div className="space-y-5">
         <div className="flex items-start gap-3">
@@ -63,9 +64,9 @@ export function DashboardLayoutSwitcherCard() {
             <LayoutDashboard size={18} aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-base font-semibold">Dashboard & Sidebar Layout</h2>
+            <h2 className="text-base font-semibold">{t("layout_switcher.title")}</h2>
             <p className="text-sm text-muted-foreground">
-              Switch between Classic and Shopify-inspired admin shells per store.
+              {t("layout_switcher.subtitle")}
             </p>
           </div>
         </div>
@@ -82,7 +83,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "classic" as const,
                 title: "Classic",
-                desc: "Existing dashboard sidebar, surface tokens, and card layout.",
+                desc: t("layout_switcher.classic_desc"),
                 swatchBg: "bg-card",
                 swatchBar: "bg-sidebar",
                 swatchAccent: "bg-foreground/15",
@@ -90,7 +91,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "shopify" as const,
                 title: "Shopify",
-                desc: "Neutral #F1F1F1 canvas, crisp #EBEBEB sidebar, high-contrast pills.",
+                desc: t("layout_switcher.shopify_desc"),
                 swatchBg: "bg-[#F1F1F1]",
                 swatchBar: "bg-[#EBEBEB]",
                 swatchAccent: "bg-[#222222]/25",
@@ -98,7 +99,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "etsy" as const,
                 title: "Etsy",
-                desc: "Warm #FAF9F6 canvas, editorial sidebar, terracotta #F1641E accent.",
+                desc: t("layout_switcher.etsy_desc"),
                 swatchBg: "bg-[#FAF9F6]",
                 swatchBar: "bg-[#F4EFEA]",
                 swatchAccent: "bg-[#F1641E]",
@@ -106,7 +107,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "amazon" as const,
                 title: "Amazon",
-                desc: "High-density #EAEDED canvas, navy #131921/#232F3E shell, amber #FF9900 accent.",
+                desc: t("layout_switcher.amazon_desc"),
                 swatchBg: "bg-[#EAEDED]",
                 swatchBar: "bg-[#232F3E]",
                 swatchAccent: "bg-[#FF9900]",
@@ -114,7 +115,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "stripe" as const,
                 title: "Stripe",
-                desc: "Pure white canvas, hairline #E6E8EB borders, indigo #635BFF accent.",
+                desc: t("layout_switcher.stripe_desc"),
                 swatchBg: "bg-[#FFFFFF]",
                 swatchBar: "bg-[#F7F9FC]",
                 swatchAccent: "bg-[#635BFF]",
@@ -122,7 +123,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "noon" as const,
                 title: "Noon",
-                desc: "Bright white RTL-first canvas, slate #404553 ink, yellow #FEEE00 accent.",
+                desc: t("layout_switcher.noon_desc"),
                 swatchBg: "bg-[#FFFFFF]",
                 swatchBar: "bg-[#F9FAFB]",
                 swatchAccent: "bg-[#FEEE00]",
@@ -130,7 +131,7 @@ export function DashboardLayoutSwitcherCard() {
               {
                 id: "apple" as const,
                 title: "Apple",
-                desc: "Airy translucent frosted glass shell with calm neutral typography.",
+                desc: t("layout_switcher.apple_desc"),
                 swatchBg: "bg-[#F5F5F7]",
                 swatchBar: "bg-white/70",
                 swatchAccent: "bg-[#0071E3]",
@@ -180,5 +181,6 @@ export function DashboardLayoutSwitcherCard() {
         </div>
       </div>
     </Card>
+    </div>
   );
 }

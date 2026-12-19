@@ -16,5 +16,4 @@ export const frContact: ContactStrings = {
   contactNone: "La boutique n'a pas encore indiqué comment la joindre.",
   lpFloatingHome: "Accueil",
   lpFloatingAriaLabel: "Navigation rapide",
-  lpFloatingWhatsapp: "WhatsApp",
 };

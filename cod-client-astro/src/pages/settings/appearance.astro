@@ -6,7 +6,7 @@ import { DashboardLayoutSwitcherCard } from "@/features/settings/components/Dash
 
 <DashboardLayout>
   <PageSkeleton gate="required" />
-  <div data-auth-gate="required" hidden class="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
+  <div data-auth-gate="required" hidden>
     <DashboardLayoutSwitcherCard client:only="react" />
   </div>
 </DashboardLayout>

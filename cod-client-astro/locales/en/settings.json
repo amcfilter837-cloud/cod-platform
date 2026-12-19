@@ -468,5 +468,41 @@
     "wilaya_col": "Wilaya",
     "home_col": "À Domicile (DZD)",
     "desk_col": "Stop-Desk (DZD)"
+  },
+  "layout_switcher": {
+    "title": "Dashboard & Sidebar Layout",
+    "subtitle": "Switch between all 7 admin shell styles per store.",
+    "classic_desc": "Existing dashboard sidebar, surface tokens, and card layout.",
+    "shopify_desc": "Neutral light canvas, crisp sidebar, high-contrast pills.",
+    "etsy_desc": "Warm ivory canvas, editorial sidebar, terracotta accent.",
+    "amazon_desc": "High-density operational canvas, navy shell, amber accent.",
+    "stripe_desc": "Pure white canvas, hairline borders, indigo accent.",
+    "noon_desc": "Bright white RTL-first canvas, slate ink, yellow accent.",
+    "apple_desc": "Airy translucent frosted glass shell with calm neutral typography."
+  },
+  "footer_builder": {
+    "title": "Footer Builder",
+    "enabled": "Enabled",
+    "show_logo": "Show logo",
+    "show_description": "Show description",
+    "show_currency": "Show DZD / Language",
+    "show_social": "Show social bar",
+    "columns_count": "Columns (1–4)",
+    "columns_title": "Columns & Links",
+    "add_column": "Add column",
+    "add_link": "Add link",
+    "visible": "Visible",
+    "show": "Show",
+    "new_column": "New Column",
+    "new_link": "New Link",
+    "contact_title": "Contact & Exchange Link",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "working_hours": "Working Hours",
+    "show_exchange": "Show Exchange Request Link",
+    "exchange_href": "Exchange Link Href",
+    "social_title": "Social Links",
+    "preview_title": "Preview"
   }
 }

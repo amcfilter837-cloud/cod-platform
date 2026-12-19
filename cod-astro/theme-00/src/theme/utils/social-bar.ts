@@ -35,14 +35,6 @@ function cleanUrl(raw: string | null | undefined): string | null {
   return trimmed;
 }
 
-function toWhatsappHref(raw: string | null | undefined): string | null {
-  const trimmed = raw?.trim();
-  if (!trimmed) return null;
-  if (/^https?:\/\/wa\.me\//i.test(trimmed)) return trimmed;
-  const digits = trimmed.replace(/\D/g, "");
-  return digits.length >= 6 ? `https://wa.me/${digits}` : null;
-}
-
 export function resolveSocialBarLinks(
   config: StoreConfig,
   content: Pick<
@@ -65,9 +57,7 @@ export function resolveSocialBarLinks(
     {
       key: "whatsapp",
       label: content.socialWhatsapp,
-      href:
-        cleanUrl(fallbackWhatsappHref) ??
-        toWhatsappHref(social.whatsappUrl ?? social.whatsapp ?? cfg.whatsappNumber),
+      href: cleanUrl(fallbackWhatsappHref) ?? cleanUrl(social.whatsappUrl ?? social.whatsapp),
     },
     {
       key: "facebook",

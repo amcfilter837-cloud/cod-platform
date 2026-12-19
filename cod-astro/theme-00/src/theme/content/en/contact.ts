@@ -16,5 +16,4 @@ export const enContact: ContactStrings = {
   contactNone: "The store has not shared a way to reach it yet.",
   lpFloatingHome: "Home",
   lpFloatingAriaLabel: "Quick navigation",
-  lpFloatingWhatsapp: "WhatsApp",
 };
