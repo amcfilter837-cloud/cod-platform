@@ -42,7 +42,10 @@
     "influencer_coupons": "Codes Influenceurs"
   },
   "navbar": {
-    "search_placeholder": "Rechercher commandes, clients, suivi…"
+    "search_placeholder": "Rechercher…",
+    "copy_link": "Copier le lien",
+    "link_copied": "Lien copié",
+    "open_store": "Ouvrir la boutique"
   },
   "theme": {
     "label": "Apparence",

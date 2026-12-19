@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useIdentity } from "@/features/auth/components/RequireAuth";
 import { cachedStoreSummary, readStoreSummary, watchStoreSummary, type StoreSummary } from "@/features/settings/store-summary";
@@ -17,8 +17,10 @@ import {
 /** The store the merchant runs, and a way to open its storefront. Admins only: the store's record is theirs. */
 function StoreBlock() {
   const identity = useIdentity();
+  const tN = useT("navigation");
   const isAdmin = identity?.role === "admin";
   const [store, setStore] = useState<StoreSummary | null>(() => (isAdmin ? cachedStoreSummary() : null));
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -38,10 +40,10 @@ function StoreBlock() {
 
   if (!isAdmin || !store) {
     return (
-      <div className="flex h-14 shrink-0 items-center px-5">
+      <div className="flex h-12 shrink-0 items-center px-4">
         <a href="/" aria-label={brand.storeName} className="rounded-md">
-          <Logo variant="dark" height={22} className="dark:hidden" />
-          <Logo variant="light" height={22} className="hidden dark:block" />
+          <Logo variant="dark" height={20} className="dark:hidden" />
+          <Logo variant="light" height={20} className="hidden dark:block" />
         </a>
       </div>
     );
@@ -50,37 +52,68 @@ function StoreBlock() {
   const words = store.name.split(/\s+/).filter(Boolean);
   const latin = /^[A-Za-z]/.test(store.name.trim());
   const initials = (latin ? words.slice(0, 2) : words.slice(0, 1)).map((word) => word.charAt(0).toUpperCase()).join("");
+  const shortDomain = store.domain ? store.domain.replace(/^https?:\/\//, "").replace(/\.workers\.dev$/, "") : null;
+  const storeUrl = store.domain ? `https://${store.domain}` : null;
+
+  async function handleCopy() {
+    if (!storeUrl) return;
+    try {
+      await navigator.clipboard.writeText(storeUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
-    <div className="flex shrink-0 flex-col items-center gap-2 px-4 pb-4 pt-6 text-center">
-      <a href="/settings" className="rounded-2xl" aria-label={store.name}>
+    <div className="flex shrink-0 items-center gap-2 border-b border-sidebar-border px-3 py-2">
+      <a href="/settings" className="shrink-0 rounded-xl" aria-label={store.name}>
         {store.logo ? (
-          <img src={store.logo.url} alt="" className="size-12 rounded-2xl bg-card object-contain shadow-card" />
+          <img src={store.logo.url} alt="" className="size-9 rounded-xl bg-card object-contain shadow-card" />
         ) : (
-          <span className="grid size-12 place-items-center rounded-2xl bg-[var(--tone-magic-bg)] text-base font-semibold text-[var(--tone-magic-text)] shadow-[inset_0_0_0_1px_var(--tone-magic-border)]">
+          <span className="grid size-9 place-items-center rounded-xl bg-[var(--tone-magic-bg)] text-sm font-semibold text-[var(--tone-magic-text)] shadow-[inset_0_0_0_1px_var(--tone-magic-border)]">
             {initials || "·"}
           </span>
         )}
       </a>
-      <p className="max-w-full truncate text-sm font-semibold text-foreground">{store.name}</p>
-      {store.domain && (
-        <a
-          href={`https://${store.domain}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-6 max-w-full items-center gap-1.5 rounded-full bg-card px-2.5 text-xs font-medium text-foreground shadow-card transition-colors hover:bg-subtle"
-        >
-          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--chart-delivered)]" />
-          <span dir="ltr" className="truncate">{store.domain}</span>
-        </a>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold leading-tight text-foreground">{store.name}</p>
+        {shortDomain && (
+          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground">
+            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--chart-delivered)]" />
+            <span dir="ltr" className="truncate">{shortDomain}</span>
+          </p>
+        )}
+      </div>
+      {storeUrl && (
+        <div className="flex shrink-0 items-center gap-0.5">
+          <button
+            type="button"
+            onClick={handleCopy}
+            aria-label={copied ? tN("navbar.link_copied") : tN("navbar.copy_link")}
+            className="grid size-11 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+          >
+            {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+          </button>
+          <a
+            href={storeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={tN("navbar.open_store")}
+            className="grid size-11 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+          >
+            <ExternalLink size={15} aria-hidden="true" />
+          </a>
+        </div>
       )}
     </div>
   );
 }
 
 const ROW =
-  "group flex h-9 min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium transition-[background-color,color,box-shadow,transform] duration-150 pointer-coarse:h-10";
-const ROW_ACTIVE = "bg-sidebar-active font-semibold text-foreground shadow-[inset_0_0_0_1px_var(--sidebar-border),0_1px_2px_0_rgb(0_0_0/0.04)]";
+  "group flex h-9 min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-[background-color,color,box-shadow,transform] duration-150 pointer-coarse:min-h-[44px] pointer-coarse:h-auto pointer-coarse:py-1.5";
+const ROW_ACTIVE = "bg-sidebar-active font-semibold text-foreground ring-1 ring-sidebar-border shadow-[0_1px_2px_0_rgb(0_0_0/0.05)]";
 const ROW_IDLE = "text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground";
 
 function NavIcon({ icon: Icon, active }: { icon: LucideIcon; active: boolean }) {

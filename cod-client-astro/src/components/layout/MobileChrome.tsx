@@ -61,23 +61,23 @@ export function MobileChrome({ currentPath }: { currentPath: string }) {
           <div
             aria-hidden="true"
             onClick={() => setOpen(false)}
-            className="absolute inset-0 animate-fade bg-[var(--overlay)]"
+            className="absolute inset-0 animate-fade bg-black/30 backdrop-blur-[2px]"
           />
           <aside
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label={tN("sidebar.general")}
-            className="absolute inset-y-0 start-0 flex w-[min(300px,86vw)] animate-drawer flex-col bg-sidebar shadow-2xl rtl:[--drawer-from:1]"
+            className="absolute inset-y-0 start-0 flex w-[min(300px,86vw)] animate-drawer flex-col overflow-x-hidden bg-sidebar shadow-2xl rtl:[--drawer-from:1]"
           >
-            <div className="flex items-center gap-2 p-3">
+            <div className="flex items-center gap-1.5 border-b border-sidebar-border px-2.5 py-2">
               <GlobalSearch large />
               <button
                 ref={closeRef}
                 type="button"
                 aria-label={tN("menu.close")}
                 onClick={() => setOpen(false)}
-                className="grid size-10 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+                className="grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
               >
                 <X size={18} aria-hidden="true" />
               </button>

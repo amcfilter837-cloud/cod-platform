@@ -42,7 +42,10 @@
     "influencer_coupons": "كوبونات المؤثرين"
   },
   "navbar": {
-    "search_placeholder": "ابحث عن طلب، عميل أو رقم تتبع…"
+    "search_placeholder": "ابحث عن طلب أو عميل…",
+    "copy_link": "نسخ رابط المتجر",
+    "link_copied": "تم نسخ الرابط",
+    "open_store": "فتح المتجر"
   },
   "theme": {
     "label": "المظهر",

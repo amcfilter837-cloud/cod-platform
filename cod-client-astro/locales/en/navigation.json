@@ -42,7 +42,10 @@
     "influencer_coupons": "Influencer Coupons"
   },
   "navbar": {
-    "search_placeholder": "Search orders, customers, tracking…"
+    "search_placeholder": "Search orders…",
+    "copy_link": "Copy store link",
+    "link_copied": "Link copied",
+    "open_store": "Open storefront"
   },
   "theme": {
     "label": "Appearance",
