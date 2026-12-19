@@ -31,6 +31,20 @@ const { content, currency } = Astro.props;
       <input type="hidden" name="variantLabel" id="quick-cod-variant-label" />
       <input type="text" name="company_website_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
 
+      <div id="quick-cod-media-slot" class="quick-cod-media" hidden>
+        <img id="quick-cod-image" class="quick-cod-media-item" alt="" hidden />
+        <video id="quick-cod-video" class="quick-cod-media-item" playsinline muted loop controls hidden></video>
+      </div>
+
+      <div class="quick-cod-meta">
+        <span id="quick-cod-price-display" class="quick-cod-price tabular-nums" dir="ltr" hidden></span>
+        <div class="quick-cod-qty" role="group" aria-label={content.qtyLabel}>
+          <button type="button" class="quick-cod-qty-btn" id="quick-cod-qty-dec" aria-label="-">−</button>
+          <input type="number" name="quantity" id="quick-cod-qty" value="1" min="1" max="20" class="quick-cod-qty-input tabular-nums" dir="ltr" />
+          <button type="button" class="quick-cod-qty-btn" id="quick-cod-qty-inc" aria-label="+">+</button>
+        </div>
+      </div>
+
       <div class="quick-cod-grid">
         <label class="quick-cod-field">
           <span class="quick-cod-label">{content.formNameLabel}</span>
@@ -86,6 +100,8 @@ const { content, currency } = Astro.props;
           handle: string;
           variantId: string;
           variantLabel: string;
+          imageUrl?: string;
+          videoUrl?: string;
         }>).detail;
         if (!detail) return;
         setField("quick-cod-product-id", detail.productId);
@@ -93,6 +109,34 @@ const { content, currency } = Astro.props;
         setField("quick-cod-price", String(detail.price));
         setField("quick-cod-variant-id", detail.variantId);
         setField("quick-cod-variant-label", detail.variantLabel);
+        const mediaSlot = document.getElementById("quick-cod-media-slot");
+        const imgEl = document.getElementById("quick-cod-image") as HTMLImageElement | null;
+        const vidEl = document.getElementById("quick-cod-video") as HTMLVideoElement | null;
+        const priceEl = document.getElementById("quick-cod-price-display");
+        const cur = form?.dataset.currency ?? "DZD";
+        if (priceEl && detail.price > 0) {
+          priceEl.textContent = [detail.price, cur].join(" ");
+          priceEl.hidden = false;
+        }
+        if (mediaSlot && imgEl && vidEl) {
+          if (detail.videoUrl) {
+            vidEl.src = detail.videoUrl;
+            vidEl.hidden = false;
+            imgEl.hidden = true;
+            mediaSlot.hidden = false;
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              vidEl.play().catch(() => {});
+            }
+          } else if (detail.imageUrl) {
+            imgEl.src = detail.imageUrl;
+            imgEl.alt = detail.productName;
+            imgEl.hidden = false;
+            vidEl.hidden = true;
+            mediaSlot.hidden = false;
+          } else {
+            mediaSlot.hidden = true;
+          }
+        }
         if (productLabel) {
           productLabel.textContent = [detail.productName, detail.variantLabel].filter(Boolean).join(" — ");
         }
@@ -108,6 +152,23 @@ const { content, currency } = Astro.props;
     );
 
     closeBtn?.addEventListener("click", () => dialog.close(), { signal: aborter.signal });
+    const qtyInput = document.getElementById("quick-cod-qty") as HTMLInputElement | null;
+    document.getElementById("quick-cod-qty-dec")?.addEventListener(
+      "click",
+      () => {
+        if (!qtyInput) return;
+        qtyInput.value = String(Math.max(1, (Number(qtyInput.value) || 1) - 1));
+      },
+      { signal: aborter.signal },
+    );
+    document.getElementById("quick-cod-qty-inc")?.addEventListener(
+      "click",
+      () => {
+        if (!qtyInput) return;
+        qtyInput.value = String(Math.min(20, (Number(qtyInput.value) || 1) + 1));
+      },
+      { signal: aborter.signal },
+    );
     dialog.addEventListener(
       "click",
       (e) => {
@@ -171,4 +232,11 @@ const { content, currency } = Astro.props;
   .quick-cod-submit-btn { flex: 1.5; min-height: 2.75rem; }
   .quick-cod-error { font-size: var(--text-xs); color: var(--clr-error); font-weight: 600; }
   .quick-cod-success { font-size: var(--text-xs); color: var(--clr-success); font-weight: 600; }
+  .quick-cod-media { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-input); overflow: hidden; background: var(--clr-bg); display: flex; align-items: center; justify-content: center; border: 1px solid var(--clr-border); }
+  .quick-cod-media-item { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+  .quick-cod-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .quick-cod-price { font-size: var(--text-lg); font-weight: 800; color: var(--clr-ink); font-variant-numeric: tabular-nums; }
+  .quick-cod-qty { display: inline-flex; align-items: center; border: 1px solid var(--clr-border); border-radius: var(--radius-input); overflow: hidden; background: var(--clr-field); }
+  .quick-cod-qty-btn { min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--clr-ink); background: transparent; border: 0; cursor: pointer; }
+  .quick-cod-qty-input { width: 3rem; min-height: 2.75rem; text-align: center; border: 0; background: transparent; color: var(--clr-ink); font-weight: 700; }
 </style>
