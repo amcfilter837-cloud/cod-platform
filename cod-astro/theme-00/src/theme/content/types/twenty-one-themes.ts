@@ -21,7 +21,8 @@ export type ExpandedThemeId =
   | "handbag-podium"
   | "footwear-studio"
   | "skincare-chrome"
-  | "elan-botanical";
+  | "elan-botanical"
+  | "etsy-marketplace";
 
 export interface ExpandedThemeLocaleItem {
   id: ExpandedThemeId;

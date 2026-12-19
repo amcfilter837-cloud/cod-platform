@@ -1420,6 +1420,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   skincare_chrome: "brume-skincare",
   "elan-botanical": "brume-skincare",
   elan_botanical: "brume-skincare",
+  "etsy-marketplace": "general",
+  etsy_marketplace: "general",
   "cosmos-footwear": "cosmos-footwear",
   cosmos_footwear: "cosmos-footwear",
   "streetwear-3d-slider": "streetwear-3d-slider",

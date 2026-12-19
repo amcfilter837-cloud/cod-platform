@@ -36,6 +36,7 @@ export const TWENTY_ONE_THEMES_REGISTRY: readonly TwentyOneThemeEntry[] = [
   { id: "footwear-studio", folder: "theme-26", niche: "footwear", templateKey: "sole_bento" },
   { id: "skincare-chrome", folder: "theme-27", niche: "skincare", templateKey: "brume_skincare" },
   { id: "elan-botanical", folder: "theme-28", niche: "skincare", templateKey: "brume_skincare" },
+  { id: "etsy-marketplace", folder: "theme-29", niche: "general", templateKey: "cosmos_boutique" },
 ] as const;
 
 const BY_ID_OR_FOLDER = new Map<string, TwentyOneThemeEntry>();

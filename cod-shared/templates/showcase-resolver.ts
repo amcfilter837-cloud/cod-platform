@@ -244,6 +244,7 @@ export function resolveCategoryShowcaseType(
   if (c.includes("footwear-studio") || c.includes("footwear_studio")) return "sole_bento";
   if (c.includes("skincare-chrome") || c.includes("skincare_chrome")) return "brume_skincare";
   if (c.includes("elan-botanical") || c.includes("elan_botanical")) return "brume_skincare";
+  if (c.includes("etsy-marketplace") || c.includes("etsy_marketplace")) return "editorial_showcase";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (

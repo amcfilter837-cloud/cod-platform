@@ -174,6 +174,7 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   "footwear-studio": "sole-bento",
   "skincare-chrome": "brume-skincare",
   "elan-botanical": "brume-skincare",
+  "etsy-marketplace": "cosmos-boutique",
   soie_bento: "sole-bento",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",

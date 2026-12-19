@@ -163,6 +163,13 @@ export const expandedThemesContentEn: ExpandedThemesContent = {
       ctaLabel: "Order Now",
       scarcityBadge: "Limited stock available",
     },
+    "etsy-marketplace": {
+      id: "etsy-marketplace",
+      title: "Etsy Marketplace",
+      subtitle: "Warm editorial marketplace with scrollable interests, popular picks grid, and 69-Wilaya COD",
+      ctaLabel: "Order Now",
+      scarcityBadge: "Limited stock available",
+    },
   },
   bundles: {
     title: "Quantity Bundles",

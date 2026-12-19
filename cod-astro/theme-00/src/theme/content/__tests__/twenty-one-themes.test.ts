@@ -28,6 +28,7 @@ const EXPECTED_IDS: ExpandedThemeId[] = [
   "footwear-studio",
   "skincare-chrome",
   "elan-botanical",
+  "etsy-marketplace",
 ];
 
 describe("twenty-one-themes trilingual content packs", () => {
@@ -37,7 +38,7 @@ describe("twenty-one-themes trilingual content packs", () => {
       expandedThemesContentEn,
       expandedThemesContentFr,
     ]) {
-      expect(Object.keys(pack.themes)).toHaveLength(23);
+      expect(Object.keys(pack.themes)).toHaveLength(24);
       for (const id of EXPECTED_IDS) {
         expect(pack.themes[id]?.id).toBe(id);
         expect(pack.themes[id]?.title.length).toBeGreaterThan(0);

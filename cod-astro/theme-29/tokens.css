@@ -1,0 +1,111 @@
+[data-theme-folder="theme-29"],
+[data-template="etsy-marketplace"] {
+  --etsy-linen: #FAF6F1;
+  --etsy-surface: #FFFFFF;
+  --etsy-terracotta: #F1641E;
+  --etsy-terracotta-ink: #FFFFFF;
+  --etsy-ink: #222222;
+  --etsy-muted: #595959;
+  --etsy-border: #E5E0D8;
+  --etsy-sage: #E6F0EA;
+  --etsy-sage-ink: #1F4E3D;
+  --etsy-promo-bg: #FDEBD2;
+
+  --theme-stage-bg: var(--etsy-linen);
+  --theme-stage-surface: var(--etsy-surface);
+  --theme-stage-border: var(--etsy-border);
+  --theme-stage-ink: var(--etsy-ink);
+  --theme-stage-muted: var(--etsy-muted);
+  --theme-stage-accent: var(--etsy-terracotta);
+  --theme-stage-cta: var(--etsy-ink);
+  --theme-stage-cta-ink: var(--etsy-surface);
+  --theme-stage-radius: 20px;
+  --theme-stage-radius-pill: 9999px;
+  --theme-stage-touch-min: 44px;
+}
+
+[data-theme-folder="theme-29"] img,
+[data-template="etsy-marketplace"] img {
+  object-fit: contain;
+  object-position: center;
+}
+
+[data-theme-folder="theme-29"] .site-header.is-sticky {
+  background-color: var(--theme-stage-surface);
+  border-bottom: 1px solid var(--theme-stage-border);
+  z-index: 40;
+}
+
+[data-theme-folder="theme-29"] .etsy-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  border-radius: var(--theme-stage-radius);
+  background-color: var(--etsy-promo-bg);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  overflow-x: clip;
+}
+
+@media (min-width: 900px) {
+  [data-theme-folder="theme-29"] .etsy-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+  }
+}
+
+[data-theme-folder="theme-29"] .etsy-interests-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-block: 0.5rem;
+  scrollbar-width: none;
+}
+
+[data-theme-folder="theme-29"] .etsy-interests-strip::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme-folder="theme-29"] .etsy-interest-card {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  min-height: var(--theme-stage-touch-min);
+  border-radius: var(--theme-stage-radius);
+  border: 1px solid var(--theme-stage-border);
+  background-color: var(--theme-stage-surface);
+  padding: 0.625rem;
+  text-align: center;
+  color: var(--theme-stage-ink);
+  text-decoration: none;
+}
+
+[data-theme-folder="theme-29"] .etsy-price-dzd {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--theme-stage-ink);
+}
+
+[data-theme-folder="theme-29"] .etsy-delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.625rem;
+  padding-block: 0.25rem;
+  border-radius: var(--theme-stage-radius-pill);
+  background-color: var(--etsy-sage);
+  color: var(--etsy-sage-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+[data-theme-folder="theme-29"] .etsy-trust-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  [data-theme-folder="theme-29"] .etsy-trust-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

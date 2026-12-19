@@ -69,6 +69,8 @@ const STOREFRONT_TEMPLATE_ALIASES: Record<string, (typeof STOREFRONT_TEMPLATES)[
   skincare_chrome: "brume_skincare",
   "elan-botanical": "brume_skincare",
   elan_botanical: "brume_skincare",
+  "etsy-marketplace": "cosmos_boutique",
+  etsy_marketplace: "cosmos_boutique",
   "cosmos-footwear": "cosmos_footwear",
   cosmos_footwear: "cosmos_footwear",
   "streetwear-3d-slider": "streetwear_3d_slider",

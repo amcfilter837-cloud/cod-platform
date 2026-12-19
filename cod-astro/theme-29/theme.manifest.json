@@ -1,0 +1,23 @@
+{
+  "folder": "theme-29",
+  "id": "etsy-marketplace",
+  "niche": "general",
+  "layout": "editorial-marketplace",
+  "cod69Wilayas": true,
+  "shippingModes": [
+    "domicile",
+    "stop-desk"
+  ],
+  "currency": "DZD",
+  "priceDirection": "ltr",
+  "quantityBundles": [
+    "inherit",
+    "custom",
+    "disabled"
+  ],
+  "defaultQuantityBundle": "inherit",
+  "scarcityIndicator": true,
+  "floatingQuickBarBottomLeft": false,
+  "floatingQuickBarContact": false,
+  "mobileMinWidth": 375
+}

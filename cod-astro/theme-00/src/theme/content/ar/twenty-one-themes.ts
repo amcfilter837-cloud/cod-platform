@@ -163,6 +163,13 @@ export const expandedThemesContentAr: ExpandedThemesContent = {
       ctaLabel: "اطلب الآن",
       scarcityBadge: "كمية محدودة متوفرة",
     },
+    "etsy-marketplace": {
+      id: "etsy-marketplace",
+      title: "Etsy Marketplace",
+      subtitle: "واجهة سوق تحريرية دافئة مع شريط اهتمامات أفقي وشبكة منتجات رائجة وضمان استبدال 69 ولاية",
+      ctaLabel: "اطلب الآن",
+      scarcityBadge: "كمية محدودة متوفرة",
+    },
   },
   bundles: {
     title: "عروض الكميات",

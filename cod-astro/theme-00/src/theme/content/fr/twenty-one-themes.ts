@@ -163,6 +163,13 @@ export const expandedThemesContentFr: ExpandedThemesContent = {
       ctaLabel: "Commander",
       scarcityBadge: "Stock limité disponible",
     },
+    "etsy-marketplace": {
+      id: "etsy-marketplace",
+      title: "Etsy Marketplace",
+      subtitle: "Place de marché éditoriale chaleureuse avec catégories, sélections populaires et COD 69 wilayas",
+      ctaLabel: "Commander",
+      scarcityBadge: "Stock limité disponible",
+    },
   },
   bundles: {
     title: "Offres par quantité",

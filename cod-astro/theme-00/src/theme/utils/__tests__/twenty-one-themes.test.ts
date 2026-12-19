@@ -36,10 +36,10 @@ const baseConfig = {
 } as unknown as StoreConfig;
 
 describe("twenty-one-themes storefront wiring", () => {
-  it("registers all 28 themes from theme-01 through theme-28 without auto-parts", () => {
-    expect(TWENTY_ONE_THEMES_REGISTRY).toHaveLength(28);
+  it("registers all 29 themes from theme-01 through theme-29 without auto-parts", () => {
+    expect(TWENTY_ONE_THEMES_REGISTRY).toHaveLength(29);
     const folders = TWENTY_ONE_THEMES_REGISTRY.map((entry) => entry.folder);
-    for (let i = 1; i <= 28; i += 1) {
+    for (let i = 1; i <= 29; i += 1) {
       const folder = `theme-${String(i).padStart(2, "0")}`;
       expect(folders).toContain(folder);
     }
@@ -75,7 +75,7 @@ describe("twenty-one-themes storefront wiring", () => {
     expect(niche.key).toBe("watches");
   });
 
-  it("resolves every theme-06 through theme-28 by ?theme=<id> and ?themeFolder=theme-XX", () => {
+  it("resolves every theme-06 through theme-29 by ?theme=<id> and ?themeFolder=theme-XX", () => {
     for (const entry of TWENTY_ONE_THEMES_REGISTRY) {
       const byIdUrl = new URL(`https://example.com/?theme=${entry.id}&niche=${entry.niche}`);
       const byFolderUrl = new URL(`https://example.com/?themeFolder=${entry.folder}`);
