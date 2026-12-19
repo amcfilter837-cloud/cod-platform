@@ -24,6 +24,7 @@ import CouponField from "./CouponField.astro";
 import OtpStep from "./OtpStep.astro";
 import TurnstileField from "./TurnstileField.astro";
 import CodConfirmationCard from "./CodConfirmationCard.astro";
+import ExchangeGuaranteeCard from "@/theme/components/exchange/ExchangeGuaranteeCard.astro";
 
 interface Props {
   product: ProductDetail;
@@ -325,6 +326,7 @@ const waPhoneDigits = extractWhatsAppPhone(waContact?.href);
       )}
 
       <p class="order-note">{content.formConfirmNote}</p>
+      <ExchangeGuaranteeCard content={content} actionHref="/exchange" />
       <input
         type="text"
         name="company_website_url"

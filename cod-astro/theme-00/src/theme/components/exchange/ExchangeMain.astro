@@ -4,6 +4,7 @@ import type { InferProps } from "@wocart/theme";
 import Section from "@/theme/components/ui/Section.astro";
 import type { exchangeMain } from "@/theme/catalog/exchange/exchange-main.def";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
+import ExchangeGuaranteeCard from "@/theme/components/exchange/ExchangeGuaranteeCard.astro";
 
 type Props = Pick<InferProps<typeof exchangeMain>, "scheme" | "style"> & {
   content: Record<string, string>;
@@ -46,8 +47,10 @@ const i18nConfig = {
       <p class="exchange-intro">{content.exchangeIntro}</p>
     </header>
 
+    <ExchangeGuaranteeCard content={content} actionHref="#exchange-lookup-step" />
+
     <!-- Step 1: Lookup -->
-    <div class="exchange-card" data-step="lookup">
+    <div class="exchange-card" id="exchange-lookup-step" data-step="lookup">
       <h2 class="exchange-card-title">{content.exchangeLookupTitle}</h2>
       <form class="exchange-form" data-lookup-form>
         <div class="exchange-grid-2">

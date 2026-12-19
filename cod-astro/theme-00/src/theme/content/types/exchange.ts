@@ -43,4 +43,16 @@ export type ExchangeStrings = {
   exchangeStatusCompleted: string;
   exchangeStatusRejected: string;
   exchangeSubmitError: string;
+  exchangeCardHeading: string;
+  exchangeCardStep1Num: string;
+  exchangeCardStep1Title: string;
+  exchangeCardStep1Desc: string;
+  exchangeCardStep2Num: string;
+  exchangeCardStep2Title: string;
+  exchangeCardStep2Desc: string;
+  exchangeCardStep3Num: string;
+  exchangeCardStep3Title: string;
+  exchangeCardStep3Desc: string;
+  exchangeCardPolicyNote: string;
+  exchangeCardCta: string;
 };
