@@ -19,8 +19,9 @@ const { title } = Astro.props;
       document.documentElement.toggleAttribute("data-frameless", new RegExp(framelessPath).test(location.pathname));
       try {
         var mode = localStorage.getItem("partix:dashboard_layout");
+        var allowed = ["classic", "shopify", "etsy", "amazon", "stripe", "noon", "apple"];
         document.documentElement.dataset.dashboardLayout =
-          mode === "shopify" || mode === "etsy" || mode === "amazon" ? mode : "classic";
+          mode && allowed.indexOf(mode) !== -1 ? mode : "classic";
       } catch (_e) {
         document.documentElement.dataset.dashboardLayout = "classic";
       }
@@ -70,6 +71,44 @@ const { title } = Astro.props;
     [data-dashboard-layout="amazon"] [data-frame="sidebar"] {
       background-color: #232F3E;
       color: #FFFFFF;
+    }
+    [data-dashboard-layout="stripe"] {
+      --background: #FFFFFF;
+      --sidebar: #F7F9FC;
+      --sidebar-active: #FFFFFF;
+      --sidebar-border: #E6E8EB;
+      --card: #FFFFFF;
+      --subtle: #F7F9FC;
+      --border: #E6E8EB;
+      --primary: #635BFF;
+      --foreground: #0A2540;
+    }
+    [data-dashboard-layout="noon"] {
+      --background: #FFFFFF;
+      --sidebar: #F9FAFB;
+      --sidebar-active: #FEEE00;
+      --sidebar-border: #E5E7EB;
+      --card: #FFFFFF;
+      --subtle: #F7F7F7;
+      --border: #E5E7EB;
+      --primary: #FEEE00;
+      --foreground: #404553;
+    }
+    [data-dashboard-layout="apple"] {
+      --background: #F5F5F7;
+      --sidebar: rgba(255, 255, 255, 0.72);
+      --sidebar-active: rgba(255, 255, 255, 0.96);
+      --sidebar-border: rgba(0, 0, 0, 0.08);
+      --card: rgba(255, 255, 255, 0.9);
+      --subtle: rgba(245, 245, 247, 0.8);
+      --border: rgba(0, 0, 0, 0.08);
+      --primary: #0071E3;
+      --foreground: #1D1D1F;
+    }
+    [data-dashboard-layout="apple"] [data-frame="sidebar"],
+    [data-dashboard-layout="apple"] [data-frame="topbar"] {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
   </style>
   <div class="flex h-[100dvh] overflow-hidden bg-background text-foreground">

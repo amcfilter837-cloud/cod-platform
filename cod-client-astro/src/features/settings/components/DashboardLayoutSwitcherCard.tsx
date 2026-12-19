@@ -76,7 +76,7 @@ export function DashboardLayoutSwitcherCard() {
           </Alert>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(
             [
               {
@@ -89,7 +89,7 @@ export function DashboardLayoutSwitcherCard() {
               },
               {
                 id: "shopify" as const,
-                title: "Shopify Style",
+                title: "Shopify",
                 desc: "Neutral #F1F1F1 canvas, crisp #EBEBEB sidebar, high-contrast pills.",
                 swatchBg: "bg-[#F1F1F1]",
                 swatchBar: "bg-[#EBEBEB]",
@@ -97,7 +97,7 @@ export function DashboardLayoutSwitcherCard() {
               },
               {
                 id: "etsy" as const,
-                title: "Etsy Style",
+                title: "Etsy",
                 desc: "Warm #FAF9F6 canvas, editorial sidebar, terracotta #F1641E accent.",
                 swatchBg: "bg-[#FAF9F6]",
                 swatchBar: "bg-[#F4EFEA]",
@@ -105,11 +105,35 @@ export function DashboardLayoutSwitcherCard() {
               },
               {
                 id: "amazon" as const,
-                title: "Amazon Style",
+                title: "Amazon",
                 desc: "High-density #EAEDED canvas, navy #131921/#232F3E shell, amber #FF9900 accent.",
                 swatchBg: "bg-[#EAEDED]",
                 swatchBar: "bg-[#232F3E]",
                 swatchAccent: "bg-[#FF9900]",
+              },
+              {
+                id: "stripe" as const,
+                title: "Stripe",
+                desc: "Pure white canvas, hairline #E6E8EB borders, indigo #635BFF accent.",
+                swatchBg: "bg-[#FFFFFF]",
+                swatchBar: "bg-[#F7F9FC]",
+                swatchAccent: "bg-[#635BFF]",
+              },
+              {
+                id: "noon" as const,
+                title: "Noon",
+                desc: "Bright white RTL-first canvas, slate #404553 ink, yellow #FEEE00 accent.",
+                swatchBg: "bg-[#FFFFFF]",
+                swatchBar: "bg-[#F9FAFB]",
+                swatchAccent: "bg-[#FEEE00]",
+              },
+              {
+                id: "apple" as const,
+                title: "Apple",
+                desc: "Airy translucent frosted glass shell with calm neutral typography.",
+                swatchBg: "bg-[#F5F5F7]",
+                swatchBar: "bg-white/70",
+                swatchAccent: "bg-[#0071E3]",
               },
             ]
           ).map((option) => {

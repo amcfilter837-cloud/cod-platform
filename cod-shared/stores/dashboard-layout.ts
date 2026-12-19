@@ -2,7 +2,15 @@ import { z } from "zod";
 
 export const DASHBOARD_LAYOUT_THEME_KEY = "dashboard_layout";
 
-export const dashboardLayoutSchema = z.enum(["classic", "shopify", "etsy", "amazon"]);
+export const dashboardLayoutSchema = z.enum([
+  "classic",
+  "shopify",
+  "etsy",
+  "amazon",
+  "stripe",
+  "noon",
+  "apple",
+]);
 
 export type DashboardLayoutMode = z.infer<typeof dashboardLayoutSchema>;
 
