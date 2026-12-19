@@ -236,9 +236,11 @@ const centered = isPerfumeMaison || logoPosition === "center";
   .site-header.is-sticky {
     position: sticky;
     top: 0;
-    background: var(--clr-nav-bg);
+    z-index: 40;
+    background: color-mix(in srgb, var(--clr-surface) 96%, transparent);
     backdrop-filter: blur(16px) saturate(1.7);
     -webkit-backdrop-filter: blur(16px) saturate(1.7);
+    border-bottom: 1px solid var(--clr-border);
     box-shadow: 0 1px 0 var(--clr-hairline), var(--shadow-glass);
   }
   .header-search-panel {
