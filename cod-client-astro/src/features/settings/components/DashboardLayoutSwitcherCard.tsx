@@ -76,7 +76,7 @@ export function DashboardLayoutSwitcherCard() {
           </Alert>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {(
             [
               {
@@ -85,6 +85,7 @@ export function DashboardLayoutSwitcherCard() {
                 desc: "Existing dashboard sidebar, surface tokens, and card layout.",
                 swatchBg: "bg-card",
                 swatchBar: "bg-sidebar",
+                swatchAccent: "bg-foreground/15",
               },
               {
                 id: "shopify" as const,
@@ -92,6 +93,15 @@ export function DashboardLayoutSwitcherCard() {
                 desc: "Neutral #F1F1F1 canvas, crisp #EBEBEB sidebar, high-contrast pills.",
                 swatchBg: "bg-[#F1F1F1]",
                 swatchBar: "bg-[#EBEBEB]",
+                swatchAccent: "bg-[#222222]/25",
+              },
+              {
+                id: "etsy" as const,
+                title: "Etsy Style",
+                desc: "Warm #FAF9F6 canvas, editorial sidebar, terracotta #F1641E accent.",
+                swatchBg: "bg-[#FAF9F6]",
+                swatchBar: "bg-[#F4EFEA]",
+                swatchAccent: "bg-[#F1641E]",
               },
             ]
           ).map((option) => {
@@ -111,7 +121,7 @@ export function DashboardLayoutSwitcherCard() {
                 <div className={`flex h-20 w-full overflow-hidden rounded-lg border border-border ${option.swatchBg}`}>
                   <div className={`w-1/4 border-e border-border ${option.swatchBar}`} />
                   <div className="flex flex-1 flex-col gap-1.5 p-2">
-                    <div className="h-2.5 w-1/2 rounded bg-foreground/15" />
+                    <div className={`h-2.5 w-1/2 rounded ${option.swatchAccent}`} />
                     <div className="h-6 w-full rounded bg-foreground/10" />
                     <div className="h-4 w-3/4 rounded bg-foreground/10" />
                   </div>
