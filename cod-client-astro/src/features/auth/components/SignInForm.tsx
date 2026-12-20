@@ -40,12 +40,19 @@ export function SignInForm({ next }: { next?: string | null }) {
     e.preventDefault();
     setBusy(true);
     setError(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
     try {
-      const { error: authError } = await authClient.signIn.email({
-        email: email.trim(),
-        password,
-        rememberMe,
-      });
+      const { error: authError } = await authClient.signIn.email(
+        {
+          email: email.trim(),
+          password,
+          rememberMe,
+        },
+        {
+          signal: controller.signal,
+        },
+      );
       if (authError) {
         const message =
           authError.code === "INVALID_EMAIL_OR_PASSWORD" || authError.status === 401
@@ -53,7 +60,6 @@ export function SignInForm({ next }: { next?: string | null }) {
             : authError.message || t("unexpected_error");
         setError(message);
         notify.error(message);
-        setBusy(false);
         return;
       }
       notify.flashSuccess(t("sign_in_success"));
@@ -62,6 +68,8 @@ export function SignInForm({ next }: { next?: string | null }) {
       const message = t("unexpected_error");
       setError(message);
       notify.error(message);
+    } finally {
+      window.clearTimeout(timeoutId);
       setBusy(false);
     }
   }
