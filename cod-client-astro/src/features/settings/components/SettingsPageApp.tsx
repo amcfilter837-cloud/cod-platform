@@ -26,6 +26,7 @@ import { BoutiqueSocialContactCard } from "@/features/settings/components/Boutiq
 import { CatalogFeedCard } from "@/features/settings/components/CatalogFeedCard";
 import { WilayaShippingMatrixCard } from "@/features/settings/components/WilayaShippingMatrixCard";
 import { AbSplitTestPanel } from "@/features/landing-pages/components/AbSplitTestPanel";
+import { DashboardLayoutSwitcherCard } from "@/features/settings/components/DashboardLayoutSwitcherCard";
 
 function SettingsContent() {
   const t = useT("settings");
@@ -98,6 +99,7 @@ function SettingsContent() {
       case "general":
         return (
           <div className="space-y-6">
+            <DashboardLayoutSwitcherCard />
             <GeneralSettings storeConfig={storeConfig} onSave={handleSave} />
             <BrandShowcaseSettings />
             <BoutiqueSocialContactCard />

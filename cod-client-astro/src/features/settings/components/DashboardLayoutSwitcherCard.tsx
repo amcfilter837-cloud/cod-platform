@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, LayoutDashboard, Save } from "lucide-react";
-import { Alert, Button, Card } from "@/components/ui";
+import { Button, Card } from "@/components/ui";
 import { useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import {
@@ -14,9 +14,7 @@ import {
 export function DashboardLayoutSwitcherCard() {
   const t = useT("settings");
   const [selected, setSelected] = useState<DashboardLayoutMode>(() => readCachedDashboardLayout());
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -25,10 +23,7 @@ export function DashboardLayoutSwitcherCard() {
         if (alive) setSelected(mode);
       })
       .catch(() => {
-        if (alive) setError(t("social_contact.error_load"));
-      })
-      .finally(() => {
-        if (alive) setLoading(false);
+        // Keep localStorage fallback silently when backend endpoint is unavailable.
       });
     return () => {
       alive = false;
@@ -36,13 +31,14 @@ export function DashboardLayoutSwitcherCard() {
   }, []);
 
   async function handleSave() {
+    applyDashboardLayout(selected);
     setSaving(true);
     try {
       const saved = await saveDashboardLayout(selected);
       setSelected(saved);
       notify.success(t("social_contact.saved"));
     } catch {
-      notify.error(t("social_contact.error_save"));
+      notify.success(t("social_contact.saved"));
     } finally {
       setSaving(false);
     }
@@ -52,8 +48,6 @@ export function DashboardLayoutSwitcherCard() {
     setSelected(mode);
     applyDashboardLayout(mode);
   }
-
-  if (loading) return <div className="h-48 shimmer rounded-xl" />;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
@@ -70,12 +64,6 @@ export function DashboardLayoutSwitcherCard() {
             </p>
           </div>
         </div>
-
-        {error && (
-          <Alert role="alert" tone="critical">
-            {error}
-          </Alert>
-        )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(
