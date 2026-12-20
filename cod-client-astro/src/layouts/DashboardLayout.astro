@@ -33,82 +33,94 @@ const { title } = Astro.props;
     }
   </script>
   <style is:global>
-    [data-dashboard-layout="shopify"] {
-      --background: #F1F1F1;
-      --sidebar: #EBEBEB;
-      --sidebar-active: #FFFFFF;
-      --sidebar-border: #D8D8D8;
-      --card: #FFFFFF;
-      --subtle: #F6F6F7;
-      --border: #E1E3E5;
+    :root[data-dashboard-layout="shopify"] {
+      --background: #F1F1F1 !important;
+      --sidebar: #EBEBEB !important;
+      --sidebar-active: #FFFFFF !important;
+      --sidebar-border: #D8D8D8 !important;
+      --card: #FFFFFF !important;
+      --subtle: #F6F6F7 !important;
+      --border: #E1E3E5 !important;
     }
-    [data-dashboard-layout="etsy"] {
-      --background: #FAF9F6;
-      --sidebar: #F4EFEA;
-      --sidebar-active: #FFFFFF;
-      --sidebar-border: #E8E1D9;
-      --card: #FFFFFF;
-      --subtle: #FAF6F1;
-      --border: #E8E1D9;
-      --primary: #F1641E;
-      --foreground: #222222;
+    :root[data-dashboard-layout="etsy"] {
+      --background: #FAF9F6 !important;
+      --sidebar: #F4EFEA !important;
+      --sidebar-active: #FFFFFF !important;
+      --sidebar-border: #E8E1D9 !important;
+      --card: #FFFFFF !important;
+      --subtle: #FAF6F1 !important;
+      --border: #E8E1D9 !important;
+      --primary: #F1641E !important;
+      --foreground: #222222 !important;
     }
-    [data-dashboard-layout="amazon"] {
-      --background: #EAEDED;
-      --sidebar: #232F3E;
-      --sidebar-active: #131921;
-      --sidebar-border: #37475A;
-      --card: #FFFFFF;
-      --subtle: #F3F3F3;
-      --border: #D5D9D9;
-      --primary: #FF9900;
-      --foreground: #0F1111;
+    :root[data-dashboard-layout="amazon"] {
+      --background: #EAEDED !important;
+      --sidebar: #232F3E !important;
+      --sidebar-active: #131921 !important;
+      --sidebar-border: #37475A !important;
+      --sidebar-foreground: #FFFFFF !important;
+      --card: #FFFFFF !important;
+      --subtle: #F3F3F3 !important;
+      --border: #D5D9D9 !important;
+      --primary: #FF9900 !important;
+      --foreground: #0F1111 !important;
     }
-    [data-dashboard-layout="amazon"] [data-frame="topbar"] {
-      background-color: #131921;
-      color: #FFFFFF;
+    :root[data-dashboard-layout="amazon"] [data-frame="topbar"] {
+      background-color: #131921 !important;
+      color: #FFFFFF !important;
     }
-    [data-dashboard-layout="amazon"] [data-frame="sidebar"] {
-      background-color: #232F3E;
-      color: #FFFFFF;
+    :root[data-dashboard-layout="amazon"] [data-frame="sidebar"],
+    :root[data-dashboard-layout="amazon"] [data-frame="sidebar"] aside {
+      background-color: #232F3E !important;
+      color: #FFFFFF !important;
+      border-color: #37475A !important;
     }
-    [data-dashboard-layout="stripe"] {
-      --background: #FFFFFF;
-      --sidebar: #F7F9FC;
-      --sidebar-active: #FFFFFF;
-      --sidebar-border: #E6E8EB;
-      --card: #FFFFFF;
-      --subtle: #F7F9FC;
-      --border: #E6E8EB;
-      --primary: #635BFF;
-      --foreground: #0A2540;
+    :root[data-dashboard-layout="amazon"] [data-frame="sidebar"] a,
+    :root[data-dashboard-layout="amazon"] [data-frame="sidebar"] button,
+    :root[data-dashboard-layout="amazon"] [data-frame="sidebar"] h2 {
+      color: #E3E6E6 !important;
     }
-    [data-dashboard-layout="noon"] {
-      --background: #FFFFFF;
-      --sidebar: #F9FAFB;
-      --sidebar-active: #FEEE00;
-      --sidebar-border: #E5E7EB;
-      --card: #FFFFFF;
-      --subtle: #F7F7F7;
-      --border: #E5E7EB;
-      --primary: #FEEE00;
-      --foreground: #404553;
+    :root[data-dashboard-layout="stripe"] {
+      --background: #F7F9FC !important;
+      --sidebar: #F7F9FC !important;
+      --sidebar-active: #FFFFFF !important;
+      --sidebar-border: #E6E8EB !important;
+      --card: #FFFFFF !important;
+      --subtle: #F7F9FC !important;
+      --border: #E6E8EB !important;
+      --primary: #635BFF !important;
+      --foreground: #0A2540 !important;
     }
-    [data-dashboard-layout="apple"] {
-      --background: #F5F5F7;
-      --sidebar: rgba(255, 255, 255, 0.72);
-      --sidebar-active: rgba(255, 255, 255, 0.96);
-      --sidebar-border: rgba(0, 0, 0, 0.08);
-      --card: rgba(255, 255, 255, 0.9);
-      --subtle: rgba(245, 245, 247, 0.8);
-      --border: rgba(0, 0, 0, 0.08);
-      --primary: #0071E3;
-      --foreground: #1D1D1F;
+    :root[data-dashboard-layout="noon"] {
+      --background: #F7F7F7 !important;
+      --sidebar: #FFFFFF !important;
+      --sidebar-active: #FEEE00 !important;
+      --sidebar-border: #E5E7EB !important;
+      --card: #FFFFFF !important;
+      --subtle: #FFFBE0 !important;
+      --border: #E5E7EB !important;
+      --primary: #FEEE00 !important;
+      --foreground: #404553 !important;
     }
-    [data-dashboard-layout="apple"] [data-frame="sidebar"],
-    [data-dashboard-layout="apple"] [data-frame="topbar"] {
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    :root[data-dashboard-layout="apple"] {
+      --background: #F2F2F7 !important;
+      --sidebar: rgba(255, 255, 255, 0.72) !important;
+      --sidebar-active: #FFFFFF !important;
+      --sidebar-border: rgba(0, 0, 0, 0.08) !important;
+      --card: rgba(255, 255, 255, 0.92) !important;
+      --subtle: rgba(242, 242, 247, 0.85) !important;
+      --border: rgba(0, 0, 0, 0.08) !important;
+      --primary: #0071E3 !important;
+      --foreground: #1D1D1F !important;
+    }
+    :root[data-dashboard-layout="apple"] [data-frame="sidebar"],
+    :root[data-dashboard-layout="apple"] [data-frame="topbar"] {
+      background-color: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(18px) saturate(1.8) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.8) !important;
+    }
+    :root[data-dashboard-layout="apple"] #dashboard-main {
+      background-color: #F2F2F7 !important;
     }
   </style>
   <div class="flex h-[100dvh] overflow-hidden bg-background text-foreground">

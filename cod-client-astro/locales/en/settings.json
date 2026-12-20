@@ -487,7 +487,9 @@
     "amazon_desc": "High-density operational canvas, navy shell, amber accent.",
     "stripe_desc": "Pure white canvas, hairline borders, indigo accent.",
     "noon_desc": "Bright white RTL-first canvas, slate ink, yellow accent.",
-    "apple_desc": "Airy translucent frosted glass shell with calm neutral typography."
+    "apple_desc": "Airy translucent frosted glass shell with calm neutral typography.",
+    "save_btn": "Save layout",
+    "saved": "Dashboard layout saved"
   },
   "footer_builder": {
     "title": "Footer Builder",

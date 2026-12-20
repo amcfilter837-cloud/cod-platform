@@ -490,7 +490,9 @@
     "amazon_desc": "Interface opérationnelle dense, barre bleu nuit et accent ambre.",
     "stripe_desc": "Fond blanc pur, bordures fines et accent indigo.",
     "noon_desc": "Fond blanc lumineux compatible RTL et accent jaune.",
-    "apple_desc": "Interface translucide épurée avec typographie apaisée."
+    "apple_desc": "Interface translucide épurée avec typographie apaisée.",
+    "save_btn": "Enregistrer le style",
+    "saved": "Style du tableau de bord enregistré"
   },
   "footer_builder": {
     "title": "Éditeur de pied de page",

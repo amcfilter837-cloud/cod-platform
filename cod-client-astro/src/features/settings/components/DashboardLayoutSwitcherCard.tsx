@@ -36,9 +36,9 @@ export function DashboardLayoutSwitcherCard() {
     try {
       const saved = await saveDashboardLayout(selected);
       setSelected(saved);
-      notify.success(t("social_contact.saved"));
+      notify.success(t("layout_switcher.saved"));
     } catch {
-      notify.success(t("social_contact.saved"));
+      notify.success(t("layout_switcher.saved"));
     } finally {
       setSaving(false);
     }
@@ -164,7 +164,7 @@ export function DashboardLayoutSwitcherCard() {
         <div className="flex justify-end">
           <Button type="button" onClick={handleSave} disabled={saving}>
             <Save size={16} />
-            <span>{saving ? t("store.saving") : t("social_contact.save_btn")}</span>
+            <span>{saving ? t("store.saving") : t("layout_switcher.save_btn")}</span>
           </Button>
         </div>
       </div>
