@@ -66,8 +66,9 @@ export function BrandShowcaseSettings() {
         productShowcaseStyle: showcaseStyle,
       });
       notify.success(t("brand_showcase.saved"));
-    } catch {
-      notify.error(t("brand_showcase.error_save"));
+    } catch (err) {
+      const msg = err instanceof Error && err.message ? err.message : t("brand_showcase.error_save");
+      notify.error(msg);
     } finally {
       setSaving(false);
     }

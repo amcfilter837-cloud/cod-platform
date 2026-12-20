@@ -7,8 +7,26 @@ import {
   landingPages,
   products,
   storeBrandShowcaseSettings,
+  stores,
   storeSettings,
 } from "../../../../cod-shared/db/schema";
+
+async function resolveActiveStoreId(db: AppDb, c: Context<AppContext>): Promise<string> {
+  const fromContext = c.get("storeId");
+  if (typeof fromContext === "string" && fromContext.trim().length > 0) {
+    const match = await db
+      .select({ id: stores.id })
+      .from(stores)
+      .where(eq(stores.id, fromContext.trim()))
+      .get();
+    if (match?.id) return match.id;
+  }
+  const first = await db.select({ id: stores.id }).from(stores).limit(1).get();
+  if (!first?.id) {
+    throw new Error("No store record found in database");
+  }
+  return first.id;
+}
 import { defineRoute } from "@/lib/route-builder";
 import { SCOPES } from "../../../../cod-shared/rbac/scopes";
 
@@ -87,7 +105,7 @@ export async function getBrandShowcaseSettings(
 
 export async function getPublicBrandShowcaseHandler(c: Context<AppContext>) {
   const db = getDb(c.env.DB);
-  const storeId = String(c.get("storeId") ?? "default");
+  const storeId = await resolveActiveStoreId(db, c);
   const settings = await getBrandShowcaseSettings(db, storeId);
 
   const featuredLandingPages = await db
@@ -133,14 +151,14 @@ const updateBrandShowcaseSchema = z.object({
 
 export async function getBrandShowcaseSettingsHandler(c: Context<AppContext>) {
   const db = getDb(c.env.DB);
-  const storeId = String(c.get("storeId") ?? "default");
+  const storeId = await resolveActiveStoreId(db, c);
   const settings = await getBrandShowcaseSettings(db, storeId);
   return c.json({ success: true, data: settings }, 200);
 }
 
 export async function updateBrandShowcaseSettingsHandler(c: Context<AppContext>) {
   const db = getDb(c.env.DB);
-  const storeId = String(c.get("storeId") ?? "default");
+  const storeId = await resolveActiveStoreId(db, c);
   const body = ((c.req as any).valid?.("json") ??
     updateBrandShowcaseSchema.parse(await c.req.json())) as z.infer<typeof updateBrandShowcaseSchema>;
   const current = await getBrandShowcaseSettings(db, storeId);
