@@ -41,12 +41,16 @@ export function SignInForm({ next }: { next?: string | null }) {
     setBusy(true);
     setError(null);
     try {
-      const { error: authError } = await authClient.signIn.email({ email, password, rememberMe });
+      const { error: authError } = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+        rememberMe,
+      });
       if (authError) {
         const message =
-          authError.code === "INVALID_EMAIL_OR_PASSWORD"
+          authError.code === "INVALID_EMAIL_OR_PASSWORD" || authError.status === 401
             ? t("invalid_credentials")
-            : t("unexpected_error");
+            : authError.message || t("unexpected_error");
         setError(message);
         notify.error(message);
         setBusy(false);
