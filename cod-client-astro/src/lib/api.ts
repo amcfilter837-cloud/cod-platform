@@ -24,6 +24,13 @@ export function publicApiUrl(): string {
       return `https://api.${hostname.slice("admin.".length)}`;
     }
     if (
+      hostname.endsWith(".workers.dev") &&
+      hostname.includes("-dashboard.") &&
+      (!PUBLIC_API_URL || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/.test(PUBLIC_API_URL))
+    ) {
+      return `https://${hostname.replace("-dashboard.", "-server.")}`;
+    }
+    if (
       (PUBLIC_API_URL === "auto" || !PUBLIC_API_URL) &&
       hostname !== "localhost" &&
       hostname !== "127.0.0.1" &&
