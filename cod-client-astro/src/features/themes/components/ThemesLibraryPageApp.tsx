@@ -79,6 +79,14 @@ function ThemesLibraryContent() {
   const [selectedNicheGroup, setSelectedNicheGroup] = useState<string>("all");
   const [catalogSearch, setCatalogSearch] = useState("");
   const [activatingEntryId, setActivatingEntryId] = useState<string | null>(null);
+  const [activeCatalogThemeId, setActiveCatalogThemeId] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      return window.localStorage.getItem("partix:active_catalog_theme_id");
+    } catch {
+      return null;
+    }
+  });
   const [storeDomain, setStoreDomain] = useState<string | null>(null);
   const [storeName, setStoreName] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
@@ -152,6 +160,10 @@ function ThemesLibraryContent() {
         await saveMyStore({ storeSector: normalizedNiche });
         setActiveThemeId(themeId);
         setActiveNiche(normalizedNiche);
+        setActiveCatalogThemeId(theme.id);
+        try {
+          window.localStorage.setItem("partix:active_catalog_theme_id", theme.id);
+        } catch {}
         notify.success(t("library.switched_success"));
       } else {
         const templateKey = normalizeStorefrontTemplate(theme.id);
@@ -161,6 +173,10 @@ function ThemesLibraryContent() {
         });
         setActiveTemplate(templateKey);
         setActiveNiche(normalizedNiche);
+        setActiveCatalogThemeId(theme.id);
+        try {
+          window.localStorage.setItem("partix:active_catalog_theme_id", theme.id);
+        } catch {}
         notify.success(t("library.template_activated"));
       }
     } catch (err: any) {
@@ -501,9 +517,11 @@ function ThemesLibraryContent() {
                     const isBaseTheme = theme.id.startsWith("theme-");
                     const templateKey = normalizeStorefrontTemplate(theme.id);
                     const nicheKey = resolveNichePresetKey(theme.niche);
-                    const isLive = isBaseTheme
-                      ? activeThemeId === theme.id
-                      : activeTemplate === templateKey && activeNiche === nicheKey;
+                    const isLive = activeCatalogThemeId
+                      ? theme.id === activeCatalogThemeId
+                      : isBaseTheme
+                        ? activeThemeId === theme.id
+                        : false;
                     const isActivating = activatingEntryId === theme.id;
                     const previewHref = isBaseTheme
                       ? `${storefrontBaseUrl}/?theme=${encodeURIComponent(theme.id)}&themeFolder=${encodeURIComponent(themeFolder)}&niche=${encodeURIComponent(nicheKey)}&motionMode=${encodeURIComponent(activeMotionMode)}`
