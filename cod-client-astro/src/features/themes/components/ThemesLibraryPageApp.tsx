@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Badge, Button, Input } from "@/components/ui";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
-import { useT } from "@/i18n/react";
+import { useLocale, useT } from "@/i18n/react";
 import { notify } from "@/lib/notify";
 import { resolveStorefrontBaseUrl } from "@/lib/storefront-url";
 import {
@@ -64,6 +64,7 @@ const THEME_PALETTES: Record<StorefrontThemeId, string[]> = {
 };
 
 function ThemesLibraryContent() {
+  const locale = useLocale();
   const t = useT("themes");
   const tSettings = useT("settings");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -80,7 +81,6 @@ function ThemesLibraryContent() {
   const [activatingEntryId, setActivatingEntryId] = useState<string | null>(null);
   const [storeDomain, setStoreDomain] = useState<string | null>(null);
   const [storeName, setStoreName] = useState<string>("");
-  const [locale, setLocale] = useState<"ar" | "fr" | "en">("ar");
   const [isLoading, setIsLoading] = useState(true);
 
   // Export / Import states
@@ -110,9 +110,6 @@ function ThemesLibraryContent() {
             }
             setStoreDomain(store.domain ?? null);
             if (store.name) setStoreName(store.name);
-            if (store.lang === "fr" || store.lang === "en" || store.lang === "ar") {
-              setLocale(store.lang);
-            }
           }
           if (themesRes?.catalog && themesRes.catalog.length > 0) {
             setCatalogEntries(themesRes.catalog);
