@@ -133,7 +133,9 @@ const centered = isPerfumeMaison || logoPosition === "center";
   </div>
   {!isPerfumeMaison && links.length > 0 && (
     <nav class="retail-quick-strip frame" aria-label={content.ariaMainNavigation}>
-      <a href={store.href(catalogBase)} class="retail-quick-link is-all">{content.allProductsSection}</a>
+      {!links.some((item) => item.href === store.href(catalogBase) || item.label.trim() === content.allProductsSection.trim()) && (
+        <a href={store.href(catalogBase)} class="retail-quick-link is-all">{content.allProductsSection}</a>
+      )}
       {links.slice(0, 6).map((item) => (
         <a href={item.href} aria-current={item.active ? "page" : undefined} class="retail-quick-link" rel={item.external ? "noopener" : undefined}>
           {item.label}

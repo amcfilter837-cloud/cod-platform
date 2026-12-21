@@ -13,6 +13,7 @@ import Sections from "@/theme/components/surface/Sections.astro";
 import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
 import PerfumeEditorialSplit from "@/theme/components/home/PerfumeEditorialSplit";
 import StorefrontShowcaseSections from "@/theme/components/home/StorefrontShowcaseSections";
+import DistinctThemeShowcase from "@/theme/components/home/DistinctThemeShowcase.astro";
 import { getProductListView, storefrontPath, type ProductList } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
 import { homeCatalog } from "@/theme/catalog/families/home";
@@ -55,14 +56,21 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
   abTemplate: abAssignment?.template,
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
+const distinctThemeFolder =
+  twentyOneTheme?.folder === "theme-29" ||
+  twentyOneTheme?.folder === "theme-04" ||
+  twentyOneTheme?.folder === "theme-05"
+    ? twentyOneTheme.folder
+    : null;
 const resolvedMotionTemplate = resolveMotionTemplateKey({
   url: Astro.url,
   config,
   effectiveTemplate,
 });
-const catalogProducts = resolvedMotionTemplate
-  ? await loadCatalogProductsForMotion(client, reads, 24)
-  : [];
+const catalogProducts =
+  resolvedMotionTemplate || distinctThemeFolder
+    ? await loadCatalogProductsForMotion(client, reads, 24)
+    : [];
 const primaryProduct =
   resolvedMotionTemplate &&
   (resolvedMotionTemplate === "hale" || resolvedMotionTemplate === "editorial" || resolvedMotionTemplate === "solene" || resolvedMotionTemplate === "gifts_boxes" || resolvedMotionTemplate === "dropso" || resolvedMotionTemplate === "urban_studio" || resolvedMotionTemplate === "velvetica" || resolvedMotionTemplate === "maison_bento" || resolvedMotionTemplate === "nars_atelier" || resolvedMotionTemplate === "streetwear_3d" || resolvedMotionTemplate === "streetwear_3d_slider" || resolvedMotionTemplate === "cosmos_footwear" || resolvedMotionTemplate === "brume_skincare" || resolvedMotionTemplate === "forme_hoodies" || resolvedMotionTemplate === "handbags_pedestal" || resolvedMotionTemplate === "eyewear_one_frame" || resolvedMotionTemplate === "sole_bento" || resolvedMotionTemplate === "atelier_editorial" || resolvedMotionTemplate === "muse_salon" || resolvedMotionTemplate === "nars_single_screen") &&
@@ -104,7 +112,25 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout>
-  {resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) ? (
+  {distinctThemeFolder ? (
+    <DistinctThemeShowcase
+      themeFolder={distinctThemeFolder}
+      content={content}
+      currency={config.currencySymbol}
+      catalogHref={href(storefrontPath("catalog"))}
+      exchangeHref={href("/exchange")}
+      storeName={config.name}
+      products={showcaseProducts.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        comparePrice: item.comparePrice,
+        image: item.image,
+        href: item.href,
+        categoryName: item.categoryName,
+      }))}
+    />
+  ) : resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) ? (
     <section
       class="editorial-motion-frame"
       aria-label={content.featuredSection}
@@ -135,7 +161,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {resolvedMotionTemplate && (
+  {!distinctThemeFolder && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}
@@ -146,7 +172,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       catalogHref={href(storefrontPath("catalog"))}
     />
   )}
-  {(preview || Boolean(document)) && resolvedMotionTemplate && (
+  {!distinctThemeFolder && (preview || Boolean(document)) && resolvedMotionTemplate && (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
   {nichePreset.key === "perfume" && (

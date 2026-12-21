@@ -1,0 +1,515 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+
+interface ShowcaseItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  themeFolder: "theme-29" | "theme-04" | "theme-05";
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  products: ShowcaseItem[];
+}
+
+const {
+  themeFolder,
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  products,
+} = Astro.props;
+
+const categories = Array.from(
+  new Map(
+    products
+      .filter((p) => p.categoryName)
+      .map((p) => [p.categoryName as string, p.categoryName as string]),
+  ).values(),
+).slice(0, 8);
+
+const previewCards = [
+  { key: "featured", title: content.featuredSection, sub: content.featuredSub },
+  { key: "best", title: content.bestSellersSection, sub: content.bestSellersSub },
+  { key: "new", title: content.newArrivalsSection, sub: content.newArrivalsSub },
+  { key: "sale", title: content.onSaleSection, sub: content.onSaleSub },
+];
+
+const displayCurrency = currency || "DZD";
+---
+
+{themeFolder === "theme-29" && (
+  <section class="dts-wrap dts-etsy" data-theme-architecture="etsy-marketplace">
+    <div class="page-wrap dts-stack">
+      <div class="etsy-hero dts-etsy-hero">
+        <div class="dts-hero-copy">
+          <span class="dts-pill-tag">{storeName}</span>
+          <h1 class="dts-heading-xl">{content.heroTitle}</h1>
+          <p class="dts-body-muted">{content.heroSubtitle}</p>
+          <div class="dts-actions">
+            <a href={catalogHref} class="dts-btn dts-btn-primary">{content.heroCtaPrimary}</a>
+            <a href={exchangeHref} class="dts-btn dts-btn-ghost">{content.exchangeCardCta}</a>
+          </div>
+        </div>
+        <div class="dts-hero-visual">
+          {products[0]?.image ? (
+            <img src={products[0].image} alt={products[0].name} class="dts-product-img" loading="eager" />
+          ) : (
+            <div class="dts-etsy-mosaic">
+              {previewCards.map((card) => (
+                <a href={catalogHref} class="dts-etsy-tile">
+                  <strong class="dts-tile-title">{card.title}</strong>
+                  <span class="dts-tile-sub">{card.sub}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {categories.length > 0 && (
+        <div class="etsy-interests-strip" aria-label={content.categoriesSection}>
+          {categories.map((cat) => (
+            <a href={catalogHref} class="etsy-interest-card">{cat}</a>
+          ))}
+        </div>
+      )}
+
+      <div class="dts-section-head">
+        <div>
+          <h2 class="dts-heading-lg">{content.featuredSection}</h2>
+          <p class="dts-body-muted">{content.featuredSub}</p>
+        </div>
+        <a href={catalogHref} class="dts-link-cta">{content.viewAllCta}</a>
+      </div>
+
+      {products.length > 0 ? (
+        <div class="dts-grid dts-grid-4">
+          {products.slice(0, 8).map((item) => (
+            <a href={item.href} class="dts-etsy-card">
+              <div class="dts-media-box">
+                {item.image && <img src={item.image} alt={item.name} class="dts-product-img" loading="lazy" />}
+              </div>
+              <div class="dts-card-body">
+                <h3 class="dts-card-title">{item.name}</h3>
+                <div class="dts-price-row">
+                  <span class="etsy-price-dzd" dir="ltr">{item.price} {displayCurrency}</span>
+                  {item.comparePrice && item.comparePrice > item.price && (
+                    <span class="dts-compare-price" dir="ltr">{item.comparePrice} {displayCurrency}</span>
+                  )}
+                </div>
+                <span class="etsy-delivery-pill">{content.trust1Title}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="dts-grid dts-grid-4">
+          {previewCards.map((card) => (
+            <a href={catalogHref} class="dts-etsy-card">
+              <div class="dts-card-body">
+                <span class="etsy-delivery-pill">{content.trust1Title}</span>
+                <h3 class="dts-card-title">{card.title}</h3>
+                <p class="dts-body-muted">{card.sub}</p>
+                <span class="dts-link-cta">{content.viewAllCta}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="etsy-trust-grid">
+        <div class="dts-trust-card">
+          <span class="dts-step-num">{content.exchangeCardStep1Num}</span>
+          <h3 class="dts-card-title">{content.exchangeCardStep1Title}</h3>
+          <p class="dts-body-muted">{content.exchangeCardStep1Desc}</p>
+        </div>
+        <div class="dts-trust-card">
+          <span class="dts-step-num">{content.exchangeCardStep2Num}</span>
+          <h3 class="dts-card-title">{content.exchangeCardStep2Title}</h3>
+          <p class="dts-body-muted">{content.exchangeCardStep2Desc}</p>
+        </div>
+        <a href={exchangeHref} class="dts-trust-card dts-trust-link">
+          <span class="dts-step-num">{content.exchangeCardStep3Num}</span>
+          <h3 class="dts-card-title">{content.exchangeCardStep3Title}</h3>
+          <p class="dts-body-muted">{content.exchangeCardStep3Desc}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+{themeFolder === "theme-04" && (
+  <section class="dts-wrap dts-cosmos" data-theme-architecture="cosmos-boutique">
+    <div class="page-wrap dts-stack">
+      <div class="dts-cosmos-masthead">
+        <span class="dts-kicker">{storeName}</span>
+        <h1 class="dts-heading-xl">{content.heroTitle}</h1>
+        <p class="dts-body-muted">{content.heroSubtitle}</p>
+        <div class="dts-actions">
+          <a href={catalogHref} class="dts-btn dts-btn-primary">{content.heroCtaPrimary}</a>
+          <a href={catalogHref} class="dts-btn dts-btn-outline">{content.heroCtaSecondary}</a>
+        </div>
+      </div>
+
+      <div class="dts-cosmos-steps">
+        <div class="dts-cosmos-step">
+          <span class="dts-step-num">{content.exchangeCardStep1Num}</span>
+          <h2 class="dts-card-title">{content.howStep1Title}</h2>
+          <p class="dts-body-muted">{content.howStep1Sub}</p>
+        </div>
+        <div class="dts-cosmos-step">
+          <span class="dts-step-num">{content.exchangeCardStep2Num}</span>
+          <h2 class="dts-card-title">{content.howStep2Title}</h2>
+          <p class="dts-body-muted">{content.howStep2Sub}</p>
+        </div>
+        <div class="dts-cosmos-step">
+          <span class="dts-step-num">{content.exchangeCardStep3Num}</span>
+          <h2 class="dts-card-title">{content.howStep3Title}</h2>
+          <p class="dts-body-muted">{content.howStep3Sub}</p>
+        </div>
+      </div>
+
+      {products.length > 0 ? (
+        <div class="dts-grid dts-grid-3">
+          {products.slice(0, 6).map((item) => (
+            <a href={item.href} class="dts-cosmos-card">
+              <div class="dts-media-box">
+                {item.image && <img src={item.image} alt={item.name} class="dts-product-img" loading="lazy" />}
+              </div>
+              <div class="dts-card-body">
+                <h3 class="dts-card-title">{item.name}</h3>
+                <span class="dts-price-num" dir="ltr">{item.price} {displayCurrency}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="dts-grid dts-grid-2">
+          {previewCards.slice(0, 2).map((card) => (
+            <a href={catalogHref} class="dts-cosmos-card dts-cosmos-feature">
+              <h2 class="dts-heading-lg">{card.title}</h2>
+              <p class="dts-body-muted">{card.sub}</p>
+              <span class="dts-link-cta">{content.viewAllCta}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{themeFolder === "theme-05" && (
+  <section class="dts-wrap dts-dropso" data-theme-architecture="dropso-editorial-dtc">
+    <div class="page-wrap dts-stack">
+      <div class="dts-dropso-banner">
+        <div class="dts-hero-copy">
+          <span class="dts-pill-tag">{content.bannerTag}</span>
+          <h1 class="dts-heading-xl">{content.bannerTitle}</h1>
+          <p class="dts-body-muted">{content.bannerSub}</p>
+          <div class="dts-actions">
+            <a href={catalogHref} class="dts-btn dts-btn-primary">{content.bannerCta}</a>
+          </div>
+        </div>
+        <div class="dts-dropso-promises">
+          <div class="dts-dropso-promise">
+            <strong class="dts-card-title">{content.trust1Title}</strong>
+            <span class="dts-body-muted">{content.feature1Sub}</span>
+          </div>
+          <div class="dts-dropso-promise">
+            <strong class="dts-card-title">{content.trust2Title}</strong>
+            <span class="dts-body-muted">{content.feature2Sub}</span>
+          </div>
+          <div class="dts-dropso-promise">
+            <strong class="dts-card-title">{content.trust3Title}</strong>
+            <span class="dts-body-muted">{content.feature3Sub}</span>
+          </div>
+        </div>
+      </div>
+
+      {products.length > 0 ? (
+        <div class="dts-grid dts-grid-2">
+          {products.slice(0, 6).map((item) => (
+            <a href={item.href} class="dts-dropso-card">
+              <div class="dts-media-box">
+                {item.image && <img src={item.image} alt={item.name} class="dts-product-img" loading="lazy" />}
+              </div>
+              <div class="dts-card-body">
+                <h3 class="dts-card-title">{item.name}</h3>
+                <span class="dts-price-num" dir="ltr">{item.price} {displayCurrency}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="dts-grid dts-grid-3">
+          {previewCards.slice(0, 3).map((card) => (
+            <a href={catalogHref} class="dts-dropso-card">
+              <div class="dts-card-body">
+                <h2 class="dts-card-title">{card.title}</h2>
+                <p class="dts-body-muted">{card.sub}</p>
+                <span class="dts-link-cta">{content.viewAllCta}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .dts-wrap {
+    padding-block: var(--space-8, 2rem);
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-text));
+    overflow-x: clip;
+  }
+  .dts-stack {
+    display: grid;
+    gap: var(--space-6, 1.5rem);
+  }
+  .dts-hero-copy {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    align-content: center;
+  }
+  .dts-pill-tag,
+  .dts-kicker {
+    display: inline-flex;
+    width: fit-content;
+    padding-inline: var(--space-3, 0.75rem);
+    padding-block: var(--space-1, 0.25rem);
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: 700;
+    color: var(--theme-stage-ink, var(--clr-text));
+  }
+  .dts-heading-xl {
+    margin: 0;
+    font-size: var(--font-size-3xl, 2rem);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+  .dts-heading-lg {
+    margin: 0;
+    font-size: var(--font-size-xl, 1.35rem);
+    line-height: 1.25;
+    font-weight: 800;
+  }
+  .dts-body-muted {
+    margin: 0;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--font-size-sm, 0.875rem);
+    line-height: 1.6;
+  }
+  .dts-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3, 0.75rem);
+    padding-top: var(--space-2, 0.5rem);
+  }
+  .dts-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding-inline: var(--space-5, 1.25rem);
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    font-weight: 700;
+    text-decoration: none;
+    border: var(--border-w, 1px) solid transparent;
+  }
+  .dts-btn-primary {
+    background: var(--theme-stage-accent, var(--clr-primary));
+    color: var(--clr-on-primary);
+  }
+  .dts-btn-ghost,
+  .dts-btn-outline {
+    background: var(--theme-stage-surface, var(--clr-surface));
+    color: var(--theme-stage-ink, var(--clr-text));
+    border-color: var(--theme-stage-border, var(--clr-border));
+  }
+  .dts-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3, 0.75rem);
+  }
+  .dts-link-cta {
+    font-weight: 700;
+    font-size: var(--font-size-sm, 0.875rem);
+    color: var(--theme-stage-accent, var(--clr-primary));
+    text-decoration: none;
+  }
+  .dts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4, 1rem);
+  }
+  .dts-etsy-mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3, 0.75rem);
+  }
+  .dts-etsy-tile {
+    display: grid;
+    gap: var(--space-1, 0.25rem);
+    padding: var(--space-4, 1rem);
+    border-radius: var(--theme-stage-radius, 20px);
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    text-decoration: none;
+    color: var(--theme-stage-ink, var(--clr-text));
+  }
+  .dts-tile-title,
+  .dts-card-title {
+    margin: 0;
+    font-size: var(--font-size-base, 1rem);
+    font-weight: 700;
+  }
+  .dts-tile-sub {
+    font-size: var(--font-size-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  .dts-etsy-card,
+  .dts-cosmos-card,
+  .dts-dropso-card,
+  .dts-trust-card {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    border-radius: var(--theme-stage-radius, 20px);
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    text-decoration: none;
+    color: var(--theme-stage-ink, var(--clr-text));
+    overflow: hidden;
+  }
+  .dts-trust-card {
+    padding: var(--space-5, 1.25rem);
+  }
+  .dts-media-box {
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    background: var(--theme-stage-bg, var(--clr-surface));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3, 0.75rem);
+  }
+  .dts-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  .dts-card-body {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    padding: var(--space-4, 1rem);
+  }
+  .dts-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2, 0.5rem);
+  }
+  .dts-price-num {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+  }
+  .dts-compare-price {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    text-decoration: line-through;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--font-size-xs, 0.75rem);
+  }
+  .dts-step-num {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--font-size-sm, 0.875rem);
+    font-weight: 800;
+    color: var(--theme-stage-accent, var(--clr-primary));
+  }
+  .dts-cosmos-masthead {
+    display: grid;
+    gap: var(--space-4, 1rem);
+    padding: var(--space-8, 2rem);
+    border-radius: var(--radius-panel, 12px);
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    text-align: center;
+    justify-items: center;
+  }
+  .dts-cosmos-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3, 0.75rem);
+  }
+  .dts-cosmos-step {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    padding: var(--space-5, 1.25rem);
+    border-top: var(--border-w-strong, 2px) solid var(--theme-stage-ink, var(--clr-text));
+    background: var(--theme-stage-surface, var(--clr-surface));
+  }
+  .dts-cosmos-feature {
+    padding: var(--space-6, 1.5rem);
+  }
+  .dts-dropso-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5, 1.25rem);
+    padding: var(--space-6, 1.5rem);
+    border-radius: var(--theme-stage-radius, 20px);
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w-strong, 2px) solid var(--theme-stage-ink, var(--clr-text));
+  }
+  .dts-dropso-promises {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+  }
+  .dts-dropso-promise {
+    display: grid;
+    gap: var(--space-1, 0.25rem);
+    padding: var(--space-4, 1rem);
+    border-radius: var(--radius-card, 12px);
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    background: var(--theme-stage-bg, var(--clr-bg));
+  }
+  @media (min-width: 700px) {
+    .dts-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dts-grid-3,
+    .dts-cosmos-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dts-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dts-dropso-banner {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+    }
+  }
+  @media (min-width: 1024px) {
+    .dts-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
