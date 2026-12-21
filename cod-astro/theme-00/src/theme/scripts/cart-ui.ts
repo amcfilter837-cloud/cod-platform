@@ -36,7 +36,6 @@ import {
   addLine,
   addSelections,
   clearCart,
-  syncTenantCartMirror,
   MAX_BASKET_LINE_QUANTITY,
   type BasketLine,
   type BasketSelectionLine,
@@ -548,12 +547,10 @@ export function initCart(): () => void {
   // Another tab changing the cart keeps this one honest.
   const unsubscribe = subscribe(() => {
     validated = null;
-    syncTenantCartMirror();
     render();
     if (isOpen()) void revalidate();
   });
 
-  syncTenantCartMirror();
   render();
 
   const teardown = () => {

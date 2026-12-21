@@ -32,40 +32,6 @@ export type { BasketLine, BasketSelectionLine };
 
 const store = createBasketStore();
 
-function resolveTenantId(): string {
-  if (typeof document !== "undefined") {
-    const raw =
-      document.body?.dataset.tenantId ||
-      document.getElementById("cart-root")?.dataset.tenantId ||
-      window.location.hostname ||
-      "default";
-    return raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-  }
-  return "default";
-}
-
-export function tenantCartStorageKey(): string {
-  return `partix_cart_${resolveTenantId()}`;
-}
-
-function mirrorTenantCart(lines: BasketLine[]): void {
-  if (typeof window === "undefined") return;
-  try {
-    const key = tenantCartStorageKey();
-    if (lines.length === 0) {
-      window.localStorage.removeItem(key);
-    } else {
-      window.localStorage.setItem(key, JSON.stringify(lines));
-    }
-  } catch {
-    // Ignore storage quota/privacy failures; SDK store remains authoritative.
-  }
-}
-
-export function syncTenantCartMirror(): void {
-  mirrorTenantCart(getCart());
-}
-
 type Listener = (lines: BasketLine[]) => void;
 
 /** Same identity rule the server uses: product AND variant. */
@@ -93,34 +59,24 @@ export function cartSubtotal(lines: BasketLine[] = getCart()): number {
 
 /** Returns the resulting cart so callers can render without a second read. */
 export function addLine(line: BasketLine): BasketLine[] {
-  const next = [...store.addLine(line)];
-  mirrorTenantCart(next);
-  return next;
+  return [...store.addLine(line)];
 }
 
 /** An offer chosen piece by piece: one line per variant, all of them or none. Returns the resulting cart. */
 export function addSelections(line: BasketSelectionLine, selections: readonly CreateOrderVariantSelection[]): BasketLine[] {
-  const next = [...store.addSelections(line, selections)];
-  mirrorTenantCart(next);
-  return next;
+  return [...store.addSelections(line, selections)];
 }
 
 export function setQuantity(key: string, quantity: number): BasketLine[] {
-  const next = [...store.setQuantity(key, quantity)];
-  mirrorTenantCart(next);
-  return next;
+  return [...store.setQuantity(key, quantity)];
 }
 
 export function removeLine(key: string): BasketLine[] {
-  const next = [...store.removeLine(key)];
-  mirrorTenantCart(next);
-  return next;
+  return [...store.removeLine(key)];
 }
 
 export function clearCart(): BasketLine[] {
-  const next = [...store.clear()];
-  mirrorTenantCart(next);
-  return next;
+  return [...store.clear()];
 }
 
 /**
