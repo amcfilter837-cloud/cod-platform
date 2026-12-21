@@ -436,7 +436,9 @@ function ThemesLibraryContent() {
       {/* 21 Themes Grouped by Niche */}
       <div className="space-y-5 overflow-x-clip" data-testid="niche-grouped-themes">
         <div className="space-y-1">
-          <h3 className="font-bold text-xl tracking-tight">{t("library.niche_groups_title")}</h3>
+          <h3 className="font-bold text-xl tracking-tight">
+            {t("library.niche_groups_title", { count: nicheGroups.reduce((acc, g) => acc + g.themes.length, 0) })}
+          </h3>
           <p className="text-muted-foreground text-sm">{t("library.niche_groups_desc")}</p>
         </div>
 

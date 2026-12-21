@@ -25,12 +25,13 @@ const NICHE_META: Record<
   eyewear: { titleAr: "النظارات", titleEn: "Eyewear", titleFr: "Lunettes", order: 10 },
   footwear: { titleAr: "الأحذية", titleEn: "Footwear", titleFr: "Chaussures", order: 11 },
   skincare: { titleAr: "العناية بالبشرة", titleEn: "Skincare", titleFr: "Soins de la Peau", order: 12 },
-  cosmetics: { titleAr: "مستحضرات التجميل", titleEn: "Cosmetics", titleFr: "Cosmétiques", order: 13 },
-  "beauty-salon": { titleAr: "الصالون والتجميل", titleEn: "Beauty & Salon", titleFr: "Beauté & Salon", order: 14 },
-  "minimal-design": { titleAr: "تصميم بسيط", titleEn: "Minimal Design", titleFr: "Design Minimaliste", order: 15 },
-  luxury: { titleAr: "الفخامة", titleEn: "Luxury", titleFr: "Luxe", order: 16 },
-  electronics: { titleAr: "الإلكترونيات", titleEn: "Electronics", titleFr: "Électronique", order: 17 },
-  general: { titleAr: "متجر عام", titleEn: "General Store", titleFr: "Boutique Générale", order: 18 },
+  perfume: { titleAr: "العطور", titleEn: "Perfumes", titleFr: "Parfums", order: 13 },
+  cosmetics: { titleAr: "مستحضرات التجميل", titleEn: "Cosmetics", titleFr: "Cosmétiques", order: 14 },
+  "beauty-salon": { titleAr: "الصالون والتجميل", titleEn: "Beauty & Salon", titleFr: "Beauté & Salon", order: 15 },
+  "minimal-design": { titleAr: "تصميم بسيط", titleEn: "Minimal Design", titleFr: "Design Minimaliste", order: 16 },
+  luxury: { titleAr: "الفخامة", titleEn: "Luxury", titleFr: "Luxe", order: 17 },
+  electronics: { titleAr: "الإلكترونيات", titleEn: "Electronics", titleFr: "Électronique", order: 18 },
+  general: { titleAr: "متجر عام", titleEn: "General Store", titleFr: "Boutique Générale", order: 19 },
 };
 
 export function groupThemesByNiche(
