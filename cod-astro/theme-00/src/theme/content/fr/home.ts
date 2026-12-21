@@ -7,10 +7,10 @@ import type { HomeStrings } from "../types/home";
 export const frHome: HomeStrings = {
   heroTitle: "Achetez sereinement, payez à la porte",
   heroSubtitle: "Des produits choisis avec soin, livrés dans toutes les wilayas. Vous recevez, puis vous payez.",
-  trust1Title: "Paiement à la livraison",
+  trust1Title: "Paiement à la livraison, livraison vers 69 wilayas",
   trust2Title: "Livraison partout en Algérie",
   trust3Title: "Confirmation par téléphone",
-  heroCtaPrimary: "Découvrir la collection",
+  heroCtaPrimary: "Acheter maintenant",
   heroCtaSecondary: "Meilleures ventes",
   categoriesSection: "Acheter par catégorie",
   featuredSection: "Notre sélection",

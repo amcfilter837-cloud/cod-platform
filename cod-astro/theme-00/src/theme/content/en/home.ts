@@ -7,10 +7,10 @@ import type { HomeStrings } from "../types/home";
 export const enHome: HomeStrings = {
   heroTitle: "Shop with ease, pay at your door",
   heroSubtitle: "Carefully chosen products delivered to every wilaya. You receive your order, then you pay.",
-  trust1Title: "Cash on delivery",
+  trust1Title: "Cash on delivery, shipping to 69 wilayas",
   trust2Title: "Delivery across Algeria",
   trust3Title: "We call to confirm your order",
-  heroCtaPrimary: "Shop the Collection",
+  heroCtaPrimary: "Shop now",
   heroCtaSecondary: "Best sellers",
   categoriesSection: "Shop by category",
   featuredSection: "Picked for you",

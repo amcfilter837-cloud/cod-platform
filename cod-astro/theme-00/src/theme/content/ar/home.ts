@@ -7,10 +7,10 @@ import type { HomeStrings } from "../types/home";
 export const arHome: HomeStrings = {
   heroTitle: "تسوّق براحة، وادفع عند الباب",
   heroSubtitle: "منتجات مختارة بعناية تصلك إلى أي ولاية. تستلم طلبك ثم تدفع.",
-  trust1Title: "دفع عند الاستلام 100%",
+  trust1Title: "الدفع عند الاستلام، توصيل لـ 69 ولاية",
   trust2Title: "توصيل 69 ولاية",
   trust3Title: "تأكيد سريع للهاتف",
-  heroCtaPrimary: "تسوّق المجموعة",
+  heroCtaPrimary: "تسوّق الآن",
   heroCtaSecondary: "الأكثر مبيعاً",
   categoriesSection: "تسوّق حسب الفئة",
   featuredSection: "مختارات لك",
