@@ -35,6 +35,8 @@ import {
   isCartAvailable,
   addLine,
   addSelections,
+  clearCart,
+  syncTenantCartMirror,
   MAX_BASKET_LINE_QUANTITY,
   type BasketLine,
   type BasketSelectionLine,
@@ -195,6 +197,7 @@ export function initCart(): () => void {
   const blockedNote = document.getElementById("cart-blocked-note");
   const fullNote = document.getElementById("cart-full-note");
   const checkoutBtn = document.getElementById("cart-checkout") as HTMLButtonElement | null;
+  const clearBtn = document.getElementById("cart-clear") as HTMLButtonElement | null;
   const freeWrap = document.getElementById("cart-free-delivery");
   const freeText = document.getElementById("cart-free-delivery-text");
   const freeBar = document.getElementById("cart-free-delivery-bar");
@@ -532,13 +535,25 @@ export function initCart(): () => void {
     { signal },
   );
 
+  clearBtn?.addEventListener(
+    "click",
+    () => {
+      clearCart();
+      validated = null;
+      render();
+    },
+    { signal },
+  );
+
   // Another tab changing the cart keeps this one honest.
   const unsubscribe = subscribe(() => {
     validated = null;
+    syncTenantCartMirror();
     render();
     if (isOpen()) void revalidate();
   });
 
+  syncTenantCartMirror();
   render();
 
   const teardown = () => {

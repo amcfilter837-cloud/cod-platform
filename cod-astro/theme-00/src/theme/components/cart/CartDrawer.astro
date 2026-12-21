@@ -42,6 +42,7 @@ const { content, currency } = Astro.props;
 -->
 <div
   id="cart-root"
+  data-tenant-id={Astro.url.hostname}
   data-currency={currency}
   data-checkout-href={Astro.locals.store.href(storefrontPath("checkout"))}
   data-copy-items={messageData(content, "cartItems")}
@@ -243,6 +244,15 @@ const { content, currency } = Astro.props;
 
       <button
         type="button"
+        id="cart-clear"
+        class="mb-2 inline-flex min-h-[2.75rem] w-full items-center justify-center rounded-[var(--radius-btn)] border text-[0.8125rem] font-bold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2"
+        style="border-color: var(--clr-border); color: var(--clr-text); --tw-ring-color: var(--clr-primary)"
+      >
+        {content.cartRemoveLabel}
+      </button>
+
+      <button
+        type="button"
         id="cart-checkout"
         class="btn-primary !h-[3.25rem] w-full !text-[1rem] disabled:cursor-not-allowed disabled:opacity-50"
       >
@@ -340,6 +350,7 @@ const { content, currency } = Astro.props;
           <span data-cart-was class="whitespace-nowrap text-[0.75rem] font-bold tabular-nums line-through" style="color: var(--clr-muted)" hidden></span>
           <span
             data-cart-total
+            dir="ltr"
             class="whitespace-nowrap text-[0.875rem] font-black tabular-nums"
             style="color: var(--clr-ink)"
           >
