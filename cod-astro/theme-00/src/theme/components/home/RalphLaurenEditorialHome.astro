@@ -1,0 +1,854 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface EditorialItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: EditorialItem[];
+  themeFolder?: string | null;
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+  themeFolder = null,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+
+const categories = Array.from(
+  new Map(
+    products
+      .filter((p) => p.categoryName)
+      .map((p) => [p.categoryName as string, p.categoryName as string]),
+  ).values(),
+).slice(0, 6);
+
+const heroSlides =
+  products.length >= 2
+    ? products.slice(0, 4).map((p, idx) => ({
+        index: idx,
+        kicker: p.categoryName ?? storeName,
+        title: p.name,
+        subtitle: content.heroSubtitle,
+        ctaLabel: content.heroCtaPrimary,
+        href: p.href,
+        image: p.image,
+        price: p.price,
+      }))
+    : [
+        {
+          index: 0,
+          kicker: storeName,
+          title: content.heroTitle,
+          subtitle: content.heroSubtitle,
+          ctaLabel: content.allProductsSection,
+          href: catalogHref,
+          image: products[0]?.image ?? "",
+          price: products[0]?.price ?? null,
+        },
+        {
+          index: 1,
+          kicker: content.newArrivalsSection,
+          title: content.featuredSection,
+          subtitle: content.featuredSub,
+          ctaLabel: content.viewAllCta,
+          href: catalogHref,
+          image: products[1]?.image ?? "",
+          price: null,
+        },
+        {
+          index: 2,
+          kicker: content.bestSellersSection,
+          title: content.onSaleSection,
+          subtitle: content.onSaleSub,
+          ctaLabel: content.heroCtaSecondary,
+          href: catalogHref,
+          image: products[2]?.image ?? "",
+          price: null,
+        },
+      ];
+
+const lookbookSections = [
+  {
+    key: "featured",
+    kicker: storeName,
+    title: content.featuredSection,
+    subtitle: content.featuredSub,
+    cta: content.viewAllCta,
+    href: products[0]?.href ?? catalogHref,
+    image: products[0]?.image ?? "",
+    tone: "dark",
+  },
+  {
+    key: "new-arrivals",
+    kicker: content.newArrivalsSection,
+    title: content.bestSellersSection,
+    subtitle: content.bestSellersSub,
+    cta: content.allProductsSection,
+    href: products[1]?.href ?? catalogHref,
+    image: products[1]?.image ?? "",
+    tone: "light",
+  },
+  {
+    key: "exchange",
+    kicker: content.trust1Title,
+    title: content.exchangeCardHeading,
+    subtitle: content.exchangeCardPolicyNote,
+    cta: content.exchangeCardCta,
+    href: exchangeHref,
+    image: products[2]?.image ?? "",
+    tone: "slate",
+  },
+];
+---
+
+<section
+  class="rl-home"
+  data-editorial-shell="ralph-lauren"
+  data-theme-variant={themeFolder ?? "editorial"}
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="rl-hero" data-rl-carousel>
+    <div class="rl-hero-overlay-bar">
+      <a href={catalogHref} class="rl-ghost-pill">{content.allProductsSection}</a>
+      <a href={categories.length > 0 ? catalogHref : exchangeHref} class="rl-overlay-link">
+        {categories[0] ?? content.featuredSection}
+      </a>
+    </div>
+
+    <div class="rl-slides" role="region" aria-roledescription="carousel" aria-label={content.featuredSection}>
+      {heroSlides.map((slide, idx) => (
+        <article
+          class:list={["rl-slide", `is-tone-${idx % 3}`, idx === 0 && "is-active"]}
+          data-rl-slide={idx}
+          aria-hidden={idx === 0 ? "false" : "true"}
+        >
+          {slide.image ? (
+            <img
+              src={slide.image}
+              alt={slide.title}
+              class="rl-slide-media"
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ) : (
+            <div class="rl-slide-backdrop" aria-hidden="true"></div>
+          )}
+          <div class="rl-slide-scrim" aria-hidden="true"></div>
+          <div class="rl-slide-copy page-wrap">
+            <span class="rl-kicker">{slide.kicker}</span>
+            <h1 class="rl-hero-title">{slide.title}</h1>
+            <p class="rl-hero-sub">{slide.subtitle}</p>
+            {slide.price !== null && (
+              <p class="rl-hero-price" dir="ltr">{slide.price} {displayCurrency}</p>
+            )}
+            <a href={slide.href} class="rl-cta-outline">{slide.ctaLabel}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    {heroSlides.length > 1 && (
+      <>
+        <button
+          type="button"
+          class="rl-arrow rl-arrow-prev"
+          data-rl-prev
+          aria-label={content.editorialPrevAria}
+        >
+          <Icon name={isRTL ? "heroicons:chevron-right" : "heroicons:chevron-left"} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="rl-arrow rl-arrow-next"
+          data-rl-next
+          aria-label={content.editorialNextAria}
+        >
+          <Icon name={isRTL ? "heroicons:chevron-left" : "heroicons:chevron-right"} aria-hidden="true" />
+        </button>
+
+        <div class="rl-progress-bar" role="tablist" aria-label={content.featuredSection}>
+          {heroSlides.map((slide, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-label={slide.title}
+              class:list={["rl-progress-line", idx === 0 && "is-active"]}
+              data-rl-dot={idx}
+            >
+              <span class="rl-progress-fill"></span>
+            </button>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+
+  {products.length > 0 && (
+    <section class="rl-collection-band page-wrap" aria-label={content.featuredSection}>
+      <div class="rl-band-head">
+        <div>
+          <span class="rl-band-kicker">{content.categoriesSection}</span>
+          <h2 class="rl-band-title">{content.featuredSection}</h2>
+        </div>
+        <a href={catalogHref} class="rl-text-link">{content.viewAllCta}</a>
+      </div>
+
+      <div class="rl-product-grid">
+        {products.slice(0, 8).map((item) => (
+          <a href={item.href} class="rl-product-card">
+            <div class="rl-product-media">
+              {item.image && (
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  class="rl-product-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </div>
+            <div class="rl-product-meta">
+              <h3 class="rl-product-name">{item.name}</h3>
+              <div class="rl-price-row">
+                <span class="rl-price-dzd" dir="ltr">{item.price} {displayCurrency}</span>
+                {item.comparePrice && item.comparePrice > item.price && (
+                  <span class="rl-compare-dzd" dir="ltr">{item.comparePrice} {displayCurrency}</span>
+                )}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <div class="rl-lookbook-stack">
+    {lookbookSections.map((block) => (
+      <article class:list={["rl-lookbook-band", `is-${block.tone}`]}>
+        <div class="rl-lookbook-media">
+          {block.image ? (
+            <img
+              src={block.image}
+              alt={block.title}
+              class="rl-lookbook-img"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div class="rl-lookbook-surface" aria-hidden="true"></div>
+          )}
+        </div>
+        <div class="rl-lookbook-copy page-wrap">
+          <span class="rl-kicker">{block.kicker}</span>
+          <h2 class="rl-lookbook-title">{block.title}</h2>
+          <p class="rl-lookbook-sub">{block.subtitle}</p>
+          <a href={block.href} class="rl-cta-outline">{block.cta}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="rl-service-strip page-wrap" aria-label={content.exchangeCardHeading}>
+    <div class="rl-service-grid">
+      <div class="rl-service-item">
+        <span class="rl-service-num">{content.exchangeCardStep1Num}</span>
+        <h3 class="rl-service-title">{content.exchangeCardStep1Title}</h3>
+        <p class="rl-service-desc">{content.exchangeCardStep1Desc}</p>
+      </div>
+      <div class="rl-service-item">
+        <span class="rl-service-num">{content.exchangeCardStep2Num}</span>
+        <h3 class="rl-service-title">{content.exchangeCardStep2Title}</h3>
+        <p class="rl-service-desc">{content.exchangeCardStep2Desc}</p>
+      </div>
+      <a href={exchangeHref} class="rl-service-item rl-service-link">
+        <span class="rl-service-num">{content.exchangeCardStep3Num}</span>
+        <h3 class="rl-service-title">{content.exchangeCardStep3Title}</h3>
+        <p class="rl-service-desc">{content.exchangeCardStep3Desc}</p>
+      </a>
+    </div>
+  </section>
+</section>
+
+<script>
+  function initRalphLaurenCarousels() {
+    const roots = document.querySelectorAll<HTMLElement>("[data-rl-carousel]");
+    roots.forEach((root) => {
+      if (root.dataset.rlReady === "1") return;
+      root.dataset.rlReady = "1";
+
+      const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-rl-slide]"));
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-rl-dot]"));
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-rl-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-rl-next]");
+      if (slides.length <= 1) return;
+
+      let active = 0;
+      const show = (nextIndex: number) => {
+        active = (nextIndex + slides.length) % slides.length;
+        slides.forEach((el, i) => {
+          const isCurrent = i === active;
+          el.classList.toggle("is-active", isCurrent);
+          el.setAttribute("aria-hidden", isCurrent ? "false" : "true");
+        });
+        dots.forEach((dot, i) => {
+          const isCurrent = i === active;
+          dot.classList.toggle("is-active", isCurrent);
+          dot.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        });
+      };
+
+      prevBtn?.addEventListener("click", () => show(active - 1));
+      nextBtn?.addEventListener("click", () => show(active + 1));
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => show(i));
+      });
+
+      let startX = 0;
+      root.addEventListener(
+        "touchstart",
+        (ev) => {
+          startX = ev.changedTouches[0]?.clientX ?? 0;
+        },
+        { passive: true },
+      );
+      root.addEventListener(
+        "touchend",
+        (ev) => {
+          const endX = ev.changedTouches[0]?.clientX ?? 0;
+          const delta = endX - startX;
+          if (Math.abs(delta) < 40) return;
+          const isRtl = root.closest("[dir='rtl']") !== null;
+          if (delta < 0) show(isRtl ? active - 1 : active + 1);
+          else show(isRtl ? active + 1 : active - 1);
+        },
+        { passive: true },
+      );
+    });
+  }
+
+  initRalphLaurenCarousels();
+  document.addEventListener("astro:page-load", initRalphLaurenCarousels);
+</script>
+
+<style>
+  .rl-home {
+    background: var(--clr-bg);
+    color: var(--clr-ink);
+    overflow-x: clip;
+  }
+
+  .rl-hero {
+    position: relative;
+    width: 100%;
+    min-height: clamp(28rem, 76svh, 46rem);
+    overflow: hidden;
+    background: var(--clr-ink);
+  }
+
+  .rl-hero-overlay-bar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3, 0.75rem);
+    padding-inline: var(--space-4, 1rem);
+    padding-block: var(--space-3, 0.75rem);
+    background: linear-gradient(to bottom, var(--clr-overlay), transparent);
+  }
+
+  .rl-ghost-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-4, 1rem);
+    border-radius: var(--radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--clr-on-primary);
+    color: var(--clr-on-primary);
+    background: transparent;
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .rl-overlay-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--clr-on-primary);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .rl-slides {
+    position: relative;
+    width: 100%;
+    min-height: clamp(28rem, 76svh, 46rem);
+  }
+
+  .rl-slide {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: end;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+
+  .rl-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  .rl-slide-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: var(--clr-ink);
+  }
+
+  .rl-slide-backdrop {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--clr-ink), var(--clr-accent));
+  }
+
+  .rl-slide.is-tone-1 .rl-slide-backdrop {
+    background: linear-gradient(160deg, var(--clr-ink), var(--clr-muted));
+  }
+
+  .rl-slide.is-tone-2 .rl-slide-backdrop {
+    background: linear-gradient(145deg, var(--clr-primary), var(--clr-ink));
+  }
+
+  .rl-slide-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--clr-overlay), transparent 65%);
+    z-index: 1;
+  }
+
+  .rl-slide-copy {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: start;
+    padding-block-end: clamp(3.75rem, 8vw, 5.25rem);
+    padding-block-start: var(--space-8, 2rem);
+    color: var(--clr-on-primary);
+    max-width: 44rem;
+  }
+
+  .rl-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.88;
+  }
+
+  :global([dir="rtl"]) .rl-kicker,
+  :global([dir="rtl"]) .rl-ghost-pill,
+  :global([dir="rtl"]) .rl-overlay-link {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .rl-hero-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.875rem, 5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+    color: var(--clr-on-primary);
+  }
+
+  .rl-hero-sub {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.6;
+    max-width: 34rem;
+    opacity: 0.9;
+  }
+
+  .rl-hero-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-base, 1rem);
+    font-weight: 600;
+  }
+
+  .rl-cta-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-6, 1.5rem);
+    border: var(--border-w, 1px) solid currentColor;
+    border-radius: var(--radius-none, 0px);
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+  }
+
+  :global([dir="rtl"]) .rl-cta-outline {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .rl-arrow {
+    position: absolute;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--clr-on-primary);
+    background: var(--clr-overlay);
+    color: var(--clr-on-primary);
+    cursor: pointer;
+  }
+
+  .rl-arrow-prev {
+    inset-inline-start: var(--space-3, 0.75rem);
+  }
+
+  .rl-arrow-next {
+    inset-inline-end: var(--space-3, 0.75rem);
+  }
+
+  .rl-arrow :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .rl-progress-bar {
+    position: absolute;
+    inset-block-end: var(--space-4, 1rem);
+    inset-inline: var(--space-4, 1rem);
+    z-index: 6;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: var(--space-2, 0.5rem);
+    max-width: 18rem;
+    margin-inline: auto;
+  }
+
+  .rl-progress-line {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding-block: var(--space-3, 0.75rem);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .rl-progress-fill {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--clr-on-primary);
+    opacity: 0.35;
+    transition: opacity 0.25s ease;
+  }
+
+  .rl-progress-line.is-active .rl-progress-fill {
+    opacity: 1;
+  }
+
+  .rl-collection-band {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    display: grid;
+    gap: var(--space-6, 1.5rem);
+  }
+
+  .rl-band-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3, 0.75rem);
+    border-bottom: var(--border-w, 1px) solid var(--clr-hairline, var(--clr-border));
+    padding-block-end: var(--space-3, 0.75rem);
+  }
+
+  .rl-band-kicker {
+    display: block;
+    font-size: var(--text-2xs, 0.6875rem);
+    color: var(--clr-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .rl-band-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    font-weight: 500;
+  }
+
+  .rl-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--clr-ink);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .rl-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4, 1rem);
+  }
+
+  .rl-product-card {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    text-decoration: none;
+    color: var(--clr-ink);
+  }
+
+  .rl-product-media {
+    aspect-ratio: var(--ratio-portrait, 3 / 4);
+    background: var(--clr-surface);
+    border: var(--border-w, 1px) solid var(--clr-hairline, var(--clr-border));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3, 0.75rem);
+    overflow: hidden;
+  }
+
+  .rl-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .rl-product-meta {
+    display: grid;
+    gap: var(--space-1, 0.25rem);
+  }
+
+  .rl-product-name {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .rl-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .rl-price-dzd {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+  }
+
+  .rl-compare-dzd {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--clr-muted);
+    text-decoration: line-through;
+  }
+
+  .rl-lookbook-stack {
+    display: grid;
+    gap: 0;
+  }
+
+  .rl-lookbook-band {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: clamp(22rem, 52vw, 34rem);
+    border-top: var(--border-w, 1px) solid var(--clr-hairline, var(--clr-border));
+    overflow: hidden;
+  }
+
+  .rl-lookbook-band.is-dark {
+    background: var(--clr-ink);
+    color: var(--clr-on-primary);
+  }
+
+  .rl-lookbook-band.is-light {
+    background: var(--clr-surface);
+    color: var(--clr-ink);
+  }
+
+  .rl-lookbook-band.is-slate {
+    background: var(--clr-bg);
+    color: var(--clr-ink);
+  }
+
+  .rl-lookbook-media {
+    position: relative;
+    min-height: 16rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5, 1.25rem);
+    overflow: hidden;
+  }
+
+  .rl-lookbook-img {
+    width: 100%;
+    height: 100%;
+    max-height: 26rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .rl-lookbook-surface {
+    width: 100%;
+    height: 100%;
+    min-height: 12rem;
+    background: linear-gradient(135deg, var(--clr-surface), var(--clr-bg));
+    border: var(--border-w, 1px) solid var(--clr-hairline, var(--clr-border));
+  }
+
+  .rl-lookbook-copy {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-3, 0.75rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .rl-lookbook-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.18;
+  }
+
+  .rl-lookbook-sub {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.65;
+    max-width: 34rem;
+    opacity: 0.85;
+  }
+
+  .rl-service-strip {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .rl-service-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4, 1rem);
+  }
+
+  .rl-service-item {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    padding: var(--space-5, 1.25rem);
+    border-top: var(--border-w, 1px) solid var(--clr-ink);
+    color: var(--clr-ink);
+    text-decoration: none;
+  }
+
+  .rl-service-num {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--clr-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .rl-service-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-base, 1rem);
+    font-weight: 600;
+  }
+
+  .rl-service-desc {
+    margin: 0;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--clr-muted);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .rl-product-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .rl-lookbook-band {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .rl-lookbook-band.is-light .rl-lookbook-media {
+      order: 2;
+    }
+    .rl-service-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rl-slide,
+    .rl-progress-fill {
+      transition: none;
+    }
+  }
+</style>

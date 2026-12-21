@@ -14,6 +14,7 @@ import NicheMotionLoader from "@/theme/components/motion/NicheMotionLoader";
 import PerfumeEditorialSplit from "@/theme/components/home/PerfumeEditorialSplit";
 import StorefrontShowcaseSections from "@/theme/components/home/StorefrontShowcaseSections";
 import DistinctThemeShowcase from "@/theme/components/home/DistinctThemeShowcase.astro";
+import RalphLaurenEditorialHome from "@/theme/components/home/RalphLaurenEditorialHome.astro";
 import { getProductListView, storefrontPath, type ProductList } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
 import { homeCatalog } from "@/theme/catalog/families/home";
@@ -57,9 +58,7 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const distinctThemeFolder =
-  twentyOneTheme?.folder === "theme-29" ||
-  twentyOneTheme?.folder === "theme-04" ||
-  twentyOneTheme?.folder === "theme-05"
+  twentyOneTheme?.folder === "theme-29"
     ? twentyOneTheme.folder
     : null;
 const resolvedMotionTemplate = resolveMotionTemplateKey({
@@ -67,8 +66,13 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
   config,
   effectiveTemplate,
 });
+const useRalphLaurenEditorial =
+  !distinctThemeFolder &&
+  (!resolvedMotionTemplate ||
+    twentyOneTheme?.folder === "theme-04" ||
+    twentyOneTheme?.folder === "theme-05");
 const catalogProducts =
-  resolvedMotionTemplate || distinctThemeFolder
+  resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
     ? await loadCatalogProductsForMotion(client, reads, 24)
     : [];
 const primaryProduct =
@@ -130,6 +134,25 @@ const showcaseProducts = catalogProducts.map((p) => {
         categoryName: item.categoryName,
       }))}
     />
+  ) : useRalphLaurenEditorial ? (
+    <RalphLaurenEditorialHome
+      content={content}
+      currency={config.currencySymbol}
+      catalogHref={href(storefrontPath("catalog"))}
+      exchangeHref={href("/exchange")}
+      storeName={config.name}
+      isRTL={isRTL}
+      themeFolder={twentyOneTheme?.folder ?? null}
+      products={showcaseProducts.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        comparePrice: item.comparePrice,
+        image: item.image,
+        href: item.href,
+        categoryName: item.categoryName,
+      }))}
+    />
   ) : resolvedMotionTemplate && (Object.keys(motionPayload).length > 0) ? (
     <section
       class="editorial-motion-frame"
@@ -161,7 +184,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!distinctThemeFolder && resolvedMotionTemplate && (
+  {!distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}
@@ -172,7 +195,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       catalogHref={href(storefrontPath("catalog"))}
     />
   )}
-  {!distinctThemeFolder && (preview || Boolean(document)) && resolvedMotionTemplate && (
+  {!distinctThemeFolder && !useRalphLaurenEditorial && (preview || Boolean(document)) && resolvedMotionTemplate && (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
   {nichePreset.key === "perfume" && (
