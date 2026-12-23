@@ -58,7 +58,9 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const distinctThemeFolder =
-  twentyOneTheme?.folder === "theme-29"
+  twentyOneTheme?.folder === "theme-29" ||
+  twentyOneTheme?.folder === "theme-04" ||
+  twentyOneTheme?.folder === "theme-05"
     ? twentyOneTheme.folder
     : null;
 const resolvedMotionTemplate = resolveMotionTemplateKey({
@@ -67,10 +69,7 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
   effectiveTemplate,
 });
 const useRalphLaurenEditorial =
-  !distinctThemeFolder &&
-  (!resolvedMotionTemplate ||
-    twentyOneTheme?.folder === "theme-04" ||
-    twentyOneTheme?.folder === "theme-05");
+  !distinctThemeFolder && !resolvedMotionTemplate;
 const catalogProducts =
   resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
     ? await loadCatalogProductsForMotion(client, reads, 24)

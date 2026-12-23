@@ -240,4 +240,33 @@ const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleStri
   :global([dir="rtl"]) .top-cod-strip {
     letter-spacing: 0;
   }
+
+  /* Distinct header/footer shell architecture per featured general theme */
+  :global(body[data-theme-folder="theme-29"] .site-header) {
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border-bottom: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  :global(body[data-theme-folder="theme-29"] .site-footer) {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  :global(body[data-theme-folder="theme-04"] .site-header) {
+    background: var(--clr-bg);
+    border-bottom: var(--border-w-strong, 2px) solid var(--clr-ink);
+  }
+  :global(body[data-theme-folder="theme-04"] .site-footer) {
+    background: var(--clr-surface);
+    border-top: var(--border-w-strong, 2px) solid var(--clr-ink);
+  }
+  :global(body[data-theme-folder="theme-05"] .site-header) {
+    background: var(--clr-surface);
+    border-bottom: var(--border-w-strong, 2px) solid var(--clr-primary);
+  }
+  :global(body[data-theme-folder="theme-05"] .site-footer) {
+    background: var(--clr-ink);
+    color: var(--clr-bg);
+  }
+  :global(body[data-theme-folder="theme-05"] .site-footer a) {
+    color: var(--clr-bg);
+  }
 </style>
