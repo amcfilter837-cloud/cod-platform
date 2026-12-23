@@ -1,0 +1,76 @@
+export type ThemeArchetype =
+  | "editorial-minimal"
+  | "etsy-marketplace"
+  | "arco-handbags"
+  | "cotton-essentials"
+  | "cosmos-boutique"
+  | "dropso-dtc"
+  | "motion-showcase";
+
+export type HeaderVariant =
+  | "centered-minimal"
+  | "search-marketplace"
+  | "boutique-rule"
+  | "dtc-bold"
+  | "studio-pure";
+
+export type FooterVariant =
+  | "minimal-links"
+  | "marketplace-grid"
+  | "boutique-light"
+  | "dtc-dark"
+  | "studio-quiet";
+
+export interface ThemeRegistryEntry {
+  folder: string;
+  archetype: ThemeArchetype;
+  headerVariant: HeaderVariant;
+  footerVariant: FooterVariant;
+}
+
+const DEFAULT_ENTRY: ThemeRegistryEntry = {
+  folder: "theme-00",
+  archetype: "editorial-minimal",
+  headerVariant: "centered-minimal",
+  footerVariant: "minimal-links",
+};
+
+export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
+  "theme-00": DEFAULT_ENTRY,
+  "theme-01": { folder: "theme-01", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
+  "theme-02": { folder: "theme-02", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
+  "theme-03": { folder: "theme-03", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-04": { folder: "theme-04", archetype: "cosmos-boutique", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
+  "theme-05": { folder: "theme-05", archetype: "dropso-dtc", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
+  "theme-06": { folder: "theme-06", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
+  "theme-07": { folder: "theme-07", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
+  "theme-08": { folder: "theme-08", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
+  "theme-09": { folder: "theme-09", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-10": { folder: "theme-10", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "minimal-links" },
+  "theme-11": { folder: "theme-11", archetype: "motion-showcase", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
+  "theme-12": { folder: "theme-12", archetype: "motion-showcase", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
+  "theme-13": { folder: "theme-13", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
+  "theme-14": { folder: "theme-14", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-15": { folder: "theme-15", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "boutique-light" },
+  "theme-16": { folder: "theme-16", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
+  "theme-17": { folder: "theme-17", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-18": { folder: "theme-18", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-19": { folder: "theme-19", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
+  "theme-20": { folder: "theme-20", archetype: "motion-showcase", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
+  "theme-21": { folder: "theme-21", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "boutique-light" },
+  "theme-22": { folder: "theme-22", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-23": { folder: "theme-23", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
+  "theme-24": { folder: "theme-24", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-25": { folder: "theme-25", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-26": { folder: "theme-26", archetype: "motion-showcase", headerVariant: "dtc-bold", footerVariant: "boutique-light" },
+  "theme-27": { folder: "theme-27", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-28": { folder: "theme-28", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "boutique-light" },
+  "theme-29": { folder: "theme-29", archetype: "etsy-marketplace", headerVariant: "search-marketplace", footerVariant: "marketplace-grid" },
+  "theme-30": { folder: "theme-30", archetype: "arco-handbags", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-31": { folder: "theme-31", archetype: "cotton-essentials", headerVariant: "studio-pure", footerVariant: "minimal-links" },
+};
+
+export function resolveThemeRegistryEntry(folder?: string | null): ThemeRegistryEntry {
+  if (!folder) return DEFAULT_ENTRY;
+  return THEME_REGISTRY[folder] ?? DEFAULT_ENTRY;
+}

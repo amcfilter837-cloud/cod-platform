@@ -43,6 +43,7 @@ import { BODY_FONT, HEADING_FONT, cardAspect, cornerRadii, schemeBackground, the
 import { nichePresetStyleString, resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout, themeStageStyleString } from "@/theme/utils/theme-stage";
 import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
+import { resolveThemeRegistryEntry } from "@/theme/registry/theme-registry";
 
 interface Props {
   title?: string;
@@ -129,6 +130,7 @@ const fonts = { body: themeFont(settings.font, BODY_FONT), heading: themeFont(se
 const nichePreset = resolveStoreNichePreset(Astro.url, config);
 const themeLayout = resolveStoreThemeLayout(Astro.url, config);
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
+const registryEntry = resolveThemeRegistryEntry(twentyOneTheme?.folder);
 const effectiveCardAspect =
   nichePreset.key !== "general"
     ? nichePreset.cardAspect
@@ -173,6 +175,9 @@ const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleStri
     data-theme-layout={themeLayout.layoutKey}
     data-theme-folder={twentyOneTheme?.folder}
     data-template={twentyOneTheme?.id}
+    data-theme-archetype={registryEntry.archetype}
+    data-header-variant={registryEntry.headerVariant}
+    data-footer-variant={registryEntry.footerVariant}
     data-product-stage={themeLayout.stagePreset}
     data-card-button={settings.cardButton ? "" : undefined}
   >
@@ -243,32 +248,40 @@ const bodyStyle = `--card-aspect: ${effectiveCardAspect}; ${nichePresetStyleStri
     letter-spacing: 0;
   }
 
-  /* Distinct header/footer shell architecture per featured general theme */
-  :global(body[data-theme-folder="theme-29"] .site-header) {
+  /* True structural shell variants keyed by THEME_REGISTRY */
+  :global(body[data-header-variant="search-marketplace"] .site-header) {
     background: var(--theme-stage-surface, var(--clr-surface));
     border-bottom: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
   }
-  :global(body[data-theme-folder="theme-29"] .site-footer) {
-    background: var(--theme-stage-bg, var(--clr-bg));
-    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
-  }
-  :global(body[data-theme-folder="theme-04"] .site-header) {
+  :global(body[data-header-variant="boutique-rule"] .site-header) {
     background: var(--clr-bg);
     border-bottom: var(--border-w-strong, 2px) solid var(--clr-ink);
   }
-  :global(body[data-theme-folder="theme-04"] .site-footer) {
-    background: var(--clr-surface);
-    border-top: var(--border-w-strong, 2px) solid var(--clr-ink);
-  }
-  :global(body[data-theme-folder="theme-05"] .site-header) {
+  :global(body[data-header-variant="dtc-bold"] .site-header) {
     background: var(--clr-surface);
     border-bottom: var(--border-w-strong, 2px) solid var(--clr-primary);
   }
-  :global(body[data-theme-folder="theme-05"] .site-footer) {
+  :global(body[data-header-variant="studio-pure"] .site-header) {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    border-bottom: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  :global(body[data-footer-variant="marketplace-grid"] .site-footer) {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  :global(body[data-footer-variant="boutique-light"] .site-footer) {
+    background: var(--clr-surface);
+    border-top: var(--border-w-strong, 2px) solid var(--clr-ink);
+  }
+  :global(body[data-footer-variant="dtc-dark"] .site-footer) {
     background: var(--clr-ink);
     color: var(--clr-bg);
   }
-  :global(body[data-theme-folder="theme-05"] .site-footer a) {
+  :global(body[data-footer-variant="dtc-dark"] .site-footer a) {
     color: var(--clr-bg);
+  }
+  :global(body[data-footer-variant="studio-quiet"] .site-footer) {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
   }
 </style>

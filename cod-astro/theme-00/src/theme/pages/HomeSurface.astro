@@ -31,6 +31,7 @@ import {
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
+import { resolveThemeRegistryEntry } from "@/theme/registry/theme-registry";
 
 interface Props {
   /** The document to render: what the store saved (`null` when absent), or a preview's draft. */
@@ -59,13 +60,14 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
   abTemplate: abAssignment?.template,
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
-const isArcoHandbags = twentyOneTheme?.folder === "theme-30";
-const isCottonEssentials = twentyOneTheme?.folder === "theme-31";
+const registryEntry = resolveThemeRegistryEntry(twentyOneTheme?.folder);
+const isArcoHandbags = registryEntry.archetype === "arco-handbags";
+const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const distinctThemeFolder =
-  twentyOneTheme?.folder === "theme-29" ||
-  twentyOneTheme?.folder === "theme-04" ||
-  twentyOneTheme?.folder === "theme-05"
-    ? twentyOneTheme.folder
+  registryEntry.archetype === "etsy-marketplace" ||
+  registryEntry.archetype === "cosmos-boutique" ||
+  registryEntry.archetype === "dropso-dtc"
+    ? (registryEntry.folder as "theme-29" | "theme-04" | "theme-05")
     : null;
 const resolvedMotionTemplate = resolveMotionTemplateKey({
   url: Astro.url,
@@ -73,7 +75,8 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
   effectiveTemplate,
 });
 const useRalphLaurenEditorial =
-  !isArcoHandbags && !isCottonEssentials && !distinctThemeFolder && !resolvedMotionTemplate;
+  registryEntry.archetype === "editorial-minimal" ||
+  (!isArcoHandbags && !isCottonEssentials && !distinctThemeFolder && !resolvedMotionTemplate);
 const catalogProducts =
   isArcoHandbags || isCottonEssentials || resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
     ? await loadCatalogProductsForMotion(client, reads, 24)
