@@ -1423,6 +1423,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   "etsy-marketplace": "general",
   "arco-handbags": "handbags-pedestal",
   arco_handbags: "handbags-pedestal",
+  "cotton-essentials": "maison-bento",
+  cotton_essentials: "maison-bento",
   etsy_marketplace: "general",
   "cosmos-footwear": "cosmos-footwear",
   cosmos_footwear: "cosmos-footwear",

@@ -521,6 +521,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "elan-botanical" || value === "elan_botanical") return "brume_skincare";
   if (value === "etsy-marketplace" || value === "etsy_marketplace") return "cosmos_boutique";
   if (value === "arco-handbags" || value === "arco_handbags") return "handbags_pedestal";
+  if (value === "cotton-essentials" || value === "cotton_essentials") return "forme_hoodies";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";

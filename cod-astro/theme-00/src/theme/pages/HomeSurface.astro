@@ -16,6 +16,7 @@ import StorefrontShowcaseSections from "@/theme/components/home/StorefrontShowca
 import DistinctThemeShowcase from "@/theme/components/home/DistinctThemeShowcase.astro";
 import RalphLaurenEditorialHome from "@/theme/components/home/RalphLaurenEditorialHome.astro";
 import ArcoHandbagsShowcase from "@/theme/components/home/ArcoHandbagsShowcase.astro";
+import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import { getProductListView, storefrontPath, type ProductList } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
 import { homeCatalog } from "@/theme/catalog/families/home";
@@ -59,6 +60,7 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const isArcoHandbags = twentyOneTheme?.folder === "theme-30";
+const isCottonEssentials = twentyOneTheme?.folder === "theme-31";
 const distinctThemeFolder =
   twentyOneTheme?.folder === "theme-29" ||
   twentyOneTheme?.folder === "theme-04" ||
@@ -71,9 +73,9 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
   effectiveTemplate,
 });
 const useRalphLaurenEditorial =
-  !isArcoHandbags && !distinctThemeFolder && !resolvedMotionTemplate;
+  !isArcoHandbags && !isCottonEssentials && !distinctThemeFolder && !resolvedMotionTemplate;
 const catalogProducts =
-  isArcoHandbags || resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
+  isArcoHandbags || isCottonEssentials || resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
     ? await loadCatalogProductsForMotion(client, reads, 24)
     : [];
 const primaryProduct =
@@ -117,7 +119,25 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout>
-  {isArcoHandbags ? (
+  {isCottonEssentials ? (
+    <CottonEssentialsShowcase
+      content={content}
+      currency={config.currencySymbol}
+      catalogHref={href(storefrontPath("catalog"))}
+      exchangeHref={href("/exchange")}
+      storeName={config.name}
+      isRTL={isRTL}
+      products={showcaseProducts.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        comparePrice: item.comparePrice,
+        image: item.image,
+        href: item.href,
+        categoryName: item.categoryName,
+      }))}
+    />
+  ) : isArcoHandbags ? (
     <ArcoHandbagsShowcase
       content={content}
       currency={config.currencySymbol}
@@ -203,7 +223,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isArcoHandbags && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isCottonEssentials && !isArcoHandbags && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}
@@ -214,7 +234,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       catalogHref={href(storefrontPath("catalog"))}
     />
   )}
-  {!isArcoHandbags && !distinctThemeFolder && !useRalphLaurenEditorial && (preview || Boolean(document)) && resolvedMotionTemplate && (
+  {!isCottonEssentials && !isArcoHandbags && !distinctThemeFolder && !useRalphLaurenEditorial && (preview || Boolean(document)) && resolvedMotionTemplate && (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
   {nichePreset.key === "perfume" && (

@@ -1,0 +1,420 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface CottonItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: CottonItem[];
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+const activeProducts = products.slice(0, 8);
+const firstItem = activeProducts[0] ?? null;
+const totalCount = String(Math.max(activeProducts.length, 1)).padStart(2, "0");
+---
+
+<section
+  class="cot-stage"
+  data-theme-architecture="cotton-essentials"
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="page-wrap cot-grid">
+    <div class="cot-info">
+      <span class="cot-kicker" data-cot-kicker>{firstItem?.categoryName ?? storeName}</span>
+      <h1 class="cot-title" data-cot-title>{firstItem ? firstItem.name : content.heroTitle}</h1>
+      <p class="cot-desc">{content.heroSubtitle}</p>
+      {firstItem && (
+        <p class="cot-price" data-cot-price data-currency={displayCurrency} dir="ltr">
+          {firstItem.price} {displayCurrency}
+        </p>
+      )}
+      <details class="cot-details">
+        <summary class="cot-details-trigger">{content.featuredSub}</summary>
+        <p class="cot-desc">{content.exchangeCardPolicyNote}</p>
+      </details>
+    </div>
+
+    <div class="cot-center" data-cot-viewer>
+      {activeProducts.length > 0 ? (
+        <div class="cot-canvas">
+          {activeProducts.map((item, idx) => (
+            <img
+              src={item.image}
+              alt={item.name}
+              class:list={["cot-garment", idx === 0 && "is-active"]}
+              data-cot-slide={idx}
+              data-name={item.name}
+              data-price={item.price}
+              data-href={item.href}
+              data-kicker={item.categoryName ?? storeName}
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="cot-canvas cot-empty">
+          <p class="cot-desc">{content.featuredSub}</p>
+        </div>
+      )}
+    </div>
+
+    <div class="cot-buy">
+      <div class="cot-swatches" role="group" aria-label={content.featuredSection}>
+        <button type="button" class="cot-swatch is-active" data-cot-swatch="0" aria-label={content.feature1Title}>
+          <span class="cot-swatch-dot is-ink"></span>
+        </button>
+        <button type="button" class="cot-swatch" data-cot-swatch="1" aria-label={content.feature2Title}>
+          <span class="cot-swatch-dot is-ash"></span>
+        </button>
+        <button type="button" class="cot-swatch" data-cot-swatch="2" aria-label={content.feature3Title}>
+          <span class="cot-swatch-dot is-chalk"></span>
+        </button>
+      </div>
+
+      <p class="cot-stock">{content.trust1Title}</p>
+
+      <a
+        href={firstItem ? firstItem.href : catalogHref}
+        class="cot-cta-primary"
+        data-cot-cta
+      >
+        {content.heroCtaPrimary}
+      </a>
+
+      <a href={exchangeHref} class="cot-secondary-link">{content.exchangeCardCta}</a>
+    </div>
+  </div>
+
+  <div class="page-wrap cot-bar">
+    <div class="cot-nav-controls">
+      <button type="button" class="cot-arrow" data-cot-prev aria-label={content.editorialPrevAria}>
+        <Icon name={isRTL ? "heroicons:chevron-right" : "heroicons:chevron-left"} aria-hidden="true" />
+      </button>
+      <span class="cot-counter" dir="ltr">
+        <span data-cot-index>01</span> / {totalCount}
+      </span>
+      <button type="button" class="cot-arrow" data-cot-next aria-label={content.editorialNextAria}>
+        <Icon name={isRTL ? "heroicons:chevron-left" : "heroicons:chevron-right"} aria-hidden="true" />
+      </button>
+    </div>
+
+    {activeProducts.length > 1 && (
+      <div class="cot-thumbs" role="tablist" aria-label={content.allProductsSection}>
+        {activeProducts.map((item, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-label={item.name}
+            class:list={["cot-thumb", idx === 0 && "is-active"]}
+            data-cot-thumb={idx}
+          >
+            {item.image && <img src={item.image} alt="" class="cot-thumb-img" loading="lazy" />}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  function initCottonStage() {
+    document.querySelectorAll<HTMLElement>("[data-theme-architecture='cotton-essentials']").forEach((root) => {
+      if (root.dataset.cotReady === "1") return;
+      root.dataset.cotReady = "1";
+
+      const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-cot-slide]"));
+      const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cot-thumb]"));
+      const swatches = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cot-swatch]"));
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-cot-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-cot-next]");
+      const titleEl = root.querySelector<HTMLElement>("[data-cot-title]");
+      const kickerEl = root.querySelector<HTMLElement>("[data-cot-kicker]");
+      const priceEl = root.querySelector<HTMLElement>("[data-cot-price]");
+      const ctaEl = root.querySelector<HTMLAnchorElement>("[data-cot-cta]");
+      const indexEl = root.querySelector<HTMLElement>("[data-cot-index]");
+
+      if (slides.length === 0) return;
+
+      let active = 0;
+      const show = (nextIndex: number) => {
+        active = (nextIndex + slides.length) % slides.length;
+        const current = slides[active];
+        slides.forEach((img, i) => img.classList.toggle("is-active", i === active));
+        thumbs.forEach((btn, i) => {
+          btn.classList.toggle("is-active", i === active);
+          btn.setAttribute("aria-selected", i === active ? "true" : "false");
+        });
+        if (current) {
+          if (titleEl && current.dataset.name) titleEl.textContent = current.dataset.name;
+          if (kickerEl && current.dataset.kicker) kickerEl.textContent = current.dataset.kicker;
+          if (priceEl && current.dataset.price) {
+            const cur = priceEl.dataset.currency || "DZD";
+            priceEl.textContent = [current.dataset.price, cur].join(" ");
+          }
+          if (ctaEl && current.dataset.href) ctaEl.href = current.dataset.href;
+        }
+        if (indexEl) indexEl.textContent = String(active + 1).padStart(2, "0");
+      };
+
+      prevBtn?.addEventListener("click", () => show(active - 1));
+      nextBtn?.addEventListener("click", () => show(active + 1));
+      thumbs.forEach((btn, i) => btn.addEventListener("click", () => show(i)));
+      swatches.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          swatches.forEach((s, idx) => s.classList.toggle("is-active", idx === i));
+          show(i % slides.length);
+        });
+      });
+
+      let startX = 0;
+      const viewer = root.querySelector<HTMLElement>("[data-cot-viewer]");
+      viewer?.addEventListener("touchstart", (ev) => { startX = ev.changedTouches[0]?.clientX ?? 0; }, { passive: true });
+      viewer?.addEventListener("touchend", (ev) => {
+        const delta = (ev.changedTouches[0]?.clientX ?? 0) - startX;
+        if (Math.abs(delta) < 36) return;
+        const isRtl = root.getAttribute("dir") === "rtl";
+        show(delta < 0 ? (isRtl ? active - 1 : active + 1) : (isRtl ? active + 1 : active - 1));
+      }, { passive: true });
+    });
+  }
+
+  initCottonStage();
+  document.addEventListener("astro:page-load", initCottonStage);
+</script>
+
+<style>
+  .cot-stage {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    overflow-x: clip;
+  }
+  .cot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    min-height: 74svh;
+  }
+  .cot-info,
+  .cot-buy {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: start;
+  }
+  .cot-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  :global([dir="rtl"]) .cot-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .cot-title {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .cot-desc {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.6;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    max-width: 30ch;
+  }
+  .cot-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 600;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .cot-details-trigger {
+    cursor: pointer;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-ink, var(--clr-ink));
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+  .cot-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio-portrait, 4 / 5);
+    max-height: 36rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--theme-stage-bg, var(--clr-bg));
+  }
+  .cot-garment {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .cot-garment.is-active {
+    opacity: 1;
+  }
+  .cot-empty {
+    text-align: center;
+  }
+  .cot-swatches {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+  .cot-swatch {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .cot-swatch.is-active {
+    border-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .cot-swatch-dot {
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .cot-swatch-dot.is-ink { background: var(--cotton-swatch-ink, var(--clr-ink)); }
+  .cot-swatch-dot.is-ash { background: var(--cotton-swatch-ash, var(--clr-muted)); }
+  .cot-swatch-dot.is-chalk { background: var(--cotton-swatch-chalk, var(--clr-surface)); }
+  .cot-stock {
+    margin: 0;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  .cot-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    width: 100%;
+    padding-inline: var(--space-6, 1.5rem);
+    border-radius: var(--theme-stage-radius, 0px);
+    background: var(--theme-stage-cta, var(--clr-ink));
+    color: var(--theme-stage-cta-ink, var(--clr-bg));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .cot-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-ink, var(--clr-ink));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4, 1rem);
+    padding-block: var(--space-4, 1rem);
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .cot-nav-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .cot-arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .cot-arrow :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .cot-counter {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  .cot-thumbs {
+    display: flex;
+    gap: var(--space-2, 0.5rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cot-thumbs::-webkit-scrollbar { display: none; }
+  .cot-thumb {
+    width: 3rem;
+    height: 3.5rem;
+    flex: none;
+    padding: var(--space-1, 0.25rem);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    cursor: pointer;
+  }
+  .cot-thumb.is-active {
+    border-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .cot-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  @media (min-width: 900px) {
+    .cot-grid {
+      grid-template-columns: minmax(0, 0.26fr) minmax(0, 0.48fr) minmax(0, 0.26fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cot-garment { transition: none; }
+  }
+</style>
