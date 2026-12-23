@@ -1,0 +1,449 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface ArcoItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: ArcoItem[];
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+const heroItem = products[0] ?? null;
+
+const stageImages = products
+  .filter((p) => Boolean(p.image))
+  .slice(0, 5)
+  .map((p) => ({ url: p.image, alt: p.name }));
+
+const explorationTabs = [
+  { key: "exterior", label: content.featuredSection },
+  { key: "interior", label: content.categoriesSection },
+  { key: "capacity", label: content.howStep1Title },
+  { key: "materials", label: content.feature1Title },
+  { key: "construction", label: content.howStep2Title },
+].slice(0, Math.max(stageImages.length, 1));
+---
+
+<section
+  class="arco-stage"
+  data-theme-architecture="arco-handbags"
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="page-wrap arco-shell">
+    <aside class="arco-panel">
+      <span class="arco-kicker">{storeName}</span>
+      <h1 class="arco-title">{heroItem ? heroItem.name : content.heroTitle}</h1>
+      <p class="arco-sub">{content.heroSubtitle}</p>
+
+      {heroItem && (
+        <p class="arco-price" dir="ltr">{heroItem.price} {displayCurrency}</p>
+      )}
+
+      <div class="arco-swatches" role="group" aria-label={content.featuredSection}>
+        <button type="button" class="arco-swatch is-active" data-arco-swatch="0" aria-label={content.feature1Title}>
+          <span class="arco-swatch-dot is-caramel"></span>
+        </button>
+        <button type="button" class="arco-swatch" data-arco-swatch="1" aria-label={content.feature2Title}>
+          <span class="arco-swatch-dot is-black"></span>
+        </button>
+        <button type="button" class="arco-swatch" data-arco-swatch="2" aria-label={content.feature3Title}>
+          <span class="arco-swatch-dot is-ivory"></span>
+        </button>
+      </div>
+
+      {explorationTabs.length > 1 && (
+        <nav class="arco-modes" aria-label={content.categoriesSection}>
+          {explorationTabs.map((tab, idx) => (
+            <button
+              type="button"
+              class:list={["arco-mode-btn", idx === 0 && "is-active"]}
+              data-arco-tab={idx}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <div class="arco-actions">
+        <a href={heroItem ? heroItem.href : catalogHref} class="arco-cta-primary">
+          {content.heroCtaPrimary}
+        </a>
+        <a href={exchangeHref} class="arco-cta-link">{content.exchangeCardCta}</a>
+      </div>
+    </aside>
+
+    <div class="arco-viewer" data-arco-viewer>
+      {stageImages.length > 0 ? (
+        <>
+          <div class="arco-canvas">
+            {stageImages.map((img, idx) => (
+              <img
+                src={img.url}
+                alt={img.alt}
+                class:list={["arco-hero-img", idx === 0 && "is-active"]}
+                data-arco-frame={idx}
+                loading={idx === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            ))}
+          </div>
+          {stageImages.length > 1 && (
+            <div class="arco-controls">
+              <button type="button" class="arco-arrow" data-arco-prev aria-label={content.editorialPrevAria}>
+                <Icon name={isRTL ? "heroicons:chevron-right" : "heroicons:chevron-left"} aria-hidden="true" />
+              </button>
+              <button type="button" class="arco-arrow" data-arco-next aria-label={content.editorialNextAria}>
+                <Icon name={isRTL ? "heroicons:chevron-left" : "heroicons:chevron-right"} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </>
+      ) : (
+        <div class="arco-empty-stage">
+          <p class="arco-sub">{content.featuredSub}</p>
+        </div>
+      )}
+    </div>
+  </div>
+
+  {products.length > 1 && (
+    <section class="page-wrap arco-collection" aria-label={content.allProductsSection}>
+      <div class="arco-collection-head">
+        <h2 class="arco-section-title">{content.newArrivalsSection}</h2>
+        <a href={catalogHref} class="arco-cta-link">{content.viewAllCta}</a>
+      </div>
+      <div class="arco-grid">
+        {products.slice(0, 8).map((item) => (
+          <a href={item.href} class="arco-card">
+            <div class="arco-card-media">
+              {item.image && <img src={item.image} alt={item.name} class="arco-card-img" loading="lazy" />}
+            </div>
+            <h3 class="arco-card-title">{item.name}</h3>
+            <p class="arco-card-price" dir="ltr">{item.price} {displayCurrency}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</section>
+
+<script>
+  function initArcoStage() {
+    document.querySelectorAll<HTMLElement>("[data-theme-architecture='arco-handbags']").forEach((root) => {
+      if (root.dataset.arcoReady === "1") return;
+      root.dataset.arcoReady = "1";
+
+      const frames = Array.from(root.querySelectorAll<HTMLImageElement>("[data-arco-frame]"));
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-arco-tab]"));
+      const swatches = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-arco-swatch]"));
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-arco-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-arco-next]");
+      if (frames.length === 0) return;
+
+      let active = 0;
+      const show = (nextIndex: number) => {
+        active = (nextIndex + frames.length) % frames.length;
+        frames.forEach((img, i) => img.classList.toggle("is-active", i === active));
+        tabs.forEach((btn, i) => btn.classList.toggle("is-active", i === active));
+      };
+
+      tabs.forEach((btn, i) => btn.addEventListener("click", () => show(i)));
+      swatches.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          swatches.forEach((s, idx) => s.classList.toggle("is-active", idx === i));
+          show(i);
+        });
+      });
+      prevBtn?.addEventListener("click", () => show(active - 1));
+      nextBtn?.addEventListener("click", () => show(active + 1));
+
+      let startX = 0;
+      const viewer = root.querySelector<HTMLElement>("[data-arco-viewer]");
+      viewer?.addEventListener("touchstart", (ev) => { startX = ev.changedTouches[0]?.clientX ?? 0; }, { passive: true });
+      viewer?.addEventListener("touchend", (ev) => {
+        const delta = (ev.changedTouches[0]?.clientX ?? 0) - startX;
+        if (Math.abs(delta) < 36) return;
+        const isRtl = root.getAttribute("dir") === "rtl";
+        show(delta < 0 ? (isRtl ? active - 1 : active + 1) : (isRtl ? active + 1 : active - 1));
+      }, { passive: true });
+    });
+  }
+
+  initArcoStage();
+  document.addEventListener("astro:page-load", initArcoStage);
+</script>
+
+<style>
+  .arco-stage {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    overflow-x: clip;
+  }
+  .arco-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    min-height: 76svh;
+  }
+  .arco-panel {
+    display: grid;
+    gap: var(--space-4, 1rem);
+    justify-items: start;
+  }
+  .arco-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  :global([dir="rtl"]) .arco-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .arco-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .arco-sub {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.6;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    max-width: 34ch;
+  }
+  .arco-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 600;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .arco-swatches {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .arco-swatch {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: var(--space-1, 0.25rem);
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arco-swatch.is-active {
+    border-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .arco-swatch-dot {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .arco-swatch-dot.is-caramel { background: var(--arco-swatch-caramel, var(--clr-accent)); }
+  .arco-swatch-dot.is-black { background: var(--arco-swatch-black, var(--clr-ink)); }
+  .arco-swatch-dot.is-ivory { background: var(--arco-swatch-ivory, var(--clr-surface)); }
+  .arco-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2, 0.5rem);
+  }
+  .arco-mode-btn {
+    min-height: 2.75rem;
+    padding-inline: var(--space-3, 0.75rem);
+    border: 0;
+    border-bottom: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .arco-mode-btn.is-active {
+    color: var(--theme-stage-ink, var(--clr-ink));
+    border-bottom-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .arco-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4, 1rem);
+  }
+  .arco-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-6, 1.5rem);
+    border-radius: var(--theme-stage-radius, 0px);
+    background: var(--theme-stage-cta, var(--clr-ink));
+    color: var(--theme-stage-cta-ink, var(--clr-bg));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .arco-cta-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    font-size: var(--text-xs, 0.75rem);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .arco-viewer {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: center;
+  }
+  .arco-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    max-height: 36rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--theme-stage-bg, var(--clr-bg));
+  }
+  .arco-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .arco-hero-img.is-active {
+    opacity: 1;
+  }
+  .arco-controls {
+    display: flex;
+    gap: var(--space-3, 0.75rem);
+  }
+  .arco-arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .arco-arrow :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .arco-empty-stage {
+    min-height: 16rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .arco-collection {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    display: grid;
+    gap: var(--space-5, 1.25rem);
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .arco-collection-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3, 0.75rem);
+  }
+  .arco-section-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-xl, 1.25rem);
+    font-weight: 500;
+  }
+  .arco-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4, 1rem);
+  }
+  .arco-card {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    color: var(--theme-stage-ink, var(--clr-ink));
+    text-decoration: none;
+  }
+  .arco-card-media {
+    aspect-ratio: var(--ratio-portrait, 4 / 5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--theme-stage-bg, var(--clr-bg));
+  }
+  .arco-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .arco-card-title {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 500;
+  }
+  .arco-card-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  @media (min-width: 900px) {
+    .arco-shell {
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    }
+    .arco-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arco-hero-img { transition: none; }
+  }
+</style>

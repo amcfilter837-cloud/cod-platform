@@ -1,0 +1,35 @@
+[data-theme-folder="theme-30"],
+[data-template="arco-handbags"] {
+  --arco-bg: #FFFFFF;
+  --arco-surface: #FFFFFF;
+  --arco-ink: #111111;
+  --arco-muted: #767676;
+  --arco-border: #E5E5E5;
+  --arco-swatch-caramel: #A66E38;
+  --arco-swatch-black: #111111;
+  --arco-swatch-ivory: #F5F2EB;
+
+  --theme-stage-bg: var(--arco-bg);
+  --theme-stage-surface: var(--arco-surface);
+  --theme-stage-border: var(--arco-border);
+  --theme-stage-ink: var(--arco-ink);
+  --theme-stage-muted: var(--arco-muted);
+  --theme-stage-accent: var(--arco-ink);
+  --theme-stage-cta: var(--arco-ink);
+  --theme-stage-cta-ink: var(--arco-bg);
+  --theme-stage-radius: 0px;
+  --theme-stage-radius-pill: 9999px;
+  --theme-stage-touch-min: 44px;
+}
+
+[data-theme-folder="theme-30"] .site-header,
+[data-template="arco-handbags"] .site-header {
+  background-color: var(--arco-bg);
+  border-bottom: 1px solid var(--arco-border);
+}
+
+[data-theme-folder="theme-30"] img,
+[data-template="arco-handbags"] img {
+  object-fit: contain;
+  object-position: center;
+}
