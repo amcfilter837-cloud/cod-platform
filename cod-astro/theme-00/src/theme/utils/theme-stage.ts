@@ -178,6 +178,7 @@ const THEME_LAYOUT_ALIASES: Record<string, ThemeLayoutKey> = {
   "arco-handbags": "handbags-pedestal",
   "cotton-essentials": "maison-bento",
   "aurel-jewelry": "solene-3d-ring",
+  "velle-handbags": "handbags-pedestal",
   soie_bento: "sole-bento",
   auto_motion: "auto_motion",
   "auto-motion": "auto_motion",

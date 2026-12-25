@@ -1,0 +1,406 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface VelleItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: VelleItem[];
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+const items = products.slice(0, 8);
+const heroItem = items[0] ?? null;
+const totalCount = String(Math.max(items.length, 1)).padStart(2, "0");
+---
+
+<section
+  class="velle-stage"
+  data-theme-architecture="velle-handbags"
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="page-wrap velle-grid">
+    <div class="velle-info">
+      <span class="velle-kicker" data-velle-kicker>{heroItem?.categoryName ?? storeName}</span>
+      <h1 class="velle-title" data-velle-title>{heroItem ? heroItem.name : content.heroTitle}</h1>
+      <p class="velle-desc">{content.heroSubtitle}</p>
+      {heroItem && (
+        <p class="velle-price" data-velle-price data-currency={displayCurrency} dir="ltr">
+          {heroItem.price} {displayCurrency}
+        </p>
+      )}
+
+      <div class="velle-swatches" role="group" aria-label={content.featuredSection}>
+        <button type="button" class="velle-swatch is-active" data-velle-swatch="0" aria-label={content.feature1Title}>
+          <span class="velle-dot is-espresso"></span>
+        </button>
+        <button type="button" class="velle-swatch" data-velle-swatch="1" aria-label={content.feature2Title}>
+          <span class="velle-dot is-cognac"></span>
+        </button>
+        <button type="button" class="velle-swatch" data-velle-swatch="2" aria-label={content.feature3Title}>
+          <span class="velle-dot is-onyx"></span>
+        </button>
+      </div>
+
+      <a
+        href={heroItem ? heroItem.href : catalogHref}
+        class="velle-cta"
+        data-velle-cta
+      >
+        {content.heroCtaPrimary}
+      </a>
+
+      <p class="velle-delivery">{content.trust1Title}</p>
+
+      <details class="velle-details">
+        <summary class="velle-details-trigger">{content.featuredSub}</summary>
+        <p class="velle-desc">{content.exchangeCardPolicyNote}</p>
+      </details>
+    </div>
+
+    <div class="velle-center" data-velle-viewer>
+      {items.length > 0 ? (
+        <div class="velle-canvas">
+          {items.map((item, idx) => (
+            <img
+              src={item.image}
+              alt={item.name}
+              class:list={["velle-img", idx === 0 && "is-active"]}
+              data-velle-slide={idx}
+              data-name={item.name}
+              data-price={item.price}
+              data-href={item.href}
+              data-kicker={item.categoryName ?? storeName}
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="velle-canvas velle-empty">
+          <p class="velle-desc">{content.featuredSub}</p>
+        </div>
+      )}
+    </div>
+
+    {items.length > 1 && (
+      <aside class="velle-rail" aria-label={content.allProductsSection}>
+        {items.map((item, idx) => (
+          <button
+            type="button"
+            class:list={["velle-thumb", idx === 0 && "is-active"]}
+            data-velle-thumb={idx}
+            aria-label={item.name}
+          >
+            {item.image && <img src={item.image} alt="" class="velle-thumb-img" loading="lazy" />}
+          </button>
+        ))}
+      </aside>
+    )}
+  </div>
+
+  <div class="page-wrap velle-bottom">
+    <a href={catalogHref} class="velle-link">{content.viewAllCta}</a>
+
+    <div class="velle-nav">
+      <button type="button" class="velle-arrow" data-velle-prev aria-label={content.editorialPrevAria}>
+        <Icon name={isRTL ? "heroicons:chevron-right" : "heroicons:chevron-left"} aria-hidden="true" />
+      </button>
+      <span class="velle-counter" dir="ltr">
+        <span data-velle-index>01</span> — {totalCount}
+      </span>
+      <button type="button" class="velle-arrow" data-velle-next aria-label={content.editorialNextAria}>
+        <Icon name={isRTL ? "heroicons:chevron-left" : "heroicons:chevron-right"} aria-hidden="true" />
+      </button>
+    </div>
+
+    <a href={exchangeHref} class="velle-link">{content.exchangeCardCta}</a>
+  </div>
+</section>
+
+<script>
+  function initVelleStage() {
+    document.querySelectorAll<HTMLElement>("[data-theme-architecture='velle-handbags']").forEach((root) => {
+      if (root.dataset.velleReady === "1") return;
+      root.dataset.velleReady = "1";
+
+      const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-velle-slide]"));
+      const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-velle-thumb]"));
+      const swatches = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-velle-swatch]"));
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-velle-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-velle-next]");
+      const titleEl = root.querySelector<HTMLElement>("[data-velle-title]");
+      const kickerEl = root.querySelector<HTMLElement>("[data-velle-kicker]");
+      const priceEl = root.querySelector<HTMLElement>("[data-velle-price]");
+      const ctaEl = root.querySelector<HTMLAnchorElement>("[data-velle-cta]");
+      const indexEl = root.querySelector<HTMLElement>("[data-velle-index]");
+
+      if (slides.length === 0) return;
+
+      let active = 0;
+      const show = (nextIndex: number) => {
+        active = (nextIndex + slides.length) % slides.length;
+        const current = slides[active];
+        slides.forEach((img, i) => img.classList.toggle("is-active", i === active));
+        thumbs.forEach((btn, i) => btn.classList.toggle("is-active", i === active));
+        if (current) {
+          if (titleEl && current.dataset.name) titleEl.textContent = current.dataset.name;
+          if (kickerEl && current.dataset.kicker) kickerEl.textContent = current.dataset.kicker;
+          if (priceEl && current.dataset.price) {
+            const cur = priceEl.dataset.currency || "DZD";
+            priceEl.textContent = [current.dataset.price, cur].join(" ");
+          }
+          if (ctaEl && current.dataset.href) ctaEl.href = current.dataset.href;
+        }
+        if (indexEl) indexEl.textContent = String(active + 1).padStart(2, "0");
+      };
+
+      prevBtn?.addEventListener("click", () => show(active - 1));
+      nextBtn?.addEventListener("click", () => show(active + 1));
+      thumbs.forEach((btn, i) => btn.addEventListener("click", () => show(i)));
+      swatches.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          swatches.forEach((s, idx) => s.classList.toggle("is-active", idx === i));
+          show(i % slides.length);
+        });
+      });
+
+      let startX = 0;
+      const viewer = root.querySelector<HTMLElement>("[data-velle-viewer]");
+      viewer?.addEventListener("touchstart", (ev) => { startX = ev.changedTouches[0]?.clientX ?? 0; }, { passive: true });
+      viewer?.addEventListener("touchend", (ev) => {
+        const delta = (ev.changedTouches[0]?.clientX ?? 0) - startX;
+        if (Math.abs(delta) < 36) return;
+        const isRtl = root.getAttribute("dir") === "rtl";
+        show(delta < 0 ? (isRtl ? active - 1 : active + 1) : (isRtl ? active + 1 : active - 1));
+      }, { passive: true });
+    });
+  }
+
+  initVelleStage();
+  document.addEventListener("astro:page-load", initVelleStage);
+</script>
+
+<style>
+  .velle-stage {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    overflow-x: clip;
+  }
+  .velle-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    min-height: 74svh;
+  }
+  .velle-info {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: start;
+  }
+  .velle-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  :global([dir="rtl"]) .velle-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .velle-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  :global([dir="rtl"]) .velle-title {
+    font-style: normal;
+  }
+  .velle-desc,
+  .velle-delivery {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.6;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    max-width: 32ch;
+  }
+  .velle-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 600;
+  }
+  .velle-swatches {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+  .velle-swatch {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .velle-swatch.is-active { border-color: var(--theme-stage-ink, var(--clr-ink)); }
+  .velle-dot {
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .velle-dot.is-espresso { background: var(--velle-espresso, var(--clr-ink)); }
+  .velle-dot.is-cognac { background: var(--velle-cognac, var(--clr-accent)); }
+  .velle-dot.is-onyx { background: var(--velle-onyx, var(--clr-ink)); }
+  .velle-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: var(--space-6, 1.5rem);
+    border-radius: var(--theme-stage-radius, 0px);
+    background: var(--theme-stage-cta, var(--clr-ink));
+    color: var(--theme-stage-cta-ink, var(--clr-bg));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .velle-details-trigger {
+    cursor: pointer;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .velle-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    max-height: 36rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--theme-stage-bg, var(--clr-bg));
+  }
+  .velle-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .velle-img.is-active { opacity: 1; }
+  .velle-empty { text-align: center; }
+  .velle-rail {
+    display: flex;
+    gap: var(--space-2, 0.5rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .velle-rail::-webkit-scrollbar { display: none; }
+  .velle-thumb {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+    padding: var(--space-1, 0.25rem);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    cursor: pointer;
+  }
+  .velle-thumb.is-active { border-color: var(--theme-stage-ink, var(--clr-ink)); }
+  .velle-thumb-img { width: 100%; height: 100%; object-fit: contain; }
+  .velle-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3, 0.75rem);
+    padding-block: var(--space-4, 1rem);
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .velle-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-ink, var(--clr-ink));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .velle-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .velle-arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .velle-arrow :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .velle-counter {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  @media (min-width: 900px) {
+    .velle-grid {
+      grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.6fr) auto;
+    }
+    .velle-rail {
+      flex-direction: column;
+      max-height: 30rem;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .velle-img { transition: none; }
+  }
+</style>

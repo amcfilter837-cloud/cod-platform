@@ -5,6 +5,7 @@ export type ThemeArchetype =
   | "arco-handbags"
   | "cotton-essentials"
   | "aurel-jewelry"
+  | "velle-handbags"
   | "cosmos-boutique"
   | "dropso-dtc"
   | "motion-showcase";
@@ -71,6 +72,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-30": { folder: "theme-30", archetype: "arco-handbags", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-31": { folder: "theme-31", archetype: "cotton-essentials", headerVariant: "studio-pure", footerVariant: "minimal-links" },
   "theme-32": { folder: "theme-32", archetype: "aurel-jewelry", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-33": { folder: "theme-33", archetype: "velle-handbags", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
 };
 
 export function resolveThemeRegistryEntry(folder?: string | null): ThemeRegistryEntry {

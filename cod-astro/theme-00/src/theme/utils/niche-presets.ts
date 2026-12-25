@@ -1383,6 +1383,8 @@ export const NICHE_ALIAS_MAP: Record<string, NichePresetKey> = {
   cotton_essentials: "maison-bento",
   "aurel-jewelry": "watches",
   aurel_jewelry: "watches",
+  "velle-handbags": "handbags-pedestal",
+  velle_handbags: "handbags-pedestal",
   etsy_marketplace: "general",
   editorial: "general",
   editorial_general: "general",
