@@ -219,8 +219,8 @@ const viewTabs = [
     });
   }
 
-  initAurelStage();
-  document.addEventListener("astro:page-load", initAurelStage);
+  import { onEachPage } from "@wocart/theme/lifecycle";
+  onEachPage(initAurelStage);
 </script>
 
 <style>

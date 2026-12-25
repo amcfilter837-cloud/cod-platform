@@ -195,8 +195,8 @@ const explorationTabs = [
     });
   }
 
-  initArcoStage();
-  document.addEventListener("astro:page-load", initArcoStage);
+  import { onEachPage } from "@wocart/theme/lifecycle";
+  onEachPage(initArcoStage);
 </script>
 
 <style>

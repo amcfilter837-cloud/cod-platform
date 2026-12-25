@@ -249,8 +249,8 @@ const totalCount = String(Math.max(activeProducts.length, 1)).padStart(2, "0");
     });
   }
 
-  initCottonStage();
-  document.addEventListener("astro:page-load", initCottonStage);
+  import { onEachPage } from "@wocart/theme/lifecycle";
+  onEachPage(initCottonStage);
 </script>
 
 <style>

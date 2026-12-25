@@ -201,8 +201,8 @@ const totalCount = String(Math.max(items.length, 1)).padStart(2, "0");
     });
   }
 
-  initVelleStage();
-  document.addEventListener("astro:page-load", initVelleStage);
+  import { onEachPage } from "@wocart/theme/lifecycle";
+  onEachPage(initVelleStage);
 </script>
 
 <style>

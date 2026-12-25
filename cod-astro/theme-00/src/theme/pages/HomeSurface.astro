@@ -80,9 +80,18 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
   config,
   effectiveTemplate,
 });
+const hasCustomArchetype =
+  isVelleHandbags ||
+  isAurelJewelry ||
+  isElanBotanical ||
+  isCottonEssentials ||
+  isArcoHandbags ||
+  Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
-  registryEntry.archetype === "editorial-minimal" ||
-  (!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isArcoHandbags && !isCottonEssentials && !distinctThemeFolder && !resolvedMotionTemplate);
+  !preview &&
+  !Boolean(document) &&
+  !hasCustomArchetype &&
+  !resolvedMotionTemplate;
 const catalogProducts =
   isVelleHandbags || isAurelJewelry || isElanBotanical || isArcoHandbags || isCottonEssentials || resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
     ? await loadCatalogProductsForMotion(client, reads, 24)
@@ -297,7 +306,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       catalogHref={href(storefrontPath("catalog"))}
     />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !distinctThemeFolder && !useRalphLaurenEditorial && (preview || Boolean(document)) && resolvedMotionTemplate && (
+  {(preview || Boolean(document)) && (hasCustomArchetype || Boolean(resolvedMotionTemplate)) && (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
   {nichePreset.key === "perfume" && (
