@@ -1,0 +1,35 @@
+[data-theme-folder="theme-32"],
+[data-template="aurel-jewelry"] {
+  --aurel-bg: #FFFFFF;
+  --aurel-surface: #FFFFFF;
+  --aurel-ink: #111111;
+  --aurel-muted: #767676;
+  --aurel-border: #E6E6E6;
+  --aurel-gold: #D4AF37;
+  --aurel-platinum: #D6D8DC;
+  --aurel-rose: #D9A59B;
+
+  --theme-stage-bg: var(--aurel-bg);
+  --theme-stage-surface: var(--aurel-surface);
+  --theme-stage-border: var(--aurel-border);
+  --theme-stage-ink: var(--aurel-ink);
+  --theme-stage-muted: var(--aurel-muted);
+  --theme-stage-accent: var(--aurel-ink);
+  --theme-stage-cta: var(--aurel-ink);
+  --theme-stage-cta-ink: var(--aurel-bg);
+  --theme-stage-radius: 0px;
+  --theme-stage-radius-pill: 9999px;
+  --theme-stage-touch-min: 44px;
+}
+
+[data-theme-folder="theme-32"] .site-header,
+[data-template="aurel-jewelry"] .site-header {
+  background-color: var(--aurel-bg);
+  border-bottom: 1px solid var(--aurel-border);
+}
+
+[data-theme-folder="theme-32"] img,
+[data-template="aurel-jewelry"] img {
+  object-fit: contain;
+  object-position: center;
+}

@@ -247,6 +247,7 @@ export function resolveCategoryShowcaseType(
   if (c.includes("etsy-marketplace") || c.includes("etsy_marketplace")) return "editorial_showcase";
   if (c.includes("arco-handbags") || c.includes("arco_handbags")) return "pedestal_showcase";
   if (c.includes("cotton-essentials") || c.includes("cotton_essentials")) return "editorial_showcase";
+  if (c.includes("aurel-jewelry") || c.includes("aurel_jewelry")) return "pedestal_showcase";
   if (c.includes("streetwear_3d") || c.includes("streetwear-3d") || c.includes("streetwear") || c.includes("ستريت وير")) return "streetwear_3d";
   if (c.includes("luxury_velvet_box")) return "luxury_velvet_box";
   if (

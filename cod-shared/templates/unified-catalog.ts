@@ -789,7 +789,8 @@ export type CatalogThemeId =
   | "elan-botanical"
   | "etsy-marketplace"
   | "arco-handbags"
-  | "cotton-essentials";
+  | "cotton-essentials"
+  | "aurel-jewelry";
 
 export interface UnifiedThemeEntry {
   id: CatalogThemeId;
@@ -833,6 +834,7 @@ export const THEME_FOLDER_BY_ID: Record<CatalogThemeId, string> = {
   "etsy-marketplace": "theme-29",
   "arco-handbags": "theme-30",
   "cotton-essentials": "theme-31",
+  "aurel-jewelry": "theme-32",
 };
 
 export function resolveThemeFolder(id: CatalogThemeId): string {
@@ -866,6 +868,7 @@ export const TWENTY_ONE_THEMES_CATALOG: UnifiedThemeEntry[] = [
   { id: "etsy-marketplace", labelAr: "Etsy Marketplace", labelEn: "Etsy Marketplace", labelFr: "Etsy Marketplace", niche: "general", featured: true },
   { id: "arco-handbags", labelAr: "Arco حقائب اليد", labelEn: "Arco Handbags", labelFr: "Arco Sacs à main", niche: "handbags", featured: true },
   { id: "cotton-essentials", labelAr: "Cotton أزياء أساسية", labelEn: "Cotton Essentials", labelFr: "Cotton Essentiels", niche: "fashion", featured: true },
+  { id: "aurel-jewelry", labelAr: "Aurel مجوهرات فاخرة", labelEn: "Aurel Jewelry", labelFr: "Aurel Joaillerie", niche: "jewelry", featured: true },
   { id: "theme-01", labelAr: "Theme 01", labelEn: "Theme 01", labelFr: "Theme 01", niche: "fashion", featured: false },
   { id: "theme-02", labelAr: "Theme 02", labelEn: "Theme 02", labelFr: "Theme 02", niche: "electronics", featured: false },
   { id: "theme-03", labelAr: "Theme 03", labelEn: "Theme 03", labelFr: "Theme 03", niche: "cosmetics", featured: false },

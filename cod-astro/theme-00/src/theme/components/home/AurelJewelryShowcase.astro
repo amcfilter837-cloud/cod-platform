@@ -1,0 +1,427 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface AurelItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: AurelItem[];
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+const items = products.slice(0, 8);
+const heroItem = items[0] ?? null;
+const viewTabs = [
+  { key: "product", label: content.featuredSection },
+  { key: "angles", label: content.categoriesSection },
+  { key: "craft", label: content.howStep1Title },
+  { key: "detail", label: content.feature1Title },
+].slice(0, Math.max(items.length, 1));
+---
+
+<section
+  class="aurel-stage"
+  data-theme-architecture="aurel-jewelry"
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="page-wrap aurel-grid">
+    <div class="aurel-editorial">
+      <span class="aurel-kicker" data-aurel-kicker>{heroItem?.categoryName ?? storeName}</span>
+      <h1 class="aurel-title" data-aurel-title>{heroItem ? heroItem.name : content.heroTitle}</h1>
+      <p class="aurel-desc">{content.heroSubtitle}</p>
+      <a href={catalogHref} class="aurel-text-link">{content.viewAllCta}</a>
+    </div>
+
+    <div class="aurel-viewer" data-aurel-viewer>
+      {items.length > 0 ? (
+        <div class="aurel-canvas">
+          {items.map((item, idx) => (
+            <img
+              src={item.image}
+              alt={item.name}
+              class:list={["aurel-img", idx === 0 && "is-active"]}
+              data-aurel-slide={idx}
+              data-name={item.name}
+              data-price={item.price}
+              data-href={item.href}
+              data-kicker={item.categoryName ?? storeName}
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="aurel-canvas aurel-empty">
+          <p class="aurel-desc">{content.featuredSub}</p>
+        </div>
+      )}
+    </div>
+
+    <aside class="aurel-configurator">
+      <div class="aurel-metals" role="group" aria-label={content.featuredSection}>
+        <button type="button" class="aurel-swatch is-active" data-aurel-swatch="0" aria-label={content.feature1Title}>
+          <span class="aurel-dot is-gold"></span>
+        </button>
+        <button type="button" class="aurel-swatch" data-aurel-swatch="1" aria-label={content.feature2Title}>
+          <span class="aurel-dot is-platinum"></span>
+        </button>
+        <button type="button" class="aurel-swatch" data-aurel-swatch="2" aria-label={content.feature3Title}>
+          <span class="aurel-dot is-rose"></span>
+        </button>
+      </div>
+
+      {heroItem && (
+        <p class="aurel-price" data-aurel-price data-currency={displayCurrency} dir="ltr">
+          {heroItem.price} {displayCurrency}
+        </p>
+      )}
+
+      <p class="aurel-meta">{content.trust1Title}</p>
+
+      <a
+        href={heroItem ? heroItem.href : catalogHref}
+        class="aurel-cta"
+        data-aurel-cta
+      >
+        {content.heroCtaPrimary}
+      </a>
+
+      <a href={exchangeHref} class="aurel-text-link">{content.exchangeCardCta}</a>
+    </aside>
+  </div>
+
+  <div class="page-wrap aurel-bottom">
+    {viewTabs.length > 1 && (
+      <div class="aurel-tabs" role="tablist" aria-label={content.categoriesSection}>
+        {viewTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["aurel-tab", idx === 0 && "is-active"]}
+            data-aurel-tab={idx}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    )}
+
+    {items.length > 1 && (
+      <div class="aurel-strip">
+        <button type="button" class="aurel-arrow" data-aurel-prev aria-label={content.editorialPrevAria}>
+          <Icon name={isRTL ? "heroicons:chevron-right" : "heroicons:chevron-left"} aria-hidden="true" />
+        </button>
+        <div class="aurel-thumbs">
+          {items.map((item, idx) => (
+            <button
+              type="button"
+              class:list={["aurel-thumb", idx === 0 && "is-active"]}
+              data-aurel-thumb={idx}
+              aria-label={item.name}
+            >
+              {item.image && <img src={item.image} alt="" class="aurel-thumb-img" loading="lazy" />}
+            </button>
+          ))}
+        </div>
+        <button type="button" class="aurel-arrow" data-aurel-next aria-label={content.editorialNextAria}>
+          <Icon name={isRTL ? "heroicons:chevron-left" : "heroicons:chevron-right"} aria-hidden="true" />
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  function initAurelStage() {
+    document.querySelectorAll<HTMLElement>("[data-theme-architecture='aurel-jewelry']").forEach((root) => {
+      if (root.dataset.aurelReady === "1") return;
+      root.dataset.aurelReady = "1";
+
+      const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-aurel-slide]"));
+      const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-aurel-thumb]"));
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-aurel-tab]"));
+      const swatches = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-aurel-swatch]"));
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-aurel-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-aurel-next]");
+      const titleEl = root.querySelector<HTMLElement>("[data-aurel-title]");
+      const kickerEl = root.querySelector<HTMLElement>("[data-aurel-kicker]");
+      const priceEl = root.querySelector<HTMLElement>("[data-aurel-price]");
+      const ctaEl = root.querySelector<HTMLAnchorElement>("[data-aurel-cta]");
+
+      if (slides.length === 0) return;
+
+      let active = 0;
+      const show = (nextIndex: number) => {
+        active = (nextIndex + slides.length) % slides.length;
+        const current = slides[active];
+        slides.forEach((img, i) => img.classList.toggle("is-active", i === active));
+        thumbs.forEach((btn, i) => btn.classList.toggle("is-active", i === active));
+        tabs.forEach((btn, i) => {
+          btn.classList.toggle("is-active", i === active % Math.max(tabs.length, 1));
+          btn.setAttribute("aria-selected", i === active % Math.max(tabs.length, 1) ? "true" : "false");
+        });
+        if (current) {
+          if (titleEl && current.dataset.name) titleEl.textContent = current.dataset.name;
+          if (kickerEl && current.dataset.kicker) kickerEl.textContent = current.dataset.kicker;
+          if (priceEl && current.dataset.price) {
+            const cur = priceEl.dataset.currency || "DZD";
+            priceEl.textContent = [current.dataset.price, cur].join(" ");
+          }
+          if (ctaEl && current.dataset.href) ctaEl.href = current.dataset.href;
+        }
+      };
+
+      prevBtn?.addEventListener("click", () => show(active - 1));
+      nextBtn?.addEventListener("click", () => show(active + 1));
+      thumbs.forEach((btn, i) => btn.addEventListener("click", () => show(i)));
+      tabs.forEach((btn, i) => btn.addEventListener("click", () => show(i)));
+      swatches.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          swatches.forEach((s, idx) => s.classList.toggle("is-active", idx === i));
+          show(i % slides.length);
+        });
+      });
+
+      let startX = 0;
+      const viewer = root.querySelector<HTMLElement>("[data-aurel-viewer]");
+      viewer?.addEventListener("touchstart", (ev) => { startX = ev.changedTouches[0]?.clientX ?? 0; }, { passive: true });
+      viewer?.addEventListener("touchend", (ev) => {
+        const delta = (ev.changedTouches[0]?.clientX ?? 0) - startX;
+        if (Math.abs(delta) < 36) return;
+        const isRtl = root.getAttribute("dir") === "rtl";
+        show(delta < 0 ? (isRtl ? active - 1 : active + 1) : (isRtl ? active + 1 : active - 1));
+      }, { passive: true });
+    });
+  }
+
+  initAurelStage();
+  document.addEventListener("astro:page-load", initAurelStage);
+</script>
+
+<style>
+  .aurel-stage {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    overflow-x: clip;
+  }
+  .aurel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3.25rem);
+    align-items: center;
+    min-height: 74svh;
+  }
+  .aurel-editorial,
+  .aurel-configurator {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: start;
+  }
+  .aurel-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  :global([dir="rtl"]) .aurel-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .aurel-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.875rem, 4.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .aurel-desc,
+  .aurel-meta {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.65;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    max-width: 30ch;
+  }
+  .aurel-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    max-height: 36rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--theme-stage-bg, var(--clr-bg));
+  }
+  .aurel-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .aurel-img.is-active { opacity: 1; }
+  .aurel-empty { text-align: center; }
+  .aurel-metals {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+  .aurel-swatch {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .aurel-swatch.is-active { border-color: var(--theme-stage-ink, var(--clr-ink)); }
+  .aurel-dot {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--theme-stage-radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .aurel-dot.is-gold { background: var(--aurel-gold, var(--clr-accent)); }
+  .aurel-dot.is-platinum { background: var(--aurel-platinum, var(--clr-border)); }
+  .aurel-dot.is-rose { background: var(--aurel-rose, var(--clr-muted)); }
+  .aurel-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xl, 1.25rem);
+    font-weight: 500;
+  }
+  .aurel-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: var(--space-6, 1.5rem);
+    border-radius: var(--theme-stage-radius, 0px);
+    background: var(--theme-stage-cta, var(--clr-ink));
+    color: var(--theme-stage-cta-ink, var(--clr-bg));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  :global([dir="rtl"]) .aurel-cta {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .aurel-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-ink, var(--clr-ink));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .aurel-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4, 1rem);
+    padding-block: var(--space-4, 1rem);
+    border-top: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+  .aurel-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2, 0.5rem);
+  }
+  .aurel-tab {
+    min-height: 2.75rem;
+    padding-inline: var(--space-3, 0.75rem);
+    border: 0;
+    border-bottom: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--text-xs, 0.75rem);
+    cursor: pointer;
+  }
+  .aurel-tab.is-active {
+    color: var(--theme-stage-ink, var(--clr-ink));
+    border-bottom-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .aurel-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+    max-width: 100%;
+  }
+  .aurel-arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .aurel-arrow :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .aurel-thumbs {
+    display: flex;
+    gap: var(--space-2, 0.5rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .aurel-thumbs::-webkit-scrollbar { display: none; }
+  .aurel-thumb {
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    padding: var(--space-1, 0.25rem);
+    border: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    cursor: pointer;
+  }
+  .aurel-thumb.is-active { border-color: var(--theme-stage-ink, var(--clr-ink)); }
+  .aurel-thumb-img { width: 100%; height: 100%; object-fit: contain; }
+  @media (min-width: 900px) {
+    .aurel-grid {
+      grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.44fr) minmax(0, 0.28fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aurel-img { transition: none; }
+  }
+</style>
