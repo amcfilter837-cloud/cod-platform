@@ -163,15 +163,27 @@ const totalCount = String(Math.max(activeProducts.length, 1)).padStart(2, "0");
       if (slides.length === 0) return;
 
       let active = 0;
-      const show = (nextIndex: number) => {
-        active = (nextIndex + slides.length) % slides.length;
-        const current = slides[active];
-        slides.forEach((img, i) => img.classList.toggle("is-active", i === active));
-        thumbs.forEach((btn, i) => {
-          btn.classList.toggle("is-active", i === active);
-          btn.setAttribute("aria-selected", i === active ? "true" : "false");
+      const show = (nextIndex: number, dirHint?: -1 | 1) => {
+        if (slides.length <= 1) return;
+        const target = (nextIndex + slides.length) % slides.length;
+        if (target === active) return;
+        const direction: -1 | 1 = dirHint ?? (nextIndex > active ? 1 : -1);
+        const outgoing = slides[active];
+        const current = slides[target];
+        active = target;
+
+        slides.forEach((img) => {
+          img.classList.remove("is-exit-next", "is-exit-prev", "is-enter-next", "is-enter-prev");
         });
+        if (outgoing) {
+          outgoing.classList.remove("is-active");
+          outgoing.classList.add(direction > 0 ? "is-exit-prev" : "is-exit-next");
+        }
         if (current) {
+          current.classList.add(direction > 0 ? "is-enter-next" : "is-enter-prev");
+          void current.offsetWidth;
+          current.classList.remove("is-enter-next", "is-enter-prev");
+          current.classList.add("is-active");
           if (titleEl && current.dataset.name) titleEl.textContent = current.dataset.name;
           if (kickerEl && current.dataset.kicker) kickerEl.textContent = current.dataset.kicker;
           if (priceEl && current.dataset.price) {
@@ -180,28 +192,60 @@ const totalCount = String(Math.max(activeProducts.length, 1)).padStart(2, "0");
           }
           if (ctaEl && current.dataset.href) ctaEl.href = current.dataset.href;
         }
+        thumbs.forEach((btn, i) => {
+          btn.classList.toggle("is-active", i === active);
+          btn.setAttribute("aria-selected", i === active ? "true" : "false");
+        });
+        swatches.forEach((s, idx) => s.classList.toggle("is-active", idx === active % Math.max(swatches.length, 1)));
         if (indexEl) indexEl.textContent = String(active + 1).padStart(2, "0");
       };
 
-      prevBtn?.addEventListener("click", () => show(active - 1));
-      nextBtn?.addEventListener("click", () => show(active + 1));
-      thumbs.forEach((btn, i) => btn.addEventListener("click", () => show(i)));
+      prevBtn?.addEventListener("click", () => show(active - 1, -1));
+      nextBtn?.addEventListener("click", () => show(active + 1, 1));
+      thumbs.forEach((btn, i) => btn.addEventListener("click", () => show(i, i > active ? 1 : -1)));
       swatches.forEach((btn, i) => {
         btn.addEventListener("click", () => {
-          swatches.forEach((s, idx) => s.classList.toggle("is-active", idx === i));
-          show(i % slides.length);
+          const target = i % slides.length;
+          show(target, target >= active ? 1 : -1);
         });
       });
 
-      let startX = 0;
       const viewer = root.querySelector<HTMLElement>("[data-cot-viewer]");
-      viewer?.addEventListener("touchstart", (ev) => { startX = ev.changedTouches[0]?.clientX ?? 0; }, { passive: true });
-      viewer?.addEventListener("touchend", (ev) => {
-        const delta = (ev.changedTouches[0]?.clientX ?? 0) - startX;
-        if (Math.abs(delta) < 36) return;
-        const isRtl = root.getAttribute("dir") === "rtl";
-        show(delta < 0 ? (isRtl ? active - 1 : active + 1) : (isRtl ? active + 1 : active - 1));
-      }, { passive: true });
+      if (viewer && slides.length > 1) {
+        let startX = 0;
+        let dragging = false;
+        const onRelease = (endX: number) => {
+          const delta = endX - startX;
+          if (Math.abs(delta) < 32) return;
+          const isRtl = root.getAttribute("dir") === "rtl";
+          const goNext = isRtl ? delta > 0 : delta < 0;
+          show(goNext ? active + 1 : active - 1, goNext ? 1 : -1);
+        };
+
+        viewer.addEventListener("pointerdown", (ev) => {
+          dragging = true;
+          startX = ev.clientX;
+        });
+        viewer.addEventListener("pointerup", (ev) => {
+          if (!dragging) return;
+          dragging = false;
+          onRelease(ev.clientX);
+        });
+        viewer.addEventListener("pointercancel", () => { dragging = false; });
+        viewer.addEventListener("pointerleave", () => { dragging = false; });
+
+        root.setAttribute("tabindex", "0");
+        root.addEventListener("keydown", (ev) => {
+          const isRtl = root.getAttribute("dir") === "rtl";
+          if (ev.key === "ArrowRight") {
+            ev.preventDefault();
+            show(isRtl ? active - 1 : active + 1, isRtl ? -1 : 1);
+          } else if (ev.key === "ArrowLeft") {
+            ev.preventDefault();
+            show(isRtl ? active + 1 : active - 1, isRtl ? 1 : -1);
+          }
+        });
+      }
     });
   }
 
@@ -286,10 +330,43 @@ const totalCount = String(Math.max(activeProducts.length, 1)).padStart(2, "0");
     height: 100%;
     object-fit: contain;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transform: translate3d(0, 0, 0) scale(0.96);
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+    will-change: transform, opacity;
+    pointer-events: none;
+    user-select: none;
   }
   .cot-garment.is-active {
     opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    z-index: 2;
+  }
+  .cot-garment.is-exit-prev {
+    opacity: 0;
+    transform: translate3d(-18%, 0, 0) scale(0.94) rotate(-2deg);
+    z-index: 1;
+  }
+  .cot-garment.is-exit-next {
+    opacity: 0;
+    transform: translate3d(18%, 0, 0) scale(0.94) rotate(2deg);
+    z-index: 1;
+  }
+  .cot-garment.is-enter-next {
+    transition: none;
+    opacity: 0;
+    transform: translate3d(18%, 0, 0) scale(0.96) rotate(2deg);
+  }
+  .cot-garment.is-enter-prev {
+    transition: none;
+    opacity: 0;
+    transform: translate3d(-18%, 0, 0) scale(0.96) rotate(-2deg);
+  }
+  .cot-center {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .cot-center:active {
+    cursor: grabbing;
   }
   .cot-empty {
     text-align: center;
@@ -415,6 +492,9 @@ const totalCount = String(Math.max(activeProducts.length, 1)).padStart(2, "0");
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cot-garment { transition: none; }
+    .cot-garment {
+      transition: opacity 0.15s ease;
+      transform: none !important;
+    }
   }
 </style>
