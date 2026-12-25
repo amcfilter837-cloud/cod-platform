@@ -228,14 +228,14 @@ describe("unified templates & niches catalog", () => {
     expect(resolveNichePresetKey("auto_parts")).toBe("general");
     expect(normalizeStorefrontTemplate("auto-parts")).toBe("cosmos_boutique");
 
-    expect(TWENTY_ONE_THEMES_CATALOG).toHaveLength(29);
-    expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => t.featured)).toHaveLength(24);
+    expect(TWENTY_ONE_THEMES_CATALOG).toHaveLength(33);
+    expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => t.featured)).toHaveLength(28);
     expect(TWENTY_ONE_THEMES_CATALOG.filter((t) => !t.featured)).toHaveLength(5);
     expect(JSON.stringify(TWENTY_ONE_THEMES_CATALOG).toLowerCase()).not.toContain("auto-parts");
 
     const nicheGroups = groupThemesByNiche();
-    expect(nicheGroups).toHaveLength(19);
-    expect(nicheGroups.reduce((sum, g) => sum + g.themes.length, 0)).toBe(29);
+    expect(nicheGroups).toHaveLength(20);
+    expect(nicheGroups.reduce((sum, g) => sum + g.themes.length, 0)).toBe(33);
     expect(nicheGroups.every((g) => g.titleAr && g.titleEn && g.titleFr)).toBe(true);
     const autoPartsNormalized = groupThemesByNiche([
       {
@@ -248,7 +248,7 @@ describe("unified templates & niches catalog", () => {
       },
     ]);
     expect(autoPartsNormalized[0]?.niche).toBe("general");
-    expect(Object.keys(THEME_FOLDER_BY_ID)).toHaveLength(29);
+    expect(Object.keys(THEME_FOLDER_BY_ID)).toHaveLength(33);
     expect(resolveThemeFolder("accessories-bento")).toBe("theme-06");
     expect(resolveThemeFolder("soie-bento")).toBe("theme-21");
     expect(resolveThemeFolder("carry-monumental")).toBe("theme-22");
