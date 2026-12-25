@@ -14,6 +14,8 @@ import LanguageSwitcher from "@/theme/components/layout/LanguageSwitcher.astro";
 import { menuLinks } from "@/theme/runtime/navigation";
 import { resolveStoreNichePreset } from "@/theme/utils/niche-presets";
 import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
+import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
+import { resolveThemeRegistryEntry } from "@/theme/registry/theme-registry";
 import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import { resolveSocialBarLinks } from "@/theme/utils/social-bar";
 import type { header } from "@/theme/catalog/header/header.def";
@@ -25,6 +27,8 @@ const store = Astro.locals.store;
 const { config, content } = store;
 const nichePreset = resolveStoreNichePreset(Astro.url, config);
 const themeLayout = resolveStoreThemeLayout(Astro.url, config);
+const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
+const registryEntry = resolveThemeRegistryEntry(twentyOneTheme?.folder);
 const isPerfumeMaison = nichePreset.key === "perfume";
 const links = menuLinks(storeMenu, store.href, store.pathname) ?? [];
 const catalogBase = storefrontPath("catalog");
@@ -60,6 +64,8 @@ const centered = isPerfumeMaison || logoPosition === "center";
   class:list={["site-header", schemeClass(scheme), sticky && "is-sticky", centered ? "is-centered" : "is-start", isPerfumeMaison && "is-maison"]}
   data-niche={nichePreset.key}
   data-theme-layout={themeLayout.layoutKey}
+  data-theme-folder={twentyOneTheme?.folder}
+  data-header-variant={registryEntry.headerVariant}
   data-product-stage={themeLayout.stagePreset}
   style={`--logo-w: ${logoWidth}px`}
 >
@@ -368,6 +374,36 @@ const centered = isPerfumeMaison || logoPosition === "center";
   .header-inline-search-input:focus { outline: none; }
   .header-inline-search:focus-within {
     border-color: var(--niche-accent, var(--clr-ink));
+  }
+  .site-header[data-header-variant="search-marketplace"] .header-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo end menu";
+  }
+  .site-header[data-header-variant="search-marketplace"] .header-logo {
+    justify-self: start;
+  }
+  .site-header[data-header-variant="search-marketplace"] .header-inline-search {
+    display: inline-flex;
+    min-width: 0;
+    width: 100%;
+    border-radius: var(--radius-pill, 9999px);
+  }
+  .site-header[data-header-variant="search-marketplace"] .header-search-trigger {
+    display: none;
+  }
+  .site-header[data-header-variant="boutique-rule"] .header-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "logo end";
+  }
+  .site-header[data-header-variant="boutique-rule"] .header-logo {
+    justify-self: start;
+  }
+  .site-header[data-header-variant="dtc-bold"] .header-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "menu logo end";
+  }
+  .site-header[data-header-variant="studio-pure"] .header-name {
+    letter-spacing: 0.2em;
   }
   @media (min-width: 1024px) {
     .header-inline-search { display: inline-flex; }

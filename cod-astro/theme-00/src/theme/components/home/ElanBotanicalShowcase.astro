@@ -1,0 +1,247 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+
+interface BotanicalItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: BotanicalItem[];
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+const heroItem = products[0] ?? null;
+const secondaryItems = products.slice(1, 5);
+---
+
+<section
+  class="elan-stage"
+  data-theme-architecture="elan-botanical"
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="page-wrap elan-frame">
+    <div class="elan-bento">
+      <article class="elan-card elan-card-copy">
+        <span class="elan-kicker">{storeName}</span>
+        <h1 class="elan-title">{heroItem ? heroItem.name : content.heroTitle}</h1>
+        <p class="elan-sub">{content.heroSubtitle}</p>
+        {heroItem && (
+          <p class="elan-price" dir="ltr">{heroItem.price} {displayCurrency}</p>
+        )}
+        <div class="elan-actions">
+          <a href={heroItem ? heroItem.href : catalogHref} class="elan-cta-primary">
+            {content.heroCtaPrimary}
+          </a>
+          <a href={exchangeHref} class="elan-cta-link">{content.exchangeCardCta}</a>
+        </div>
+      </article>
+
+      <article class="elan-card elan-card-media">
+        {heroItem?.image ? (
+          <img
+            src={heroItem.image}
+            alt={heroItem.name}
+            class="elan-hero-img"
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <div class="elan-empty">
+            <span class="elan-kicker">{content.featuredSection}</span>
+            <p class="elan-sub">{content.featuredSub}</p>
+          </div>
+        )}
+      </article>
+    </div>
+
+    {secondaryItems.length > 0 && (
+      <div class="elan-grid">
+        {secondaryItems.map((item) => (
+          <a href={item.href} class="elan-mini-card">
+            <div class="elan-mini-media">
+              {item.image && <img src={item.image} alt={item.name} class="elan-mini-img" loading="lazy" />}
+            </div>
+            <h2 class="elan-mini-title">{item.name}</h2>
+            <p class="elan-mini-price" dir="ltr">{item.price} {displayCurrency}</p>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .elan-stage {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    overflow-x: clip;
+  }
+  .elan-frame {
+    display: grid;
+    gap: var(--space-5, 1.25rem);
+  }
+  .elan-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4, 1rem);
+  }
+  .elan-card {
+    border-radius: var(--theme-stage-radius, var(--radius-panel));
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    overflow: hidden;
+  }
+  .elan-card-copy {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-4, 1rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .elan-card-media {
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5, 1.25rem);
+  }
+  .elan-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .elan-empty {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    text-align: center;
+  }
+  .elan-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  :global([dir="rtl"]) .elan-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .elan-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .elan-sub {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.65;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    max-width: 38ch;
+  }
+  .elan-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 600;
+  }
+  .elan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4, 1rem);
+  }
+  .elan-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-6, 1.5rem);
+    border-radius: var(--theme-stage-radius-pill, var(--radius-pill));
+    background: var(--theme-stage-cta, var(--clr-ink));
+    color: var(--theme-stage-cta-ink, var(--clr-bg));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .elan-cta-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    font-size: var(--text-xs, 0.75rem);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .elan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4, 1rem);
+  }
+  .elan-mini-card {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    padding: var(--space-3, 0.75rem);
+    border-radius: var(--theme-stage-radius, var(--radius-panel));
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    text-decoration: none;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+  .elan-mini-media {
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .elan-mini-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .elan-mini-title {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 500;
+  }
+  .elan-mini-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+  @media (min-width: 840px) {
+    .elan-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .elan-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
