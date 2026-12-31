@@ -1,0 +1,383 @@
+.click-dz-shell {
+  --clk-bg: #ffffff;
+  --clk-frame: #f4f6f9;
+  --clk-navy: #0b1220;
+  --clk-navy-mid: #111c33;
+  --clk-blue: #1d4ed8;
+  --clk-blue-hover: #1e40af;
+  --clk-blue-soft: #3b82f6;
+  --clk-blue-tint: #eff6ff;
+  --clk-blue-200: #bfdbfe;
+  --clk-blue-border-40: rgba(29, 78, 216, 0.4);
+  --clk-promo: #dc2626;
+  --clk-promo-hover: #b91c1c;
+  --clk-promo-soft: #f87171;
+  --clk-slate-100: #f1f5f9;
+  --clk-slate-200: #e2e8f0;
+  --clk-slate-300: #cbd5e1;
+  --clk-slate-400: #94a3b8;
+  --clk-slate-500: #64748b;
+  --clk-slate-600: #475569;
+  --clk-slate-700: #334155;
+  --clk-amber: #f59e0b;
+  --clk-emerald: #059669;
+  --clk-white-05: rgba(255, 255, 255, 0.05);
+  --clk-white-10: rgba(255, 255, 255, 0.1);
+  --clk-white-15: rgba(255, 255, 255, 0.15);
+  --clk-white-20: rgba(255, 255, 255, 0.2);
+  --clk-white-95: rgba(255, 255, 255, 0.95);
+  --clk-overlay-50: rgba(0, 0, 0, 0.5);
+  --clk-overlay-60: rgba(0, 0, 0, 0.6);
+  --clk-overlay-65: rgba(0, 0, 0, 0.65);
+  --clk-hero-bg: linear-gradient(135deg, #0b1220 0%, #111c33 50%, #1d4ed8 100%);
+  --clk-font: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--clk-bg);
+  color: var(--clk-navy);
+  font-family: var(--clk-font);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.click-dz-shell .clk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.click-dz-shell .clk-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.click-dz-shell .clk-toast {
+  background-color: var(--clk-navy);
+  color: var(--clk-bg);
+  border: 1px solid var(--clk-white-10);
+}
+
+.click-dz-shell .clk-banner {
+  background-color: var(--clk-promo);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-banner-close:hover {
+  background-color: var(--clk-white-20);
+}
+
+.click-dz-shell .clk-header {
+  background-color: var(--clk-navy);
+  color: var(--clk-bg);
+  border-bottom: 1px solid var(--clk-white-10);
+}
+
+.click-dz-shell .clk-logo-mark {
+  background-color: var(--clk-blue);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-text-blue {
+  color: var(--clk-blue);
+}
+
+.click-dz-shell .clk-text-blue-soft {
+  color: var(--clk-blue-soft);
+}
+
+.click-dz-shell .clk-text-blue-200 {
+  color: var(--clk-blue-200);
+}
+
+.click-dz-shell .clk-text-promo-soft {
+  color: var(--clk-promo-soft);
+}
+
+.click-dz-shell .clk-text-navy {
+  color: var(--clk-navy);
+}
+
+.click-dz-shell .clk-text-slate-200 {
+  color: var(--clk-slate-200);
+}
+
+.click-dz-shell .clk-text-slate-300 {
+  color: var(--clk-slate-300);
+}
+
+.click-dz-shell .clk-text-slate-400 {
+  color: var(--clk-slate-400);
+}
+
+.click-dz-shell .clk-text-slate-500 {
+  color: var(--clk-slate-500);
+}
+
+.click-dz-shell .clk-text-slate-600 {
+  color: var(--clk-slate-600);
+}
+
+.click-dz-shell .clk-text-slate-700 {
+  color: var(--clk-slate-700);
+}
+
+.click-dz-shell .clk-text-amber {
+  color: var(--clk-amber);
+}
+
+.click-dz-shell .clk-text-emerald {
+  color: var(--clk-emerald);
+}
+
+.click-dz-shell .clk-bg-white {
+  background-color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-bg-frame {
+  background-color: var(--clk-frame);
+}
+
+.click-dz-shell .clk-bg-navy {
+  background-color: var(--clk-navy);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-bg-blue {
+  background-color: var(--clk-blue);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-bg-blue:hover {
+  background-color: var(--clk-blue-hover);
+}
+
+.click-dz-shell .clk-bg-promo {
+  background-color: var(--clk-promo);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-bg-promo:hover {
+  background-color: var(--clk-promo-hover);
+}
+
+.click-dz-shell .clk-bg-white-05 {
+  background-color: var(--clk-white-05);
+  border: 1px solid var(--clk-white-10);
+}
+
+.click-dz-shell .clk-search-input {
+  background-color: var(--clk-white-10);
+  border: 1px solid var(--clk-white-15);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-search-input::placeholder {
+  color: var(--clk-slate-400);
+}
+
+.click-dz-shell .clk-search-input:focus {
+  background-color: var(--clk-bg);
+  color: var(--clk-navy);
+}
+
+.click-dz-shell .clk-search-input:focus::placeholder {
+  color: var(--clk-slate-500);
+}
+
+.click-dz-shell .clk-header-cart {
+  background-color: var(--clk-white-10);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-header-cart:hover {
+  background-color: var(--clk-white-20);
+}
+
+.click-dz-shell .clk-badge-count {
+  background-color: var(--clk-promo);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-cat-nav {
+  border-top: 1px solid var(--clk-white-10);
+}
+
+.click-dz-shell .clk-cat-active {
+  background-color: var(--clk-blue);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-cat-promo-active {
+  background-color: var(--clk-promo);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-cat-promo-idle {
+  color: var(--clk-promo-soft);
+}
+
+.click-dz-shell .clk-cat-promo-idle:hover {
+  background-color: var(--clk-white-10);
+}
+
+.click-dz-shell .clk-cat-idle {
+  color: var(--clk-slate-300);
+}
+
+.click-dz-shell .clk-cat-idle:hover {
+  background-color: var(--clk-white-10);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-hero {
+  background: var(--clk-hero-bg);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-hero-pill {
+  background-color: var(--clk-white-10);
+  border: 1px solid var(--clk-white-15);
+  color: var(--clk-blue-200);
+}
+
+.click-dz-shell .clk-hero-btn-sec {
+  background-color: var(--clk-bg);
+  color: var(--clk-navy);
+}
+
+.click-dz-shell .clk-hero-btn-sec:hover {
+  background-color: var(--clk-slate-100);
+}
+
+.click-dz-shell .clk-trust-bar {
+  background-color: var(--clk-frame);
+  border-bottom: 1px solid var(--clk-slate-200);
+}
+
+.click-dz-shell .clk-promo-active {
+  background-color: var(--clk-promo);
+  color: var(--clk-bg);
+  border: 1px solid var(--clk-promo);
+}
+
+.click-dz-shell .clk-promo-idle {
+  background-color: var(--clk-bg);
+  color: var(--clk-slate-700);
+  border: 1px solid var(--clk-slate-300);
+}
+
+.click-dz-shell .clk-promo-idle:hover {
+  border-color: var(--clk-promo);
+}
+
+.click-dz-shell .clk-control {
+  background-color: var(--clk-bg);
+  color: var(--clk-navy);
+  border: 1px solid var(--clk-slate-300);
+  outline: none;
+}
+
+.click-dz-shell .clk-control:focus {
+  border-color: var(--clk-blue);
+}
+
+.click-dz-shell .clk-card {
+  background-color: var(--clk-bg);
+  border: 1px solid var(--clk-slate-200);
+}
+
+.click-dz-shell .clk-card:hover {
+  border-color: var(--clk-blue-border-40);
+}
+
+.click-dz-shell .clk-card-title:hover {
+  color: var(--clk-blue);
+}
+
+.click-dz-shell .clk-card-detail-btn {
+  background-color: var(--clk-white-95);
+  border: 1px solid var(--clk-slate-200);
+  color: var(--clk-navy);
+}
+
+.click-dz-shell .clk-card-detail-btn:hover {
+  border-color: var(--clk-blue);
+}
+
+.click-dz-shell .clk-card-add-btn {
+  background-color: var(--clk-navy);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-card-add-btn:hover {
+  background-color: var(--clk-blue);
+}
+
+.click-dz-shell .clk-badge-promo {
+  background-color: var(--clk-promo);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-badge-hot {
+  background-color: var(--clk-navy);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-badge-new {
+  background-color: var(--clk-blue);
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-footer {
+  background-color: var(--clk-navy);
+  color: var(--clk-slate-300);
+  border-top: 1px solid var(--clk-white-10);
+}
+
+.click-dz-shell .clk-footer-bottom {
+  border-top: 1px solid var(--clk-white-10);
+  color: var(--clk-slate-400);
+}
+
+.click-dz-shell .clk-footer-link:hover {
+  color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-border-slate {
+  border-color: var(--clk-slate-200);
+}
+
+.click-dz-shell .clk-border-slate-300 {
+  border-color: var(--clk-slate-300);
+}
+
+.click-dz-shell .clk-overlay-50 {
+  background-color: var(--clk-overlay-50);
+}
+
+.click-dz-shell .clk-overlay-60 {
+  background-color: var(--clk-overlay-60);
+}
+
+.click-dz-shell .clk-overlay-65 {
+  background-color: var(--clk-overlay-65);
+}
+
+.click-dz-shell .clk-delivery-active {
+  border-color: var(--clk-blue);
+  background-color: var(--clk-blue-tint);
+}
+
+.click-dz-shell .clk-delivery-idle {
+  border-color: var(--clk-slate-300);
+  background-color: var(--clk-bg);
+}
+
+.click-dz-shell .clk-qty-btn:hover {
+  background-color: var(--clk-slate-100);
+}
+
+.click-dz-shell .clk-trash-btn {
+  color: var(--clk-slate-400);
+}
+
+.click-dz-shell .clk-trash-btn:hover {
+  color: var(--clk-promo);
+}

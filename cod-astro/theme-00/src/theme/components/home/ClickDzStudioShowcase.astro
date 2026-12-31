@@ -1,0 +1,128 @@
+---
+import "@/theme/styles/click-dz.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import ClickDzShowcase, {
+  type ClickDzLabels,
+} from "@/theme/components/home/ClickDzShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+}
+
+const { content, isRTL } = Astro.props;
+
+const labels: ClickDzLabels = {
+  bannerFr: content.clkBannerFr,
+  bannerAr: content.clkBannerAr,
+  bannerCloseAria: content.clkBannerCloseAria,
+  brandMark: content.clkBrandMark,
+  brandPrimary: content.clkBrandPrimary,
+  brandAccent: content.clkBrandAccent,
+  brandSub: content.clkBrandSub,
+  searchPlaceholderDesktop: content.clkSearchPlaceholderDesktop,
+  searchPlaceholderMobile: content.clkSearchPlaceholderMobile,
+  buildPcBtn: content.clkBuildPcBtn,
+  cartAria: content.clkCartAria,
+  closeAria: content.clkCloseAria,
+  categories: {
+    all: content.clkCatAll,
+    "pc-gamer": content.clkCatPcGamer,
+    monitors: content.clkCatMonitors,
+    cpus: content.clkCatCpus,
+    cases: content.clkCatCases,
+    promotions: content.clkCatPromos,
+  },
+  heroBadge: content.clkHeroBadge,
+  heroTitle: content.clkHeroTitle,
+  heroSub: content.clkHeroSub,
+  heroCtaPromos: content.clkHeroCtaPromos,
+  heroCtaBuild: content.clkHeroCtaBuild,
+  heroCard1: content.clkHeroCard1,
+  heroCard2: content.clkHeroCard2,
+  trustExcellent: content.clkTrustExcellent,
+  trustReviewsPre: content.clkTrustReviewsPre,
+  trustReviewsCount: content.clkTrustReviewsCount,
+  trustReviewsPost: content.clkTrustReviewsPost,
+  trustDelivery: content.clkTrustDelivery,
+  trustWarranty: content.clkTrustWarranty,
+  trustSav: content.clkTrustSav,
+  catalogTitle: content.clkCatalogTitle,
+  stockCountSuffix: content.clkStockCountSuffix,
+  promoOnlyBtn: content.clkPromoOnlyBtn,
+  sortPopular: content.clkSortPopular,
+  sortPriceAsc: content.clkSortPriceAsc,
+  sortPriceDesc: content.clkSortPriceDesc,
+  noMatches: content.clkNoMatches,
+  resetFilters: content.clkResetFilters,
+  badgeHot: content.clkBadgeHot,
+  badgeNew: content.clkBadgeNew,
+  detailsBtn: content.clkDetailsBtn,
+  addToCartBtn: content.clkAddToCartBtn,
+  addedToastPrefix: content.clkAddedToastPrefix,
+  customBuildPrefix: content.clkCustomBuildPrefix,
+  builderTitle: content.clkBuilderTitle,
+  builderSub: content.clkBuilderSub,
+  builderCpu: content.clkBuilderCpu,
+  builderGpu: content.clkBuilderGpu,
+  builderRam: content.clkBuilderRam,
+  builderSsd: content.clkBuilderSsd,
+  builderCase: content.clkBuilderCase,
+  builderTotalLabel: content.clkBuilderTotalLabel,
+  builderAddBtn: content.clkBuilderAddBtn,
+  cartTitle: content.clkCartTitle,
+  cartEmpty: content.clkCartEmpty,
+  subtotalLabel: content.clkSubtotalLabel,
+  checkoutCta: content.clkCheckoutCta,
+  checkoutTitle: content.clkCheckoutTitle,
+  fullNameLabel: content.clkFullNameLabel,
+  fullNamePlaceholder: content.clkFullNamePlaceholder,
+  phoneLabel: content.clkPhoneLabel,
+  phonePlaceholder: content.clkPhonePlaceholder,
+  wilayaLabel: content.clkWilayaLabel,
+  domicileTitle: content.clkDomicileTitle,
+  domicileFeeNote: content.clkDomicileFeeNote,
+  stopDeskTitle: content.clkStopDeskTitle,
+  stopDeskFeeNote: content.clkStopDeskFeeNote,
+  addressLabel: content.clkAddressLabel,
+  addressPlaceholder: content.clkAddressPlaceholder,
+  itemsPrefix: content.clkItemsPrefix,
+  deliveryLabel: content.clkDeliveryLabel,
+  deliveryDomicileTag: content.clkDeliveryDomicileTag,
+  deliveryStopDeskTag: content.clkDeliveryStopDeskTag,
+  totalToPayLabel: content.clkTotalToPayLabel,
+  confirmOrderBtn: content.clkConfirmOrderBtn,
+  orderSuccessTitle: content.clkOrderSuccessTitle,
+  orderRefLabel: content.clkOrderRefLabel,
+  orderClientLabel: content.clkOrderClientLabel,
+  orderPhoneLabel: content.clkOrderPhoneLabel,
+  orderWilayaLabel: content.clkOrderWilayaLabel,
+  orderDeliveryLabel: content.clkOrderDeliveryLabel,
+  orderTotalLabel: content.clkOrderTotalLabel,
+  orderCallbackPre: content.clkOrderCallbackPre,
+  orderCallbackNum: content.clkOrderCallbackNum,
+  orderCallbackPost: content.clkOrderCallbackPost,
+  backToShopBtn: content.clkBackToShopBtn,
+  footerDesc: content.clkFooterDesc,
+  footerHoursTitle: content.clkFooterHoursTitle,
+  footerHours1: content.clkFooterHours1,
+  footerHours2: content.clkFooterHours2,
+  footerServicesTitle: content.clkFooterServicesTitle,
+  footerCatsTitle: content.clkFooterCatsTitle,
+  serviceLabels: {
+    preorder: content.clkSvcPreorder,
+    wholesale: content.clkSvcWholesale,
+    enterprise: content.clkSvcEnterprise,
+    maintenance: content.clkSvcMaintenance,
+    sav: content.clkSvcSav,
+    claims: content.clkSvcClaims,
+  },
+  footerCopy: content.clkFooterCopy,
+};
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+/>
+<ClickDzShowcase client:load isRTL={isRTL} labels={labels} />

@@ -1,0 +1,14 @@
+[data-theme-folder="theme-02"],
+[data-template="vitrine_360_showroom"] {
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #F4F6F9;
+  --theme-stage-border: #E2E8F0;
+  --theme-stage-ink: #0B1220;
+  --theme-stage-accent: #1D4ED8;
+  --theme-stage-radius: 12px;
+}
+
+[data-theme-folder="theme-02"] img {
+  object-fit: contain;
+  object-position: center;
+}
