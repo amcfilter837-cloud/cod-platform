@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   Award,
   Check,
@@ -1125,28 +1127,40 @@ export default function DomiyeShowcase() {
                 })}
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  const total = dmTierPriceUsd(detailProduct, bundleTier);
-                  addItemToCart(
-                    detailProduct,
-                    bundleTier,
-                    Number((total / bundleTier).toFixed(2)),
-                    dmBundleTierLabel(bundleTier),
-                  );
-                  setDetailProduct(null);
-                }}
-                className="dm-btn-primary w-full h-12 text-xs font-bold tracking-[0.14em] uppercase"
-              >
-                {dmKitCtaText(
+              <ProductActionButtons
+                locale="en"
+                addLabel={dmKitCtaText(
                   DM_LABELS.addToCart,
                   dmFormatMoney(
                     dmTierPriceUsd(detailProduct, bundleTier),
                     currency,
                   ),
                 )}
-              </button>
+                onAddToCart={(qty) => {
+                  const total = dmTierPriceUsd(detailProduct, bundleTier);
+                  for (let i = 0; i < qty; i += 1) {
+                    addItemToCart(
+                      detailProduct,
+                      bundleTier,
+                      Number((total / bundleTier).toFixed(2)),
+                      dmBundleTierLabel(bundleTier),
+                    );
+                  }
+                  setDetailProduct(null);
+                }}
+                onOrderNow={(qty) => {
+                  const totalUsd = dmTierPriceUsd(detailProduct, bundleTier);
+                  const item = {
+                    productId: detailProduct.id,
+                    title: detailProduct.name,
+                    variant: dmBundleTierLabel(bundleTier),
+                    unitPriceDzd: Math.round(totalUsd * DM_USD_TO_DZD),
+                    qty,
+                  };
+                  setDetailProduct(null);
+                  triggerPartixQuickOrder([item]);
+                }}
+              />
 
               <p className="dm-subtle text-[11px] flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5" />

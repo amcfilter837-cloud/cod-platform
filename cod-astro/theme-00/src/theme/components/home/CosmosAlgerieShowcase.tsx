@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   ArrowRight,
   Banknote,
@@ -1075,13 +1077,26 @@ export default function CosmosAlgerieShowcase({ isRTL, labels }: Props) {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => addToCart(quickViewProduct, qColorIdx, qSize)}
-                  className="w-full h-11 rounded-full cosmos-btn-dark text-xs font-semibold transition-opacity"
-                >
-                  {labels.addToCart}
-                </button>
+                <ProductActionButtons
+                  locale={isRTL ? "ar" : "fr"}
+                  addLabel={labels.addToCart}
+                  onAddToCart={(qty) => {
+                    for (let i = 0; i < qty; i += 1) {
+                      addToCart(quickViewProduct, qColorIdx, qSize);
+                    }
+                  }}
+                  onOrderNow={(qty) => {
+                    const item = {
+                      productId: quickViewProduct.id,
+                      title: quickViewProduct.name,
+                      variant: `${qColor?.name ?? ""} / ${qSize}`,
+                      unitPriceDzd: Math.round(quickViewProduct.price),
+                      qty,
+                    };
+                    setQuickViewProduct(null);
+                    triggerPartixQuickOrder([item]);
+                  }}
+                />
               </div>
             </div>
           </div>

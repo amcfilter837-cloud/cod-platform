@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   Banknote,
   Check,
@@ -1193,21 +1195,36 @@ export default function ChildsplayShowcase({
                 </div>
               </div>
 
-              <div className="flex gap-2.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    addToCart(quickViewProduct, quickViewSwatchIdx, quickViewSize)
-                  }
-                  className="cp-btn-primary flex-1 h-12 text-xs font-semibold"
-                >
-                  {labels.addToBag}
-                </button>
+              <div className="flex flex-col gap-2.5">
+                <ProductActionButtons
+                  locale={locale}
+                  addLabel={labels.addToBag}
+                  onAddToCart={(qty) => {
+                    for (let i = 0; i < qty; i += 1) {
+                      addToCart(quickViewProduct, quickViewSwatchIdx, quickViewSize);
+                    }
+                  }}
+                  onOrderNow={(qty) => {
+                    const title =
+                      labels.products[quickViewProduct.id]?.title ?? quickViewProduct.brand;
+                    const variant = `${quickViewProduct.swatches[quickViewSwatchIdx]?.label[locale] ?? ""} / ${labels.ages[quickViewSize] ?? quickViewSize}`;
+                    setQuickViewProduct(null);
+                    triggerPartixQuickOrder([
+                      {
+                        productId: quickViewProduct.id,
+                        title,
+                        variant,
+                        unitPriceDzd: Math.round(quickViewProduct.priceUSD * CP_USD_TO_DZD),
+                        qty,
+                      },
+                    ]);
+                  }}
+                />
                 <button
                   type="button"
                   onClick={() => toggleWishlist(quickViewProduct)}
                   aria-label={labels.saveFavAria}
-                  className="cp-btn-subtle w-12 h-12 flex items-center justify-center"
+                  className="cp-btn-subtle w-full h-11 flex items-center justify-center gap-2 text-xs"
                 >
                   <Heart
                     className={`w-4 h-4 ${cpHeartClass(

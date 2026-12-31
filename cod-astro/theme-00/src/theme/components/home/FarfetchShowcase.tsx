@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   Banknote,
   Check,
@@ -1115,14 +1117,31 @@ export default function FarfetchShowcase({ isRTL, labels }: Props) {
                 </div>
               </div>
 
-              <div className="flex gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => addToCart(quickViewProduct, quickViewSwatchIdx)}
-                  className="flex-1 h-12 ff-btn-ink text-xs font-semibold"
-                >
-                  {labels.addToBagFull}
-                </button>
+              <div className="flex flex-col gap-2.5">
+                <ProductActionButtons
+                  locale={isRTL ? "ar" : "en"}
+                  addLabel={labels.addToBagFull}
+                  onAddToCart={(qty) => {
+                    for (let i = 0; i < qty; i += 1) {
+                      addToCart(quickViewProduct, quickViewSwatchIdx);
+                    }
+                  }}
+                  onOrderNow={(qty) => {
+                    const title =
+                      labels.products[quickViewProduct.id]?.title ?? quickViewProduct.brand;
+                    const variant = quickViewProduct.swatches[quickViewSwatchIdx]?.name;
+                    setQuickViewProduct(null);
+                    triggerPartixQuickOrder([
+                      {
+                        productId: quickViewProduct.id,
+                        title,
+                        variant,
+                        unitPriceDzd: Math.round(quickViewProduct.priceUSD * FF_USD_TO_DZD),
+                        qty,
+                      },
+                    ]);
+                  }}
+                />
                 <button
                   type="button"
                   onClick={() => toggleWishlist(quickViewProduct)}

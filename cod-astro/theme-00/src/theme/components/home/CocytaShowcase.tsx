@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -1249,17 +1251,28 @@ export default function CocytaShowcase() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart(quickViewProduct, qvSwatch, qvOption);
+              <ProductActionButtons
+                locale="ar"
+                addLabel={CY_STRINGS.addToCartFull}
+                onAddToCart={(qty) => {
+                  for (let i = 0; i < qty; i += 1) {
+                    addToCart(quickViewProduct, qvSwatch, qvOption);
+                  }
                   setQuickViewProduct(null);
                   setBagOpen(true);
                 }}
-                className="cy-btn-primary w-full h-11 rounded-full text-xs font-bold transition-colors"
-              >
-                {CY_STRINGS.addToCartFull}
-              </button>
+                onOrderNow={(qty) => {
+                  const item = {
+                    productId: quickViewProduct.id,
+                    title: quickViewProduct.title,
+                    variant: qvOption,
+                    unitPriceDzd: Math.round(cyGetPrice(quickViewProduct, "DZD")),
+                    qty,
+                  };
+                  setQuickViewProduct(null);
+                  triggerPartixQuickOrder([item]);
+                }}
+              />
             </div>
           </div>
         </div>

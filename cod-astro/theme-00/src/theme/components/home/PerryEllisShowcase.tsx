@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   ArrowRight,
   Check,
@@ -1012,34 +1014,28 @@ export default function PerryEllisShowcase({ isRTL, labels }: Props) {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <div className="flex items-center border pe-border-mid h-11">
-                  <button
-                    type="button"
-                    aria-label="-"
-                    onClick={() => setQvQty((q) => Math.max(1, q - 1))}
-                    className="w-10 h-full flex items-center justify-center pe-hover-surface"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-8 text-center text-xs font-semibold tabular-nums">{qvQty}</span>
-                  <button
-                    type="button"
-                    aria-label="+"
-                    onClick={() => setQvQty((q) => q + 1)}
-                    className="w-10 h-full flex items-center justify-center pe-hover-surface"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => addToCart(quickView, qvSize || quickView.sizes[0], qvColorIdx, qvQty)}
-                  className="flex-1 h-11 pe-btn-ink text-[11px] font-semibold uppercase tracking-[0.16em]"
-                >
-                  {labels.addToBag}
-                </button>
+              <div className="pt-2">
+                <ProductActionButtons
+                  locale={isRTL ? "ar" : "en"}
+                  qty={qvQty}
+                  onQtyChange={setQvQty}
+                  addLabel={labels.addToBag}
+                  onAddToCart={(qty) =>
+                    addToCart(quickView, qvSize || quickView.sizes[0], qvColorIdx, qty)
+                  }
+                  onOrderNow={(qty) => {
+                    const chosenSize = qvSize || quickView.sizes[0];
+                    const item = {
+                      productId: quickView.id,
+                      title: quickView.name,
+                      variant: chosenSize,
+                      unitPriceDzd: Math.round(quickView.priceDzd),
+                      qty,
+                    };
+                    setQuickView(null);
+                    triggerPartixQuickOrder([item]);
+                  }}
+                />
               </div>
             </div>
           </div>

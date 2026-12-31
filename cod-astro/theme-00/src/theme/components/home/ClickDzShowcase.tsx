@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   Building2,
   Check,
@@ -1047,25 +1049,34 @@ export default function ClickDzShowcase({ isRTL, labels }: ClickDzShowcaseProps)
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart({
-                    id: quickViewProduct.id,
-                    title: quickViewProduct.title,
-                    brand: quickViewProduct.brand,
-                    priceDA: quickViewProduct.priceDA,
-                    silhouette: quickViewProduct.silhouette,
-                    accentHex: quickViewProduct.accentHex,
-                    caseColorHex: quickViewProduct.caseColorHex,
-                  });
+              <ProductActionButtons
+                locale={isRTL ? "ar" : "fr"}
+                addLabel={labels.addToCartBtn}
+                onAddToCart={(qty) => {
+                  for (let i = 0; i < qty; i += 1) {
+                    addToCart({
+                      id: quickViewProduct.id,
+                      title: quickViewProduct.title,
+                      brand: quickViewProduct.brand,
+                      priceDA: quickViewProduct.priceDA,
+                      silhouette: quickViewProduct.silhouette,
+                      accentHex: quickViewProduct.accentHex,
+                      caseColorHex: quickViewProduct.caseColorHex,
+                    });
+                  }
                   setQuickViewProduct(null);
                 }}
-                className="clk-bg-blue w-full h-12 rounded-lg text-xs font-bold flex items-center justify-center gap-2"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>{labels.addToCartBtn}</span>
-              </button>
+                onOrderNow={(qty) => {
+                  const item = {
+                    productId: quickViewProduct.id,
+                    title: quickViewProduct.title,
+                    unitPriceDzd: Math.round(quickViewProduct.priceDA),
+                    qty,
+                  };
+                  setQuickViewProduct(null);
+                  triggerPartixQuickOrder([item]);
+                }}
+              />
             </div>
           </div>
         </div>

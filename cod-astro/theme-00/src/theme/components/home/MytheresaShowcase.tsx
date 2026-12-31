@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   ArrowUpRight,
   Check,
@@ -1175,18 +1177,32 @@ export default function MytheresaShowcase({ isRTL, labels }: Props) {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  addToBag(
-                    quickViewProduct,
-                    selectedProductSizes[quickViewProduct.id] ?? quickViewProduct.sizes[0],
-                  )
-                }
-                className="w-full h-11 mt-btn-ink text-[11px] uppercase tracking-[0.2em]"
-              >
-                {labels.addToShoppingBag}
-              </button>
+              <ProductActionButtons
+                locale={isRTL ? "ar" : "en"}
+                addLabel={labels.addToShoppingBag}
+                onAddToCart={(qty) => {
+                  const chosen =
+                    selectedProductSizes[quickViewProduct.id] ?? quickViewProduct.sizes[0];
+                  for (let i = 0; i < qty; i += 1) {
+                    addToBag(quickViewProduct, chosen);
+                  }
+                }}
+                onOrderNow={(qty) => {
+                  const chosen =
+                    selectedProductSizes[quickViewProduct.id] ?? quickViewProduct.sizes[0];
+                  const item = {
+                    productId: quickViewProduct.id,
+                    title: quickViewProduct.title,
+                    variant: chosen,
+                    unitPriceDzd: Math.round(
+                      mtConvertPrice(quickViewProduct.baseGbp, "DZD"),
+                    ),
+                    qty,
+                  };
+                  setQuickViewProduct(null);
+                  triggerPartixQuickOrder([item]);
+                }}
+              />
             </div>
           </div>
         </div>

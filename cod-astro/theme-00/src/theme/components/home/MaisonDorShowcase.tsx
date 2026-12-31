@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   ArrowRight,
   Check,
@@ -1135,14 +1137,30 @@ export default function MaisonDorShowcase({ isRTL, labels }: Props) {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => addToCart(quickView, qSize, engravingInput)}
-                  className="w-full h-11 md-btn-primary text-[10px] uppercase tracking-[0.22em]"
-                >
-                  {labels.addToBag} ·{" "}
-                  <span dir="ltr">{formatMaisonDorPrice(qPrice, currency)}</span>
-                </button>
+                <ProductActionButtons
+                  locale={isRTL ? "ar" : "fr"}
+                  addLabel={[labels.addToBag, formatMaisonDorPrice(qPrice, currency)].join(" · ")}
+                  onAddToCart={(qty) => {
+                    for (let i = 0; i < qty; i += 1) {
+                      addToCart(quickView, qSize, engravingInput);
+                    }
+                  }}
+                  onOrderNow={(qty) => {
+                    const item = {
+                      productId: quickView.id,
+                      title: quickView.name,
+                      variant: engravingInput.trim()
+                        ? [qSize, engravingInput.trim()].join(" — ")
+                        : qSize,
+                      unitPriceDzd: Math.round(
+                        getMaisonDorPrice(quickView, qSize, "DZD"),
+                      ),
+                      qty,
+                    };
+                    setQuickView(null);
+                    triggerPartixQuickOrder([item]);
+                  }}
+                />
               </div>
             </div>
           </div>

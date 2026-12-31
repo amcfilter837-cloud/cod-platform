@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   CheckCircle2,
   ChevronDown,
@@ -1095,36 +1097,28 @@ export default function NiceOneShowcase() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <div className="flex items-center border no-border rounded-full h-11 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setQvQty((q) => Math.max(1, q - 1))}
-                    className="no-qty-btn w-9 h-full flex items-center justify-center"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-8 text-center text-xs font-bold no-font-num">{qvQty}</span>
-                  <button
-                    type="button"
-                    onClick={() => setQvQty((q) => q + 1)}
-                    className="no-qty-btn w-9 h-full flex items-center justify-center"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    addToCart(quickViewProduct, qvQty);
+              <div className="pt-2">
+                <ProductActionButtons
+                  locale="ar"
+                  qty={qvQty}
+                  onQtyChange={setQvQty}
+                  addLabel={NO_STRINGS.addToCart}
+                  onAddToCart={(qty) => {
+                    addToCart(quickViewProduct, qty);
                     setQuickViewProduct(null);
                     setBagOpen(true);
                   }}
-                  className="no-btn-primary flex-1 h-11 rounded-full text-xs font-bold transition-colors"
-                >
-                  {NO_STRINGS.addToCart}
-                </button>
+                  onOrderNow={(qty) => {
+                    const item = {
+                      productId: quickViewProduct.id,
+                      title: quickViewProduct.name,
+                      unitPriceDzd: Math.round(noGetPrice(quickViewProduct.priceSAR, "DZD")),
+                      qty,
+                    };
+                    setQuickViewProduct(null);
+                    triggerPartixQuickOrder([item]);
+                  }}
+                />
               </div>
             </div>
           </div>

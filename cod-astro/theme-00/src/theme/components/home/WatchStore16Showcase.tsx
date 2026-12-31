@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   Award,
   Check,
@@ -1113,29 +1115,28 @@ export default function WatchStore16Showcase({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    addToCart(quickViewWatch, false);
+              <div className="pt-2">
+                <ProductActionButtons
+                  locale={lang}
+                  addLabel={t.addToBag}
+                  orderNowLabel={t.buyNow}
+                  onAddToCart={(qty) => {
+                    for (let i = 0; i < qty; i += 1) {
+                      addToCart(quickViewWatch, false);
+                    }
                     setQuickViewWatch(null);
                   }}
-                  className="ws-btn-primary h-11 rounded-full text-xs font-bold transition-colors"
-                >
-                  {t.addToBag}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    addToCart(quickViewWatch, false);
+                  onOrderNow={(qty) => {
+                    const item = {
+                      productId: quickViewWatch.id,
+                      title: `${quickViewWatch.brand} ${quickViewWatch.ref}`,
+                      unitPriceDzd: Math.round(quickViewWatch.priceDA),
+                      qty,
+                    };
                     setQuickViewWatch(null);
-                    setOrderConfirmed(null);
-                    setCheckoutOpen(true);
+                    triggerPartixQuickOrder([item]);
                   }}
-                  className="ws-btn-gold h-11 rounded-full text-xs font-bold transition-colors"
-                >
-                  {t.buyNow}
-                </button>
+                />
               </div>
             </div>
           </div>

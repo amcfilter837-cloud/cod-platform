@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
+import { triggerPartixQuickOrder } from "@/theme/components/checkout/PartixCheckoutProvider";
 import {
   Check,
   CheckCircle2,
@@ -1517,26 +1519,36 @@ export default function NishGiftShowcase({
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart({
-                    cartKey: `${quickViewProduct.id}-${quickSwatch}-${quickEngraving}`,
-                    title: quickViewProduct.title[locale],
-                    category: labels.categories[quickViewProduct.category],
-                    priceDA: quickViewProduct.priceDA,
-                    silhouette: quickViewProduct.silhouette,
-                    primaryColorHex: quickSwatch || quickViewProduct.swatches[0],
-                    ribbonColorHex: quickViewProduct.ribbonColorHex,
-                    engraving: quickEngraving.trim() || undefined,
-                  });
+              <ProductActionButtons
+                locale={locale}
+                addLabel={labels.addToCartBtn}
+                onAddToCart={(qty) => {
+                  for (let i = 0; i < qty; i += 1) {
+                    addToCart({
+                      cartKey: `${quickViewProduct.id}-${quickSwatch}-${quickEngraving}`,
+                      title: quickViewProduct.title[locale],
+                      category: labels.categories[quickViewProduct.category],
+                      priceDA: quickViewProduct.priceDA,
+                      silhouette: quickViewProduct.silhouette,
+                      primaryColorHex: quickSwatch || quickViewProduct.swatches[0],
+                      ribbonColorHex: quickViewProduct.ribbonColorHex,
+                      engraving: quickEngraving.trim() || undefined,
+                    });
+                  }
                   setQuickViewProduct(null);
                 }}
-                className="ng-btn-primary w-full h-12 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>{labels.addToCartBtn}</span>
-              </button>
+                onOrderNow={(qty) => {
+                  const item = {
+                    productId: quickViewProduct.id,
+                    title: quickViewProduct.title[locale],
+                    variant: quickEngraving.trim() || undefined,
+                    unitPriceDzd: Math.round(quickViewProduct.priceDA),
+                    qty,
+                  };
+                  setQuickViewProduct(null);
+                  triggerPartixQuickOrder([item]);
+                }}
+              />
             </div>
           </div>
         </div>
