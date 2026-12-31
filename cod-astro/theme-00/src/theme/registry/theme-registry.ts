@@ -8,6 +8,7 @@ export type ThemeArchetype =
   | "maison-bento"
   | "kord-streetwear"
   | "cosmos-algerie"
+  | "maison-dor"
   | "cotton-essentials"
   | "aurel-jewelry"
   | "velle-handbags"
@@ -77,7 +78,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-20": { folder: "theme-20", archetype: "motion-showcase", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
   "theme-21": { folder: "theme-21", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "boutique-light" },
   "theme-22": { folder: "theme-22", archetype: "linea-furniture", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
-  "theme-23": { folder: "theme-23", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
+  "theme-23": { folder: "theme-23", archetype: "maison-dor", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
   "theme-24": { folder: "theme-24", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-25": { folder: "theme-25", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-26": { folder: "theme-26", archetype: "sole-bento", headerVariant: "studio-pure", footerVariant: "studio-quiet" },

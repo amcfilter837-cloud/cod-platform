@@ -1,0 +1,172 @@
+---
+import "@/theme/styles/maison-dor.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import MaisonDorShowcase, {
+  type MaisonDorLabels,
+} from "@/theme/components/home/MaisonDorShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+}
+
+const { content, isRTL } = Astro.props;
+
+const labels: MaisonDorLabels = {
+  announcement: content.maisonDorAnnouncement,
+  brand: content.maisonDorBrand,
+  tagline: content.maisonDorTagline,
+  categories: {
+    all: content.maisonDorCatAll,
+    women: content.maisonDorCatWomen,
+    men: content.maisonDorCatMen,
+    private: content.maisonDorCatPrivate,
+    gifts: content.maisonDorCatGifts,
+  },
+  giftsBarLabel: content.maisonDorCatGiftsBar,
+  badges: {
+    limited: content.maisonDorBadgeLimited,
+    exclusive: content.maisonDorBadgeExclusive,
+  },
+  searchAria: content.maisonDorSearchAria,
+  searchPlaceholder: content.maisonDorSearchPlaceholder,
+  favAria: content.maisonDorFavAria,
+  bagAria: content.maisonDorBagAria,
+  closeAria: content.maisonDorCloseAria,
+  removeAria: content.maisonDorRemoveAria,
+  heroKicker: content.maisonDorHeroKicker,
+  heroTitleLine1: content.maisonDorHeroTitleLine1,
+  heroTitleLine2: content.maisonDorHeroTitleLine2,
+  heroBody: content.maisonDorHeroBody,
+  heroCtaPrimary: content.maisonDorHeroCtaPrimary,
+  heroCtaSecondary: content.maisonDorHeroCtaSecondary,
+  sectionKicker: content.maisonDorSectionKicker,
+  sectionTitle: content.maisonDorSectionTitle,
+  intensity: content.maisonDorIntensity,
+  addToBag: content.maisonDorAddToBag,
+  addShort: content.maisonDorAddShort,
+  artKicker: content.maisonDorArtKicker,
+  artTitle: content.maisonDorArtTitle,
+  artBody: content.maisonDorArtBody,
+  artPerks: [
+    content.maisonDorArtPerk1,
+    content.maisonDorArtPerk2,
+    content.maisonDorArtPerk3,
+  ],
+  artCta: content.maisonDorArtCta,
+  footerDesc: content.maisonDorFooterDesc,
+  footerHouse: content.maisonDorFooterHouse,
+  footerNovelties: content.maisonDorFooterNovelties,
+  footerArt: content.maisonDorFooterArt,
+  footerBag: content.maisonDorFooterBag,
+  newsletterTitle: content.maisonDorNewsletterTitle,
+  newsletterPlaceholder: content.maisonDorNewsletterPlaceholder,
+  newsletterSubmit: content.maisonDorNewsletterSubmit,
+  newsletterDone: content.maisonDorNewsletterDone,
+  footerCopy: content.maisonDorFooterCopy,
+  noteTop: content.maisonDorNoteTop,
+  noteHeart: content.maisonDorNoteHeart,
+  noteBase: content.maisonDorNoteBase,
+  engravingLabel: content.maisonDorEngravingLabel,
+  engravingPlaceholder: content.maisonDorEngravingPlaceholder,
+  engravingPrefix: content.maisonDorEngravingPrefix,
+  favTitle: content.maisonDorFavTitle,
+  favEmpty: content.maisonDorFavEmpty,
+  bagTitle: content.maisonDorBagTitle,
+  bagEmpty: content.maisonDorBagEmpty,
+  samplesTitle: content.maisonDorSamplesTitle,
+  samples: {
+    sample_jadore: content.maisonDorSampleJadore,
+    sample_sauvage: content.maisonDorSampleSauvage,
+    sample_gris: content.maisonDorSampleGris,
+    sample_jasmin: content.maisonDorSampleJasmin,
+  },
+  subtotal: content.maisonDorSubtotal,
+  proceedCheckout: content.maisonDorProceedCheckout,
+  checkoutTitle: content.maisonDorCheckoutTitle,
+  checkoutTotalPrefix: content.maisonDorCheckoutTotalPrefix,
+  checkoutFreeShip: content.maisonDorCheckoutFreeShip,
+  checkoutConfirmBtn: content.maisonDorCheckoutConfirmBtn,
+  orderThanks: content.maisonDorOrderThanks,
+  orderBody: content.maisonDorOrderBody,
+  backToShop: content.maisonDorBackToShop,
+  products: {
+    "jadore-intense": {
+      subtitle: content.maisonDorFlaconJadoreSub,
+      description: content.maisonDorFlaconJadoreDesc,
+      noteTop: content.maisonDorFlaconJadoreTop,
+      noteHeart: content.maisonDorFlaconJadoreHeart,
+      noteBase: content.maisonDorFlaconJadoreBase,
+    },
+    "miss-dior-parfum": {
+      subtitle: content.maisonDorFlaconMissSub,
+      description: content.maisonDorFlaconMissDesc,
+      noteTop: content.maisonDorFlaconMissTop,
+      noteHeart: content.maisonDorFlaconMissHeart,
+      noteBase: content.maisonDorFlaconMissBase,
+    },
+    "sauvage-elixir": {
+      subtitle: content.maisonDorFlaconSauvageSub,
+      description: content.maisonDorFlaconSauvageDesc,
+      noteTop: content.maisonDorFlaconSauvageTop,
+      noteHeart: content.maisonDorFlaconSauvageHeart,
+      noteBase: content.maisonDorFlaconSauvageBase,
+    },
+    "dior-homme-parfum": {
+      subtitle: content.maisonDorFlaconHommeSub,
+      description: content.maisonDorFlaconHommeDesc,
+      noteTop: content.maisonDorFlaconHommeTop,
+      noteHeart: content.maisonDorFlaconHommeHeart,
+      noteBase: content.maisonDorFlaconHommeBase,
+    },
+    "gris-dior-esprit": {
+      subtitle: content.maisonDorFlaconGrisSub,
+      description: content.maisonDorFlaconGrisDesc,
+      noteTop: content.maisonDorFlaconGrisTop,
+      noteHeart: content.maisonDorFlaconGrisHeart,
+      noteBase: content.maisonDorFlaconGrisBase,
+    },
+    "jasmin-des-anges": {
+      subtitle: content.maisonDorFlaconJasminSub,
+      description: content.maisonDorFlaconJasminDesc,
+      noteTop: content.maisonDorFlaconJasminTop,
+      noteHeart: content.maisonDorFlaconJasminHeart,
+      noteBase: content.maisonDorFlaconJasminBase,
+    },
+    "la-malle-des-reves": {
+      subtitle: content.maisonDorFlaconMalleSub,
+      description: content.maisonDorFlaconMalleDesc,
+      noteTop: content.maisonDorFlaconMalleTop,
+      noteHeart: content.maisonDorFlaconMalleHeart,
+      noteBase: content.maisonDorFlaconMalleBase,
+    },
+    "bougie-delice": {
+      subtitle: content.maisonDorFlaconBougieSub,
+      description: content.maisonDorFlaconBougieDesc,
+      noteTop: content.maisonDorFlaconBougieTop,
+      noteHeart: content.maisonDorFlaconBougieHeart,
+      noteBase: content.maisonDorFlaconBougieBase,
+    },
+  },
+  svg: {
+    jadore: content.maisonDorSvgJadoreLabel,
+    miss: content.maisonDorSvgMissLabel,
+    parfum: content.maisonDorSvgParfumLabel,
+    sauvage: content.maisonDorSvgSauvageLabel,
+    elixir: content.maisonDorSvgElixirLabel,
+    dior: content.maisonDorSvgDiorLabel,
+    homme: content.maisonDorSvgHommeLabel,
+    collection: content.maisonDorSvgCollectionLabel,
+    privee: content.maisonDorSvgPriveeLabel,
+    mo: content.maisonDorSvgMoLabel,
+    delice: content.maisonDorSvgDeliceLabel,
+    bougie: content.maisonDorSvgBougieLabel,
+  },
+};
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+/>
+<MaisonDorShowcase client:load isRTL={isRTL} labels={labels} />

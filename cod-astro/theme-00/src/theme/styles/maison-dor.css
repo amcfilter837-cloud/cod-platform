@@ -1,0 +1,152 @@
+.maison-dor-shell {
+  --md-bg: #ffffff;
+  --md-ivory: #faf9f6;
+  --md-ink: #0d0d0d;
+  --md-gold: #c5a059;
+  --md-gold-dark: #8c6d2f;
+  --md-taupe: #8c7d6b;
+  --md-border: #e8e4dc;
+  --md-white-soft: #faf9f6;
+  --md-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --md-font-serif: "Cormorant Garamond", Georgia, serif;
+  --md-gold-border-soft: rgba(197, 160, 89, 0.35);
+  --md-hero-radial: radial-gradient(circle at 70% 50%, rgba(197, 160, 89, 0.14), transparent 55%);
+  background-color: var(--md-bg);
+  color: var(--md-ink);
+  font-family: var(--md-font-sans);
+}
+
+.maison-dor-shell ::selection {
+  background-color: var(--md-gold);
+  color: var(--md-bg);
+}
+
+.md-font-serif {
+  font-family: var(--md-font-serif);
+}
+
+.md-bg-ivory {
+  background-color: var(--md-ivory);
+}
+
+.md-bg-obsidian {
+  background-color: var(--md-ink);
+  color: var(--md-ivory);
+}
+
+.md-bg-gold {
+  background-color: var(--md-gold);
+  color: var(--md-bg);
+}
+
+.md-border {
+  border-color: var(--md-border);
+}
+
+.md-border-gold {
+  border-color: var(--md-gold);
+}
+
+.md-border-gold-soft {
+  border-color: var(--md-gold-border-soft);
+}
+
+.md-text-gold {
+  color: var(--md-gold);
+}
+
+.md-text-taupe {
+  color: var(--md-taupe);
+}
+
+.md-text-ivory {
+  color: var(--md-ivory);
+}
+
+.md-btn-primary {
+  background-color: var(--md-ink);
+  color: var(--md-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.md-btn-primary:hover {
+  background-color: var(--md-gold);
+}
+
+.md-btn-outline {
+  border-color: var(--md-ink);
+  color: var(--md-ink);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.md-btn-outline:hover {
+  background-color: var(--md-ink);
+  color: var(--md-bg);
+}
+
+.md-btn-ghost-gold {
+  border-color: var(--md-ink);
+  color: var(--md-ink);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.md-btn-ghost-gold:hover {
+  border-color: var(--md-gold);
+  color: var(--md-gold);
+}
+
+.md-chip-active {
+  background-color: var(--md-ink);
+  border-color: var(--md-ink);
+  color: var(--md-bg);
+}
+
+.md-chip-idle {
+  background-color: var(--md-bg);
+  border-color: var(--md-border);
+  color: var(--md-ink);
+  transition: border-color 0.2s ease;
+}
+
+.md-chip-idle:hover {
+  border-color: var(--md-gold);
+}
+
+.md-dot-active {
+  background-color: var(--md-gold);
+}
+
+.md-dot-idle {
+  background-color: var(--md-border);
+}
+
+.md-hero-aura {
+  background: var(--md-hero-radial);
+}
+
+.md-hover-gold:hover {
+  color: var(--md-gold);
+}
+
+.md-hover-border-gold:hover {
+  border-color: var(--md-gold);
+}
+
+.md-focus-gold:focus {
+  border-color: var(--md-gold);
+}
+
+.md-heart-active {
+  fill: var(--md-gold);
+  color: var(--md-gold);
+}
+
+.md-icon-muted {
+  color: var(--md-taupe);
+}
+
+.md-check-active {
+  background-color: var(--md-ink);
+  border-color: var(--md-ink);
+  color: var(--md-bg);
+}

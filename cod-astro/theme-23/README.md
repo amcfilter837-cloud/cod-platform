@@ -1,3 +1,3 @@
-# theme-23 — Perfume Cinematic (`perfume-cinematic`)
+# theme-23 — MAISON D'OR (`perfume-cinematic`)
 
-Dark crimson-lit luxury perfume showcase with multi-stage editorial presentation, clean `object-contain` photography, and 69-Wilaya Algerian COD (`Domicile` / `Stop-Desk`, `DZD` with `dir="ltr"`).
+Parisian editorial haute parfumerie storefront (Fêtes 2026) in ivory (`#FFFFFF` / `#FAF9F6`), obsidian (`#0D0D0D`), and champagne gold (`#C5A059`) with Cormorant Garamond serif headings and Inter micro-labels. Features 8 procedural SVG flacons & holiday gift sets (`J'adore Intense`, `Miss Dior Parfum`, `Sauvage Elixir`, `Dior Homme Parfum`, `Gris Dior — Esprit de Parfum`, `Jasmin des Anges — Esprit`, `La Malle des Rêves`, `Bougie Dior Délice`), intensity dot meters, interactive `50 ml` / `100 ml` / `150 ml` pricing, `EUR` / `DZD` toggle, `L'Art d'Offrir` editorial section, Quick View modal with olfactory notes & complimentary initials engraving, persistent `localStorage` Favorites & Shopping Bag drawers, 2 selectable complimentary samples, and a Checkout confirmation modal. Supports `ar` / `en` / `fr`.

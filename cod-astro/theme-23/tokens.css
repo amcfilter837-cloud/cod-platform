@@ -1,11 +1,11 @@
 [data-theme-folder="theme-23"],
 [data-template="perfume-cinematic"] {
-  --theme-stage-bg: #0B0708;
-  --theme-stage-surface: #140B0E;
-  --theme-stage-border: #3A1520;
-  --theme-stage-ink: #F7F2EF;
-  --theme-stage-accent: #9E1B32;
-  --theme-stage-radius: 20px;
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #FAF9F6;
+  --theme-stage-border: #E8E4DC;
+  --theme-stage-ink: #0D0D0D;
+  --theme-stage-accent: #C5A059;
+  --theme-stage-radius: 4px;
 }
 
 [data-theme-folder="theme-23"] img {
