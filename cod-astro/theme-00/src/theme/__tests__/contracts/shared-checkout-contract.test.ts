@@ -11,7 +11,10 @@ import {
   DEFAULT_STOP_DESK_FEE_DZD,
   getActionBarLabels,
   getCheckoutLabels,
+  getProviderModalLabels,
   normalizeCheckoutPhone,
+  pxBuildCartStorageKey,
+  pxUpsertCartItem,
   validateCheckoutInput,
   type CheckoutOrderItem,
 } from "@/theme/showcases/checkout-types";
@@ -106,6 +109,32 @@ describe("Shared Checkout Contract — 69 wilayas & communes", () => {
     expect(result.ok).toBe(true);
     expect(result.missing).toEqual([]);
     expect(result.nonDzd).toEqual([]);
+  });
+
+  it("upserts DZD cart items, builds scoped storage keys, and exposes provider modal labels", () => {
+    expect(pxBuildCartStorageKey("my-store", "theme-15")).toBe(
+      "partix_cart_dzd_my-store_theme-15",
+    );
+    const first = pxUpsertCartItem<CheckoutOrderItem>(
+      [],
+      { productId: "p1", title: "Serum", variant: "30ml", unitPriceDzd: 2500 },
+      2,
+    );
+    expect(first).toHaveLength(1);
+    expect(first[0]?.qty).toBe(2);
+
+    const second = pxUpsertCartItem(
+      first,
+      { productId: "p1", title: "Serum", variant: "30ml", unitPriceDzd: 2600 },
+      1,
+    );
+    expect(second).toHaveLength(1);
+    expect(second[0]?.qty).toBe(3);
+    expect(second[0]?.unitPriceDzd).toBe(2600);
+
+    expect(getProviderModalLabels("ar").modalTitle).toContain("DZD");
+    expect(getProviderModalLabels("fr").modalTitle).toContain("DZD");
+    expect(getProviderModalLabels("en").modalTitle).toContain("DZD");
   });
 });
 

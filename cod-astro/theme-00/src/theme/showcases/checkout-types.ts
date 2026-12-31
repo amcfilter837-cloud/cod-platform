@@ -260,6 +260,77 @@ export function getActionBarLabels(locale: Locale = "ar"): ActionBarLabels {
   return ACTION_BAR_LABELS[locale] ?? ACTION_BAR_LABELS.ar;
 }
 
+export interface ProviderModalLabels {
+  modalTitle: string;
+  closeAria: string;
+  confirmedTitle: string;
+  deliveryLabel: string;
+  totalLabel: string;
+  doneLabel: string;
+}
+
+export const PROVIDER_MODAL_LABELS: Record<Locale, ProviderModalLabels> = {
+  ar: {
+    modalTitle: "إتمام الطلب — الدفع عند الاستلام (DZD)",
+    closeAria: "إغلاق نافذة إتمام الطلب",
+    confirmedTitle: "تم تأكيد الطلب",
+    deliveryLabel: "التوصيل",
+    totalLabel: "الإجمالي",
+    doneLabel: "العودة للمتجر",
+  },
+  fr: {
+    modalTitle: "Commander — Paiement à la livraison (DZD)",
+    closeAria: "Fermer la fenêtre de commande",
+    confirmedTitle: "Commande confirmée",
+    deliveryLabel: "Livraison",
+    totalLabel: "Total",
+    doneLabel: "Retour à la boutique",
+  },
+  en: {
+    modalTitle: "Checkout — Cash on delivery (DZD)",
+    closeAria: "Close checkout modal",
+    confirmedTitle: "Order confirmed",
+    deliveryLabel: "Delivery",
+    totalLabel: "Total",
+    doneLabel: "Back to store",
+  },
+};
+
+export function getProviderModalLabels(
+  locale: Locale = "ar",
+): ProviderModalLabels {
+  return PROVIDER_MODAL_LABELS[locale] ?? PROVIDER_MODAL_LABELS.ar;
+}
+
+export function pxBuildCartStorageKey(
+  tenantSlug: string,
+  themeId: string,
+): string {
+  return `partix_cart_dzd_${tenantSlug}_${themeId}`;
+}
+
+export function pxUpsertCartItem<
+  T extends { productId: string; variant?: string; unitPriceDzd: number; qty: number },
+>(prev: T[], item: Omit<T, "qty">, qty: number): T[] {
+  const safeQty = Math.max(1, Math.round(qty));
+  const safePrice = Math.max(0, Math.round(item.unitPriceDzd));
+  const idx = prev.findIndex(
+    (x) =>
+      x.productId === item.productId &&
+      (x.variant ?? "") === (item.variant ?? ""),
+  );
+  if (idx > -1) {
+    const next = [...prev];
+    next[idx] = {
+      ...next[idx],
+      qty: next[idx].qty + safeQty,
+      unitPriceDzd: safePrice,
+    };
+    return next;
+  }
+  return [...prev, { ...item, unitPriceDzd: safePrice, qty: safeQty } as T];
+}
+
 export function buildWilayaOptions(
   rates?: ShippingRates | null,
   locale: Locale = "ar",
