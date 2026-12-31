@@ -525,7 +525,7 @@ const showcaseProducts = catalogProducts.map((p) => {
     tenantSlug={checkoutTenantSlug}
     wilayas={checkoutWilayas}
     heroVideoUrl={heroVideo?.heroVideoEnabled ? heroVideo.heroVideoUrl : undefined}
-    checkoutHref={href("/checkout")}
+    checkoutHref={href(storefrontPath("checkout"))}
   />
   <slot />
 </StoreLayout>
