@@ -16,6 +16,7 @@ export type ThemeArchetype =
   | "childsplay"
   | "click-dz"
   | "nish-gift"
+  | "watch-store-16"
   | "cotton-essentials"
   | "aurel-jewelry"
   | "velle-handbags"
@@ -70,7 +71,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-05": { folder: "theme-05", archetype: "dropso-dtc", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
   "theme-06": { folder: "theme-06", archetype: "nish-gift", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
   "theme-07": { folder: "theme-07", archetype: "childsplay", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
-  "theme-08": { folder: "theme-08", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
+  "theme-08": { folder: "theme-08", archetype: "watch-store-16", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
   "theme-09": { folder: "theme-09", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-10": { folder: "theme-10", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "minimal-links" },
   "theme-11": { folder: "theme-11", archetype: "cosmos-algerie", headerVariant: "boutique-rule", footerVariant: "boutique-light" },

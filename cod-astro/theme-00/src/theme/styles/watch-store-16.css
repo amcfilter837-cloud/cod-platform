@@ -1,0 +1,441 @@
+.ws16-shell {
+  --ws-bg: #ffffff;
+  --ws-studio: #f6f5f2;
+  --ws-ink: #111111;
+  --ws-gold: #b48e48;
+  --ws-gold-hover: #9c7838;
+  --ws-gold-light: #d4af6a;
+  --ws-gold-10: rgba(180, 142, 72, 0.1);
+  --ws-gold-20: rgba(180, 142, 72, 0.2);
+  --ws-gold-30: rgba(180, 142, 72, 0.3);
+  --ws-gold-40: rgba(180, 142, 72, 0.4);
+  --ws-gold-50: rgba(180, 142, 72, 0.5);
+  --ws-gold-60: rgba(180, 142, 72, 0.6);
+  --ws-crimson: #991b1b;
+  --ws-crimson-90: rgba(153, 27, 27, 0.9);
+  --ws-border: #e6e4df;
+  --ws-mid: #444444;
+  --ws-muted: #555555;
+  --ws-subtle: #666666;
+  --ws-faint: #777777;
+  --ws-gray-300: #d1d5db;
+  --ws-gray-400: #9ca3af;
+  --ws-white-10: rgba(255, 255, 255, 0.1);
+  --ws-white-15: rgba(255, 255, 255, 0.15);
+  --ws-white-25: rgba(255, 255, 255, 0.25);
+  --ws-white-95: rgba(255, 255, 255, 0.95);
+  --ws-studio-50: rgba(246, 245, 242, 0.5);
+  --ws-overlay-50: rgba(0, 0, 0, 0.5);
+  --ws-overlay-65: rgba(0, 0, 0, 0.65);
+  --ws-font-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --ws-font-fr: "Inter", "IBM Plex Sans Arabic", sans-serif;
+  --ws-font-serif: "Cormorant Garamond", Georgia, serif;
+  --ws-font-num: "Inter", sans-serif;
+  background-color: var(--ws-bg);
+  color: var(--ws-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ws16-shell[dir="rtl"] {
+  font-family: var(--ws-font-ar);
+}
+
+.ws16-shell[dir="ltr"] {
+  font-family: var(--ws-font-fr);
+}
+
+.ws16-shell .ws-font-serif {
+  font-family: var(--ws-font-serif);
+}
+
+.ws16-shell .ws-font-num {
+  font-family: var(--ws-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws16-shell .ws-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ws16-shell .ws-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.ws16-shell .ws-toast {
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
+  border: 1px solid var(--ws-gold-60);
+}
+
+.ws16-shell .ws-announcement {
+  background-color: var(--ws-ink);
+  color: var(--ws-studio);
+  border-bottom: 1px solid var(--ws-gold-30);
+}
+
+.ws16-shell .ws-header {
+  background-color: var(--ws-white-95);
+  border-bottom: 1px solid var(--ws-border);
+}
+
+.ws16-shell .ws-emblem {
+  border: 1px solid var(--ws-gold);
+  background-color: var(--ws-ink);
+  color: var(--ws-gold);
+}
+
+.ws16-shell .ws-bg-white {
+  background-color: var(--ws-bg);
+}
+
+.ws16-shell .ws-bg-studio {
+  background-color: var(--ws-studio);
+}
+
+.ws16-shell .ws-bg-studio-50 {
+  background-color: var(--ws-studio-50);
+}
+
+.ws16-shell .ws-bg-ink {
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-bg-gold {
+  background-color: var(--ws-gold);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-bg-crimson {
+  background-color: var(--ws-crimson);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-text-ink {
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-text-gold {
+  color: var(--ws-gold);
+}
+
+.ws16-shell .ws-text-gold-light {
+  color: var(--ws-gold-light);
+}
+
+.ws16-shell .ws-text-crimson {
+  color: var(--ws-crimson);
+}
+
+.ws16-shell .ws-text-crimson-90 {
+  color: var(--ws-crimson-90);
+}
+
+.ws16-shell .ws-text-mid {
+  color: var(--ws-mid);
+}
+
+.ws16-shell .ws-text-muted {
+  color: var(--ws-muted);
+}
+
+.ws16-shell .ws-text-subtle {
+  color: var(--ws-subtle);
+}
+
+.ws16-shell .ws-text-faint {
+  color: var(--ws-faint);
+}
+
+.ws16-shell .ws-text-gray-300 {
+  color: var(--ws-gray-300);
+}
+
+.ws16-shell .ws-text-gray-400 {
+  color: var(--ws-gray-400);
+}
+
+.ws16-shell .ws-border {
+  border-color: var(--ws-border);
+}
+
+.ws16-shell .ws-border-gold-20 {
+  border-color: var(--ws-gold-20);
+}
+
+.ws16-shell .ws-border-gold-40 {
+  border-color: var(--ws-gold-40);
+}
+
+.ws16-shell .ws-nav-link:hover {
+  color: var(--ws-gold);
+}
+
+.ws16-shell .ws-nav-active {
+  color: var(--ws-gold);
+}
+
+.ws16-shell .ws-nav-promo:hover {
+  color: var(--ws-crimson);
+}
+
+.ws16-shell .ws-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.ws16-shell .ws-icon-btn:hover {
+  background-color: var(--ws-studio);
+}
+
+.ws16-shell .ws-lang-btn {
+  border: 1px solid var(--ws-border);
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-lang-btn:hover {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-bag-btn {
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-bag-btn:hover {
+  background-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-bag-count {
+  background-color: var(--ws-bg);
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-search-input {
+  background-color: var(--ws-studio);
+  border: 1px solid var(--ws-border);
+  color: var(--ws-ink);
+  outline: none;
+}
+
+.ws16-shell .ws-search-input:focus {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-hero {
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
+  border-bottom: 1px solid var(--ws-gold-30);
+}
+
+.ws16-shell .ws-hero-eyebrow {
+  border: 1px solid var(--ws-gold-50);
+  background-color: var(--ws-gold-10);
+  color: var(--ws-gold-light);
+}
+
+.ws16-shell .ws-hero-cta-primary {
+  background-color: var(--ws-gold);
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-hero-cta-primary:hover {
+  background-color: var(--ws-gold-hover);
+}
+
+.ws16-shell .ws-hero-cta-secondary {
+  border: 1px solid var(--ws-white-25);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-hero-cta-secondary:hover {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-cat-tile {
+  background-color: var(--ws-studio);
+  border: 1px solid var(--ws-border);
+}
+
+.ws16-shell .ws-cat-tile:hover {
+  background-color: var(--ws-ink);
+  border-color: var(--ws-ink);
+}
+
+.ws16-shell .ws-cat-tile-title {
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-cat-tile:hover .ws-cat-tile-title {
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-pill-dark-active {
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
+  border: 1px solid var(--ws-ink);
+}
+
+.ws16-shell .ws-pill-gold-active {
+  background-color: var(--ws-gold);
+  color: var(--ws-bg);
+  border: 1px solid var(--ws-gold);
+}
+
+.ws16-shell .ws-pill-idle {
+  background-color: var(--ws-bg);
+  color: var(--ws-mid);
+  border: 1px solid var(--ws-border);
+}
+
+.ws16-shell .ws-pill-idle:hover {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-divider-v {
+  background-color: var(--ws-border);
+}
+
+.ws16-shell .ws-checkbox-crimson {
+  accent-color: var(--ws-crimson);
+}
+
+.ws16-shell .ws-sort-wrap {
+  border: 1px solid var(--ws-border);
+  background-color: var(--ws-studio);
+}
+
+.ws16-shell .ws-product-card {
+  background-color: var(--ws-bg);
+  border: 1px solid var(--ws-border);
+}
+
+.ws16-shell .ws-product-card:hover {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-card-action {
+  background-color: var(--ws-white-95);
+  border: 1px solid var(--ws-border);
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-card-action:hover {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-badge-new {
+  background-color: var(--ws-ink);
+  color: var(--ws-gold-light);
+}
+
+.ws16-shell .ws-product-title:hover {
+  color: var(--ws-gold);
+}
+
+.ws16-shell .ws-btn-primary {
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-btn-primary:hover {
+  background-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-btn-gold {
+  background-color: var(--ws-gold);
+  color: var(--ws-bg);
+}
+
+.ws16-shell .ws-btn-gold:hover {
+  background-color: var(--ws-gold-hover);
+}
+
+.ws16-shell .ws-pillars-band {
+  background-color: var(--ws-studio);
+  border-top: 1px solid var(--ws-border);
+  border-bottom: 1px solid var(--ws-border);
+}
+
+.ws16-shell .ws-pillar-icon {
+  background-color: var(--ws-bg);
+  border: 1px solid var(--ws-gold-40);
+  color: var(--ws-gold);
+}
+
+.ws16-shell .ws-footer {
+  background-color: var(--ws-ink);
+  color: var(--ws-gray-300);
+}
+
+.ws16-shell .ws-footer-chip {
+  border: 1px solid var(--ws-white-15);
+}
+
+.ws16-shell .ws-footer-chip:hover {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-footer-bottom {
+  border-top: 1px solid var(--ws-white-10);
+  color: var(--ws-faint);
+}
+
+.ws16-shell .ws-overlay-50 {
+  background-color: var(--ws-overlay-50);
+}
+
+.ws16-shell .ws-overlay-65 {
+  background-color: var(--ws-overlay-65);
+}
+
+.ws16-shell .ws-progress-track {
+  background-color: var(--ws-border);
+}
+
+.ws16-shell .ws-progress-bar {
+  background-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-input {
+  background-color: var(--ws-studio-50);
+  border: 1px solid var(--ws-border);
+  color: var(--ws-ink);
+  outline: none;
+}
+
+.ws16-shell .ws-input:focus {
+  border-color: var(--ws-gold);
+}
+
+.ws16-shell .ws-input-error {
+  background-color: var(--ws-studio-50);
+  border: 1px solid var(--ws-crimson);
+  color: var(--ws-ink);
+  outline: none;
+}
+
+.ws16-shell .ws-delivery-active {
+  border-color: var(--ws-gold);
+  background-color: var(--ws-gold-10);
+}
+
+.ws16-shell .ws-delivery-idle {
+  border-color: var(--ws-border);
+  background-color: var(--ws-bg);
+}
+
+.ws16-shell .ws-trash-btn {
+  color: var(--ws-gray-400);
+}
+
+.ws16-shell .ws-trash-btn:hover {
+  color: var(--ws-ink);
+}
+
+.ws16-shell .ws-qty-btn:hover {
+  background-color: var(--ws-studio);
+}
