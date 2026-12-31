@@ -1,11 +1,11 @@
 [data-theme-folder="theme-22"],
 [data-template="carry-monumental"] {
-  --theme-stage-bg: #F3F2EE;
+  --theme-stage-bg: #EBECEB;
   --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E2E0D8;
-  --theme-stage-ink: #171715;
-  --theme-stage-accent: #2E342D;
-  --theme-stage-radius: 24px;
+  --theme-stage-border: #D4D5D3;
+  --theme-stage-ink: #161616;
+  --theme-stage-accent: #1C1D20;
+  --theme-stage-radius: 0px;
 }
 
 [data-theme-folder="theme-22"] img {

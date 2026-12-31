@@ -16,6 +16,7 @@ import StorefrontShowcaseSections from "@/theme/components/home/StorefrontShowca
 import DistinctThemeShowcase from "@/theme/components/home/DistinctThemeShowcase.astro";
 import RalphLaurenEditorialHome from "@/theme/components/home/RalphLaurenEditorialHome.astro";
 import ArcoHandbagsShowcase from "@/theme/components/home/ArcoHandbagsShowcase.astro";
+import MonoCarryShowcase from "@/theme/components/home/MonoCarryShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -91,6 +92,7 @@ if (!preview) {
   }
 }
 const isArcoHandbags = registryEntry.archetype === "arco-handbags";
+const isMonoCarry = registryEntry.archetype === "mono-carry";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -114,6 +116,7 @@ const hasCustomArchetype =
   isElanBotanical ||
   isCottonEssentials ||
   isArcoHandbags ||
+  isMonoCarry ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -164,7 +167,12 @@ const showcaseProducts = catalogProducts.map((p) => {
 });
 ---
 
-<StoreLayout>
+<StoreLayout
+  header={!isMonoCarry}
+  footer={!isMonoCarry}
+  hideMobileNav={isMonoCarry}
+  hideFloatingBar={isMonoCarry}
+>
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
       content={content}
@@ -256,6 +264,12 @@ const showcaseProducts = catalogProducts.map((p) => {
         categoryName: item.categoryName,
       }))}
     />
+  ) : isMonoCarry ? (
+    <MonoCarryShowcase
+      content={content}
+      currency={config.currencySymbol}
+      isRTL={isRTL}
+    />
   ) : isArcoHandbags ? (
     <ArcoHandbagsShowcase
       content={content}
@@ -343,7 +357,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isMonoCarry && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

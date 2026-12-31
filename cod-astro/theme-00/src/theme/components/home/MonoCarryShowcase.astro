@@ -1,0 +1,108 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import Mono3DShowcase, { type Mono3DLabels } from "@/theme/components/home/Mono3DShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  isRTL: boolean;
+}
+
+const { content, currency, isRTL } = Astro.props;
+
+const labels: Mono3DLabels = {
+  brandWordmark: content.monoBrandWordmark,
+  navFilter: content.monoNavFilter,
+  navCompare: content.monoNavCompare,
+  navSaved: content.monoNavSaved,
+  navBag: content.monoNavBag,
+  finishLabel: content.monoFinishLabel,
+  capacityLabel: content.monoCapacityLabel,
+  addToBag: content.monoAddToBag,
+  added: content.monoAdded,
+  toggleFavoriteAria: content.monoToggleFavoriteAria,
+  openBagAria: content.monoOpenBagAria,
+  specsTitle: content.monoSpecsTitle,
+  specDimensions: content.monoSpecDimensions,
+  specWeight: content.monoSpecWeight,
+  specMaterial: content.monoSpecMaterial,
+  specLaptopFit: content.monoSpecLaptopFit,
+  specWeather: content.monoSpecWeather,
+  specPrice: content.monoSpecPrice,
+  specCategory: content.monoSpecCategory,
+  specColumn: content.monoSpecColumn,
+  exploreTitle: content.monoExploreTitle,
+  modes: {
+    exterior: content.monoModeExterior,
+    "360": content.monoMode360,
+    interior: content.monoModeInterior,
+    capacity: content.monoModeCapacity,
+    materials: content.monoModeMaterials,
+    onbody: content.monoModeOnBody,
+  },
+  colors: {
+    obsidian: content.monoColorObsidian,
+    olive: content.monoColorOlive,
+    sand: content.monoColorSand,
+    slate: content.monoColorSlate,
+  },
+  categories: {
+    All: content.monoCatAll,
+    Everyday: content.monoCatEveryday,
+    Travel: content.monoCatTravel,
+    Minimal: content.monoCatMinimal,
+    Technical: content.monoCatTechnical,
+  },
+  models: {
+    "arc-24": {
+      tagline: content.monoArcTagline,
+      material: content.monoArcMaterial,
+      laptopFit: content.monoArcLaptop,
+      waterResistance: content.monoArcWeather,
+    },
+    "nomad-32": {
+      tagline: content.monoNomadTagline,
+      material: content.monoNomadMaterial,
+      laptopFit: content.monoNomadLaptop,
+      waterResistance: content.monoNomadWeather,
+    },
+    "fold-18": {
+      tagline: content.monoFoldTagline,
+      material: content.monoFoldMaterial,
+      laptopFit: content.monoFoldLaptop,
+      waterResistance: content.monoFoldWeather,
+    },
+    "apex-28": {
+      tagline: content.monoApexTagline,
+      material: content.monoApexMaterial,
+      laptopFit: content.monoApexLaptop,
+      waterResistance: content.monoApexWeather,
+    },
+  },
+  catalogTitle: content.monoCatalogTitle,
+  compareTitle: content.monoCompareTitle,
+  savedEmpty: content.monoSavedEmpty,
+  bagEmpty: content.monoBagEmpty,
+  subtotal: content.monoSubtotal,
+  checkout: content.monoCheckout,
+  checkoutSub: content.monoCheckoutSub,
+  fullNamePlaceholder: content.monoFullNamePlaceholder,
+  emailPlaceholder: content.monoEmailPlaceholder,
+  addressPlaceholder: content.monoAddressPlaceholder,
+  totalDue: content.monoTotalDue,
+  placeOrder: content.monoPlaceOrder,
+  orderConfirmedTitle: content.monoOrderConfirmedTitle,
+  orderConfirmedBody: content.monoOrderConfirmedBody,
+  returnToStudio: content.monoReturnToStudio,
+  webglUnavailable: content.monoWebglUnavailable,
+  closeAria: content.monoCloseAria,
+  removeAria: content.monoRemoveAria,
+};
+---
+
+<Mono3DShowcase
+  client:only="react"
+  isRTL={isRTL}
+  dzdSymbol={currency || "DZD"}
+  labels={labels}
+/>

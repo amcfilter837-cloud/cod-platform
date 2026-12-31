@@ -1,3 +1,3 @@
-# theme-22 — Carry Monumental (`carry-monumental`)
+# theme-22 — MONO. Carry Monumental (`carry-monumental`)
 
-Monumental centered-product showcase for handbags, packs, and carry goods with 69-Wilaya Algerian COD (`Domicile` / `Stop-Desk`, `DZD` with `dir="ltr"`), view-angle switches, and expandable specs.
+Adaptive fullscreen 3D backpack studio (`Obsidian`, `Olive`, `Sand`, `Slate`) with procedural 2×2 ballistic nylon PBR textures, 4 architectural carry models (`Arc 24L`, `Nomad 32L`, `Fold 18L`, `Apex 28L`), capacity reshaping (`18L` / `24L` / `30L`), 6 interactive camera/animation modes (`Exterior`, `360°`, `Interior`, `Capacity`, `Materials`, `On Body`), hairline specs, catalog filter overlay, comparison table, favorites drawer, shopping bag, and checkout modal. Supports `USD` and `DZD` (`dir="ltr"`, `tabular-nums`) and `ar` / `en` / `fr`.
