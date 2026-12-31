@@ -37,7 +37,10 @@ import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
 import VelleHandbagsShowcase from "@/theme/components/home/VelleHandbagsShowcase.astro";
 import NueCosmeticsShowcase from "@/theme/components/home/NueCosmeticsShowcase.astro";
-import { getProductListView, storefrontPath, type ProductList } from "@wocart/storefront";
+import PartixCheckoutBridge from "@/theme/components/checkout/PartixCheckoutBridge";
+import { resolveThemeCheckoutBinding } from "@/theme/showcases/registry-34";
+import { buildWilayaOptions } from "@/theme/showcases/checkout-types";
+import { getProductListView, readShippingRates, storefrontPath, type ProductList } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
 import { homeCatalog } from "@/theme/catalog/families/home";
 import { applyStorefrontEdgeCache } from "@/theme/utils/edge-cache";
@@ -89,6 +92,19 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const registryEntry = resolveThemeRegistryEntry(twentyOneTheme?.folder);
+const checkoutBinding = resolveThemeCheckoutBinding(
+  registryEntry.folder,
+  locale,
+  isRTL ? "rtl" : "ltr",
+);
+const checkoutRates = readShippingRates(
+  (config as unknown as Record<string, unknown>).shippingRates,
+);
+const checkoutWilayas = buildWilayaOptions(checkoutRates, checkoutBinding.locale);
+const checkoutTenantSlug =
+  (config as unknown as Record<string, unknown>).slug
+    ? String((config as unknown as Record<string, unknown>).slug)
+    : config.name;
 let heroVideo: HeroVideoPayload | null = null;
 if (!preview) {
   try {
@@ -503,6 +519,14 @@ const showcaseProducts = catalogProducts.map((p) => {
       isRTL={isRTL}
     />
   )}
+  <PartixCheckoutBridge
+    client:idle
+    binding={checkoutBinding}
+    tenantSlug={checkoutTenantSlug}
+    wilayas={checkoutWilayas}
+    heroVideoUrl={heroVideo?.heroVideoEnabled ? heroVideo.heroVideoUrl : undefined}
+    checkoutHref={href("/checkout")}
+  />
   <slot />
 </StoreLayout>
 
