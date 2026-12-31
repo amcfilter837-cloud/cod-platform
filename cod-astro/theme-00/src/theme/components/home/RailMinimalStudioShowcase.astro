@@ -1,0 +1,14 @@
+---
+import RailMinimalShowcase from "./RailMinimalShowcase";
+import type { Locale } from "@/theme/showcases/checkout-types";
+
+interface Props {
+  locale?: string;
+}
+
+const { locale } = Astro.props;
+const safeLocale: Locale =
+  locale === "ar" || locale === "fr" || locale === "en" ? locale : "en";
+---
+
+<RailMinimalShowcase client:load initialLocale={safeLocale} />
