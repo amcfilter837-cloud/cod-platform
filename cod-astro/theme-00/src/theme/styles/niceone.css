@@ -1,0 +1,356 @@
+.niceone-shell {
+  --no-bg: #ffffff;
+  --no-studio: #f7f6f9;
+  --no-ink: #1a1a1a;
+  --no-crimson: #d91c5c;
+  --no-pink-soft: #f472b6;
+  --no-rose-bg: #fff1f2;
+  --no-rose-hover: #ffe4e6;
+  --no-purple: #6d28d9;
+  --no-purple-light: #a78bfa;
+  --no-purple-tint: #ede9fe;
+  --no-purple-50: #f5f3ff;
+  --no-purple-40: rgba(109, 40, 217, 0.4);
+  --no-border: #ececef;
+  --no-track: #e5e7eb;
+  --no-slate-600: #4b5563;
+  --no-muted: #6b7280;
+  --no-gray-300: #d1d5db;
+  --no-gray-400: #9ca3af;
+  --no-amber: #f59e0b;
+  --no-white-15: rgba(255, 255, 255, 0.15);
+  --no-white-90: rgba(255, 255, 255, 0.9);
+  --no-white-95: rgba(255, 255, 255, 0.95);
+  --no-studio-60: rgba(247, 246, 249, 0.6);
+  --no-overlay-50: rgba(0, 0, 0, 0.5);
+  --no-overlay-60: rgba(0, 0, 0, 0.6);
+  --no-font-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --no-font-num: "Inter", sans-serif;
+  background-color: var(--no-bg);
+  color: var(--no-ink);
+  font-family: var(--no-font-ar);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.niceone-shell .no-font-num {
+  font-family: var(--no-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.niceone-shell .no-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.niceone-shell .no-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.niceone-shell .no-toast {
+  background-color: var(--no-ink);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-promo-strip {
+  background-color: var(--no-ink);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-code-pill {
+  background-color: var(--no-white-15);
+}
+
+.niceone-shell .no-header {
+  background-color: var(--no-white-95);
+  border-bottom: 1px solid var(--no-border);
+}
+
+.niceone-shell .no-bg-white {
+  background-color: var(--no-bg);
+}
+
+.niceone-shell .no-bg-studio {
+  background-color: var(--no-studio);
+}
+
+.niceone-shell .no-bg-studio-60 {
+  background-color: var(--no-studio-60);
+}
+
+.niceone-shell .no-bg-ink {
+  background-color: var(--no-ink);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-bg-crimson {
+  background-color: var(--no-crimson);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-bg-purple {
+  background-color: var(--no-purple);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-bg-purple-tint {
+  background-color: var(--no-purple-tint);
+  color: var(--no-purple);
+}
+
+.niceone-shell .no-text-ink {
+  color: var(--no-ink);
+}
+
+.niceone-shell .no-text-crimson {
+  color: var(--no-crimson);
+}
+
+.niceone-shell .no-text-pink-soft {
+  color: var(--no-pink-soft);
+}
+
+.niceone-shell .no-text-purple {
+  color: var(--no-purple);
+}
+
+.niceone-shell .no-text-purple-light {
+  color: var(--no-purple-light);
+}
+
+.niceone-shell .no-text-slate {
+  color: var(--no-slate-600);
+}
+
+.niceone-shell .no-text-muted {
+  color: var(--no-muted);
+}
+
+.niceone-shell .no-text-gray-300 {
+  color: var(--no-gray-300);
+}
+
+.niceone-shell .no-text-gray-400 {
+  color: var(--no-gray-400);
+}
+
+.niceone-shell .no-text-amber {
+  color: var(--no-amber);
+}
+
+.niceone-shell .no-border {
+  border-color: var(--no-border);
+}
+
+.niceone-shell .no-search-input {
+  background-color: var(--no-studio);
+  border: 1px solid var(--no-border);
+  color: var(--no-ink);
+  outline: none;
+}
+
+.niceone-shell .no-search-input:focus {
+  border-color: var(--no-purple);
+  background-color: var(--no-bg);
+}
+
+.niceone-shell .no-curr-btn {
+  border: 1px solid var(--no-border);
+  background-color: var(--no-studio);
+  color: var(--no-ink);
+}
+
+.niceone-shell .no-curr-btn:hover {
+  border-color: var(--no-purple);
+}
+
+.niceone-shell .no-icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.niceone-shell .no-icon-btn:hover {
+  background-color: var(--no-studio);
+}
+
+.niceone-shell .no-btn-primary {
+  background-color: var(--no-ink);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-btn-primary:hover {
+  background-color: var(--no-purple);
+}
+
+.niceone-shell .no-cat-nav {
+  border-top: 1px solid var(--no-border);
+  background-color: var(--no-bg);
+}
+
+.niceone-shell .no-cat-active {
+  background-color: var(--no-ink);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-cat-flash-active {
+  background-color: var(--no-crimson);
+  color: var(--no-bg);
+}
+
+.niceone-shell .no-cat-flash-idle {
+  background-color: var(--no-rose-bg);
+  color: var(--no-crimson);
+}
+
+.niceone-shell .no-cat-flash-idle:hover {
+  background-color: var(--no-rose-hover);
+}
+
+.niceone-shell .no-cat-idle {
+  background-color: var(--no-studio);
+  color: var(--no-slate-600);
+}
+
+.niceone-shell .no-cat-idle:hover {
+  color: var(--no-ink);
+}
+
+.niceone-shell .no-pill-dark-active {
+  background-color: var(--no-ink);
+  color: var(--no-bg);
+  border: 1px solid var(--no-ink);
+}
+
+.niceone-shell .no-pill-purple-active {
+  background-color: var(--no-purple);
+  color: var(--no-bg);
+  border: 1px solid var(--no-purple);
+}
+
+.niceone-shell .no-pill-idle {
+  background-color: var(--no-bg);
+  color: var(--no-slate-600);
+  border: 1px solid var(--no-border);
+}
+
+.niceone-shell .no-pill-idle:hover {
+  border-color: var(--no-purple);
+}
+
+.niceone-shell .no-reset-btn {
+  border: 1px solid var(--no-border);
+  color: var(--no-muted);
+}
+
+.niceone-shell .no-reset-btn:hover {
+  color: var(--no-ink);
+  border-color: var(--no-ink);
+}
+
+.niceone-shell .no-checkbox-purple {
+  accent-color: var(--no-purple);
+}
+
+.niceone-shell .no-checkbox-crimson {
+  accent-color: var(--no-crimson);
+}
+
+.niceone-shell .no-select {
+  border: 1px solid var(--no-border);
+  background-color: var(--no-bg);
+  color: var(--no-ink);
+  outline: none;
+}
+
+.niceone-shell .no-select:focus {
+  border-color: var(--no-purple);
+}
+
+.niceone-shell .no-card {
+  background-color: var(--no-bg);
+  border: 1px solid var(--no-border);
+}
+
+.niceone-shell .no-card:hover {
+  border-color: var(--no-purple-40);
+}
+
+.niceone-shell .no-card-title:hover {
+  color: var(--no-purple);
+}
+
+.niceone-shell .no-heart-btn {
+  background-color: var(--no-white-90);
+  border: 1px solid var(--no-border);
+}
+
+.niceone-shell .no-qv-pill {
+  background-color: var(--no-white-95);
+  border: 1px solid var(--no-border);
+  color: var(--no-ink);
+}
+
+.niceone-shell .no-footer {
+  background-color: var(--no-ink);
+  color: var(--no-gray-300);
+}
+
+.niceone-shell .no-overlay-50 {
+  background-color: var(--no-overlay-50);
+}
+
+.niceone-shell .no-overlay-60 {
+  background-color: var(--no-overlay-60);
+}
+
+.niceone-shell .no-progress-track {
+  background-color: var(--no-track);
+}
+
+.niceone-shell .no-progress-bar {
+  background-color: var(--no-purple);
+}
+
+.niceone-shell .no-input {
+  background-color: var(--no-studio-60);
+  border: 1px solid var(--no-border);
+  color: var(--no-ink);
+  outline: none;
+}
+
+.niceone-shell .no-input:focus {
+  border-color: var(--no-purple);
+}
+
+.niceone-shell .no-option-active {
+  border-color: var(--no-purple);
+  background-color: var(--no-purple-50);
+  color: var(--no-purple);
+}
+
+.niceone-shell .no-option-idle {
+  border-color: var(--no-border);
+  background-color: var(--no-bg);
+}
+
+.niceone-shell .no-qty-btn:hover {
+  background-color: var(--no-studio);
+}
+
+.niceone-shell .no-trash-btn {
+  color: var(--no-gray-400);
+}
+
+.niceone-shell .no-trash-btn:hover {
+  color: var(--no-ink);
+}
+
+.niceone-shell .no-promo-btn {
+  background-color: var(--no-studio);
+  border: 1px solid var(--no-border);
+}
+
+.niceone-shell .no-promo-btn:hover {
+  border-color: var(--no-purple);
+}
