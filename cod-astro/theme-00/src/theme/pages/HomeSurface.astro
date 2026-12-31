@@ -24,6 +24,7 @@ import CosmosAlgerieStudioShowcase from "@/theme/components/home/CosmosAlgerieSt
 import MaisonDorStudioShowcase from "@/theme/components/home/MaisonDorStudioShowcase.astro";
 import PerryEllisStudioShowcase from "@/theme/components/home/PerryEllisStudioShowcase.astro";
 import MytheresaStudioShowcase from "@/theme/components/home/MytheresaStudioShowcase.astro";
+import PinkishStudioShowcase from "@/theme/components/home/PinkishStudioShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -107,6 +108,7 @@ const isCosmosAlgerie = registryEntry.archetype === "cosmos-algerie";
 const isMaisonDor = registryEntry.archetype === "maison-dor";
 const isPerryEllis = registryEntry.archetype === "perry-ellis";
 const isMytheresa = registryEntry.archetype === "mytheresa";
+const isPinkish = registryEntry.archetype === "pinkish";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -138,6 +140,7 @@ const hasCustomArchetype =
   isMaisonDor ||
   isPerryEllis ||
   isMytheresa ||
+  isPinkish ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -189,10 +192,10 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout
-  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa}
-  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa}
-  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa}
-  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa}
+  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish}
+  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish}
+  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish}
+  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish}
 >
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
@@ -284,6 +287,11 @@ const showcaseProducts = catalogProducts.map((p) => {
         href: item.href,
         categoryName: item.categoryName,
       }))}
+    />
+  ) : isPinkish ? (
+    <PinkishStudioShowcase
+      content={content}
+      isRTL={isRTL}
     />
   ) : isMytheresa ? (
     <MytheresaStudioShowcase
@@ -416,7 +424,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

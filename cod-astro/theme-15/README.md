@@ -1,5 +1,3 @@
-# Muse Salon (`theme-15`)
+# theme-15 — Pinkish | بينكش (`muse-salon`)
 
-- Template ID: `muse-salon`
-- Niche: `beauty-salon`
-- 69-Wilaya COD (`Domicile` / `Stop-Desk`), `DZD` (`dir="ltr"`), quantity bundles (`inherit`/`custom`/`disabled`), and `375px` zero horizontal overflow.
+RTL Arabic beauty boutique (`IBM Plex Sans Arabic` + `Inter`) on a pure white `#FFFFFF` canvas with soft blush `#FFF7F9` surfaces and signature rose pink `#E11D48`. Features 14 authentic products priced in `DA` with custom procedural inline SVG silhouettes (zero external image URLs), rotating announcement bar, live search, category pills, interactive `التسوق حسب المشكلة` concern filter strip, Quick View modal, persistent `localStorage` Wishlist & Shopping Bag drawers (`pinkish_wishlist_v1`, `pinkish_cart_v1`) with free shipping bar over `15,000 DA`, Algerian Wilaya COD Checkout (`Domicile 600 DA` vs `Stop-Desk 400 DA` single fee), trust badges strip, and floating **`ياسمين (AI)`** beauty assistant with instant product recommendations. Supports `ar` / `en` / `fr`.

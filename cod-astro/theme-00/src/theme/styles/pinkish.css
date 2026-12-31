@@ -1,0 +1,180 @@
+.pinkish-shell {
+  --pk-bg: #ffffff;
+  --pk-blush: #fff7f9;
+  --pk-blush-soft: #ffe4ec;
+  --pk-blush-soft-bg: rgba(255, 247, 249, 0.55);
+  --pk-border: #f3e5e9;
+  --pk-border-soft: rgba(243, 229, 233, 0.7);
+  --pk-ink: #1a1a1a;
+  --pk-muted: #6b7280;
+  --pk-rose: #e11d48;
+  --pk-rose-dark: #be123c;
+  --pk-amber: #f59e0b;
+  --pk-font-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --pk-font-en: "Inter", sans-serif;
+  --pk-hero-grad: linear-gradient(to left, #fff7f9, #ffffff, rgba(255, 228, 236, 0.6));
+  background-color: var(--pk-bg);
+  color: var(--pk-ink);
+  font-family: var(--pk-font-ar);
+}
+
+.pk-font-en {
+  font-family: var(--pk-font-en);
+}
+
+.pk-bg-blush {
+  background-color: var(--pk-blush);
+}
+
+.pk-bg-blush-soft {
+  background-color: var(--pk-blush-soft-bg);
+}
+
+.pk-bg-rose {
+  background-color: var(--pk-rose);
+  color: var(--pk-bg);
+}
+
+.pk-bg-ink {
+  background-color: var(--pk-ink);
+  color: var(--pk-bg);
+}
+
+.pk-bg-track {
+  background-color: var(--pk-border);
+}
+
+.pk-hero-gradient {
+  background: var(--pk-hero-grad);
+}
+
+.pk-text-rose {
+  color: var(--pk-rose);
+}
+
+.pk-text-muted {
+  color: var(--pk-muted);
+}
+
+.pk-text-divider {
+  color: var(--pk-border);
+}
+
+.pk-border {
+  border-color: var(--pk-border);
+}
+
+.pk-border-soft {
+  border-color: var(--pk-border-soft);
+}
+
+.pk-border-rose {
+  border-color: var(--pk-rose);
+}
+
+.pk-border-ink {
+  border-color: var(--pk-ink);
+}
+
+.pk-btn-rose {
+  background-color: var(--pk-rose);
+  color: var(--pk-bg);
+  transition: background-color 0.2s ease;
+}
+
+.pk-btn-rose:hover {
+  background-color: var(--pk-rose-dark);
+}
+
+.pk-btn-ink {
+  background-color: var(--pk-ink);
+  color: var(--pk-bg);
+  transition: background-color 0.2s ease;
+}
+
+.pk-btn-ink:hover {
+  background-color: var(--pk-rose);
+}
+
+.pk-btn-add {
+  background-color: var(--pk-blush);
+  border-color: var(--pk-border);
+  color: var(--pk-ink);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pk-btn-add:hover {
+  background-color: var(--pk-rose);
+  border-color: var(--pk-rose);
+  color: var(--pk-bg);
+}
+
+.pk-pill-active {
+  background-color: var(--pk-rose);
+  color: var(--pk-bg);
+}
+
+.pk-pill-idle {
+  background-color: var(--pk-blush);
+  border-color: var(--pk-border);
+  color: var(--pk-ink);
+  transition: border-color 0.2s ease;
+}
+
+.pk-pill-idle:hover {
+  border-color: var(--pk-rose);
+}
+
+.pk-concern-active {
+  background-color: var(--pk-ink);
+  border-color: var(--pk-ink);
+  color: var(--pk-bg);
+}
+
+.pk-delivery-active {
+  border-color: var(--pk-rose);
+  background-color: var(--pk-blush);
+}
+
+.pk-focus-rose:focus,
+.pk-focus-within-rose:focus-within {
+  border-color: var(--pk-rose);
+}
+
+.pk-hover-rose:hover {
+  color: var(--pk-rose);
+}
+
+.pk-hover-border-rose:hover {
+  border-color: var(--pk-rose);
+}
+
+.pk-heart-active {
+  fill: var(--pk-rose);
+  color: var(--pk-rose);
+}
+
+.pk-star-fill {
+  fill: var(--pk-amber);
+  color: var(--pk-amber);
+}
+
+.pk-msg-user {
+  background-color: var(--pk-ink);
+  color: var(--pk-bg);
+}
+
+.pk-msg-bot {
+  background-color: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-ink);
+}
+
+.pk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

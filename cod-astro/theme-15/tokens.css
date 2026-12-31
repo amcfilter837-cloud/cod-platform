@@ -1,11 +1,11 @@
 [data-theme-folder="theme-15"],
 [data-template="muse-salon"] {
-  --theme-stage-bg: #F8F5F0;
-  --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E6DFD5;
-  --theme-stage-ink: #24211D;
-  --theme-stage-accent: #5B6148;
-  --theme-stage-radius: 28px;
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #FFF7F9;
+  --theme-stage-border: #F3E5E9;
+  --theme-stage-ink: #1A1A1A;
+  --theme-stage-accent: #E11D48;
+  --theme-stage-radius: 24px;
 }
 
 [data-theme-folder="theme-15"] img {
