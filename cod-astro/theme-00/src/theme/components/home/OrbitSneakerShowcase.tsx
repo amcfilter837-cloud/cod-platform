@@ -122,7 +122,7 @@ export const OrbitSneakerShowcase: React.FC<OrbitSneakerShowcaseProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState(42);
   const [searchQuery, setSearchQuery] = useState("");
-  const [currency, setCurrency] = useState<"USD" | "DZD">("USD");
+  const [currency, setCurrency] = useState<"USD" | "DZD">("DZD");
   const [viewMode, setViewMode] = useState<"orbit" | "detail">("orbit");
   const [detailAngle, setDetailAngle] = useState(0);
   const [addedFlash, setAddedFlash] = useState(false);
@@ -354,7 +354,7 @@ export const OrbitSneakerShowcase: React.FC<OrbitSneakerShowcaseProps> = ({
 
             <button
               type="button"
-              onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+              disabled onClick={() => setCurrency("DZD")}
               dir="ltr"
               className="orb-chip rounded-full min-h-[36px] px-2.5 text-[11px] font-semibold tabular-nums"
             >

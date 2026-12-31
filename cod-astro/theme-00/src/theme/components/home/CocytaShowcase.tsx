@@ -595,7 +595,8 @@ export default function CocytaShowcase() {
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => setCurrency((c) => (c === "DZD" ? "EGP" : "DZD"))}
+                disabled
+                onClick={() => setCurrency("DZD")}
                 className="cy-curr-btn cy-font-num min-h-[38px] px-2.5 sm:px-3 rounded-full text-[11px] font-bold transition-colors shrink-0"
               >
                 {cyCurrencyToggleLabel(currency)}

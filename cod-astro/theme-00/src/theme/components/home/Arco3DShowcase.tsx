@@ -588,7 +588,8 @@ export default function Arco3DShowcase({
                 <button
                   key={cur}
                   type="button"
-                  onClick={() => setCurrency(cur)}
+                  disabled
+                  onClick={() => setCurrency("DZD")}
                   className={
                     "min-h-[44px] min-w-[44px] px-3 rounded-full text-[11px] font-medium transition-colors " +
                     (currency === cur ? ACTIVE_CUR_CLASS : INACTIVE_CUR_CLASS)

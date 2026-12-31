@@ -314,7 +314,7 @@ function GarmentSVG({ type, swatchHex, alt, className = "w-full h-full" }: Garme
 
 export default function PerryEllisShowcase({ isRTL, labels }: Props) {
   const [announcementIdx, setAnnouncementIdx] = useState(0);
-  const [currency, setCurrency] = useState<PeCurrency>("USD");
+  const [currency, setCurrency] = useState<PeCurrency>("DZD");
   const [activeNav, setActiveNav] = useState<string>("New Arrivals");
   const [activePill, setActivePill] = useState<string>("All");
   const [activeFit, setActiveFit] = useState<string>("All");
@@ -536,13 +536,13 @@ export default function PerryEllisShowcase({ isRTL, labels }: Props) {
 
             <button
               type="button"
+              disabled
               onClick={() => {
-                const next: PeCurrency = currency === "USD" ? "DZD" : "USD";
-                setCurrency(next);
-                setPaymentMethod(next === "DZD" ? "cod" : "card");
+                setCurrency("DZD");
+                setPaymentMethod("cod");
               }}
               dir="ltr"
-              className="hidden sm:inline-flex items-center px-2.5 min-h-[36px] border pe-border text-[10px] font-semibold tracking-[0.12em] uppercase pe-hover-border-ink transition-colors"
+              className="hidden sm:inline-flex items-center px-2.5 min-h-[36px] border pe-border text-[10px] font-semibold tracking-[0.12em] uppercase"
             >
               {currency}
             </button>
@@ -643,10 +643,10 @@ export default function PerryEllisShowcase({ isRTL, labels }: Props) {
               })}
               <button
                 type="button"
+                disabled
                 onClick={() => {
-                  const next: PeCurrency = currency === "USD" ? "DZD" : "USD";
-                  setCurrency(next);
-                  setPaymentMethod(next === "DZD" ? "cod" : "card");
+                  setCurrency("DZD");
+                  setPaymentMethod("cod");
                 }}
                 dir="ltr"
                 className="sm:hidden px-3 min-h-[40px] text-[10px] font-semibold uppercase tracking-[0.12em] border pe-pill-idle"

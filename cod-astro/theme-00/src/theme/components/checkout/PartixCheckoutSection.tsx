@@ -102,6 +102,7 @@ export const PartixCheckoutSection: React.FC<PartixCheckoutSectionProps> = ({
         tenantSlug,
         locale: binding.locale,
         dir: binding.dir,
+        currency: "DZD",
         heroVideoUrl,
       },
       customer: {
@@ -114,6 +115,7 @@ export const PartixCheckoutSection: React.FC<PartixCheckoutSectionProps> = ({
         notes: notes.trim() || undefined,
       },
       items: cartItems,
+      currency: "DZD",
       subtotalDzd,
       shippingFeeDzd,
       totalDzd,

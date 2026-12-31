@@ -16,6 +16,12 @@ import {
   type CheckoutOrderItem,
 } from "@/theme/showcases/checkout-types";
 import { THEME_REGISTRY } from "@/theme/registry/theme-registry";
+import {
+  ALLOW_CURRENCY_SWITCH,
+  enforceDzdCurrency,
+  formatDzd,
+  STORE_CURRENCY,
+} from "@/theme/utils/formatDzd";
 
 describe("Shared Checkout Contract — 34-theme registry", () => {
   it("registers all 34 themes (theme-01..theme-34) plus theme-00", () => {
@@ -77,6 +83,20 @@ describe("Shared Checkout Contract — 69 wilayas & communes", () => {
     expect(getActionBarLabels("ar").orderNow).toBe("اطلب الآن");
     expect(getActionBarLabels("fr").orderNow).toBe("Commander");
     expect(getActionBarLabels("en").orderNow).toBe("Order now");
+  });
+
+  it("enforces DZD-only currency across all 34 themes and theme-00", () => {
+    expect(STORE_CURRENCY).toBe("DZD");
+    expect(ALLOW_CURRENCY_SWITCH).toBe(false);
+    expect(enforceDzdCurrency("USD")).toBe("DZD");
+    expect(enforceDzdCurrency("EUR")).toBe("DZD");
+    for (const binding of ALL_THEME_CHECKOUT_BINDINGS) {
+      expect(binding.currency).toBe("DZD");
+      expect(binding.allowCurrencySwitch).toBe(false);
+    }
+    expect(formatDzd(4500, "ar")).toContain("د.ج");
+    expect(formatDzd(4500, "fr")).toContain("DA");
+    expect(formatDzd(4500, "en")).toContain("DA");
   });
 });
 

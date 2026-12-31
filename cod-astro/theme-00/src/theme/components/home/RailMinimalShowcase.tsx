@@ -521,7 +521,8 @@ export default function RailMinimalShowcase({
             <button
               type="button"
               dir="ltr"
-              onClick={() => setCurrency((c) => (c === "DZD" ? "USD" : "DZD"))}
+              disabled
+              onClick={() => setCurrency("DZD")}
               className="rm-chip px-2.5 min-h-[34px] rounded-full text-[10px] font-bold transition-colors tabular-nums"
             >
               {currency}

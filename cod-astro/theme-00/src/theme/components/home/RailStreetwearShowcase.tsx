@@ -449,7 +449,7 @@ export default function RailStreetwearShowcase({
 
   const wilayas = useMemo(() => rwGetWilayas(lang), [lang]);
 
-  const [currency, setCurrency] = useState<RwCurrency>("USD");
+  const [currency, setCurrency] = useState<RwCurrency>("DZD");
   const [view, setView] = useState<RwView>("home");
   const [activeIndex, setActiveIndex] = useState(4);
   const [selectedGarmentId, setSelectedGarmentId] = useState("g-05");
@@ -674,7 +674,7 @@ export default function RailStreetwearShowcase({
 
             <button
               type="button"
-              onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+              disabled onClick={() => setCurrency("DZD")}
               className="rw-chip h-9 px-2.5 rounded-full text-[11px] font-bold tabular-nums"
               dir="ltr"
             >

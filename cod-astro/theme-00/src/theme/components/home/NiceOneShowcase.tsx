@@ -340,7 +340,7 @@ function FilterPanel({
 }
 
 export default function NiceOneShowcase() {
-  const [currency, setCurrency] = useState<NoCurrency>("SAR");
+  const [currency, setCurrency] = useState<NoCurrency>("DZD");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<NoCategoryId>("all");
   const [selectedBrand, setSelectedBrand] = useState(NO_STRINGS.allLabel);
@@ -629,7 +629,7 @@ export default function NiceOneShowcase() {
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => setCurrency((c) => (c === "SAR" ? "DZD" : "SAR"))}
+                disabled onClick={() => setCurrency("DZD")}
                 className="no-curr-btn no-font-num min-h-[38px] px-2.5 sm:px-3 rounded-full text-[11px] font-bold transition-colors shrink-0"
                 title={NO_STRINGS.currencyTitle}
               >

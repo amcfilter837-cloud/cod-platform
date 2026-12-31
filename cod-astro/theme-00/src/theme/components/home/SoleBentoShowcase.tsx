@@ -307,7 +307,7 @@ export default function SoleBentoShowcase({ isRTL, dzdSymbol, labels }: SoleBent
   const [colorwayIdx, setColorwayIdx] = useState(0);
   const [sizeSystem, setSizeSystem] = useState<"EU" | "US">("EU");
   const [selectedSize, setSelectedSize] = useState("42");
-  const [currency, setCurrency] = useState<"USD" | "DZD">("USD");
+  const [currency, setCurrency] = useState<"USD" | "DZD">("DZD");
   const [angle, setAngle] = useState<SoleAngleId>("profile");
   const [macroZoom, setMacroZoom] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
@@ -614,7 +614,7 @@ export default function SoleBentoShowcase({ isRTL, dzdSymbol, labels }: SoleBent
                       <button
                         key={cur}
                         type="button"
-                        onClick={() => setCurrency(cur)}
+                        disabled onClick={() => setCurrency("DZD")}
                         className={
                           "px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors " +
                           (currency === cur ? CUR_ACTIVE : CUR_IDLE)

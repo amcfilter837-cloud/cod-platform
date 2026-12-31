@@ -31,6 +31,7 @@ export interface CheckoutThemeContext {
   tenantSlug: string;
   locale: Locale;
   dir: "rtl" | "ltr";
+  currency: "DZD";
   heroVideoUrl?: string;
 }
 
@@ -47,6 +48,7 @@ export interface CheckoutOrderPayload {
   context: CheckoutThemeContext;
   customer: CheckoutCustomerInfo;
   items: CheckoutOrderItem[];
+  currency: "DZD";
   subtotalDzd: number;
   shippingFeeDzd: number;
   totalDzd: number;

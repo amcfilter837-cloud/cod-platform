@@ -190,7 +190,7 @@ export default function DomiyeShowcase() {
   const wilayas = useMemo(() => dmGetWilayas("en"), []);
 
   const [announcementIdx, setAnnouncementIdx] = useState(0);
-  const [currency, setCurrency] = useState<DmCurrency>("USD");
+  const [currency, setCurrency] = useState<DmCurrency>("DZD");
   const [activeView, setActiveView] = useState<DmView>("home");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -484,7 +484,7 @@ export default function DomiyeShowcase() {
             <button
               type="button"
               dir="ltr"
-              onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+              disabled onClick={() => setCurrency("DZD")}
               className="dm-chip h-9 px-2.5 rounded-full text-[10px] font-bold tracking-wider tabular-nums"
             >
               {currency}

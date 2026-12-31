@@ -276,7 +276,7 @@ export default function MytheresaShowcase({ isRTL, labels }: Props) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [currencyCode, setCurrencyCode] = useState<MtCurrencyCode>("GBP");
+  const [currencyCode, setCurrencyCode] = useState<MtCurrencyCode>("DZD");
   const [sortBy, setSortBy] = useState<MtSortKey>("curated");
   const [expandedSizes, setExpandedSizes] = useState<Record<string, boolean>>({});
   const [selectedProductSizes, setSelectedProductSizes] = useState<Record<string, string>>(() =>
@@ -450,7 +450,7 @@ export default function MytheresaShowcase({ isRTL, labels }: Props) {
               <select
                 aria-label={labels.regionAria}
                 value={currencyCode}
-                onChange={(e) => setCurrencyCode(e.target.value as MtCurrencyCode)}
+                disabled onChange={() => setCurrencyCode("DZD")}
                 dir="ltr"
                 className="bg-transparent text-[11px] font-medium uppercase tracking-[0.1em] outline-none cursor-pointer"
               >

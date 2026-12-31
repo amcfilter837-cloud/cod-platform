@@ -277,7 +277,7 @@ function ProductIllustration({
 export default function DomiyeBoxShowcase() {
   const wilayas = useMemo(() => dmbGetWilayas(), []);
 
-  const [currency, setCurrency] = useState<DmbCurrency>("USD");
+  const [currency, setCurrency] = useState<DmbCurrency>("DZD");
   const [activeNav, setActiveNav] = useState("Shop All");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -509,7 +509,7 @@ export default function DomiyeBoxShowcase() {
             <button
               type="button"
               dir="ltr"
-              onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+              disabled onClick={() => setCurrency("DZD")}
               className="dmb-chip px-2.5 min-h-[34px] rounded-full text-[10px] font-bold tracking-wide transition-colors tabular-nums"
             >
               {currency}

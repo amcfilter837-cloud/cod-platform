@@ -535,7 +535,7 @@ const INTENSITY_DOTS = [1, 2, 3, 4, 5] as const;
 const NAV_CATEGORIES: MaisonDorCategoryKey[] = ["women", "men", "private", "gifts"];
 
 export default function MaisonDorShowcase({ isRTL, labels }: Props) {
-  const [currency, setCurrency] = useState<MaisonDorCurrency>("EUR");
+  const [currency, setCurrency] = useState<MaisonDorCurrency>("DZD");
   const [activeCategory, setActiveCategory] = useState<MaisonDorCategoryKey>("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -689,7 +689,7 @@ export default function MaisonDorShowcase({ isRTL, labels }: Props) {
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => setCurrency((c) => (c === "EUR" ? "DZD" : "EUR"))}
+              disabled onClick={() => setCurrency("DZD")}
               className="hidden sm:inline-flex items-center px-2.5 min-h-[36px] border md-border text-[10px] tracking-[0.16em] uppercase md-hover-border-gold transition-colors"
               dir="ltr"
             >
@@ -842,7 +842,7 @@ export default function MaisonDorShowcase({ isRTL, labels }: Props) {
           })}
           <button
             type="button"
-            onClick={() => setCurrency((c) => (c === "EUR" ? "DZD" : "EUR"))}
+            disabled onClick={() => setCurrency("DZD")}
             className="sm:hidden px-4 min-h-[44px] text-[10px] uppercase tracking-[0.16em] border md-border"
             dir="ltr"
           >

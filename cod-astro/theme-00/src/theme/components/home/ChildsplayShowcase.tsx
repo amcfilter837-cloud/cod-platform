@@ -726,7 +726,8 @@ export default function ChildsplayShowcase({
               </button>
               <button
                 type="button"
-                onClick={() => setCurrency((c) => (c === "DZD" ? "USD" : "DZD"))}
+                disabled
+                onClick={() => setCurrency("DZD")}
                 aria-label={labels.currencyAria}
                 className="cp-font-en cp-btn-subtle text-[11px] font-semibold px-2.5 min-h-[36px] tabular-nums transition-colors"
               >

@@ -5,6 +5,8 @@ export interface ThemeCheckoutBinding {
   key: string;
   locale: Locale;
   dir: "rtl" | "ltr";
+  currency: "DZD";
+  allowCurrencySwitch: false;
   defaultDeliveryMode: DeliveryMode;
   requiresAddressForStopDesk: boolean;
   defaultCarrier: CarrierCode;
@@ -48,6 +50,8 @@ export const THEME_00_BINDING: ThemeCheckoutBinding = {
   key: "theme-00",
   locale: "ar",
   dir: "rtl",
+  currency: "DZD",
+  allowCurrencySwitch: false,
   defaultDeliveryMode: "domicile",
   requiresAddressForStopDesk: false,
   defaultCarrier: "yalidine",
@@ -64,6 +68,8 @@ export const THEMES_34_BINDINGS: ThemeCheckoutBinding[] = Array.from(
       key: id,
       locale: dir === "rtl" ? "ar" : "fr",
       dir,
+      currency: "DZD" as const,
+      allowCurrencySwitch: false as const,
       defaultDeliveryMode: "domicile",
       requiresAddressForStopDesk: false,
       defaultCarrier: DEFAULT_CARRIER_BY_THEME[id] ?? "yalidine",
@@ -97,5 +103,5 @@ export function resolveThemeCheckoutBinding(
       : locale === "ar"
         ? "rtl"
         : base.dir;
-  return { ...base, locale, dir };
+  return { ...base, locale, dir, currency: "DZD", allowCurrencySwitch: false };
 }

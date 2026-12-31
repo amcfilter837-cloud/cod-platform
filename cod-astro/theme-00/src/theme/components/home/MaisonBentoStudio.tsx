@@ -407,7 +407,7 @@ export default function MaisonBentoStudio({ isRTL, dzdSymbol, labels }: MaisonBe
   const [colorwayIdx, setColorwayIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<MaisonSizeId>("S");
   const [viewMode, setViewMode] = useState<MaisonViewModeId>("front");
-  const [currency, setCurrency] = useState<"USD" | "DZD">("USD");
+  const [currency, setCurrency] = useState<"USD" | "DZD">("DZD");
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<MaisonCategoryId>("All");
@@ -648,7 +648,7 @@ export default function MaisonBentoStudio({ isRTL, dzdSymbol, labels }: MaisonBe
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+            disabled onClick={() => setCurrency("DZD")}
             className="min-h-[40px] px-3 rounded-full border border-[var(--theme-stage-border)] hover:border-[var(--theme-stage-ink)] text-[11px] font-medium text-neutral-600 transition-colors"
           >
             {currency}

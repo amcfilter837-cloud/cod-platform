@@ -372,7 +372,7 @@ export default function Kord3DCarousel({ isRTL, dzdSymbol, labels }: Kord3DCarou
   const [colorwayIdxMap, setColorwayIdxMap] = useState<Record<string, number>>({});
   const [selectedSize, setSelectedSize] = useState<KordSizeId>("L");
   const [viewMode, setViewMode] = useState<KordViewModeId>("front");
-  const [currency, setCurrency] = useState<"USD" | "DZD">("USD");
+  const [currency, setCurrency] = useState<"USD" | "DZD">("DZD");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -568,7 +568,7 @@ export default function Kord3DCarousel({ isRTL, dzdSymbol, labels }: Kord3DCarou
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+            disabled onClick={() => setCurrency("DZD")}
             className="min-h-[40px] px-3 rounded-full border backdrop-blur-md text-[11px] font-semibold tracking-wider hover:opacity-80 transition-opacity bg-[var(--kord-surface)] border-[var(--kord-border)]"
           >
             {currency}

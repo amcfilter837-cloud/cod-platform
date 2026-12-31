@@ -336,7 +336,7 @@ export default function FarfetchShowcase({ isRTL, labels }: Props) {
   const [saleOnly, setSaleOnly] = useState(false);
   const [newSeasonOnly, setNewSeasonOnly] = useState(false);
   const [sortBy, setSortBy] = useState<FfSortKey>("popular");
-  const [currency, setCurrency] = useState<FfCurrency>("USD");
+  const [currency, setCurrency] = useState<FfCurrency>("DZD");
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -572,7 +572,7 @@ export default function FarfetchShowcase({ isRTL, labels }: Props) {
             <div className="flex items-center gap-1.5 sm:gap-2.5">
               <button
                 type="button"
-                onClick={() => setCurrency((c) => (c === "USD" ? "DZD" : "USD"))}
+                disabled onClick={() => setCurrency("DZD")}
                 aria-label={labels.currencyAria}
                 dir="ltr"
                 className="ff-font-en text-[11px] font-semibold border ff-border px-2.5 min-h-[34px] ff-hover-border-ink transition-colors"

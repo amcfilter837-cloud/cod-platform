@@ -495,7 +495,7 @@ export default function Linea3DShowcase({ isRTL, dzdSymbol, labels }: Linea3DSho
   const [upholstery, setUpholstery] = useState<LineaUpholsterySpec>(LINEA_UPHOLSTERIES[1]);
   const [sizeId, setSizeId] = useState<LineaSizeId>("standard");
   const [viewMode, setViewMode] = useState<LineaViewModeId>("360");
-  const [currency, setCurrency] = useState<"USD" | "DZD">("USD");
+  const [currency, setCurrency] = useState<"USD" | "DZD">("DZD");
   const [zoomSignal, setZoomSignal] = useState<{ type: "in" | "out" | "reset"; id: number } | null>(null);
   const [specsExpanded, setSpecsExpanded] = useState(false);
 
@@ -689,7 +689,7 @@ export default function Linea3DShowcase({ isRTL, dzdSymbol, labels }: Linea3DSho
                         <button
                           key={cur}
                           type="button"
-                          onClick={() => setCurrency(cur)}
+                          disabled onClick={() => setCurrency("DZD")}
                           className={
                             "min-h-[28px] px-2 rounded-full text-[10px] font-medium transition-colors " +
                             (currency === cur ? CUR_ACTIVE_CLASS : CUR_IDLE_CLASS)
