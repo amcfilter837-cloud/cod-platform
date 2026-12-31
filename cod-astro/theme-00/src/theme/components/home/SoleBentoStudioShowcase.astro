@@ -1,0 +1,101 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import SoleBentoShowcase, { type SoleBentoStudioLabels } from "@/theme/components/home/SoleBentoShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  isRTL: boolean;
+}
+
+const { content, currency, isRTL } = Astro.props;
+
+const labels: SoleBentoStudioLabels = {
+  brand: content.soleStudioBrand,
+  searchPlaceholder: content.soleStudioSearchPlaceholder,
+  searchModels: content.soleStudioSearchModels,
+  clearSearchAria: content.soleStudioClearSearchAria,
+  openFavAria: content.soleStudioOpenFavAria,
+  openCartAria: content.soleStudioOpenCartAria,
+  colorwayLabel: content.soleStudioColorwayLabel,
+  sizeLabel: content.soleStudioSizeLabel,
+  addToCart: content.soleStudioAddToCart,
+  added: content.soleStudioAdded,
+  specsBtn: content.soleStudioSpecsBtn,
+  reviewsBtn: content.soleStudioReviewsBtn,
+  macroZoom: content.soleStudioMacroZoom,
+  zoomOn: content.soleStudioZoomOn,
+  fullscreenAria: content.soleStudioFullscreenAria,
+  closeEsc: content.soleStudioCloseEsc,
+  angles: {
+    profile: content.soleStudioAngleProfile,
+    "three-quarter": content.soleStudioAngleThreeQuarter,
+    top: content.soleStudioAngleTop,
+    heel: content.soleStudioAngleHeel,
+    macro: content.soleStudioAngleMacro,
+  },
+  categories: {
+    All: content.soleStudioCatAll,
+    Running: content.soleStudioCatRunning,
+    Lifestyle: content.soleStudioCatLifestyle,
+    Trail: content.soleStudioCatTrail,
+    Court: content.soleStudioCatCourt,
+  },
+  sortFeatured: content.soleStudioSortFeatured,
+  sortPriceAsc: content.soleStudioSortPriceAsc,
+  sortPriceDesc: content.soleStudioSortPriceDesc,
+  sortRating: content.soleStudioSortRating,
+  noMatch: content.soleStudioNoMatch,
+  specsTitle: content.soleStudioSpecsTitle,
+  reviewsTitle: content.soleStudioReviewsTitle,
+  avgRating: content.soleStudioAvgRating,
+  writeReview: content.soleStudioWriteReview,
+  yourName: content.soleStudioYourName,
+  reviewPlaceholder: content.soleStudioReviewPlaceholder,
+  submitReview: content.soleStudioSubmitReview,
+  justNow: content.soleStudioJustNow,
+  favoritesTitle: content.soleStudioFavoritesTitle,
+  favoritesEmpty: content.soleStudioFavoritesEmpty,
+  viewBtn: content.soleStudioViewBtn,
+  cartTitle: content.soleStudioCartTitle,
+  cartEmpty: content.soleStudioCartEmpty,
+  shippingLabel: content.soleStudioShippingLabel,
+  shippingFree: content.soleStudioShippingFree,
+  subtotalLabel: content.soleStudioSubtotalLabel,
+  checkoutBtn: content.soleStudioCheckoutBtn,
+  checkoutSub: content.soleStudioCheckoutSub,
+  fullName: content.soleStudioFullName,
+  email: content.soleStudioEmail,
+  address: content.soleStudioAddress,
+  totalLabel: content.soleStudioTotalLabel,
+  placeOrder: content.soleStudioPlaceOrder,
+  orderConfirmed: content.soleStudioOrderConfirmed,
+  orderConfirmedBody: content.soleStudioOrderConfirmedBody,
+  continueShopping: content.soleStudioContinueShopping,
+  closeAria: content.soleStudioCloseAria,
+  removeAria: content.soleStudioRemoveAria,
+  specKeys: {
+    weight: content.soleStudioSpecWeight,
+    drop: content.soleStudioSpecDrop,
+    upper: content.soleStudioSpecUpper,
+    cushioning: content.soleStudioSpecCushioning,
+    outsole: content.soleStudioSpecOutsole,
+    origin: content.soleStudioSpecOrigin,
+  },
+  sneakers: {
+    "aero-01": { name: content.soleStudioAeroName, description: content.soleStudioAeroDesc },
+    "cloud-stride": { name: content.soleStudioCloudName, description: content.soleStudioCloudDesc },
+    "mono-court": { name: content.soleStudioMonoName, description: content.soleStudioMonoDesc },
+    "terra-trail": { name: content.soleStudioTerraName, description: content.soleStudioTerraDesc },
+    "flux-knit": { name: content.soleStudioFluxName, description: content.soleStudioFluxDesc },
+    "verve-88": { name: content.soleStudioVerveName, description: content.soleStudioVerveDesc },
+  },
+};
+---
+
+<SoleBentoShowcase
+  client:load
+  isRTL={isRTL}
+  dzdSymbol={currency || "DZD"}
+  labels={labels}
+/>

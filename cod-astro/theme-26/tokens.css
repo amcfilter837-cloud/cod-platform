@@ -1,11 +1,11 @@
 [data-theme-folder="theme-26"],
 [data-template="footwear-studio"] {
-  --theme-stage-bg: #FFFFFF;
-  --theme-stage-surface: #F7F7F5;
-  --theme-stage-border: #E5E5E0;
-  --theme-stage-ink: #111111;
+  --theme-stage-bg: #F2F2F0;
+  --theme-stage-surface: #FFFFFF;
+  --theme-stage-border: #E5E4DF;
+  --theme-stage-ink: #171717;
   --theme-stage-accent: #171717;
-  --theme-stage-radius: 22px;
+  --theme-stage-radius: 24px;
 }
 
 [data-theme-folder="theme-26"] img {

@@ -1,3 +1,3 @@
-# theme-26 — Footwear Studio (`footwear-studio`)
+# theme-26 — Sole. Footwear Studio (`footwear-studio`)
 
-Pure white luxury footwear studio showcase with soft contact shadow, shoe-size & color/material variant selectors, `object-contain` photography, and 69-Wilaya Algerian COD (`Domicile` / `Stop-Desk`, `DZD` with `dir="ltr"`).
+Asymmetric single-screen Bento sneaker studio (`#F2F2F0`, `#FFFFFF`, `#E5E4DF`, `#171717`, `24px–32px` radius) featuring 6 layered procedural SVG sneakers, dynamic colorway recoloring, 5 viewing angles (`Profile`, `3/4`, `Top`, `Heel`, `Macro`), mouse-driven Macro Zoom, ESC fullscreen modal, bottom horizontal carousel with category tabs (`All`, `Running`, `Lifestyle`, `Trail`, `Court`), sort dropdown, live search, `localStorage`-persisted Favorites & Cart drawers, Specifications drawer, and Reviews drawer with live submission form. Supports `USD` and `DZD` (`dir="ltr"`, `tabular-nums`) and `ar` / `en` / `fr`.

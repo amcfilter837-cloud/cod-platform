@@ -4,6 +4,7 @@ export type ThemeArchetype =
   | "etsy-marketplace"
   | "arco-handbags"
   | "linea-furniture"
+  | "sole-bento"
   | "cotton-essentials"
   | "aurel-jewelry"
   | "velle-handbags"
@@ -76,7 +77,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-23": { folder: "theme-23", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
   "theme-24": { folder: "theme-24", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-25": { folder: "theme-25", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
-  "theme-26": { folder: "theme-26", archetype: "motion-showcase", headerVariant: "dtc-bold", footerVariant: "boutique-light" },
+  "theme-26": { folder: "theme-26", archetype: "sole-bento", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-27": { folder: "theme-27", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-28": { folder: "theme-28", archetype: "elan-botanical", headerVariant: "centered-minimal", footerVariant: "boutique-light" },
   "theme-29": { folder: "theme-29", archetype: "etsy-marketplace", headerVariant: "search-marketplace", footerVariant: "marketplace-grid" },
