@@ -1,0 +1,195 @@
+---
+import "@/theme/styles/childsplay.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import type { CpLocale } from "@/theme/scripts/childsplay-data";
+import ChildsplayShowcase, {
+  type ChildsplayLabels,
+} from "@/theme/components/home/ChildsplayShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+  locale: string;
+}
+
+const { content, isRTL, locale } = Astro.props;
+const safeLocale: CpLocale =
+  locale === "en" || locale === "fr" ? locale : "ar";
+
+const labels: ChildsplayLabels = {
+  brandWordmark: content.cpBrandWordmark,
+  brandSubtitle: content.cpBrandSubtitle,
+  announcements: [content.cpAnnouncement1, content.cpAnnouncement2],
+  depts: {
+    all: content.cpDeptAll,
+    new: content.cpDeptNew,
+    boys: content.cpDeptBoys,
+    girls: content.cpDeptGirls,
+    baby: content.cpDeptBaby,
+    shoes: content.cpDeptShoes,
+    occasions: content.cpDeptOccasions,
+    gifts: content.cpDeptGifts,
+  },
+  ages: {
+    all: content.cpAgeAll,
+    "0-18m": content.cpAge018m,
+    "2-4y": content.cpAge24y,
+    "4-6y": content.cpAge46y,
+    "6-8y": content.cpAge68y,
+    "8-12y": content.cpAge812y,
+    "12-16y": content.cpAge1216y,
+  },
+  searchAria: content.cpSearchAria,
+  closeAria: content.cpCloseAria,
+  searchPlaceholder: content.cpSearchPlaceholder,
+  clearText: content.cpClearText,
+  currencyAria: content.cpCurrencyAria,
+  wishlistAria: content.cpWishlistAria,
+  bagAria: content.cpBagAria,
+  quickViewAria: content.cpQuickViewAria,
+  saveFavAria: content.cpSaveFavAria,
+  heroEyebrow: content.cpHeroEyebrow,
+  heroHeadline: content.cpHeroHeadline,
+  heroSubline: content.cpHeroSubline,
+  heroCtaBoys: content.cpHeroCtaBoys,
+  heroCtaGirls: content.cpHeroCtaGirls,
+  heroCtaBaby: content.cpHeroCtaBaby,
+  brandsLabel: content.cpBrandsLabel,
+  agesLabel: content.cpAgesLabel,
+  allLabel: content.cpAllLabel,
+  featuredTitle: content.cpFeaturedTitle,
+  pieceUnit: content.cpPieceUnit,
+  noMatches: content.cpNoMatches,
+  resetAll: content.cpResetAll,
+  newBadge: content.cpNewBadge,
+  addToBag: content.cpAddToBag,
+  addShort: content.cpAddShort,
+  colorLabel: content.cpColorLabel,
+  sizeLabel: content.cpSizeLabel,
+  fabricLabel: content.cpFabricLabel,
+  careLabel: content.cpCareLabel,
+  wishlistTitle: content.cpWishlistTitle,
+  wishlistEmpty: content.cpWishlistEmpty,
+  bagTitle: content.cpBagTitle,
+  bagEmpty: content.cpBagEmpty,
+  freeShipUnlocked: content.cpFreeShipUnlocked,
+  freeShipPre: content.cpFreeShipPre,
+  freeShipPost: content.cpFreeShipPost,
+  promoPlaceholder: content.cpPromoPlaceholder,
+  promoApply: content.cpPromoApply,
+  promoAppliedLabel: content.cpPromoAppliedLabel,
+  promoError: content.cpPromoError,
+  promoToast: content.cpPromoToast,
+  subtotalLabel: content.cpSubtotalLabel,
+  checkoutCta: content.cpCheckoutCta,
+  checkoutTitle: content.cpCheckoutTitle,
+  fullNameLabel: content.cpFullNameLabel,
+  fullNamePlaceholder: content.cpFullNamePlaceholder,
+  phoneLabel: content.cpPhoneLabel,
+  phonePlaceholder: content.cpPhonePlaceholder,
+  wilayaLabel: content.cpWilayaLabel,
+  addressLabel: content.cpAddressLabel,
+  addressPlaceholder: content.cpAddressPlaceholder,
+  domicileTitle: content.cpDomicileTitle,
+  stopDeskTitle: content.cpStopDeskTitle,
+  payCod: content.cpPayCod,
+  payCard: content.cpPayCard,
+  itemsLabel: content.cpItemsLabel,
+  singleFeeLabel: content.cpSingleFeeLabel,
+  freeLabel: content.cpFreeLabel,
+  finalTotalLabel: content.cpFinalTotalLabel,
+  confirmOrderBtn: content.cpConfirmOrderBtn,
+  orderSuccessTitle: content.cpOrderSuccessTitle,
+  orderRefLabel: content.cpOrderRefLabel,
+  orderCustomerLabel: content.cpOrderCustomerLabel,
+  orderWilayaLabel: content.cpOrderWilayaLabel,
+  orderDeliveryLabel: content.cpOrderDeliveryLabel,
+  orderPaymentLabel: content.cpOrderPaymentLabel,
+  orderTotalLabel: content.cpOrderTotalLabel,
+  backToShop: content.cpBackToShop,
+  toastRemoved: content.cpToastRemoved,
+  toastFavPre: content.cpToastFavPre,
+  toastFavPost: content.cpToastFavPost,
+  toastCartPre: content.cpToastCartPre,
+  toastCartPost: content.cpToastCartPost,
+  guarantees: [
+    { title: content.cpGuarantee1Title, sub: content.cpGuarantee1Sub },
+    { title: content.cpGuarantee2Title, sub: content.cpGuarantee2Sub },
+    { title: content.cpGuarantee3Title, sub: content.cpGuarantee3Sub },
+  ],
+  footerCopy: content.cpFooterCopy,
+  products: {
+    "moncler-puffer-boys": {
+      title: content.cpProdMonclerTitle,
+      fabric: content.cpProdMonclerFabric,
+      care: content.cpProdMonclerCare,
+    },
+    "burberry-plaid-dress": {
+      title: content.cpProdBurberryTitle,
+      fabric: content.cpProdBurberryFabric,
+      care: content.cpProdBurberryCare,
+    },
+    "gucci-baby-romper": {
+      title: content.cpProdGucciTitle,
+      fabric: content.cpProdGucciFabric,
+      care: content.cpProdGucciCare,
+    },
+    "boss-tracksuit-boys": {
+      title: content.cpProdBossTitle,
+      fabric: content.cpProdBossFabric,
+      care: content.cpProdBossCare,
+    },
+    "dg-floral-dress": {
+      title: content.cpProdDgTitle,
+      fabric: content.cpProdDgFabric,
+      care: content.cpProdDgCare,
+    },
+    "nb-990v6-sneaker": {
+      title: content.cpProdNbTitle,
+      fabric: content.cpProdNbFabric,
+      care: content.cpProdNbCare,
+    },
+    "fendi-wool-coat": {
+      title: content.cpProdFendiTitle,
+      fabric: content.cpProdFendiFabric,
+      care: content.cpProdFendiCare,
+    },
+    "ralph-knit-polo": {
+      title: content.cpProdRalphTitle,
+      fabric: content.cpProdRalphFabric,
+      care: content.cpProdRalphCare,
+    },
+    "stone-island-hoodie": {
+      title: content.cpProdStoneTitle,
+      fabric: content.cpProdStoneFabric,
+      care: content.cpProdStoneCare,
+    },
+    "ugg-shearling-boot": {
+      title: content.cpProdUggTitle,
+      fabric: content.cpProdUggFabric,
+      care: content.cpProdUggCare,
+    },
+    "monnalisa-tulle-dress": {
+      title: content.cpProdMonnalisaTitle,
+      fabric: content.cpProdMonnalisaFabric,
+      care: content.cpProdMonnalisaCare,
+    },
+    "sprayground-backpack": {
+      title: content.cpProdSprayTitle,
+      fabric: content.cpProdSprayFabric,
+      care: content.cpProdSprayCare,
+    },
+  },
+};
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+/>
+<ChildsplayShowcase
+  client:load
+  isRTL={isRTL}
+  locale={safeLocale}
+  labels={labels}
+/>

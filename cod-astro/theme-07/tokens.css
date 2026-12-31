@@ -1,11 +1,11 @@
 [data-theme-folder="theme-07"],
 [data-template="gifts-atelier"] {
-  --theme-stage-bg: #FDFBF7;
-  --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E9E2D8;
-  --theme-stage-ink: #1F1A17;
-  --theme-stage-accent: #5C3D2E;
-  --theme-stage-radius: 24px;
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #F7F6F3;
+  --theme-stage-border: #E6E3DD;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #B89B6A;
+  --theme-stage-radius: 0px;
 }
 
 [data-theme-folder="theme-07"] img {

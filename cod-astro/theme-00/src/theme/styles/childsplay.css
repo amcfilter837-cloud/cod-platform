@@ -1,0 +1,255 @@
+.childsplay-shell {
+  --cp-bg: #ffffff;
+  --cp-studio: #f7f6f3;
+  --cp-ink: #111111;
+  --cp-ink-hover: #222222;
+  --cp-gold: #b89b6a;
+  --cp-sale: #b91c1c;
+  --cp-border: #e6e3dd;
+  --cp-muted: #6b6660;
+  --cp-success: #1e4d3b;
+  --cp-header-bg: rgba(255, 255, 255, 0.95);
+  --cp-overlay-modal: rgba(0, 0, 0, 0.5);
+  --cp-overlay-drawer: rgba(0, 0, 0, 0.45);
+  --cp-overlay-checkout: rgba(0, 0, 0, 0.55);
+  --cp-font-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --cp-font-en: "Inter", sans-serif;
+  background-color: var(--cp-bg);
+  color: var(--cp-ink);
+  font-family: var(--cp-font-ar);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.childsplay-shell .cp-font-en {
+  font-family: var(--cp-font-en);
+}
+
+.childsplay-shell .cp-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.childsplay-shell .cp-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.childsplay-shell .cp-header {
+  background-color: var(--cp-header-bg);
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.childsplay-shell .cp-announcement {
+  background-color: var(--cp-ink);
+  color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-toast {
+  background-color: var(--cp-ink);
+  color: var(--cp-bg);
+  border: 1px solid var(--cp-gold);
+}
+
+.childsplay-shell .cp-border {
+  border-color: var(--cp-border);
+}
+
+.childsplay-shell .cp-border-ink {
+  border-color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-bg-white {
+  background-color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-bg-studio {
+  background-color: var(--cp-studio);
+}
+
+.childsplay-shell .cp-bg-ink {
+  background-color: var(--cp-ink);
+  color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-bg-gold {
+  background-color: var(--cp-gold);
+  color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-bg-sale {
+  background-color: var(--cp-sale);
+  color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-text-ink {
+  color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-text-muted {
+  color: var(--cp-muted);
+}
+
+.childsplay-shell .cp-text-gold {
+  color: var(--cp-gold);
+}
+
+.childsplay-shell .cp-text-sale {
+  color: var(--cp-sale);
+}
+
+.childsplay-shell .cp-text-success {
+  color: var(--cp-success);
+}
+
+.childsplay-shell .cp-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.childsplay-shell .cp-icon-btn:hover {
+  background-color: var(--cp-studio);
+}
+
+.childsplay-shell .cp-btn-primary {
+  background-color: var(--cp-ink);
+  color: var(--cp-bg);
+  border: 1px solid var(--cp-ink);
+}
+
+.childsplay-shell .cp-btn-primary:hover {
+  background-color: var(--cp-ink-hover);
+  border-color: var(--cp-ink-hover);
+}
+
+.childsplay-shell .cp-btn-outline {
+  background-color: var(--cp-bg);
+  color: var(--cp-ink);
+  border: 1px solid var(--cp-ink);
+}
+
+.childsplay-shell .cp-btn-outline:hover {
+  background-color: var(--cp-ink);
+  color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-btn-subtle {
+  background-color: var(--cp-bg);
+  color: var(--cp-ink);
+  border: 1px solid var(--cp-border);
+}
+
+.childsplay-shell .cp-btn-subtle:hover {
+  border-color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-dept-active {
+  border-bottom: 2px solid var(--cp-ink);
+  color: var(--cp-ink);
+  font-weight: 600;
+}
+
+.childsplay-shell .cp-dept-idle {
+  border-bottom: 2px solid transparent;
+  color: var(--cp-muted);
+}
+
+.childsplay-shell .cp-dept-idle:hover {
+  color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-brand-active {
+  background-color: var(--cp-ink);
+  color: var(--cp-bg);
+  border: 1px solid var(--cp-ink);
+}
+
+.childsplay-shell .cp-brand-idle {
+  background-color: var(--cp-bg);
+  color: var(--cp-ink);
+  border: 1px solid var(--cp-border);
+}
+
+.childsplay-shell .cp-brand-idle:hover {
+  border-color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-age-active {
+  background-color: var(--cp-gold);
+  color: var(--cp-bg);
+  border: 1px solid var(--cp-gold);
+  font-weight: 500;
+}
+
+.childsplay-shell .cp-age-idle {
+  background-color: var(--cp-studio);
+  color: var(--cp-ink);
+  border: 1px solid var(--cp-border);
+}
+
+.childsplay-shell .cp-age-idle:hover {
+  border-color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-swatch-active {
+  border-color: var(--cp-ink);
+  transform: scale(1.1);
+}
+
+.childsplay-shell .cp-swatch-idle {
+  border-color: var(--cp-border);
+}
+
+.childsplay-shell .cp-option-active {
+  border-color: var(--cp-ink);
+  background-color: var(--cp-studio);
+  font-weight: 600;
+}
+
+.childsplay-shell .cp-option-idle {
+  border-color: var(--cp-border);
+  background-color: var(--cp-bg);
+}
+
+.childsplay-shell .cp-input {
+  background-color: var(--cp-bg);
+  color: var(--cp-ink);
+  border: 1px solid var(--cp-border);
+  outline: none;
+}
+
+.childsplay-shell .cp-input:focus {
+  border-color: var(--cp-ink);
+}
+
+.childsplay-shell .cp-overlay-modal {
+  background-color: var(--cp-overlay-modal);
+}
+
+.childsplay-shell .cp-overlay-drawer {
+  background-color: var(--cp-overlay-drawer);
+}
+
+.childsplay-shell .cp-overlay-checkout {
+  background-color: var(--cp-overlay-checkout);
+}
+
+.childsplay-shell .cp-progress-track {
+  background-color: var(--cp-border);
+}
+
+.childsplay-shell .cp-progress-bar {
+  background-color: var(--cp-gold);
+}
+
+.childsplay-shell .cp-divider {
+  border-color: var(--cp-border);
+}
+
+.childsplay-shell .cp-icon-trash {
+  color: var(--cp-muted);
+}
+
+.childsplay-shell .cp-icon-trash:hover {
+  color: var(--cp-sale);
+}

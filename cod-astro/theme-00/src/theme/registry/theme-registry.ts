@@ -13,6 +13,7 @@ export type ThemeArchetype =
   | "mytheresa"
   | "pinkish"
   | "farfetch"
+  | "childsplay"
   | "cotton-essentials"
   | "aurel-jewelry"
   | "velle-handbags"
@@ -66,7 +67,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-04": { folder: "theme-04", archetype: "cosmos-boutique", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
   "theme-05": { folder: "theme-05", archetype: "dropso-dtc", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
   "theme-06": { folder: "theme-06", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
-  "theme-07": { folder: "theme-07", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
+  "theme-07": { folder: "theme-07", archetype: "childsplay", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
   "theme-08": { folder: "theme-08", archetype: "motion-showcase", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
   "theme-09": { folder: "theme-09", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-10": { folder: "theme-10", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "minimal-links" },
