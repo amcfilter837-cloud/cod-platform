@@ -1,5 +1,3 @@
-# Maison Bento (`theme-13`)
+# theme-13 — MAISON Bento (`maison-bento`)
 
-- Template ID: `maison-bento`
-- Niche: `fashion`
-- 69-Wilaya COD (`Domicile` / `Stop-Desk`), `DZD` (`dir="ltr"`), quantity bundles (`inherit`/`custom`/`disabled`), and `375px` zero horizontal overflow.
+Modern neutral Bento women's luxury fashion studio (`#F4F3F0`, `#FFFFFF`, `#E8E6E1`, `#1A1918`, `#6E6B66`, `#9E8F7E`) featuring 6 procedural SVG ghost mannequin silhouettes (`coat`, `blazer`, `turtleneck`, `dress`, `trench`, `trousers`) across 5 view modes (`Front`, `Back`, `Side`, `On-Model`, `Detail`), ESC fullscreen modal, live search, category/new/stock/sort filters, `USD`/`DZD` currency toggle, size selector with Size Guide modal, Fit Feedback scale, working review submission form, and `localStorage`-persisted Favorites & Shopping Bag drawers with a free shipping progress bar and checkout confirmation. Supports `ar` / `en` / `fr`.

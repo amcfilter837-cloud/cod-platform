@@ -18,6 +18,7 @@ import RalphLaurenEditorialHome from "@/theme/components/home/RalphLaurenEditori
 import ArcoHandbagsShowcase from "@/theme/components/home/ArcoHandbagsShowcase.astro";
 import LineaFurnitureShowcase from "@/theme/components/home/LineaFurnitureShowcase.astro";
 import SoleBentoStudioShowcase from "@/theme/components/home/SoleBentoStudioShowcase.astro";
+import MaisonBentoStudioShowcase from "@/theme/components/home/MaisonBentoStudioShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -95,6 +96,7 @@ if (!preview) {
 const isArcoHandbags = registryEntry.archetype === "arco-handbags";
 const isLineaFurniture = registryEntry.archetype === "linea-furniture";
 const isSoleBento = registryEntry.archetype === "sole-bento";
+const isMaisonBento = registryEntry.archetype === "maison-bento";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -120,6 +122,7 @@ const hasCustomArchetype =
   isArcoHandbags ||
   isLineaFurniture ||
   isSoleBento ||
+  isMaisonBento ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -171,10 +174,10 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout
-  header={!isLineaFurniture && !isSoleBento}
-  footer={!isLineaFurniture && !isSoleBento}
-  hideMobileNav={isLineaFurniture || isSoleBento}
-  hideFloatingBar={isLineaFurniture || isSoleBento}
+  header={!isLineaFurniture && !isSoleBento && !isMaisonBento}
+  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento}
+  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento}
+  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento}
 >
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
@@ -266,6 +269,12 @@ const showcaseProducts = catalogProducts.map((p) => {
         href: item.href,
         categoryName: item.categoryName,
       }))}
+    />
+  ) : isMaisonBento ? (
+    <MaisonBentoStudioShowcase
+      content={content}
+      currency={config.currencySymbol}
+      isRTL={isRTL}
     />
   ) : isSoleBento ? (
     <SoleBentoStudioShowcase
@@ -366,7 +375,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

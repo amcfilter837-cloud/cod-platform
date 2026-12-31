@@ -1,0 +1,151 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import MaisonBentoStudio, { type MaisonStudioLabels } from "@/theme/components/home/MaisonBentoStudio";
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  isRTL: boolean;
+}
+
+const { content, currency, isRTL } = Astro.props;
+
+const labels: MaisonStudioLabels = {
+  brand: content.maisonStudioBrand,
+  searchPlaceholder: content.maisonStudioSearchPlaceholder,
+  clearSearchAria: content.maisonStudioClearSearchAria,
+  openFavAria: content.maisonStudioOpenFavAria,
+  openBagAria: content.maisonStudioOpenBagAria,
+  collectionLabel: content.maisonStudioCollectionLabel,
+  sortAria: content.maisonStudioSortAria,
+  sortFeatured: content.maisonStudioSortFeatured,
+  sortPriceAsc: content.maisonStudioSortPriceAsc,
+  sortPriceDesc: content.maisonStudioSortPriceDesc,
+  sortRating: content.maisonStudioSortRating,
+  inStock: content.maisonStudioInStock,
+  newArrival: content.maisonStudioNewArrival,
+  emptyFilter: content.maisonStudioEmptyFilter,
+  fullscreenAria: content.maisonStudioFullscreenAria,
+  closeEsc: content.maisonStudioCloseEsc,
+  colorLabel: content.maisonStudioColorLabel,
+  sizeLabel: content.maisonStudioSizeLabel,
+  sizeGuide: content.maisonStudioSizeGuide,
+  sizeGuideTitle: content.maisonStudioSizeGuideTitle,
+  bustLabel: content.maisonStudioBustLabel,
+  waistLabel: content.maisonStudioWaistLabel,
+  hipLabel: content.maisonStudioHipLabel,
+  addToBag: content.maisonStudioAddToBag,
+  addedToBag: content.maisonStudioAddedToBag,
+  save: content.maisonStudioSave,
+  saved: content.maisonStudioSaved,
+  freeOver: content.maisonStudioFreeOver,
+  fitFeedback: content.maisonStudioFitFeedback,
+  runsSmall: content.maisonStudioRunsSmall,
+  trueToSize: content.maisonStudioTrueToSize,
+  runsLarge: content.maisonStudioRunsLarge,
+  reviewsTitle: content.maisonStudioReviewsTitle,
+  yourName: content.maisonStudioYourName,
+  reviewPlaceholder: content.maisonStudioReviewPlaceholder,
+  writeReview: content.maisonStudioWriteReview,
+  justNow: content.maisonStudioJustNow,
+  favTitle: content.maisonStudioFavTitle,
+  favEmpty: content.maisonStudioFavEmpty,
+  moveToBag: content.maisonStudioMoveToBag,
+  bagTitle: content.maisonStudioBagTitle,
+  bagEmpty: content.maisonStudioBagEmpty,
+  freeShipUnlocked: content.maisonStudioFreeShipUnlocked,
+  freeShipPrefix: content.maisonStudioFreeShipPrefix,
+  freeShipSuffix: content.maisonStudioFreeShipSuffix,
+  subtotal: content.maisonStudioSubtotal,
+  checkout: content.maisonStudioCheckout,
+  checkoutSub: content.maisonStudioCheckoutSub,
+  fullName: content.maisonStudioFullName,
+  email: content.maisonStudioEmail,
+  address: content.maisonStudioAddress,
+  total: content.maisonStudioTotal,
+  placeOrder: content.maisonStudioPlaceOrder,
+  orderConfirmed: content.maisonStudioOrderConfirmed,
+  orderConfirmedBody: content.maisonStudioOrderConfirmedBody,
+  continueBrowsing: content.maisonStudioContinueBrowsing,
+  closeAria: content.maisonStudioCloseAria,
+  removeAria: content.maisonStudioRemoveAria,
+  macroCaption: content.maisonStudioMacroCaption,
+  categories: {
+    All: content.maisonStudioCatAll,
+    Outerwear: content.maisonStudioCatOuterwear,
+    Tailoring: content.maisonStudioCatTailoring,
+    Knitwear: content.maisonStudioCatKnitwear,
+    Dresses: content.maisonStudioCatDresses,
+  },
+  views: {
+    front: content.maisonStudioViewFront,
+    back: content.maisonStudioViewBack,
+    side: content.maisonStudioViewSide,
+    "on-model": content.maisonStudioViewOnModel,
+    detail: content.maisonStudioViewDetail,
+  },
+  products: {
+    "wool-coat": {
+      name: content.maisonStudioCoatName,
+      fabric: content.maisonStudioCoatFabric,
+      description: content.maisonStudioCoatDesc,
+      fitNote: content.maisonStudioCoatFitNote,
+      modelNote: content.maisonStudioCoatModelNote,
+      origin: content.maisonStudioCoatOrigin,
+      care: content.maisonStudioCoatCare,
+    },
+    "structured-blazer": {
+      name: content.maisonStudioBlazerName,
+      fabric: content.maisonStudioBlazerFabric,
+      description: content.maisonStudioBlazerDesc,
+      fitNote: content.maisonStudioBlazerFitNote,
+      modelNote: content.maisonStudioBlazerModelNote,
+      origin: content.maisonStudioBlazerOrigin,
+      care: content.maisonStudioBlazerCare,
+    },
+    "cashmere-turtleneck": {
+      name: content.maisonStudioKnitName,
+      fabric: content.maisonStudioKnitFabric,
+      description: content.maisonStudioKnitDesc,
+      fitNote: content.maisonStudioKnitFitNote,
+      modelNote: content.maisonStudioKnitModelNote,
+      origin: content.maisonStudioKnitOrigin,
+      care: content.maisonStudioKnitCare,
+    },
+    "silk-slip-dress": {
+      name: content.maisonStudioDressName,
+      fabric: content.maisonStudioDressFabric,
+      description: content.maisonStudioDressDesc,
+      fitNote: content.maisonStudioDressFitNote,
+      modelNote: content.maisonStudioDressModelNote,
+      origin: content.maisonStudioDressOrigin,
+      care: content.maisonStudioDressCare,
+    },
+    "cropped-trench": {
+      name: content.maisonStudioTrenchName,
+      fabric: content.maisonStudioTrenchFabric,
+      description: content.maisonStudioTrenchDesc,
+      fitNote: content.maisonStudioTrenchFitNote,
+      modelNote: content.maisonStudioTrenchModelNote,
+      origin: content.maisonStudioTrenchOrigin,
+      care: content.maisonStudioTrenchCare,
+    },
+    "wool-trousers": {
+      name: content.maisonStudioTrousersName,
+      fabric: content.maisonStudioTrousersFabric,
+      description: content.maisonStudioTrousersDesc,
+      fitNote: content.maisonStudioTrousersFitNote,
+      modelNote: content.maisonStudioTrousersModelNote,
+      origin: content.maisonStudioTrousersOrigin,
+      care: content.maisonStudioTrousersCare,
+    },
+  },
+};
+---
+
+<MaisonBentoStudio
+  client:load
+  isRTL={isRTL}
+  dzdSymbol={currency || "DZD"}
+  labels={labels}
+/>

@@ -1,11 +1,11 @@
 [data-theme-folder="theme-13"],
 [data-template="maison-bento"] {
-  --theme-stage-bg: #F7F5F2;
+  --theme-stage-bg: #F4F3F0;
   --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E6E2DC;
-  --theme-stage-ink: #191817;
-  --theme-stage-accent: #292524;
-  --theme-stage-radius: 28px;
+  --theme-stage-border: #E8E6E1;
+  --theme-stage-ink: #1A1918;
+  --theme-stage-accent: #9E8F7E;
+  --theme-stage-radius: 24px;
 }
 
 [data-theme-folder="theme-13"] img {
