@@ -1,11 +1,11 @@
 [data-theme-folder="theme-17"],
 [data-template="bento-handbag"] {
-  --theme-stage-bg: #F9F7F4;
-  --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E7E1D9;
-  --theme-stage-ink: #1B1816;
-  --theme-stage-accent: #3F2E26;
-  --theme-stage-radius: 26px;
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #F6F6F6;
+  --theme-stage-border: #E5E5E5;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #B91C1C;
+  --theme-stage-radius: 0px;
 }
 
 [data-theme-folder="theme-17"] img {

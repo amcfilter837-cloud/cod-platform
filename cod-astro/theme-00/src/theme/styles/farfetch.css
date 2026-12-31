@@ -1,0 +1,161 @@
+.farfetch-shell {
+  --ff-bg: #ffffff;
+  --ff-studio: #f6f6f6;
+  --ff-ink: #111111;
+  --ff-charcoal: #222222;
+  --ff-muted: #666666;
+  --ff-hairline: #e5e5e5;
+  --ff-sale: #b91c1c;
+  --ff-font-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --ff-font-en: "Inter", sans-serif;
+  background-color: var(--ff-bg);
+  color: var(--ff-ink);
+  font-family: var(--ff-font-ar);
+}
+
+.ff-font-en {
+  font-family: var(--ff-font-en);
+}
+
+.ff-bg-studio {
+  background-color: var(--ff-studio);
+}
+
+.ff-bg-ink {
+  background-color: var(--ff-ink);
+  color: var(--ff-bg);
+}
+
+.ff-bg-track {
+  background-color: var(--ff-hairline);
+}
+
+.ff-text-charcoal {
+  color: var(--ff-charcoal);
+}
+
+.ff-text-muted {
+  color: var(--ff-muted);
+}
+
+.ff-text-sale {
+  color: var(--ff-sale);
+}
+
+.ff-border {
+  border-color: var(--ff-hairline);
+}
+
+.ff-border-ink {
+  border-color: var(--ff-ink);
+}
+
+.ff-border-charcoal {
+  border-color: var(--ff-charcoal);
+}
+
+.ff-accent-check {
+  accent-color: var(--ff-ink);
+}
+
+.ff-btn-ink {
+  background-color: var(--ff-ink);
+  color: var(--ff-bg);
+  transition: background-color 0.2s ease;
+}
+
+.ff-btn-ink:hover {
+  background-color: var(--ff-charcoal);
+}
+
+.ff-dept-active {
+  border-color: var(--ff-ink);
+  color: var(--ff-ink);
+  font-weight: 600;
+}
+
+.ff-dept-idle {
+  border-color: transparent;
+  color: var(--ff-muted);
+}
+
+.ff-dept-idle:hover {
+  color: var(--ff-ink);
+}
+
+.ff-sub-active {
+  color: var(--ff-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ff-sub-idle {
+  color: var(--ff-muted);
+}
+
+.ff-sub-idle:hover {
+  color: var(--ff-ink);
+}
+
+.ff-style-active {
+  background-color: var(--ff-ink);
+  color: var(--ff-bg);
+  border-color: var(--ff-ink);
+  font-weight: 500;
+}
+
+.ff-style-sale {
+  background-color: var(--ff-bg);
+  color: var(--ff-sale);
+  border-color: var(--ff-hairline);
+}
+
+.ff-style-sale:hover {
+  border-color: var(--ff-sale);
+}
+
+.ff-style-idle {
+  background-color: var(--ff-bg);
+  color: var(--ff-ink);
+  border-color: var(--ff-hairline);
+}
+
+.ff-style-idle:hover {
+  border-color: var(--ff-ink);
+}
+
+.ff-option-active {
+  border-color: var(--ff-ink);
+  background-color: var(--ff-studio);
+}
+
+.ff-hover-studio:hover {
+  background-color: var(--ff-studio);
+}
+
+.ff-hover-border-ink:hover {
+  border-color: var(--ff-ink);
+}
+
+.ff-hover-sale:hover {
+  color: var(--ff-sale);
+}
+
+.ff-focus-ink:focus {
+  border-color: var(--ff-ink);
+}
+
+.ff-heart-active {
+  fill: var(--ff-ink);
+  color: var(--ff-ink);
+}
+
+.ff-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ff-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

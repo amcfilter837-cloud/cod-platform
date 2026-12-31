@@ -1,5 +1,3 @@
-# Bento Handbag (`theme-17`)
+# theme-17 — FARFETCH | فارفِتش (`bento-handbag`)
 
-- Template ID: `bento-handbag`
-- Niche: `handbags`
-- 69-Wilaya COD (`Domicile` / `Stop-Desk`), `DZD` (`dir="ltr"`), quantity bundles (`inherit`/`custom`/`disabled`), and `375px` zero horizontal overflow.
+Editorial Arabic RTL luxury designer handbag storefront (`IBM Plex Sans Arabic` + `Inter`) on a pure white `#FFFFFF` canvas with `#F6F6F6` studio frames, crisp `#111111` ink, `#E5E5E5` hairlines, and `#B91C1C` sale crimson. Features 12 authentic designer bags (`The Row`, `Gucci`, `Jacquemus`, `Mulberry`, `Coach`, `Longchamp`, `Furla`, `The Attico`, `DRAGON DIFFUSION`, `SERGIO MORETTI FIRENZE`, `Sprayground`) with dynamic inline SVG silhouettes that recolor across swatches in the Quick View modal, live expandable search, collapsible Filter Sidebar (Brand, Category, Sale Only, New Season Only), sort dropdown, `USD $` / `DZD د.ج` currency toggle, persistent `localStorage` Wishlist & Shopping Bag drawers (`farfetch_ar_wishlist_v1`, `farfetch_ar_cart_v1`) with free express shipping progress bar, and a Checkout modal supporting both Card and Algerian `Domicile` / `Stop-Desk` COD with a single delivery fee. Supports `ar` / `en` / `fr`.
