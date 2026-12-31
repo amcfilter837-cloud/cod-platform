@@ -1,0 +1,168 @@
+---
+import "@/theme/styles/nish-gift.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import type { NgLocale } from "@/theme/scripts/nish-gift-data";
+import NishGiftShowcase, {
+  type NishGiftLabels,
+} from "@/theme/components/home/NishGiftShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+  locale: string;
+}
+
+const { content, isRTL, locale } = Astro.props;
+const safeLocale: NgLocale =
+  locale === "en" || locale === "fr" ? locale : "ar";
+
+const labels: NishGiftLabels = {
+  announcements: [
+    content.ngAnnouncement1,
+    content.ngAnnouncement2,
+    content.ngAnnouncement3,
+    content.ngAnnouncement4,
+  ],
+  brandPrimary: content.ngBrandPrimary,
+  brandAccent: content.ngBrandAccent,
+  brandSub: content.ngBrandSub,
+  searchAria: content.ngSearchAria,
+  searchPlaceholder: content.ngSearchPlaceholder,
+  wishlistAria: content.ngWishlistAria,
+  cartAria: content.ngCartAria,
+  closeAria: content.ngCloseAria,
+  categories: {
+    all: content.ngCatAll,
+    boxes: content.ngCatBoxes,
+    engraving: content.ngCatEngraving,
+    baby: content.ngCatBaby,
+    occasions: content.ngCatOccasions,
+    candles: content.ngCatCandles,
+    cards: content.ngCatCards,
+  },
+  heroBadge: content.ngHeroBadge,
+  heroLine1: content.ngHeroLine1,
+  heroLine2: content.ngHeroLine2,
+  heroSub: content.ngHeroSub,
+  heroCtaBuild: content.ngHeroCtaBuild,
+  heroCtaShop: content.ngHeroCtaShop,
+  heroCard1: content.ngHeroCard1,
+  heroCard2: content.ngHeroCard2,
+  shortcutTitle: content.ngShortcutTitle,
+  shortcutSub: content.ngShortcutSub,
+  shortcutCta: content.ngShortcutCta,
+  shortcutFrom: content.ngShortcutFrom,
+  catalogTitle: content.ngCatalogTitle,
+  catalogCountSuffix: content.ngCatalogCountSuffix,
+  showAll: content.ngShowAll,
+  noMatches: content.ngNoMatches,
+  resetFilters: content.ngResetFilters,
+  previewBtn: content.ngPreviewBtn,
+  addToCartBtn: content.ngAddToCartBtn,
+  favAria: content.ngFavAria,
+  colorLabel: content.ngColorLabel,
+  engravingLabel: content.ngEngravingLabel,
+  engravingPlaceholder: content.ngEngravingPlaceholder,
+  reviewsTitle: content.ngReviewsTitle,
+  reviewsSub: content.ngReviewsSub,
+  footerDesc: content.ngFooterDesc,
+  footerWhyTitle: content.ngFooterWhyTitle,
+  footerWhy1: content.ngFooterWhy1,
+  footerWhy2: content.ngFooterWhy2,
+  footerWhy3: content.ngFooterWhy3,
+  footerWhy4: content.ngFooterWhy4,
+  footerCatsTitle: content.ngFooterCatsTitle,
+  footerContactTitle: content.ngFooterContactTitle,
+  footerLocation: content.ngFooterLocation,
+  footerWhatsappCta: content.ngFooterWhatsappCta,
+  footerCopy: content.ngFooterCopy,
+  builderTitle: content.ngBuilderTitle,
+  builderSub: content.ngBuilderSub,
+  stepLabels: [
+    content.ngStep1Short,
+    content.ngStep2Short,
+    content.ngStep3Short,
+    content.ngStep4Short,
+  ],
+  livePreviewPrefix: content.ngLivePreviewPrefix,
+  step1Heading: content.ngStep1Heading,
+  ribbonLabel: content.ngRibbonLabel,
+  step2Heading: content.ngStep2Heading,
+  step3Heading: content.ngStep3Heading,
+  engravingFieldLabel: content.ngEngravingFieldLabel,
+  engravingFieldPlaceholder: content.ngEngravingFieldPlaceholder,
+  cardThemeLabel: content.ngCardThemeLabel,
+  cardMsgLabel: content.ngCardMsgLabel,
+  step4Heading: content.ngStep4Heading,
+  summaryBox: content.ngSummaryBox,
+  summaryRibbon: content.ngSummaryRibbon,
+  summaryItem: content.ngSummaryItem,
+  summaryEngraving: content.ngSummaryEngraving,
+  noEngraving: content.ngNoEngraving,
+  summaryTotal: content.ngSummaryTotal,
+  addCustomBoxBtn: content.ngAddCustomBoxBtn,
+  prevBtn: content.ngPrevBtn,
+  nextBtn: content.ngNextBtn,
+  wishlistTitle: content.ngWishlistTitle,
+  wishlistEmpty: content.ngWishlistEmpty,
+  cartTitle: content.ngCartTitle,
+  cartEmpty: content.ngCartEmpty,
+  freeShipUnlocked: content.ngFreeShipUnlocked,
+  freeShipPre: content.ngFreeShipPre,
+  freeShipPost: content.ngFreeShipPost,
+  promoPlaceholder: content.ngPromoPlaceholder,
+  promoApply: content.ngPromoApply,
+  promoAppliedToast: content.ngPromoAppliedToast,
+  promoErrorToast: content.ngPromoErrorToast,
+  promoDiscountLabel: content.ngPromoDiscountLabel,
+  subtotalLabel: content.ngSubtotalLabel,
+  checkoutCta: content.ngCheckoutCta,
+  checkoutTitle: content.ngCheckoutTitle,
+  fullNameLabel: content.ngFullNameLabel,
+  fullNamePlaceholder: content.ngFullNamePlaceholder,
+  phoneLabel: content.ngPhoneLabel,
+  phonePlaceholder: content.ngPhonePlaceholder,
+  wilayaLabel: content.ngWilayaLabel,
+  domicileTitle: content.ngDomicileTitle,
+  domicileFeeNote: content.ngDomicileFeeNote,
+  stopDeskTitle: content.ngStopDeskTitle,
+  stopDeskFeeNote: content.ngStopDeskFeeNote,
+  addressLabel: content.ngAddressLabel,
+  addressPlaceholder: content.ngAddressPlaceholder,
+  giftToggleLabel: content.ngGiftToggleLabel,
+  recipientNamePlaceholder: content.ngRecipientNamePlaceholder,
+  recipientPhonePlaceholder: content.ngRecipientPhonePlaceholder,
+  giftNotePlaceholder: content.ngGiftNotePlaceholder,
+  itemsLabel: content.ngItemsLabel,
+  deliveryLabel: content.ngDeliveryLabel,
+  freeLabel: content.ngFreeLabel,
+  finalTotalLabel: content.ngFinalTotalLabel,
+  confirmOrderBtn: content.ngConfirmOrderBtn,
+  orderSuccessTitle: content.ngOrderSuccessTitle,
+  orderRefLabel: content.ngOrderRefLabel,
+  orderClientLabel: content.ngOrderClientLabel,
+  orderPhoneLabel: content.ngOrderPhoneLabel,
+  orderWilayaLabel: content.ngOrderWilayaLabel,
+  orderDeliveryLabel: content.ngOrderDeliveryLabel,
+  orderGiftNotePre: content.ngOrderGiftNotePre,
+  orderGiftNotePost: content.ngOrderGiftNotePost,
+  orderRecipientFallback: content.ngOrderRecipientFallback,
+  orderTotalLabel: content.ngOrderTotalLabel,
+  backToShopBtn: content.ngBackToShopBtn,
+  toastAddedPre: content.ngToastAddedPre,
+  toastAddedPost: content.ngToastAddedPost,
+  customBoxPrefix: content.ngCustomBoxPrefix,
+  engravingPrefix: content.ngEngravingPrefix,
+};
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+/>
+<NishGiftShowcase
+  client:load
+  isRTL={isRTL}
+  locale={safeLocale}
+  labels={labels}
+/>

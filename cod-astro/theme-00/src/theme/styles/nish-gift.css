@@ -1,0 +1,371 @@
+.nish-gift-shell {
+  --ng-bg: #fcfbf8;
+  --ng-surface: #f4efea;
+  --ng-surface-70: rgba(244, 239, 234, 0.7);
+  --ng-surface-alt: #eae2d9;
+  --ng-ink: #231f1d;
+  --ng-ink-soft: #4a423c;
+  --ng-ink-mid: #5c534c;
+  --ng-muted: #7a6e65;
+  --ng-muted-soft: #9c9289;
+  --ng-footer-muted: #b8aea5;
+  --ng-gold: #a67c52;
+  --ng-gold-hover: #8e6740;
+  --ng-gold-light: #d4b483;
+  --ng-gold-border-40: rgba(166, 124, 82, 0.4);
+  --ng-gold-border-50: rgba(166, 124, 82, 0.5);
+  --ng-blush: #f7e8e8;
+  --ng-blush-40: rgba(247, 232, 232, 0.4);
+  --ng-blush-50: rgba(247, 232, 232, 0.5);
+  --ng-blush-border: #e8d6d6;
+  --ng-border: #e8e2dc;
+  --ng-border-strong: #d9d0c7;
+  --ng-white: #ffffff;
+  --ng-white-95: rgba(255, 255, 255, 0.95);
+  --ng-white-10: rgba(255, 255, 255, 0.1);
+  --ng-header-bg: rgba(252, 251, 248, 0.95);
+  --ng-overlay-50: rgba(35, 31, 29, 0.5);
+  --ng-overlay-60: rgba(35, 31, 29, 0.6);
+  --ng-overlay-65: rgba(35, 31, 29, 0.65);
+  --ng-hero-bg: linear-gradient(180deg, #f4efea 0%, #fcfbf8 100%);
+  --ng-font-ar: "IBM Plex Sans Arabic", -apple-system, sans-serif;
+  --ng-font-display: "Playfair Display", Georgia, serif;
+  background-color: var(--ng-bg);
+  color: var(--ng-ink);
+  font-family: var(--ng-font-ar);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nish-gift-shell .ng-font-display {
+  font-family: var(--ng-font-display);
+}
+
+.nish-gift-shell .ng-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.nish-gift-shell .ng-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.nish-gift-shell .ng-toast {
+  background-color: var(--ng-ink);
+  color: var(--ng-bg);
+  border: 1px solid var(--ng-gold-border-40);
+}
+
+.nish-gift-shell .ng-announcement {
+  background-color: var(--ng-ink);
+  color: var(--ng-bg);
+}
+
+.nish-gift-shell .ng-header {
+  background-color: var(--ng-header-bg);
+  border-bottom: 1px solid var(--ng-border);
+}
+
+.nish-gift-shell .ng-bg-base {
+  background-color: var(--ng-bg);
+}
+
+.nish-gift-shell .ng-bg-white {
+  background-color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-bg-surface {
+  background-color: var(--ng-surface);
+}
+
+.nish-gift-shell .ng-bg-surface-70 {
+  background-color: var(--ng-surface-70);
+}
+
+.nish-gift-shell .ng-bg-ink {
+  background-color: var(--ng-ink);
+  color: var(--ng-bg);
+}
+
+.nish-gift-shell .ng-bg-gold {
+  background-color: var(--ng-gold);
+  color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-bg-blush {
+  background-color: var(--ng-blush);
+  border: 1px solid var(--ng-blush-border);
+  color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-text-ink {
+  color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-text-soft {
+  color: var(--ng-ink-soft);
+}
+
+.nish-gift-shell .ng-text-mid {
+  color: var(--ng-ink-mid);
+}
+
+.nish-gift-shell .ng-text-muted {
+  color: var(--ng-muted);
+}
+
+.nish-gift-shell .ng-text-muted-soft {
+  color: var(--ng-muted-soft);
+}
+
+.nish-gift-shell .ng-text-footer-muted {
+  color: var(--ng-footer-muted);
+}
+
+.nish-gift-shell .ng-text-gold {
+  color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-text-gold-light {
+  color: var(--ng-gold-light);
+}
+
+.nish-gift-shell .ng-border {
+  border-color: var(--ng-border);
+}
+
+.nish-gift-shell .ng-border-strong {
+  border-color: var(--ng-border-strong);
+}
+
+.nish-gift-shell .ng-border-surface {
+  border-color: var(--ng-surface);
+}
+
+.nish-gift-shell .ng-hero {
+  background: var(--ng-hero-bg);
+  border-bottom: 1px solid var(--ng-border);
+}
+
+.nish-gift-shell .ng-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.nish-gift-shell .ng-icon-btn:hover {
+  background-color: var(--ng-surface);
+}
+
+.nish-gift-shell .ng-btn-primary {
+  background-color: var(--ng-ink);
+  color: var(--ng-bg);
+}
+
+.nish-gift-shell .ng-btn-primary:hover {
+  background-color: var(--ng-gold);
+  color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-btn-gold {
+  background-color: var(--ng-gold);
+  color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-btn-gold:hover {
+  background-color: var(--ng-gold-hover);
+}
+
+.nish-gift-shell .ng-btn-outline {
+  background-color: var(--ng-white);
+  color: var(--ng-ink);
+  border: 1px solid var(--ng-border-strong);
+}
+
+.nish-gift-shell .ng-btn-outline:hover {
+  background-color: var(--ng-surface);
+}
+
+.nish-gift-shell .ng-btn-surface {
+  background-color: var(--ng-surface);
+  color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-btn-surface:hover {
+  background-color: var(--ng-surface-alt);
+}
+
+.nish-gift-shell .ng-cart-count {
+  background-color: var(--ng-bg);
+  color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-cat-active {
+  background-color: var(--ng-ink);
+  color: var(--ng-bg);
+}
+
+.nish-gift-shell .ng-cat-idle {
+  background-color: var(--ng-surface);
+  color: var(--ng-ink-mid);
+}
+
+.nish-gift-shell .ng-cat-idle:hover {
+  background-color: var(--ng-surface-alt);
+  color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-shortcut-card {
+  background-color: var(--ng-white);
+  border: 1px solid var(--ng-border);
+}
+
+.nish-gift-shell .ng-shortcut-card:hover {
+  border-color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-product-card {
+  background-color: var(--ng-white);
+  border: 1px solid var(--ng-border);
+}
+
+.nish-gift-shell .ng-product-card:hover {
+  border-color: var(--ng-gold-border-50);
+}
+
+.nish-gift-shell .ng-product-title:hover {
+  color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-card-action {
+  background-color: var(--ng-white-95);
+  border: 1px solid var(--ng-border);
+  color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-card-action:hover {
+  border-color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-swatch-active {
+  border-color: var(--ng-gold);
+  transform: scale(1.1);
+}
+
+.nish-gift-shell .ng-swatch-idle {
+  border-color: var(--ng-border);
+}
+
+.nish-gift-shell .ng-ribbon-active {
+  border-color: var(--ng-ink);
+  transform: scale(1.1);
+}
+
+.nish-gift-shell .ng-ribbon-idle {
+  border-color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-step-active {
+  background-color: var(--ng-ink);
+  color: var(--ng-white);
+  border-color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-step-done {
+  background-color: var(--ng-surface);
+  color: var(--ng-gold);
+  border-color: var(--ng-gold-border-40);
+}
+
+.nish-gift-shell .ng-step-idle {
+  background-color: var(--ng-white);
+  color: var(--ng-muted);
+  border-color: var(--ng-border);
+}
+
+.nish-gift-shell .ng-option-active {
+  border-color: var(--ng-gold);
+  background-color: var(--ng-blush-40);
+}
+
+.nish-gift-shell .ng-option-idle {
+  border-color: var(--ng-border);
+  background-color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-option-idle:hover {
+  border-color: var(--ng-gold-border-50);
+}
+
+.nish-gift-shell .ng-delivery-active {
+  border-color: var(--ng-gold);
+  background-color: var(--ng-blush-50);
+}
+
+.nish-gift-shell .ng-delivery-idle {
+  border-color: var(--ng-border-strong);
+  background-color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-input {
+  background-color: var(--ng-white);
+  color: var(--ng-ink);
+  border: 1px solid var(--ng-border-strong);
+  outline: none;
+}
+
+.nish-gift-shell .ng-input:focus {
+  border-color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-checkbox {
+  accent-color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-progress-track {
+  background-color: var(--ng-border);
+}
+
+.nish-gift-shell .ng-progress-bar {
+  background-color: var(--ng-gold);
+}
+
+.nish-gift-shell .ng-overlay-50 {
+  background-color: var(--ng-overlay-50);
+}
+
+.nish-gift-shell .ng-overlay-60 {
+  background-color: var(--ng-overlay-60);
+}
+
+.nish-gift-shell .ng-overlay-65 {
+  background-color: var(--ng-overlay-65);
+}
+
+.nish-gift-shell .ng-footer {
+  background-color: var(--ng-ink);
+  color: var(--ng-border);
+}
+
+.nish-gift-shell .ng-footer-bottom {
+  border-top: 1px solid var(--ng-white-10);
+  color: var(--ng-muted-soft);
+}
+
+.nish-gift-shell .ng-footer-link:hover {
+  color: var(--ng-white);
+}
+
+.nish-gift-shell .ng-trash-btn {
+  color: var(--ng-muted-soft);
+}
+
+.nish-gift-shell .ng-trash-btn:hover {
+  color: var(--ng-ink);
+}
+
+.nish-gift-shell .ng-reviews-band {
+  background-color: var(--ng-surface);
+  border-top: 1px solid var(--ng-border);
+  border-bottom: 1px solid var(--ng-border);
+}

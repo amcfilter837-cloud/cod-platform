@@ -28,6 +28,7 @@ import PinkishStudioShowcase from "@/theme/components/home/PinkishStudioShowcase
 import FarfetchStudioShowcase from "@/theme/components/home/FarfetchStudioShowcase.astro";
 import ChildsplayStudioShowcase from "@/theme/components/home/ChildsplayStudioShowcase.astro";
 import ClickDzStudioShowcase from "@/theme/components/home/ClickDzStudioShowcase.astro";
+import NishGiftStudioShowcase from "@/theme/components/home/NishGiftStudioShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -115,6 +116,7 @@ const isPinkish = registryEntry.archetype === "pinkish";
 const isFarfetch = registryEntry.archetype === "farfetch";
 const isChildsplay = registryEntry.archetype === "childsplay";
 const isClickDz = registryEntry.archetype === "click-dz";
+const isNishGift = registryEntry.archetype === "nish-gift";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -150,6 +152,7 @@ const hasCustomArchetype =
   isFarfetch ||
   isChildsplay ||
   isClickDz ||
+  isNishGift ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -201,10 +204,10 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout
-  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz}
-  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz}
-  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz}
-  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz}
+  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift}
+  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift}
+  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz || isNishGift}
+  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz || isNishGift}
 >
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
@@ -296,6 +299,12 @@ const showcaseProducts = catalogProducts.map((p) => {
         href: item.href,
         categoryName: item.categoryName,
       }))}
+    />
+  ) : isNishGift ? (
+    <NishGiftStudioShowcase
+      content={content}
+      isRTL={isRTL}
+      locale={locale}
     />
   ) : isClickDz ? (
     <ClickDzStudioShowcase
@@ -449,7 +458,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

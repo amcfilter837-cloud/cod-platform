@@ -1,11 +1,11 @@
 [data-theme-folder="theme-06"],
 [data-template="accessories-bento"] {
-  --theme-stage-bg: #FAF9F6;
-  --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E7E5E0;
-  --theme-stage-ink: #18181B;
-  --theme-stage-accent: #18181B;
-  --theme-stage-radius: 24px;
+  --theme-stage-bg: #FCFBF8;
+  --theme-stage-surface: #F4EFEA;
+  --theme-stage-border: #E8E2DC;
+  --theme-stage-ink: #231F1D;
+  --theme-stage-accent: #A67C52;
+  --theme-stage-radius: 16px;
 }
 
 [data-theme-folder="theme-06"] img {
