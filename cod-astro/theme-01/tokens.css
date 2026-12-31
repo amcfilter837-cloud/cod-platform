@@ -1,0 +1,9 @@
+/* theme-01: Rail Streetwear Studio tokens */
+:root {
+  --theme-bg: #f7f6f2;
+  --theme-surface: #eceae4;
+  --theme-card: #ffffff;
+  --theme-border: #e5e4df;
+  --theme-ink: #111111;
+  --theme-muted: #71717a;
+}

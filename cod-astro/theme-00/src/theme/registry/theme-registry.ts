@@ -19,6 +19,7 @@ export type ThemeArchetype =
   | "watch-store-16"
   | "cocyta"
   | "niceone"
+  | "rail-streetwear"
   | "cotton-essentials"
   | "aurel-jewelry"
   | "velle-handbags"
@@ -66,7 +67,7 @@ const DEFAULT_ENTRY: ThemeRegistryEntry = {
 
 export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-00": DEFAULT_ENTRY,
-  "theme-01": { folder: "theme-01", archetype: "motion-showcase", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
+  "theme-01": { folder: "theme-01", archetype: "rail-streetwear", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
   "theme-02": { folder: "theme-02", archetype: "click-dz", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
   "theme-03": { folder: "theme-03", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-04": { folder: "theme-04", archetype: "cosmos-boutique", headerVariant: "boutique-rule", footerVariant: "boutique-light" },

@@ -1,0 +1,14 @@
+---
+import RailStreetwearShowcase from "./RailStreetwearShowcase";
+import type { RwLocale } from "@/theme/showcases/rail-streetwear-data";
+
+interface Props {
+  locale?: string;
+}
+
+const { locale } = Astro.props;
+const safeLocale: RwLocale =
+  locale === "ar" || locale === "fr" || locale === "en" ? locale : "en";
+---
+
+<RailStreetwearShowcase client:load initialLocale={safeLocale} />
