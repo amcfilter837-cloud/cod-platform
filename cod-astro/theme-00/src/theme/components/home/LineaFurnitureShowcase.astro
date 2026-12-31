@@ -1,0 +1,146 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import Linea3DShowcase, { type Linea3DLabels } from "@/theme/components/home/Linea3DShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  isRTL: boolean;
+}
+
+const { content, currency, isRTL } = Astro.props;
+
+const labels: Linea3DLabels = {
+  brandWordmark: content.lineaBrandWordmark,
+  modeConfigurator: content.lineaModeConfigurator,
+  modeCatalog: content.lineaModeCatalog,
+  openFavoritesAria: content.lineaOpenFavoritesAria,
+  openCartAria: content.lineaOpenCartAria,
+  materialLabel: content.lineaMaterialLabel,
+  upholsteryLabel: content.lineaUpholsteryLabel,
+  dimensionsLabel: content.lineaDimensionsLabel,
+  specsToggle: content.lineaSpecsToggle,
+  originLabel: content.lineaOriginLabel,
+  leadTimeLabel: content.lineaLeadTimeLabel,
+  careLabel: content.lineaCareLabel,
+  addToCart: content.lineaAddToCart,
+  addedToCart: content.lineaAddedToCart,
+  toggleFavoriteAria: content.lineaToggleFavoriteAria,
+  zoomInAria: content.lineaZoomInAria,
+  zoomOutAria: content.lineaZoomOutAria,
+  resetViewAria: content.lineaResetViewAria,
+  collectionEyebrow: content.lineaCollectionEyebrow,
+  catalogHeading: content.lineaCatalogHeading,
+  searchPlaceholder: content.lineaSearchPlaceholder,
+  sortFeatured: content.lineaSortFeatured,
+  sortPriceAsc: content.lineaSortPriceAsc,
+  sortPriceDesc: content.lineaSortPriceDesc,
+  emptyFilter: content.lineaEmptyFilter,
+  fromLabel: content.lineaFromLabel,
+  configureCta: content.lineaConfigureCta,
+  openInConfigurator: content.lineaOpenInConfigurator,
+  savedTitle: content.lineaSavedTitle,
+  savedEmpty: content.lineaSavedEmpty,
+  cartTitle: content.lineaCartTitle,
+  cartEmpty: content.lineaCartEmpty,
+  deliveryLabel: content.lineaDeliveryLabel,
+  deliveryComplimentary: content.lineaDeliveryComplimentary,
+  subtotalLabel: content.lineaSubtotalLabel,
+  checkoutCta: content.lineaCheckoutCta,
+  checkoutSub: content.lineaCheckoutSub,
+  fullNamePlaceholder: content.lineaFullNamePlaceholder,
+  emailPlaceholder: content.lineaEmailPlaceholder,
+  addressPlaceholder: content.lineaAddressPlaceholder,
+  totalDue: content.lineaTotalDue,
+  placeOrder: content.lineaPlaceOrder,
+  orderReservedTitle: content.lineaOrderReservedTitle,
+  orderReservedBody: content.lineaOrderReservedBody,
+  returnToStudio: content.lineaReturnToStudio,
+  webglUnavailable: content.lineaWebglUnavailable,
+  closeAria: content.lineaCloseAria,
+  removeAria: content.lineaRemoveAria,
+  views: {
+    "360": content.lineaView360,
+    front: content.lineaViewFront,
+    side: content.lineaViewSide,
+    detail: content.lineaViewDetail,
+    interior: content.lineaViewInterior,
+  },
+  categories: {
+    All: content.lineaCatAll,
+    Seating: content.lineaCatSeating,
+    Tables: content.lineaCatTables,
+    Lighting: content.lineaCatLighting,
+    Storage: content.lineaCatStorage,
+  },
+  sizes: {
+    compact: content.lineaSizeCompact,
+    standard: content.lineaSizeStandard,
+    grand: content.lineaSizeGrand,
+  },
+  materials: {
+    "white-oak": content.lineaMatWhiteOak,
+    walnut: content.lineaMatWalnut,
+    "smoked-ash": content.lineaMatSmokedAsh,
+    travertine: content.lineaMatTravertine,
+  },
+  upholsteries: {
+    "raw-linen": content.lineaUphRawLinen,
+    "boucle-ivory": content.lineaUphBoucleIvory,
+    "warm-taupe": content.lineaUphWarmTaupe,
+    "cognac-leather": content.lineaUphCognacLeather,
+    "sage-velvet": content.lineaUphSageVelvet,
+  },
+  products: {
+    "sora-lounge": {
+      name: content.lineaProdSoraName,
+      tagline: content.lineaProdSoraTagline,
+      origin: content.lineaProdSoraOrigin,
+      leadTime: content.lineaProdSoraLead,
+      care: content.lineaProdSoraCare,
+    },
+    "talo-dining": {
+      name: content.lineaProdTaloName,
+      tagline: content.lineaProdTaloTagline,
+      origin: content.lineaProdTaloOrigin,
+      leadTime: content.lineaProdTaloLead,
+      care: content.lineaProdTaloCare,
+    },
+    "kova-sofa": {
+      name: content.lineaProdKovaName,
+      tagline: content.lineaProdKovaTagline,
+      origin: content.lineaProdKovaOrigin,
+      leadTime: content.lineaProdKovaLead,
+      care: content.lineaProdKovaCare,
+    },
+    "vero-sideboard": {
+      name: content.lineaProdVeroName,
+      tagline: content.lineaProdVeroTagline,
+      origin: content.lineaProdVeroOrigin,
+      leadTime: content.lineaProdVeroLead,
+      care: content.lineaProdVeroCare,
+    },
+    "lumen-lamp": {
+      name: content.lineaProdLumenName,
+      tagline: content.lineaProdLumenTagline,
+      origin: content.lineaProdLumenOrigin,
+      leadTime: content.lineaProdLumenLead,
+      care: content.lineaProdLumenCare,
+    },
+    "nori-coffee": {
+      name: content.lineaProdNoriName,
+      tagline: content.lineaProdNoriTagline,
+      origin: content.lineaProdNoriOrigin,
+      leadTime: content.lineaProdNoriLead,
+      care: content.lineaProdNoriCare,
+    },
+  },
+};
+---
+
+<Linea3DShowcase
+  client:only="react"
+  isRTL={isRTL}
+  dzdSymbol={currency || "DZD"}
+  labels={labels}
+/>
