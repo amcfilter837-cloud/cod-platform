@@ -1,35 +1,211 @@
 .orb-shell {
-  --orb-bg: #f5f6f8;
+  --orb-sky-grad: linear-gradient(135deg, #dce6f7 0%, #eef0f8 50%, #f4e5df 100%);
   --orb-card: #ffffff;
-  --orb-surface: #fafafa;
+  --orb-card-border: rgba(255, 255, 255, 0.85);
+  --orb-surface: #f4f4f5;
+  --orb-surface-soft: #fafafa;
   --orb-border: #e4e4e7;
   --orb-border-mid: #d4d4d8;
+  --orb-arc: #e5e7eb;
   --orb-ink: #111111;
   --orb-ink-soft: #27272a;
-  --orb-muted: #71717a;
+  --orb-muted: #52525b;
+  --orb-subtle: #71717a;
   --orb-accent: #ea580c;
+  --orb-accent-soft: #fdba74;
   --orb-accent-fg: #ffffff;
   --orb-reel-bg: #111111;
   --orb-reel-fg: #ffffff;
   --orb-reel-muted: rgba(255, 255, 255, 0.8);
   --orb-reel-border: rgba(255, 255, 255, 0.12);
-  --orb-reel-btn: rgba(255, 255, 255, 0.12);
-  --orb-reel-btn-hover: rgba(255, 255, 255, 0.22);
+  --orb-reel-btn: rgba(255, 255, 255, 0.14);
+  --orb-reel-btn-hover: rgba(255, 255, 255, 0.24);
+  --orb-overlay-40: rgba(0, 0, 0, 0.4);
+  --orb-overlay-50: rgba(0, 0, 0, 0.5);
   --orb-ok-bg: #ecfdf5;
   --orb-ok-border: #a7f3d0;
   --orb-ok-ink: #064e3b;
   --orb-ok-text: #065f46;
-  --orb-ok-btn: #064e3b;
+  --orb-canvas-shadow: 0 28px 90px rgba(15, 23, 42, 0.12);
+  --orb-swatch-ring: rgba(0, 0, 0, 0.15);
+  --orb-radius-canvas: 28px;
   --orb-font: "IBM Plex Sans Arabic", "Readex Pro", system-ui, -apple-system, sans-serif;
-  background: var(--orb-bg);
+  background: var(--orb-sky-grad);
   color: var(--orb-ink);
   font-family: var(--orb-font);
+}
+
+.orb-canvas {
+  background: var(--orb-card);
+  border: 1px solid var(--orb-card-border);
+  box-shadow: var(--orb-canvas-shadow);
+  border-radius: var(--orb-radius-canvas);
+}
+
+.orb-logo-fill {
+  fill: var(--orb-ink);
+}
+
+.orb-nav-active {
+  color: var(--orb-ink);
+  font-weight: 600;
+}
+
+.orb-nav-idle {
+  color: var(--orb-muted);
+}
+
+.orb-nav-idle:hover {
+  color: var(--orb-ink);
+}
+
+.orb-search-pill {
+  background: var(--orb-surface);
+  border: 1px solid var(--orb-border);
+  color: var(--orb-ink);
+}
+
+.orb-icon-muted {
+  background: var(--orb-surface);
+  color: var(--orb-ink);
+}
+
+.orb-icon-muted:hover {
+  background: var(--orb-border);
+}
+
+.orb-icon-dark {
+  background: var(--orb-ink);
+  color: var(--orb-card);
+}
+
+.orb-icon-dark:hover {
+  background: var(--orb-ink-soft);
+}
+
+.orb-badge-accent {
+  background: var(--orb-accent);
+  color: var(--orb-accent-fg);
+}
+
+.orb-chip {
+  background: var(--orb-card);
+  border: 1px solid var(--orb-border);
+  color: var(--orb-ink);
+}
+
+.orb-chip:hover {
+  background: var(--orb-surface);
+}
+
+.orb-arc-stroke {
+  stroke: var(--orb-arc);
+}
+
+.orb-muted {
+  color: var(--orb-muted);
+}
+
+.orb-subtle {
+  color: var(--orb-subtle);
+}
+
+.orb-link-detail {
+  color: var(--orb-ink-soft);
+}
+
+.orb-link-detail:hover {
+  color: var(--orb-accent);
+}
+
+.orb-wheel {
+  border: 1px solid var(--orb-border);
+  background: var(--orb-surface-soft);
+}
+
+.orb-tick-major {
+  background: var(--orb-ink);
+}
+
+.orb-tick-minor {
+  background: var(--orb-border-mid);
+}
+
+.orb-size-active {
+  background: var(--orb-ink);
+  color: var(--orb-card);
+  border: 1px solid var(--orb-ink);
+}
+
+.orb-size-idle {
+  background: var(--orb-card);
+  color: var(--orb-ink-soft);
+  border: 1px solid var(--orb-border);
+}
+
+.orb-size-idle:hover {
+  border-color: var(--orb-ink);
+}
+
+.orb-btn-add {
+  background: var(--orb-ink);
+  color: var(--orb-card);
+}
+
+.orb-btn-add:hover {
+  background: var(--orb-ink-soft);
+}
+
+.orb-btn-added {
+  background: var(--orb-accent);
+  color: var(--orb-accent-fg);
+}
+
+.orb-btn-secondary {
+  background: var(--orb-card);
+  color: var(--orb-ink);
+  border: 1px solid var(--orb-border-mid);
+}
+
+.orb-btn-secondary:hover {
+  border-color: var(--orb-ink);
+}
+
+.orb-thumb-active {
+  background: var(--orb-surface);
+  border: 1.5px solid var(--orb-ink);
+}
+
+.orb-thumb-idle {
+  background: var(--orb-surface);
+  border: 1px solid var(--orb-border);
+}
+
+.orb-swatch-border {
+  border: 1px solid var(--orb-swatch-ring);
+}
+
+.orb-toast-card {
+  background: var(--orb-card);
+  border: 1px solid var(--orb-border);
+}
+
+.orb-toast-pill {
+  background: var(--orb-ink);
+  color: var(--orb-card);
+}
+
+.orb-toast-dot {
+  background: var(--orb-accent);
+}
+
+.orb-toast-link {
+  color: var(--orb-accent-soft);
 }
 
 .orb-reel {
   background: var(--orb-reel-bg);
   color: var(--orb-reel-fg);
-  border: 1px solid var(--orb-border);
 }
 
 .orb-reel-bar {
@@ -49,65 +225,24 @@
   background: var(--orb-reel-btn-hover);
 }
 
-.orb-stage {
-  background: var(--orb-card);
-  border: 1px solid var(--orb-border);
+.orb-overlay-40 {
+  background: var(--orb-overlay-40);
 }
 
-.orb-shoe-active {
-  background: var(--orb-ink);
-  color: var(--orb-card);
-  border: 1px solid var(--orb-ink);
+.orb-overlay-50 {
+  background: var(--orb-overlay-50);
 }
 
-.orb-shoe-idle {
-  background: var(--orb-surface);
-  color: var(--orb-ink-soft);
-  border: 1px solid var(--orb-border);
-}
-
-.orb-shoe-idle:hover {
-  border-color: var(--orb-ink);
-}
-
-.orb-size-active {
-  background: var(--orb-accent);
-  color: var(--orb-accent-fg);
-  border: 1px solid var(--orb-accent);
-}
-
-.orb-size-idle {
-  background: var(--orb-card);
-  color: var(--orb-ink-soft);
-  border: 1px solid var(--orb-border);
-}
-
-.orb-size-idle:hover {
-  border-color: var(--orb-ink);
-}
-
-.orb-cta-primary {
-  background: var(--orb-ink);
-  color: var(--orb-card);
-}
-
-.orb-cta-primary:hover {
-  background: var(--orb-ink-soft);
-}
-
-.orb-cta-secondary {
+.orb-drawer {
   background: var(--orb-card);
   color: var(--orb-ink);
-  border: 1px solid var(--orb-border-mid);
 }
 
-.orb-cta-secondary:hover {
-  border-color: var(--orb-ink);
+.orb-border {
+  border-color: var(--orb-border);
 }
 
-.orb-empty {
-  border: 1px dashed var(--orb-border-mid);
-  color: var(--orb-muted);
+.orb-surface {
   background: var(--orb-surface);
 }
 
@@ -122,27 +257,6 @@
 }
 
 .orb-ok-btn {
-  background: var(--orb-ok-btn);
+  background: var(--orb-ok-ink);
   color: var(--orb-card);
-}
-
-.orb-muted {
-  color: var(--orb-muted);
-}
-
-.orb-arc-visual {
-  background: var(--orb-surface);
-  border: 1px solid var(--orb-border);
-}
-
-.orb-ring-stroke {
-  stroke: var(--orb-border-mid);
-}
-
-.orb-accent-fill {
-  fill: var(--orb-accent);
-}
-
-.orb-ink-fill {
-  fill: var(--orb-ink);
 }
