@@ -1,11 +1,11 @@
 [data-theme-folder="theme-09"],
 [data-template="eyewear-optical"] {
-  --theme-stage-bg: #F8F8F6;
-  --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E4E4E0;
-  --theme-stage-ink: #141413;
-  --theme-stage-accent: #27272A;
-  --theme-stage-radius: 22px;
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #F7F7F7;
+  --theme-stage-border: #E5E5E5;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #C5A059;
+  --theme-stage-radius: 16px;
 }
 
 [data-theme-folder="theme-09"] img {

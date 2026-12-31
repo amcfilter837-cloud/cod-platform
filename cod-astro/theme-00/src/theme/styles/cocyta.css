@@ -1,0 +1,481 @@
+.cocyta-shell {
+  --cy-bg: #ffffff;
+  --cy-studio: #f7f7f7;
+  --cy-ink: #111111;
+  --cy-gold: #c5a059;
+  --cy-gold-hover: #b08a42;
+  --cy-gold-light: #e5c57f;
+  --cy-gold-10: rgba(197, 160, 89, 0.1);
+  --cy-gold-15: rgba(197, 160, 89, 0.15);
+  --cy-gold-30: rgba(197, 160, 89, 0.3);
+  --cy-gold-40: rgba(197, 160, 89, 0.4);
+  --cy-gold-50: rgba(197, 160, 89, 0.5);
+  --cy-gold-60: rgba(197, 160, 89, 0.6);
+  --cy-sale: #dc2626;
+  --cy-sale-90: rgba(220, 38, 38, 0.9);
+  --cy-border: #e5e5e5;
+  --cy-mid: #444444;
+  --cy-muted: #555555;
+  --cy-subtle: #666666;
+  --cy-faint: #777777;
+  --cy-gray-300: #d4d4d8;
+  --cy-gray-400: #a1a1aa;
+  --cy-gray-500: #71717a;
+  --cy-gray-light: #9ca3af;
+  --cy-gray-888: #888888;
+  --cy-emerald: #047857;
+  --cy-white-10: rgba(255, 255, 255, 0.1);
+  --cy-white-15: rgba(255, 255, 255, 0.15);
+  --cy-white-20: rgba(255, 255, 255, 0.2);
+  --cy-white-25: rgba(255, 255, 255, 0.25);
+  --cy-white-30: rgba(255, 255, 255, 0.3);
+  --cy-white-95: rgba(255, 255, 255, 0.95);
+  --cy-studio-50: rgba(247, 247, 247, 0.5);
+  --cy-overlay-50: rgba(0, 0, 0, 0.5);
+  --cy-overlay-60: rgba(0, 0, 0, 0.6);
+  --cy-font-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --cy-font-brand: "Cormorant Garamond", Georgia, serif;
+  --cy-font-num: "Inter", sans-serif;
+  background-color: var(--cy-bg);
+  color: var(--cy-ink);
+  font-family: var(--cy-font-ar);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cocyta-shell .cy-font-brand {
+  font-family: var(--cy-font-brand);
+}
+
+.cocyta-shell .cy-font-num {
+  font-family: var(--cy-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.cocyta-shell .cy-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.cocyta-shell .cy-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cocyta-shell .cy-toast {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+  border: 1px solid var(--cy-gold-60);
+}
+
+.cocyta-shell .cy-announcement {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+  border-bottom: 1px solid var(--cy-gold-30);
+}
+
+.cocyta-shell .cy-header {
+  background-color: var(--cy-white-95);
+  border-bottom: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-bg-white {
+  background-color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-bg-studio {
+  background-color: var(--cy-studio);
+}
+
+.cocyta-shell .cy-bg-studio-50 {
+  background-color: var(--cy-studio-50);
+}
+
+.cocyta-shell .cy-bg-ink {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-bg-gold {
+  background-color: var(--cy-gold);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-bg-gold-ink {
+  background-color: var(--cy-gold);
+  color: var(--cy-ink);
+}
+
+.cocyta-shell .cy-bg-gold-ink:hover {
+  background-color: var(--cy-gold-hover);
+}
+
+.cocyta-shell .cy-bg-sale {
+  background-color: var(--cy-sale);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-text-ink {
+  color: var(--cy-ink);
+}
+
+.cocyta-shell .cy-text-gold {
+  color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-text-gold-light {
+  color: var(--cy-gold-light);
+}
+
+.cocyta-shell .cy-text-sale {
+  color: var(--cy-sale);
+}
+
+.cocyta-shell .cy-text-sale-90 {
+  color: var(--cy-sale-90);
+}
+
+.cocyta-shell .cy-text-mid {
+  color: var(--cy-mid);
+}
+
+.cocyta-shell .cy-text-muted {
+  color: var(--cy-muted);
+}
+
+.cocyta-shell .cy-text-subtle {
+  color: var(--cy-subtle);
+}
+
+.cocyta-shell .cy-text-faint {
+  color: var(--cy-faint);
+}
+
+.cocyta-shell .cy-text-gray-300 {
+  color: var(--cy-gray-300);
+}
+
+.cocyta-shell .cy-text-gray-400 {
+  color: var(--cy-gray-400);
+}
+
+.cocyta-shell .cy-text-gray-500 {
+  color: var(--cy-gray-500);
+}
+
+.cocyta-shell .cy-text-gray-light {
+  color: var(--cy-gray-light);
+}
+
+.cocyta-shell .cy-text-gray-888 {
+  color: var(--cy-gray-888);
+}
+
+.cocyta-shell .cy-text-emerald {
+  color: var(--cy-emerald);
+}
+
+.cocyta-shell .cy-border {
+  border-color: var(--cy-border);
+}
+
+.cocyta-shell .cy-border-gold {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-border-gold-30 {
+  border-color: var(--cy-gold-30);
+}
+
+.cocyta-shell .cy-border-gold-40 {
+  border-color: var(--cy-gold-40);
+}
+
+.cocyta-shell .cy-border-gold-50 {
+  border-color: var(--cy-gold-50);
+}
+
+.cocyta-shell .cy-divider-v {
+  background-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.cocyta-shell .cy-icon-btn:hover {
+  background-color: var(--cy-studio);
+}
+
+.cocyta-shell .cy-curr-btn {
+  border: 1px solid var(--cy-border);
+  color: var(--cy-ink);
+}
+
+.cocyta-shell .cy-curr-btn:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-btn-primary {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-btn-primary:hover {
+  background-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-nav-link:hover {
+  color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-nav-sale:hover {
+  color: var(--cy-sale);
+}
+
+.cocyta-shell .cy-hero {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+  border-bottom: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-hero-badge {
+  background-color: var(--cy-gold-15);
+  border: 1px solid var(--cy-gold-50);
+  color: var(--cy-gold-light);
+}
+
+.cocyta-shell .cy-hero-sec-btn {
+  border: 1px solid var(--cy-white-25);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-hero-sec-btn:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-slide-arrow {
+  border: 1px solid var(--cy-white-20);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-slide-arrow:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-dot-active {
+  background-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-dot-idle {
+  background-color: var(--cy-white-30);
+}
+
+.cocyta-shell .cy-pill-dark-active {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+  border: 1px solid var(--cy-ink);
+}
+
+.cocyta-shell .cy-pill-gold-active {
+  background-color: var(--cy-gold);
+  color: var(--cy-bg);
+  border: 1px solid var(--cy-gold);
+}
+
+.cocyta-shell .cy-pill-idle {
+  background-color: var(--cy-bg);
+  color: var(--cy-mid);
+  border: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-pill-idle:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-pill-studio {
+  background-color: var(--cy-studio);
+  color: var(--cy-ink);
+  border: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-pill-studio:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-product-card {
+  background-color: var(--cy-bg);
+  border: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-product-card:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-card-title:hover {
+  color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-card-action {
+  background-color: var(--cy-bg);
+  border: 1px solid var(--cy-border);
+  color: var(--cy-muted);
+}
+
+.cocyta-shell .cy-card-action:hover {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-card-action-active {
+  background-color: var(--cy-ink);
+  border: 1px solid var(--cy-ink);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-qv-pill {
+  background-color: var(--cy-white-95);
+  border: 1px solid var(--cy-border);
+  color: var(--cy-ink);
+}
+
+.cocyta-shell .cy-swatch-active {
+  border-color: var(--cy-ink);
+  transform: scale(1.1);
+}
+
+.cocyta-shell .cy-swatch-idle {
+  border-color: var(--cy-border);
+}
+
+.cocyta-shell .cy-lenses-band {
+  background-color: var(--cy-studio);
+  border-top: 1px solid var(--cy-border);
+  border-bottom: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-link-gold-underline {
+  color: var(--cy-ink);
+  border-bottom: 1px solid var(--cy-gold);
+}
+
+.cocyta-shell .cy-trust-card {
+  background-color: var(--cy-studio);
+  border: 1px solid var(--cy-border);
+}
+
+.cocyta-shell .cy-trust-icon {
+  background-color: var(--cy-bg);
+  border: 1px solid var(--cy-gold-40);
+  color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-footer {
+  background-color: var(--cy-ink);
+  color: var(--cy-gray-300);
+}
+
+.cocyta-shell .cy-footer-link:hover {
+  color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-footer-input {
+  background-color: var(--cy-white-10);
+  border: 1px solid var(--cy-white-15);
+  color: var(--cy-bg);
+  outline: none;
+}
+
+.cocyta-shell .cy-footer-input::placeholder {
+  color: var(--cy-gray-400);
+}
+
+.cocyta-shell .cy-footer-input:focus {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-footer-bottom {
+  border-top: 1px solid var(--cy-white-10);
+  color: var(--cy-gray-500);
+}
+
+.cocyta-shell .cy-overlay-50 {
+  background-color: var(--cy-overlay-50);
+}
+
+.cocyta-shell .cy-overlay-60 {
+  background-color: var(--cy-overlay-60);
+}
+
+.cocyta-shell .cy-input {
+  background-color: var(--cy-studio-50);
+  border: 1px solid var(--cy-border);
+  color: var(--cy-ink);
+  outline: none;
+}
+
+.cocyta-shell .cy-input:focus {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-search-input {
+  background-color: var(--cy-studio);
+  border: 1px solid var(--cy-border);
+  color: var(--cy-ink);
+  outline: none;
+}
+
+.cocyta-shell .cy-search-input:focus {
+  border-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-delivery-active {
+  border-color: var(--cy-gold);
+  background-color: var(--cy-gold-10);
+}
+
+.cocyta-shell .cy-delivery-idle {
+  border-color: var(--cy-border);
+  background-color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-progress-track {
+  background-color: var(--cy-border);
+}
+
+.cocyta-shell .cy-progress-bar {
+  background-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-trash-btn {
+  color: var(--cy-gray-light);
+}
+
+.cocyta-shell .cy-trash-btn:hover {
+  color: var(--cy-ink);
+}
+
+.cocyta-shell .cy-qty-btn:hover {
+  background-color: var(--cy-studio);
+}
+
+.cocyta-shell .cy-chat-fab {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+  border: 1px solid var(--cy-gold-50);
+}
+
+.cocyta-shell .cy-chat-fab:hover {
+  background-color: var(--cy-gold);
+}
+
+.cocyta-shell .cy-chat-user {
+  background-color: var(--cy-ink);
+  color: var(--cy-bg);
+}
+
+.cocyta-shell .cy-chat-bot {
+  background-color: var(--cy-bg);
+  border: 1px solid var(--cy-border);
+  color: var(--cy-ink);
+}
