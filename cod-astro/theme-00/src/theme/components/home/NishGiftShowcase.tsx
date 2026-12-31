@@ -62,7 +62,6 @@ import {
   NG_SVG_WOOD_LIGHT,
   NG_SVG_WOOD_MID,
   NG_SVG_WOOD_TEXT,
-  NG_WHATSAPP_URL,
   ngAlignClass,
   ngBadgeEndPosClass,
   ngBadgeStartPosClass,
@@ -103,7 +102,7 @@ import {
   type NgProduct,
   type NgRibbonColor,
   type NgSilhouette,
-} from "@/theme/scripts/nish-gift-data";
+} from "@/theme/showcases/nish-gift-data";
 
 export interface NishGiftLabels {
   announcements: [string, string, string, string];
@@ -448,12 +447,14 @@ interface NishGiftShowcaseProps {
   isRTL: boolean;
   locale: NgLocale;
   labels: NishGiftLabels;
+  whatsappHref?: string | null;
 }
 
 export default function NishGiftShowcase({
   isRTL,
   locale,
   labels,
+  whatsappHref = null,
 }: NishGiftShowcaseProps) {
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [activeCategory, setActiveCategory] = useState<NgCategoryKey>("all");
@@ -1166,15 +1167,17 @@ export default function NishGiftShowcase({
               <MapPin className="w-4 h-4 ng-text-gold-light shrink-0" />
               <span>{labels.footerLocation}</span>
             </p>
-            <a
-              href={NG_WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="ng-btn-gold inline-flex items-center gap-2 h-11 px-5 rounded-full font-semibold transition-colors mt-2"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>{labels.footerWhatsappCta}</span>
-            </a>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="ng-btn-gold inline-flex items-center gap-2 h-11 px-5 rounded-full font-semibold transition-colors mt-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{labels.footerWhatsappCta}</span>
+              </a>
+            )}
           </div>
         </div>
         <div className="ng-footer-bottom py-5 text-center text-[11px] px-4">

@@ -56,7 +56,7 @@ import {
   type FfSortKey,
   type FfStyleKey,
   type FfSubCatKey,
-} from "@/theme/scripts/farfetch-data";
+} from "@/theme/showcases/farfetch-data";
 
 export interface FfProductCopy {
   title: string;

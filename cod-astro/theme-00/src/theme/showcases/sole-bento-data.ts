@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 export type SoleCategoryId = "All" | "Running" | "Lifestyle" | "Trail" | "Court";
 export type SoleAngleId = "profile" | "three-quarter" | "top" | "heel" | "macro";
 export type SoleSilhouetteId = "runner" | "chunky" | "court" | "trail" | "knit" | "retro";
@@ -284,9 +285,9 @@ export const SOLE_DZD_PER_USD = 135;
 
 export function formatSolePrice(amountUsd: number, currency: "USD" | "DZD", dzdSymbol = "DZD"): string {
   if (currency === "DZD") {
-    return Math.round(amountUsd * SOLE_DZD_PER_USD).toLocaleString("en-US") + " " + (dzdSymbol || "DZD");
+    return formatAmount(Math.round(amountUsd * SOLE_DZD_PER_USD), "en-US") + " " + (dzdSymbol || "DZD");
   }
-  return "$" + amountUsd.toLocaleString("en-US");
+  return "$" + formatAmount(amountUsd, "en-US");
 }
 
 export function loadSoleStorage<T>(key: string, fallback: T): T {

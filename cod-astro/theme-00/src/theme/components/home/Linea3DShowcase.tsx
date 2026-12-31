@@ -46,7 +46,7 @@ import {
   type LineaUpholsteryId,
   type LineaUpholsterySpec,
   type LineaViewModeId,
-} from "@/theme/scripts/linea-3d-data";
+} from "@/theme/showcases/linea-3d-data";
 
 export interface LineaProductCopy {
   name: string;

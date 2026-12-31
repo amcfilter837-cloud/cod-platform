@@ -1,7 +1,7 @@
 ---
 import "@/theme/styles/childsplay.css";
 import type { StoreFrontContent } from "@/theme/content/types";
-import type { CpLocale } from "@/theme/scripts/childsplay-data";
+import type { CpLocale } from "@/theme/showcases/childsplay-data";
 import ChildsplayShowcase, {
   type ChildsplayLabels,
 } from "@/theme/components/home/ChildsplayShowcase";
@@ -183,10 +183,6 @@ const labels: ChildsplayLabels = {
 };
 ---
 
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
-/>
 <ChildsplayShowcase
   client:load
   isRTL={isRTL}

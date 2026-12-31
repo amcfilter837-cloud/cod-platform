@@ -42,7 +42,7 @@ import {
   type MaisonSilhouetteId,
   type MaisonSizeId,
   type MaisonViewModeId,
-} from "@/theme/scripts/maison-studio-data";
+} from "@/theme/showcases/maison-studio-data";
 
 export interface MaisonProductCopy {
   name: string;

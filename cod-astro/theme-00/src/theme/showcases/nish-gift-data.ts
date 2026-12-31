@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type NgLocale = "ar" | "en" | "fr";
@@ -112,7 +113,6 @@ export const NG_STOPDESK_FEE_DA = 400;
 export const NG_PROMO_CODE = "NISH10";
 export const NG_DEFAULT_WILAYA_INDEX = 15;
 export const NG_CONTACT_PHONE = "0555 123 456";
-export const NG_WHATSAPP_URL = "https://wa.me/213555123456";
 
 export const NG_SVG_CREAM = "#F3ECE4";
 export const NG_SVG_DARK = "#231F1D";
@@ -600,7 +600,7 @@ export const NG_REVIEWS: NgReview[] = [
 export const NG_BUILDER_STEPS = [1, 2, 3, 4] as const;
 
 export function ngFormatDA(value: number): string {
-  return `${Math.round(value).toLocaleString("en-US")} DA`;
+  return `${formatAmount(Math.round(value), "en-US")} DA`;
 }
 
 export function ngFormatNegDA(value: number): string {

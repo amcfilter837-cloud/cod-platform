@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 export type KordSizeId = "S" | "M" | "L" | "XL" | "XXL";
 export type KordViewModeId = "front" | "back" | "on-model" | "details";
 export type KordGraphicType =
@@ -271,9 +272,9 @@ export function formatKordPrice(
   dzdSymbol = "DZD",
 ): string {
   if (currency === "DZD") {
-    return dzd.toLocaleString("en-US") + " " + (dzdSymbol || "DZD");
+    return formatAmount(dzd, "en-US") + " " + (dzdSymbol || "DZD");
   }
-  return "$" + usd.toLocaleString("en-US");
+  return "$" + formatAmount(usd, "en-US");
 }
 
 export function buildKordSlideTransform(

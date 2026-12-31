@@ -39,7 +39,7 @@ import {
   type ArcoColorwaySpec,
   type ArcoEssentialId,
   type ArcoModeId,
-} from "@/theme/scripts/arco-3d-data";
+} from "@/theme/showcases/arco-3d-data";
 
 export interface Arco3DLabels {
   colors: Record<ArcoColorwayId, string>;

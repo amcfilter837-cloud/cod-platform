@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type CyCurrency = "DZD" | "EGP";
@@ -582,8 +583,8 @@ export function cyGetOldPrice(p: CyProduct, currency: CyCurrency): number | null
 
 export function cyFormatPrice(val: number, currency: CyCurrency): string {
   return currency === "DZD"
-    ? `${Math.round(val).toLocaleString("en-US")} د.ج`
-    : `${Math.round(val).toLocaleString("en-US")} ج.م`;
+    ? `${formatAmount(Math.round(val), "en-US")} د.ج`
+    : `${formatAmount(Math.round(val), "en-US")} ج.م`;
 }
 
 export function cyFormatNegPrice(val: number, currency: CyCurrency): string {

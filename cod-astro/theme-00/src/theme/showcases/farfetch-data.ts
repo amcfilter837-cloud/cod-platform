@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type FfSilhouette =
@@ -305,8 +306,8 @@ export const FF_SVG_TOKENS = {
 };
 
 export function ffFormatPrice(priceUSD: number, currency: FfCurrency): string {
-  if (currency === "USD") return `$${Number(priceUSD).toLocaleString("en-US")}`;
-  return `${Math.round(priceUSD * FF_USD_TO_DZD).toLocaleString("en-US")} د.ج`;
+  if (currency === "USD") return `$${formatAmount(Number(priceUSD), "en-US")}`;
+  return `${formatAmount(Math.round(priceUSD * FF_USD_TO_DZD), "en-US")} د.ج`;
 }
 
 export function ffFormatDiscountPct(pct: number): string {
@@ -319,7 +320,7 @@ export function ffCurrencyToggleLabel(currency: FfCurrency): string {
 
 export function ffFeeText(feeAmount: number, currency: FfCurrency, freeLabel: string): string {
   if (feeAmount <= 0) return freeLabel;
-  return currency === "USD" ? `$${feeAmount}` : `${feeAmount.toLocaleString("en-US")} د.ج`;
+  return currency === "USD" ? `$${feeAmount}` : `${formatAmount(feeAmount, "en-US")} د.ج`;
 }
 
 export function ffProgressStyle(percent: number): CSSProperties {

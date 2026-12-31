@@ -75,7 +75,7 @@ import {
   type ClkServiceIconKey,
   type ClkSilhouette,
   type ClkSortBy,
-} from "@/theme/scripts/click-dz-data";
+} from "@/theme/showcases/click-dz-data";
 
 export interface ClickDzLabels {
   bannerFr: string;

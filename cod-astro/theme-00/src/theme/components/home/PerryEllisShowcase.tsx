@@ -43,7 +43,7 @@ import {
   type PePaymentMethod,
   type PeProductSpec,
   type PeSortKey,
-} from "@/theme/scripts/perry-ellis-data";
+} from "@/theme/showcases/perry-ellis-data";
 
 export interface PeProductCopy {
   subtitle: string;

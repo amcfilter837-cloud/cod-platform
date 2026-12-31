@@ -77,7 +77,7 @@ import {
   type CpPaymentMethod,
   type CpProduct,
   type CpSilhouette,
-} from "@/theme/scripts/childsplay-data";
+} from "@/theme/showcases/childsplay-data";
 
 export interface ChildsplayProductCopy {
   title: string;

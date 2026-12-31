@@ -36,7 +36,7 @@ import {
   type MaisonDorCurrency,
   type MaisonDorProductSpec,
   type MaisonDorSampleKey,
-} from "@/theme/scripts/maison-dor-data";
+} from "@/theme/showcases/maison-dor-data";
 
 export interface MaisonDorProductCopy {
   subtitle: string;

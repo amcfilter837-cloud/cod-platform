@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type PeGarmentType =
@@ -437,13 +438,13 @@ export function peProgressStyle(percent: number): CSSProperties {
 }
 
 export function formatPeMoney(usdVal: number, dzdVal: number, currency: PeCurrency): string {
-  if (currency === "USD") return `$${Math.round(usdVal).toLocaleString("en-US")}`;
-  return `${Math.round(dzdVal).toLocaleString("en-US")} DZD`;
+  if (currency === "USD") return `$${formatAmount(Math.round(usdVal), "en-US")}`;
+  return `${formatAmount(Math.round(dzdVal), "en-US")} DZD`;
 }
 
 export function formatPeSingle(val: number, currency: PeCurrency): string {
-  if (currency === "USD") return `$${Math.round(val).toLocaleString("en-US")}`;
-  return `${Math.round(val).toLocaleString("en-US")} DZD`;
+  if (currency === "USD") return `$${formatAmount(Math.round(val), "en-US")}`;
+  return `${formatAmount(Math.round(val), "en-US")} DZD`;
 }
 
 export function formatPeDiscount(val: number, currency: PeCurrency): string {

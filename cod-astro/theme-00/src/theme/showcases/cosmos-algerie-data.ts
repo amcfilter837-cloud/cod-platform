@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type CosmosShoeType = "sneaker" | "derby" | "chelsea" | "boots" | "mocassin" | "sandal";
@@ -343,14 +344,11 @@ export const COSMOS_SVG_PATHS = {
 };
 
 export function formatCosmosDA(value: number): string {
-  return `DA ${value.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  const abs = Math.abs(value); const whole = Math.floor(abs); const frac = Math.round((abs - whole) * 100).toString().padStart(2, "0"); return `DA ${value < 0 ? "-" : ""}${formatAmount(whole, "en-US")}.${frac}`;
 }
 
 export function formatCosmosDiscount(amount: number): string {
-  return `DA ${amount.toLocaleString("en-US")}.00 OFF`;
+  return `DA ${formatAmount(amount, "en-US")}.00 OFF`;
 }
 
 export function buildCosmosSafeId(type: CosmosShoeType, hex: string): string {

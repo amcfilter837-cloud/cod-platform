@@ -36,7 +36,7 @@ import {
   type KordProductSpec,
   type KordSizeId,
   type KordViewModeId,
-} from "@/theme/scripts/kord-3d-data";
+} from "@/theme/showcases/kord-3d-data";
 
 export interface KordProductCopy {
   subtitle: string;

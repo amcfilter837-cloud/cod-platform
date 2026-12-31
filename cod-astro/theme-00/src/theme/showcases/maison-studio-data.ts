@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 export type MaisonCategoryId = "All" | "Outerwear" | "Tailoring" | "Knitwear" | "Dresses";
 export type MaisonSizeId = "XS" | "S" | "M" | "L" | "XL";
 export type MaisonViewModeId = "front" | "back" | "side" | "on-model" | "detail";
@@ -260,9 +261,9 @@ export function formatMaisonPrice(
   dzdSymbol = "DZD",
 ): string {
   if (currency === "DZD") {
-    return dzd.toLocaleString("en-US") + " " + (dzdSymbol || "DZD");
+    return formatAmount(dzd, "en-US") + " " + (dzdSymbol || "DZD");
   }
-  return "$" + usd.toLocaleString("en-US");
+  return "$" + formatAmount(usd, "en-US");
 }
 
 export function loadMaisonStorage<T>(key: string, fallback: T): T {

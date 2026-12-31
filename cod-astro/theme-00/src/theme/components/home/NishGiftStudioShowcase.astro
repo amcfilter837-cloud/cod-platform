@@ -1,7 +1,8 @@
 ---
 import "@/theme/styles/nish-gift.css";
 import type { StoreFrontContent } from "@/theme/content/types";
-import type { NgLocale } from "@/theme/scripts/nish-gift-data";
+import type { NgLocale } from "@/theme/showcases/nish-gift-data";
+import { storeWhatsApp } from "@/theme/utils/whatsapp";
 import NishGiftShowcase, {
   type NishGiftLabels,
 } from "@/theme/components/home/NishGiftShowcase";
@@ -15,6 +16,7 @@ interface Props {
 const { content, isRTL, locale } = Astro.props;
 const safeLocale: NgLocale =
   locale === "en" || locale === "fr" ? locale : "ar";
+const whatsappHref = storeWhatsApp(Astro.locals.store, { kind: "general", url: Astro.url.href })?.href ?? null;
 
 const labels: NishGiftLabels = {
   announcements: [
@@ -156,13 +158,10 @@ const labels: NishGiftLabels = {
 };
 ---
 
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-/>
 <NishGiftShowcase
   client:load
   isRTL={isRTL}
   locale={safeLocale}
   labels={labels}
+  whatsappHref={whatsappHref}
 />

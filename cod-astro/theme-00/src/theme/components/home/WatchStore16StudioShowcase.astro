@@ -1,6 +1,6 @@
 ---
 import "@/theme/styles/watch-store-16.css";
-import type { WsLang } from "@/theme/scripts/watch-store-16-data";
+import type { WsLang } from "@/theme/showcases/watch-store-16-data";
 import WatchStore16Showcase from "@/theme/components/home/WatchStore16Showcase";
 
 interface Props {
@@ -11,8 +11,4 @@ const { locale } = Astro.props;
 const initialLang: WsLang = locale === "fr" ? "fr" : "ar";
 ---
 
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-/>
 <WatchStore16Showcase client:load initialLang={initialLang} />

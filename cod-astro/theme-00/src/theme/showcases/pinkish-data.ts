@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type PkArtType =
@@ -322,7 +323,7 @@ export const PK_SVG_TOKENS = {
 };
 
 export function pkFormatDA(amount: number): string {
-  return `${Number(amount).toLocaleString("en-US")} DA`;
+  return `${formatAmount(Number(amount), "en-US")} DA`;
 }
 
 export function pkFeeLabel(fee: number): string {

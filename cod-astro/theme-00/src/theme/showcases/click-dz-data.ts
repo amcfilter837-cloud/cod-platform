@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 export type ClkCategoryKey =
   | "all"
   | "pc-gamer"
@@ -509,7 +510,7 @@ export const CLK_SERVICE_NUMBERS: Array<{
 export const CLK_STARS = [1, 2, 3, 4, 5];
 
 export function clkFormatDA(value: number): string {
-  return `${Math.round(value).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ")} DA`;
+  return `${formatAmount(Math.round(value), "fr-FR").replace(/\u202f|\u00a0/g, " ")} DA`;
 }
 
 export function clkJoinToast(prefix: string, title: string): string {

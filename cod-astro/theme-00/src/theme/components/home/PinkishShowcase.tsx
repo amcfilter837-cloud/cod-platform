@@ -48,7 +48,7 @@ import {
   type PkDeliveryMode,
   type PkProductSpec,
   type PkSortKey,
-} from "@/theme/scripts/pinkish-data";
+} from "@/theme/showcases/pinkish-data";
 
 export interface PkProductCopy {
   title: string;

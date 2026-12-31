@@ -86,7 +86,7 @@ import {
   type NoProduct,
   type NoSarPayMethod,
   type NoSortBy,
-} from "@/theme/scripts/niceone-data";
+} from "@/theme/showcases/niceone-data";
 
 function SkincareSVG({
   product,

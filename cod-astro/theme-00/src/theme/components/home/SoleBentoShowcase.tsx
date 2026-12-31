@@ -38,7 +38,7 @@ import {
   type SoleSilhouetteId,
   type SoleSneakerId,
   type SoleSneakerSpec,
-} from "@/theme/scripts/sole-bento-data";
+} from "@/theme/showcases/sole-bento-data";
 
 export interface SoleBentoStudioLabels {
   brand: string;

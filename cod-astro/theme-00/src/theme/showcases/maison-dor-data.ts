@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 export type MaisonDorBottleType =
   | "amphora"
   | "bow"
@@ -247,7 +248,7 @@ export function getMaisonDorPrice(
 }
 
 export function formatMaisonDorPrice(amount: number, currency: MaisonDorCurrency): string {
-  const formatted = amount.toLocaleString("fr-FR");
+  const formatted = formatAmount(amount, "fr-FR");
   return currency === "EUR" ? `${formatted} €` : `${formatted} DA`;
 }
 

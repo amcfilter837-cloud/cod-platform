@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type NoCurrency = "SAR" | "DZD";
@@ -480,7 +481,7 @@ export function noFormatPrice(val: number, currency: NoCurrency): string {
   if (currency === "SAR") {
     return `${Number(val).toFixed(val % 1 === 0 ? 0 : 2)} ر.س`;
   }
-  return `${Math.round(val).toLocaleString("en-US")} د.ج`;
+  return `${formatAmount(Math.round(val), "en-US")} د.ج`;
 }
 
 export function noFormatNegPrice(val: number, currency: NoCurrency): string {
@@ -500,11 +501,11 @@ export function noCountTag(count: number): string {
 }
 
 export function noReviewsTag(reviews: number, suffix: string): string {
-  return `(${reviews.toLocaleString("en-US")} ${suffix})`;
+  return `(${formatAmount(reviews, "en-US")} ${suffix})`;
 }
 
 export function noReviewsParen(reviews: number): string {
-  return `(${reviews.toLocaleString("en-US")})`;
+  return `(${formatAmount(reviews, "en-US")})`;
 }
 
 export function noBrandPair(brand: string, brandAr: string): string {

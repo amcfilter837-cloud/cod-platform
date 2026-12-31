@@ -76,7 +76,7 @@ import {
   type WsOrderConfirmation,
   type WsSortBy,
   type WsWatch,
-} from "@/theme/scripts/watch-store-16-data";
+} from "@/theme/showcases/watch-store-16-data";
 
 interface WatchSVGProps {
   watch: WsWatch;

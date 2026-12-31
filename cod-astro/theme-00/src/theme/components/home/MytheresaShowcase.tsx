@@ -43,7 +43,7 @@ import {
   type MtDepartment,
   type MtProductSpec,
   type MtSortKey,
-} from "@/theme/scripts/mytheresa-data";
+} from "@/theme/showcases/mytheresa-data";
 
 export interface MtHeroCopy {
   eyebrow: string;

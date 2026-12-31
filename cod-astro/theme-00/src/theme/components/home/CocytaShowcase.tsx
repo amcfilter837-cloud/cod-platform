@@ -95,7 +95,7 @@ import {
   type CyPaymentMethod,
   type CyProduct,
   type CyQuickFilter,
-} from "@/theme/scripts/cocyta-data";
+} from "@/theme/showcases/cocyta-data";
 
 interface ProductSVGProps {
   product: CyProduct;

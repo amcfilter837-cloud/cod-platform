@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type MtDepartment = "Women" | "Men" | "Kids" | "Life";
@@ -295,16 +296,16 @@ export function mtFormatMoney(gbpAmount: number, currencyCode: MtCurrencyCode): 
   const cfg = MT_CURRENCIES[currencyCode] ?? MT_CURRENCIES.GBP;
   const val = mtConvertPrice(gbpAmount, currencyCode);
   return currencyCode === "DZD"
-    ? `${val.toLocaleString("en-US")} DZD`
-    : `${cfg.symbol}${val.toLocaleString("en-US")}`;
+    ? `${formatAmount(val, "en-US")} DZD`
+    : `${cfg.symbol}${formatAmount(val, "en-US")}`;
 }
 
 export function mtFormatRaw(amount: number, currencyCode: MtCurrencyCode): string {
   const cfg = MT_CURRENCIES[currencyCode] ?? MT_CURRENCIES.GBP;
   const val = Math.round(amount);
   return currencyCode === "DZD"
-    ? `${val.toLocaleString("en-US")} DZD`
-    : `${cfg.symbol}${val.toLocaleString("en-US")}`;
+    ? `${formatAmount(val, "en-US")} DZD`
+    : `${cfg.symbol}${formatAmount(val, "en-US")}`;
 }
 
 export function mtProgressStyle(percent: number): CSSProperties {

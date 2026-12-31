@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type CpCurrency = "DZD" | "USD";
@@ -351,9 +352,9 @@ export const CP_PRODUCTS: CpProduct[] = [
 
 export function cpFormatPrice(priceUSD: number, currency: CpCurrency): string {
   if (currency === "USD") {
-    return `$${Number(priceUSD).toLocaleString("en-US")}`;
+    return `$${formatAmount(Number(priceUSD), "en-US")}`;
   }
-  return `${Math.round(priceUSD * CP_USD_TO_DZD).toLocaleString("en-US")} د.ج`;
+  return `${formatAmount(Math.round(priceUSD * CP_USD_TO_DZD), "en-US")} د.ج`;
 }
 
 export function cpFormatNegPrice(priceUSD: number, currency: CpCurrency): string {
@@ -379,7 +380,7 @@ export function cpFeeText(
     return `$${method === "domicile" ? CP_DOMICILE_FEE_USD : CP_STOPDESK_FEE_USD}`;
   }
   const dzd = method === "domicile" ? CP_DOMICILE_FEE_DZD : CP_STOPDESK_FEE_DZD;
-  return `${dzd.toLocaleString("en-US")} د.ج`;
+  return `${formatAmount(dzd, "en-US")} د.ج`;
 }
 
 export function cpSwatchStyle(hex: string): CSSProperties {

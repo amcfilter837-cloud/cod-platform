@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import * as THREE from "three";
 
 export type ArcoModeId = "exterior" | "interior" | "capacity" | "materials" | "construction";
@@ -106,9 +107,9 @@ export function formatArcoPrice(
 ): string {
   const effective = priceDzd > 0 ? priceDzd : ARCO_DEFAULT_PRICE_DZD;
   if (currency === "USD") {
-    return "$" + Math.round(effective / ARCO_USD_RATE).toLocaleString("en-US");
+    return "$" + formatAmount(Math.round(effective / ARCO_USD_RATE), "en-US");
   }
-  return effective.toLocaleString("en-US") + " " + (currencySymbol || "DZD");
+  return formatAmount(effective, "en-US") + " " + (currencySymbol || "DZD");
 }
 
 export function createPebbledLeatherTextures(seed = 7) {

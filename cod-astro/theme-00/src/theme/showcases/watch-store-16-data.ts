@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import type { CSSProperties } from "react";
 
 export type WsLang = "ar" | "fr";
@@ -724,7 +725,7 @@ export function wsIsLightDial(hex: string): boolean {
 }
 
 export function wsFormatDA(value: number): string {
-  return `${Math.round(value).toLocaleString("en-US")} DA`;
+  return `${formatAmount(Math.round(value), "en-US")} DA`;
 }
 
 export function wsProgressStyle(percent: number): CSSProperties {

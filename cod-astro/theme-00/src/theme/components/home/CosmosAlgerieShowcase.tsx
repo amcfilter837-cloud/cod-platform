@@ -40,7 +40,7 @@ import {
   type CosmosCartItem,
   type CosmosProductSpec,
   type CosmosShoeType,
-} from "@/theme/scripts/cosmos-algerie-data";
+} from "@/theme/showcases/cosmos-algerie-data";
 
 export interface CosmosProductCopy {
   subtitle: string;

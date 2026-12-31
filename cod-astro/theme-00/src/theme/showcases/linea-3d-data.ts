@@ -1,3 +1,4 @@
+import { formatAmount } from "@/theme/utils/money";
 import * as THREE from "three";
 
 export type LineaMaterialId = "white-oak" | "walnut" | "smoked-ash" | "travertine";
@@ -174,9 +175,9 @@ export function createLineaFabricMaterial(
 export function formatLineaPrice(amountUsd: number, currency: "USD" | "DZD", dzdSymbol = "DZD"): string {
   if (currency === "DZD") {
     const dzd = Math.round(amountUsd * LINEA_DZD_PER_USD);
-    return dzd.toLocaleString("en-US") + " " + (dzdSymbol || "DZD");
+    return formatAmount(dzd, "en-US") + " " + (dzdSymbol || "DZD");
   }
-  return "$" + amountUsd.toLocaleString("en-US");
+  return "$" + formatAmount(amountUsd, "en-US");
 }
 
 export function createWoodTexture(baseHex: string, grainHex: string) {
