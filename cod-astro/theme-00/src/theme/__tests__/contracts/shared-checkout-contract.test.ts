@@ -16,6 +16,7 @@ import {
   type CheckoutOrderItem,
 } from "@/theme/showcases/checkout-types";
 import { THEME_REGISTRY } from "@/theme/registry/theme-registry";
+import { assertAll34ThemesCodBound } from "@/theme/registry/assertCodBindings";
 import {
   ALLOW_CURRENCY_SWITCH,
   enforceDzdCurrency,
@@ -97,6 +98,14 @@ describe("Shared Checkout Contract — 69 wilayas & communes", () => {
     expect(formatDzd(4500, "ar")).toContain("د.ج");
     expect(formatDzd(4500, "fr")).toContain("DA");
     expect(formatDzd(4500, "en")).toContain("DA");
+  });
+
+  it("passes assertAll34ThemesCodBound for THEME_REGISTRY", () => {
+    const ids = Object.keys(THEME_REGISTRY).filter((id) => id !== "theme-00");
+    const result = assertAll34ThemesCodBound(ids);
+    expect(result.ok).toBe(true);
+    expect(result.missing).toEqual([]);
+    expect(result.nonDzd).toEqual([]);
   });
 });
 
