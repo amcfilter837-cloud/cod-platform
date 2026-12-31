@@ -524,6 +524,7 @@ export function normalizeStorefrontTemplate(value: unknown): StorefrontTemplateK
   if (value === "cotton-essentials" || value === "cotton_essentials") return "forme_hoodies";
   if (value === "aurel-jewelry" || value === "aurel_jewelry") return "solene_3d_ring";
   if (value === "velle-handbags" || value === "velle_handbags") return "handbags_pedestal";
+  if (value === "nue-cosmetics" || value === "nue_cosmetics") return "brume_skincare";
   if (value === "streetwear-3d" || value === "streetwear" || value === "casual-streetwear") return "streetwear_3d";
   if (value === "forme-hoodies" || value === "forme" || value === "hoodies" || value === "hoodie") return "forme_hoodies";
   if (value === "handbags-pedestal" || value === "handbags" || value === "handbag") return "handbags_pedestal";

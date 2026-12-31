@@ -20,6 +20,7 @@ import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsSh
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
 import VelleHandbagsShowcase from "@/theme/components/home/VelleHandbagsShowcase.astro";
+import NueCosmeticsShowcase from "@/theme/components/home/NueCosmeticsShowcase.astro";
 import { getProductListView, storefrontPath, type ProductList } from "@wocart/storefront";
 import { imageSource } from "@/theme/utils/images";
 import { homeCatalog } from "@/theme/catalog/families/home";
@@ -69,6 +70,7 @@ const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
 const isVelleHandbags = registryEntry.archetype === "velle-handbags";
+const isNueCosmetics = registryEntry.archetype === "nue-cosmetics";
 const distinctThemeFolder =
   registryEntry.archetype === "etsy-marketplace" ||
   registryEntry.archetype === "cosmos-boutique" ||
@@ -81,6 +83,7 @@ const resolvedMotionTemplate = resolveMotionTemplateKey({
   effectiveTemplate,
 });
 const hasCustomArchetype =
+  isNueCosmetics ||
   isVelleHandbags ||
   isAurelJewelry ||
   isElanBotanical ||
@@ -93,7 +96,7 @@ const useRalphLaurenEditorial =
   !hasCustomArchetype &&
   !resolvedMotionTemplate;
 const catalogProducts =
-  isVelleHandbags || isAurelJewelry || isElanBotanical || isArcoHandbags || isCottonEssentials || resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
+  isNueCosmetics || isVelleHandbags || isAurelJewelry || isElanBotanical || isArcoHandbags || isCottonEssentials || resolvedMotionTemplate || distinctThemeFolder || useRalphLaurenEditorial
     ? await loadCatalogProductsForMotion(client, reads, 24)
     : [];
 const primaryProduct =
@@ -137,7 +140,25 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout>
-  {isVelleHandbags ? (
+  {isNueCosmetics ? (
+    <NueCosmeticsShowcase
+      content={content}
+      currency={config.currencySymbol}
+      catalogHref={href(storefrontPath("catalog"))}
+      exchangeHref={href("/exchange")}
+      storeName={config.name}
+      isRTL={isRTL}
+      products={showcaseProducts.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        comparePrice: item.comparePrice,
+        image: item.image,
+        href: item.href,
+        categoryName: item.categoryName,
+      }))}
+    />
+  ) : isVelleHandbags ? (
     <VelleHandbagsShowcase
       content={content}
       currency={config.currencySymbol}

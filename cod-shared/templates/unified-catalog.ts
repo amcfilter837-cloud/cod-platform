@@ -791,7 +791,8 @@ export type CatalogThemeId =
   | "arco-handbags"
   | "cotton-essentials"
   | "aurel-jewelry"
-  | "velle-handbags";
+  | "velle-handbags"
+  | "nue-cosmetics";
 
 export interface UnifiedThemeEntry {
   id: CatalogThemeId;
@@ -837,6 +838,7 @@ export const THEME_FOLDER_BY_ID: Record<CatalogThemeId, string> = {
   "cotton-essentials": "theme-31",
   "aurel-jewelry": "theme-32",
   "velle-handbags": "theme-33",
+  "nue-cosmetics": "theme-34",
 };
 
 export function resolveThemeFolder(id: CatalogThemeId): string {
@@ -872,6 +874,7 @@ export const TWENTY_ONE_THEMES_CATALOG: UnifiedThemeEntry[] = [
   { id: "cotton-essentials", labelAr: "Cotton أزياء أساسية", labelEn: "Cotton Essentials", labelFr: "Cotton Essentiels", niche: "fashion", featured: true },
   { id: "aurel-jewelry", labelAr: "Aurel مجوهرات فاخرة", labelEn: "Aurel Jewelry", labelFr: "Aurel Joaillerie", niche: "jewelry", featured: true },
   { id: "velle-handbags", labelAr: "Velle حقائب اليد", labelEn: "Velle Handbags", labelFr: "Velle Sacs à main", niche: "handbags", featured: true },
+  { id: "nue-cosmetics", labelAr: "NUÉ مستحضرات التجميل والعناية", labelEn: "NUÉ Cosmetics", labelFr: "NUÉ Cosmétiques", niche: "cosmetics", featured: true },
   { id: "theme-01", labelAr: "Theme 01", labelEn: "Theme 01", labelFr: "Theme 01", niche: "fashion", featured: false },
   { id: "theme-02", labelAr: "Theme 02", labelEn: "Theme 02", labelFr: "Theme 02", niche: "electronics", featured: false },
   { id: "theme-03", labelAr: "Theme 03", labelEn: "Theme 03", labelFr: "Theme 03", niche: "cosmetics", featured: false },

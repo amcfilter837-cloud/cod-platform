@@ -356,6 +356,7 @@ function matchNicheFromValue(value: string): NicheMotionTemplate | null {
   if (v === "cotton-essentials" || v === "cotton_essentials") return "forme_hoodies";
   if (v === "aurel-jewelry" || v === "aurel_jewelry") return "solene";
   if (v === "velle-handbags" || v === "velle_handbags") return "handbags_pedestal";
+  if (v === "nue-cosmetics" || v === "nue_cosmetics") return "brume_skincare";
   return null;
 }
 

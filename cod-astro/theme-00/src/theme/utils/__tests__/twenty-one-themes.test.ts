@@ -36,10 +36,10 @@ const baseConfig = {
 } as unknown as StoreConfig;
 
 describe("twenty-one-themes storefront wiring", () => {
-  it("registers all 33 themes from theme-01 through theme-33 without auto-parts", () => {
-    expect(TWENTY_ONE_THEMES_REGISTRY).toHaveLength(33);
+  it("registers all 34 themes from theme-01 through theme-34 without auto-parts", () => {
+    expect(TWENTY_ONE_THEMES_REGISTRY).toHaveLength(34);
     const folders = TWENTY_ONE_THEMES_REGISTRY.map((entry) => entry.folder);
-    for (let i = 1; i <= 33; i += 1) {
+    for (let i = 1; i <= 34; i += 1) {
       const folder = `theme-${String(i).padStart(2, "0")}`;
       expect(folders).toContain(folder);
     }

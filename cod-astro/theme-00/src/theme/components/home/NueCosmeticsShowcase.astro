@@ -1,0 +1,1041 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface NueItem {
+  id: string;
+  name: string;
+  price: number;
+  comparePrice: number | null;
+  image: string;
+  href: string;
+  categoryName: string | null;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  catalogHref: string;
+  exchangeHref: string;
+  storeName: string;
+  isRTL: boolean;
+  products: NueItem[];
+}
+
+const {
+  content,
+  currency,
+  catalogHref,
+  exchangeHref,
+  storeName,
+  isRTL,
+  products,
+} = Astro.props;
+
+const displayCurrency = currency || "DZD";
+const items = products.slice(0, 12);
+const heroItem = items[0] ?? null;
+
+const categories = Array.from(
+  new Set(items.map((p) => p.categoryName).filter((name): name is string => Boolean(name))),
+).slice(0, 4);
+
+const viewTabs = [
+  { key: "product", label: content.featuredSection },
+  { key: "texture", label: content.brumeIngredientsTitle },
+  { key: "skin", label: content.brumePhilosophyTitle },
+  { key: "pack", label: content.categoriesSection },
+].slice(0, Math.max(items.length, 1));
+
+const ritualItems = items.slice(0, 4);
+---
+
+<section
+  class="nue-stage"
+  data-theme-architecture="nue-cosmetics"
+  data-currency={displayCurrency}
+  dir={isRTL ? "rtl" : "ltr"}
+>
+  <div class="page-wrap nue-scene-bar" role="tablist" aria-label={content.ariaMainNavigation}>
+    <button
+      type="button"
+      role="tab"
+      aria-selected="true"
+      class="nue-scene-tab is-active"
+      data-nue-scene-tab="0"
+    >
+      {content.featuredSection}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      class="nue-scene-tab"
+      data-nue-scene-tab="1"
+    >
+      {content.allProductsSection}
+    </button>
+    {ritualItems.length > 0 && (
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="nue-scene-tab"
+        data-nue-scene-tab="2"
+      >
+        {content.brumePhilosophyTitle}
+      </button>
+    )}
+  </div>
+
+  <div class="nue-scenes">
+    <!-- Scene 1: Discover (Hero Campaign) -->
+    <article class="nue-scene is-active" data-nue-scene="0" aria-hidden="false">
+      <div class="page-wrap nue-discover-grid">
+        <div class="nue-discover-copy">
+          <span class="nue-kicker">{storeName}</span>
+          <h1 class="nue-hero-title">{content.heroTitle}</h1>
+          <p class="nue-body">{content.heroSubtitle}</p>
+          <div class="nue-actions">
+            <button type="button" class="nue-pill-cta" data-nue-goto="1">
+              {content.heroCtaPrimary}
+            </button>
+            <a href={catalogHref} class="nue-text-link">{content.viewAllCta}</a>
+          </div>
+        </div>
+        <div class="nue-discover-media">
+          {heroItem?.image ? (
+            <img
+              src={heroItem.image}
+              alt={heroItem.name}
+              class="nue-cover-img"
+              loading="eager"
+              decoding="async"
+            />
+          ) : (
+            <div class="nue-soft-plate">
+              <span class="nue-kicker">{storeName}</span>
+              <p class="nue-body">{content.brumePhilosophyBody}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+
+    <!-- Scene 2: Collection (3-Column Showcase) -->
+    <article class="nue-scene" data-nue-scene="1" aria-hidden="true">
+      <div class="page-wrap nue-collection-grid">
+        <aside class="nue-list-col">
+          <h2 class="nue-section-title">{content.allProductsSection}</h2>
+
+          {categories.length > 1 && (
+            <div class="nue-cat-tabs" role="group" aria-label={content.categoriesSection}>
+              <button
+                type="button"
+                class="nue-cat-btn is-active"
+                data-nue-cat=""
+              >
+                {content.viewAllCta}
+              </button>
+              {categories.map((cat) => (
+                <button
+                  type="button"
+                  class="nue-cat-btn"
+                  data-nue-cat={cat}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {items.length > 0 ? (
+            <div class="nue-product-list">
+              {items.map((item, idx) => (
+                <button
+                  type="button"
+                  class:list={["nue-list-item", idx === 0 && "is-active"]}
+                  data-nue-select={idx}
+                  data-nue-item-cat={item.categoryName ?? ""}
+                >
+                  <span class="nue-list-thumb">
+                    {item.image && <img src={item.image} alt="" class="nue-contain-img" loading="lazy" />}
+                  </span>
+                  <span class="nue-list-meta">
+                    <span class="nue-list-name">{item.name}</span>
+                    <span class="nue-list-price" dir="ltr">{item.price} {displayCurrency}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p class="nue-body">{content.featuredSub}</p>
+          )}
+        </aside>
+
+        <div class="nue-center-col" data-nue-swipe-stage>
+          {items.length > 0 ? (
+            <div class="nue-canvas">
+              {items.map((item, idx) => (
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  class:list={["nue-stage-img", idx === 0 && "is-active"]}
+                  data-nue-slide={idx}
+                  data-id={item.id}
+                  data-name={item.name}
+                  data-price={item.price}
+                  data-image={item.image}
+                  data-href={item.href}
+                  data-kicker={item.categoryName ?? storeName}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              ))}
+            </div>
+          ) : (
+            <div class="nue-canvas nue-soft-plate">
+              <p class="nue-body">{content.brumeIngredientsBody}</p>
+            </div>
+          )}
+
+          {items.length > 1 && (
+            <div class="nue-stage-controls">
+              <button type="button" class="nue-arrow" data-nue-prev aria-label={content.editorialPrevAria}>
+                <Icon name={isRTL ? "heroicons:chevron-right" : "heroicons:chevron-left"} aria-hidden="true" />
+              </button>
+              <span class="nue-counter" dir="ltr">
+                <span data-nue-index>01</span> / {String(items.length).padStart(2, "0")}
+              </span>
+              <button type="button" class="nue-arrow" data-nue-next aria-label={content.editorialNextAria}>
+                <Icon name={isRTL ? "heroicons:chevron-left" : "heroicons:chevron-right"} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {viewTabs.length > 1 && (
+            <div class="nue-view-tabs" role="tablist" aria-label={content.categoriesSection}>
+              {viewTabs.map((tab, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  class:list={["nue-view-tab", idx === 0 && "is-active"]}
+                  data-nue-view={idx}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <aside class="nue-buy-col">
+          <span class="nue-kicker" data-nue-kicker>{heroItem?.categoryName ?? storeName}</span>
+          <h3 class="nue-product-title" data-nue-title>{heroItem ? heroItem.name : content.heroTitle}</h3>
+          <p class="nue-body">{content.brumePhilosophyBody}</p>
+
+          <details class="nue-details">
+            <summary class="nue-details-trigger">{content.brumeIngredientsTitle}</summary>
+            <p class="nue-body">{content.brumeIngredientsBody}</p>
+          </details>
+
+          <div class="nue-qty-row">
+            <div class="nue-stepper" role="group" aria-label={content.qtyLabel}>
+              <button type="button" class="nue-step-btn" data-nue-qty-dec aria-label={content.cartDecreaseLabel}>
+                <Icon name="heroicons:minus" aria-hidden="true" />
+              </button>
+              <span class="nue-qty-val" data-nue-qty dir="ltr">1</span>
+              <button type="button" class="nue-step-btn" data-nue-qty-inc aria-label={content.cartIncreaseLabel}>
+                <Icon name="heroicons:plus" aria-hidden="true" />
+              </button>
+            </div>
+            {heroItem && (
+              <p class="nue-total-price" data-nue-total dir="ltr">{heroItem.price} {displayCurrency}</p>
+            )}
+          </div>
+
+          <p class="nue-delivery-note">{content.trust1Title}</p>
+
+          <button
+            type="button"
+            class="nue-pill-cta nue-full-btn"
+            data-nue-add-bag
+            hidden={!heroItem}
+          >
+            {content.brumeAddToBagLabel}
+          </button>
+
+          <a
+            href={heroItem ? heroItem.href : catalogHref}
+            class="nue-outline-cta nue-full-btn"
+            data-nue-cta
+          >
+            {content.heroCtaPrimary}
+          </a>
+
+          <a href={exchangeHref} class="nue-text-link">{content.exchangeCardCta}</a>
+        </aside>
+      </div>
+    </article>
+
+    <!-- Scene 3: Your Ritual (Curated Sets) -->
+    {ritualItems.length > 0 && (
+      <article class="nue-scene" data-nue-scene="2" aria-hidden="true">
+        <div class="page-wrap nue-ritual">
+          <div class="nue-ritual-head">
+            <span class="nue-kicker">{storeName}</span>
+            <h2 class="nue-hero-title">{content.brumePhilosophyTitle}</h2>
+            <p class="nue-body">{content.trust1Title}</p>
+          </div>
+          <div class="nue-ritual-grid">
+            {ritualItems.map((item) => (
+              <a href={item.href} class="nue-ritual-card">
+                <div class="nue-ritual-media">
+                  {item.image && <img src={item.image} alt={item.name} class="nue-contain-img" loading="lazy" />}
+                </div>
+                <span class="nue-list-name">{item.name}</span>
+                <span class="nue-list-price" dir="ltr">{item.price} {displayCurrency}</span>
+              </a>
+            ))}
+          </div>
+          <div class="nue-ritual-foot">
+            <a href={catalogHref} class="nue-pill-cta">{content.viewAllCta}</a>
+            <a href={exchangeHref} class="nue-text-link">{content.exchangeCardCta}</a>
+          </div>
+        </div>
+      </article>
+    )}
+  </div>
+</section>
+
+<script>
+  import { onEachPage } from "@wocart/theme/lifecycle";
+
+  function initNueStage() {
+    document.querySelectorAll<HTMLElement>("[data-theme-architecture='nue-cosmetics']").forEach((root) => {
+      if (root.dataset.nueReady === "1") return;
+      root.dataset.nueReady = "1";
+
+      const cur = root.dataset.currency || "DZD";
+      const sceneTabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nue-scene-tab]"));
+      const scenes = Array.from(root.querySelectorAll<HTMLElement>("[data-nue-scene]"));
+      const gotoButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nue-goto]"));
+
+      const showScene = (idx: number) => {
+        scenes.forEach((scene, i) => {
+          const active = i === idx;
+          scene.classList.toggle("is-active", active);
+          scene.setAttribute("aria-hidden", active ? "false" : "true");
+        });
+        sceneTabs.forEach((tab, i) => {
+          const active = i === idx;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      };
+
+      sceneTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = Number(tab.dataset.nueSceneTab ?? 0);
+          showScene(Number.isFinite(target) ? target : 0);
+        });
+      });
+
+      gotoButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.dataset.nueGoto ?? 1);
+          showScene(Number.isFinite(target) ? target : 1);
+        });
+      });
+
+      const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-nue-slide]"));
+      const listBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nue-select]"));
+      const catBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nue-cat]"));
+      const viewBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nue-view]"));
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-nue-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-nue-next]");
+      const titleEl = root.querySelector<HTMLElement>("[data-nue-title]");
+      const kickerEl = root.querySelector<HTMLElement>("[data-nue-kicker]");
+      const totalEl = root.querySelector<HTMLElement>("[data-nue-total]");
+      const qtyEl = root.querySelector<HTMLElement>("[data-nue-qty]");
+      const qtyDec = root.querySelector<HTMLButtonElement>("[data-nue-qty-dec]");
+      const qtyInc = root.querySelector<HTMLButtonElement>("[data-nue-qty-inc]");
+      const addBagBtn = root.querySelector<HTMLButtonElement>("[data-nue-add-bag]");
+      const ctaEl = root.querySelector<HTMLAnchorElement>("[data-nue-cta]");
+      const indexEl = root.querySelector<HTMLElement>("[data-nue-index]");
+
+      if (slides.length === 0) return;
+
+      let active = 0;
+      let qty = 1;
+
+      const updateTotal = () => {
+        const current = slides[active];
+        if (!current) return;
+        const unit = Number(current.dataset.price ?? 0);
+        if (qtyEl) qtyEl.textContent = String(qty);
+        if (totalEl && Number.isFinite(unit)) {
+          totalEl.textContent = [String(unit * qty), cur].join(" ");
+        }
+      };
+
+      const showProduct = (nextIndex: number, dirHint?: -1 | 1) => {
+        const target = (nextIndex + slides.length) % slides.length;
+        if (target === active && dirHint !== undefined) return;
+        const direction: -1 | 1 = dirHint ?? (target > active ? 1 : -1);
+        const outgoing = slides[active];
+        const current = slides[target];
+        active = target;
+
+        slides.forEach((img) => {
+          img.classList.remove("is-exit-next", "is-exit-prev", "is-enter-next", "is-enter-prev");
+        });
+        if (outgoing && outgoing !== current) {
+          outgoing.classList.remove("is-active");
+          outgoing.classList.add(direction > 0 ? "is-exit-prev" : "is-exit-next");
+        }
+        if (current) {
+          if (dirHint !== undefined) {
+            current.classList.add(direction > 0 ? "is-enter-next" : "is-enter-prev");
+            void current.offsetWidth;
+            current.classList.remove("is-enter-next", "is-enter-prev");
+          }
+          current.classList.add("is-active");
+          if (titleEl && current.dataset.name) titleEl.textContent = current.dataset.name;
+          if (kickerEl && current.dataset.kicker) kickerEl.textContent = current.dataset.kicker;
+          if (ctaEl && current.dataset.href) ctaEl.href = current.dataset.href;
+        }
+        listBtns.forEach((btn, i) => btn.classList.toggle("is-active", i === active));
+        viewBtns.forEach((btn, i) => {
+          const isCurrent = i === active % Math.max(viewBtns.length, 1);
+          btn.classList.toggle("is-active", isCurrent);
+          btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        });
+        if (indexEl) indexEl.textContent = String(active + 1).padStart(2, "0");
+        qty = 1;
+        updateTotal();
+      };
+
+      listBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.nueSelect ?? 0);
+          showProduct(idx, idx >= active ? 1 : -1);
+        });
+      });
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.dataset.nueCat ?? "";
+          catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          let firstVisible = -1;
+          listBtns.forEach((itemBtn, i) => {
+            const match = !selected || itemBtn.dataset.nueItemCat === selected;
+            itemBtn.hidden = !match;
+            if (match && firstVisible === -1) firstVisible = i;
+          });
+          if (firstVisible >= 0) showProduct(firstVisible);
+        });
+      });
+
+      viewBtns.forEach((btn, i) => {
+        btn.addEventListener("click", () => showProduct(i, i >= active ? 1 : -1));
+      });
+
+      prevBtn?.addEventListener("click", () => showProduct(active - 1, -1));
+      nextBtn?.addEventListener("click", () => showProduct(active + 1, 1));
+      qtyDec?.addEventListener("click", () => {
+        qty = Math.max(1, qty - 1);
+        updateTotal();
+      });
+      qtyInc?.addEventListener("click", () => {
+        qty = Math.min(20, qty + 1);
+        updateTotal();
+      });
+
+      addBagBtn?.addEventListener("click", () => {
+        const current = slides[active];
+        if (!current?.dataset.id) return;
+        const unitPrice = Number(current.dataset.price ?? 0);
+        if (document.getElementById("cart-root")) {
+          window.dispatchEvent(
+            new CustomEvent("wocart:quick-add-cart", {
+              detail: {
+                productId: current.dataset.id,
+                productName: current.dataset.name || "",
+                price: Number.isFinite(unitPrice) ? unitPrice : 0,
+                image: current.dataset.image || undefined,
+                quantity: qty,
+              },
+            }),
+          );
+        } else if (current.dataset.href) {
+          window.location.href = current.dataset.href;
+        }
+      });
+
+      const stage = root.querySelector<HTMLElement>("[data-nue-swipe-stage]");
+      if (stage && slides.length > 1) {
+        let startX = 0;
+        let dragging = false;
+        stage.addEventListener("pointerdown", (ev) => {
+          dragging = true;
+          startX = ev.clientX;
+        });
+        stage.addEventListener("pointerup", (ev) => {
+          if (!dragging) return;
+          dragging = false;
+          const delta = ev.clientX - startX;
+          if (Math.abs(delta) < 32) return;
+          const isRtl = root.getAttribute("dir") === "rtl";
+          const goNext = isRtl ? delta > 0 : delta < 0;
+          showProduct(goNext ? active + 1 : active - 1, goNext ? 1 : -1);
+        });
+        stage.addEventListener("pointercancel", () => { dragging = false; });
+        stage.addEventListener("pointerleave", () => { dragging = false; });
+      }
+    });
+  }
+
+  onEachPage(initNueStage);
+</script>
+
+<style>
+  .nue-stage {
+    background: var(--theme-stage-bg, var(--clr-bg));
+    color: var(--theme-stage-ink, var(--clr-ink));
+    overflow-x: clip;
+  }
+
+  .nue-scene-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3, 0.75rem);
+    padding-block: var(--space-3, 0.75rem);
+    border-bottom: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+  }
+
+  .nue-scene-tab {
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding-inline: var(--space-4, 1rem);
+    border: 0;
+    border-bottom: var(--border-w-strong, 2px) solid transparent;
+    background: transparent;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .nue-scene-tab.is-active {
+    color: var(--theme-stage-ink, var(--clr-ink));
+    border-bottom-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+
+  .nue-scene {
+    display: none;
+    padding-block: clamp(1.5rem, 4vw, 3.25rem);
+    animation: nue-panel-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .nue-scene.is-active {
+    display: block;
+  }
+
+  @keyframes nue-panel-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .nue-discover-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    align-items: center;
+    min-height: 70svh;
+  }
+
+  .nue-discover-copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4, 1rem);
+  }
+
+  .nue-kicker {
+    font-size: var(--text-2xs, 0.6875rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+
+  :global([dir="rtl"]) .nue-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .nue-hero-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+
+  :global([dir="rtl"]) .nue-hero-title {
+    font-style: normal;
+  }
+
+  .nue-section-title,
+  .nue-product-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .nue-body,
+  .nue-delivery-note {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.65;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    max-width: 38ch;
+  }
+
+  .nue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4, 1rem);
+  }
+
+  .nue-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding-inline: var(--space-6, 1.5rem);
+    border: 0;
+    border-radius: var(--theme-stage-radius-pill, var(--radius-pill));
+    background: var(--theme-stage-cta, var(--clr-ink));
+    color: var(--theme-stage-cta-ink, var(--clr-bg));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nue-outline-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding-inline: var(--space-6, 1.5rem);
+    border: var(--border-w, 1px) solid var(--theme-stage-ink, var(--clr-ink));
+    border-radius: var(--theme-stage-radius-pill, var(--radius-pill));
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nue-full-btn {
+    width: 100%;
+  }
+
+  .nue-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--theme-stage-touch-min, 44px);
+    color: var(--theme-stage-ink, var(--clr-ink));
+    font-size: var(--text-xs, 0.75rem);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nue-discover-media {
+    aspect-ratio: var(--ratio-portrait, 4 / 5);
+    max-height: 38rem;
+    width: 100%;
+    border-radius: var(--theme-stage-radius, var(--radius-panel));
+    overflow: hidden;
+    background: var(--nue-sand, var(--clr-surface));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nue-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .nue-contain-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .nue-soft-plate {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    text-align: center;
+    padding: var(--space-6, 1.5rem);
+  }
+
+  .nue-collection-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    align-items: start;
+  }
+
+  .nue-list-col,
+  .nue-buy-col {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: start;
+  }
+
+  .nue-cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .nue-cat-btn {
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding-inline: var(--space-3, 0.75rem);
+    border-radius: var(--theme-stage-radius-pill, var(--radius-pill));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    background: transparent;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--text-xs, 0.75rem);
+    cursor: pointer;
+  }
+
+  .nue-cat-btn.is-active {
+    background: var(--theme-stage-ink, var(--clr-ink));
+    color: var(--theme-stage-bg, var(--clr-bg));
+    border-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+
+  .nue-product-list {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    width: 100%;
+    max-height: 28rem;
+    overflow-y: auto;
+  }
+
+  .nue-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+    width: 100%;
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding: var(--space-2, 0.5rem);
+    border: var(--border-w, 1px) solid transparent;
+    border-radius: var(--radius-card, 12px);
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .nue-list-item.is-active {
+    background: var(--theme-stage-surface, var(--clr-surface));
+    border-color: var(--theme-stage-border, var(--clr-border));
+  }
+
+  .nue-list-thumb {
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border-radius: var(--radius-input, 8px);
+    background: var(--nue-sand, var(--clr-surface));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nue-list-meta {
+    display: grid;
+    gap: var(--space-1, 0.25rem);
+    min-width: 0;
+  }
+
+  .nue-list-name {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nue-list-price {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+
+  .nue-center-col {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    justify-items: center;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .nue-center-col:active {
+    cursor: grabbing;
+  }
+
+  .nue-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    max-height: 32rem;
+    border-radius: var(--theme-stage-radius, var(--radius-panel));
+    background: var(--theme-stage-surface, var(--clr-surface));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nue-stage-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.96);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .nue-stage-img.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    z-index: 2;
+  }
+
+  .nue-stage-img.is-exit-prev {
+    opacity: 0;
+    transform: translate3d(-16%, 0, 0) scale(0.94);
+    z-index: 1;
+  }
+
+  .nue-stage-img.is-exit-next {
+    opacity: 0;
+    transform: translate3d(16%, 0, 0) scale(0.94);
+    z-index: 1;
+  }
+
+  .nue-stage-img.is-enter-next {
+    transition: none;
+    opacity: 0;
+    transform: translate3d(16%, 0, 0) scale(0.96);
+  }
+
+  .nue-stage-img.is-enter-prev {
+    transition: none;
+    opacity: 0;
+    transform: translate3d(-16%, 0, 0) scale(0.96);
+  }
+
+  .nue-stage-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+  }
+
+  .nue-arrow {
+    width: var(--theme-stage-touch-min, 44px);
+    height: var(--theme-stage-touch-min, 44px);
+    border-radius: var(--theme-stage-radius-pill, var(--radius-pill));
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .nue-arrow :global(svg),
+  .nue-step-btn :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .nue-counter {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--theme-stage-muted, var(--clr-muted));
+  }
+
+  .nue-view-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .nue-view-tab {
+    min-height: var(--theme-stage-touch-min, 44px);
+    padding-inline: var(--space-3, 0.75rem);
+    border: 0;
+    border-bottom: var(--border-w, 1px) solid transparent;
+    background: transparent;
+    color: var(--theme-stage-muted, var(--clr-muted));
+    font-size: var(--text-xs, 0.75rem);
+    cursor: pointer;
+  }
+
+  .nue-view-tab.is-active {
+    color: var(--theme-stage-ink, var(--clr-ink));
+    border-bottom-color: var(--theme-stage-ink, var(--clr-ink));
+  }
+
+  .nue-details-trigger {
+    cursor: pointer;
+    min-height: var(--theme-stage-touch-min, 44px);
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+
+  .nue-qty-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3, 0.75rem);
+    width: 100%;
+  }
+
+  .nue-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: var(--border-w, 1px) solid var(--theme-stage-border, var(--clr-border));
+    border-radius: var(--theme-stage-radius-pill, var(--radius-pill));
+  }
+
+  .nue-step-btn {
+    width: var(--theme-stage-touch-min, 44px);
+    height: var(--theme-stage-touch-min, 44px);
+    border: 0;
+    background: transparent;
+    color: var(--theme-stage-ink, var(--clr-ink));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .nue-qty-val {
+    min-width: 1.75rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 600;
+  }
+
+  .nue-total-price {
+    margin: 0;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 600;
+  }
+
+  .nue-ritual {
+    display: grid;
+    gap: var(--space-6, 1.5rem);
+  }
+
+  .nue-ritual-head {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .nue-ritual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4, 1rem);
+  }
+
+  .nue-ritual-card {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+    text-decoration: none;
+    color: var(--theme-stage-ink, var(--clr-ink));
+  }
+
+  .nue-ritual-media {
+    aspect-ratio: var(--ratio-square, 1 / 1);
+    border-radius: var(--theme-stage-radius, var(--radius-panel));
+    background: var(--theme-stage-surface, var(--clr-surface));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3, 0.75rem);
+  }
+
+  .nue-ritual-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4, 1rem);
+  }
+
+  @media (min-width: 900px) {
+    .nue-discover-grid {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+    .nue-collection-grid {
+      grid-template-columns: minmax(0, 0.27fr) minmax(0, 0.46fr) minmax(0, 0.27fr);
+    }
+    .nue-ritual-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nue-scene {
+      animation: none;
+    }
+    .nue-stage-img {
+      transition: opacity 0.15s ease;
+      transform: none !important;
+    }
+  }
+</style>
