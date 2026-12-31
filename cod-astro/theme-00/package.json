@@ -28,6 +28,8 @@
     "@astrojs/react": "^7.1.9",
     "@astrojs/vercel": "^11.0.10",
     "@iconify-json/heroicons": "^1.2.3",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@wocart/storefront": "4.7.0",
@@ -38,11 +40,13 @@
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "three": "^0.188.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/three": "^0.188.0",
     "@vitest/ui": "^5.1.2",
     "fast-check": "^4.11.0",
     "happy-dom": "^21.0.4",
