@@ -1,0 +1,155 @@
+.mytheresa-shell {
+  --mt-bg: #ffffff;
+  --mt-studio: #f5f5f3;
+  --mt-hairline: #e5e5e5;
+  --mt-hairline-soft: #f0f0ee;
+  --mt-ink: #111111;
+  --mt-muted: #6e6e6e;
+  --mt-accent: #8a6d3b;
+  --mt-spark: #c5a059;
+  --mt-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mt-font-serif: "Cormorant Garamond", Georgia, serif;
+  background-color: var(--mt-bg);
+  color: var(--mt-ink);
+  font-family: var(--mt-font-sans);
+}
+
+.mt-font-serif {
+  font-family: var(--mt-font-serif);
+}
+
+.mt-bg-studio {
+  background-color: var(--mt-studio);
+}
+
+.mt-bg-ink {
+  background-color: var(--mt-ink);
+  color: var(--mt-bg);
+}
+
+.mt-bg-hairline {
+  background-color: var(--mt-hairline);
+}
+
+.mt-border {
+  border-color: var(--mt-hairline);
+}
+
+.mt-border-soft {
+  border-color: var(--mt-hairline-soft);
+}
+
+.mt-border-ink {
+  border-color: var(--mt-ink);
+}
+
+.mt-text-muted {
+  color: var(--mt-muted);
+}
+
+.mt-text-accent {
+  color: var(--mt-accent);
+}
+
+.mt-text-spark {
+  color: var(--mt-spark);
+}
+
+.mt-btn-ink {
+  background-color: var(--mt-ink);
+  color: var(--mt-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-btn-ink:hover {
+  background-color: var(--mt-accent);
+}
+
+.mt-btn-outline {
+  border-color: var(--mt-ink);
+  color: var(--mt-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-btn-outline:hover {
+  background-color: var(--mt-ink);
+  color: var(--mt-bg);
+}
+
+.mt-dept-active {
+  border-color: var(--mt-ink);
+  color: var(--mt-ink);
+  font-weight: 600;
+}
+
+.mt-dept-idle {
+  border-color: transparent;
+  color: var(--mt-muted);
+  transition: color 0.2s ease;
+}
+
+.mt-dept-idle:hover {
+  color: var(--mt-ink);
+}
+
+.mt-sec-active {
+  color: var(--mt-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mt-sec-idle {
+  color: var(--mt-muted);
+  transition: color 0.2s ease;
+}
+
+.mt-sec-idle:hover {
+  color: var(--mt-ink);
+}
+
+.mt-size-active {
+  border-color: var(--mt-ink);
+  background-color: var(--mt-ink);
+  color: var(--mt-bg);
+}
+
+.mt-size-idle {
+  border-color: var(--mt-hairline);
+  color: var(--mt-muted);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-size-idle:hover {
+  border-color: var(--mt-ink);
+  color: var(--mt-ink);
+}
+
+.mt-heart-active {
+  fill: var(--mt-accent);
+  color: var(--mt-accent);
+}
+
+.mt-hover-studio:hover {
+  background-color: var(--mt-studio);
+}
+
+.mt-hover-border-ink:hover {
+  border-color: var(--mt-ink);
+}
+
+.mt-hover-accent:hover {
+  color: var(--mt-accent);
+}
+
+.mt-focus-ink:focus {
+  border-color: var(--mt-ink);
+}
+
+.mt-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mt-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

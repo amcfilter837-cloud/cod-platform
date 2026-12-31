@@ -1,11 +1,11 @@
 [data-theme-folder="theme-19"],
 [data-template="velvetica-luxury"] {
-  --theme-stage-bg: #111113;
-  --theme-stage-surface: #1B1B1F;
-  --theme-stage-border: #2B2B31;
-  --theme-stage-ink: #F5F3EE;
-  --theme-stage-accent: #D4AF37;
-  --theme-stage-radius: 18px;
+  --theme-stage-bg: #FFFFFF;
+  --theme-stage-surface: #F5F5F3;
+  --theme-stage-border: #E5E5E5;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #8A6D3B;
+  --theme-stage-radius: 0px;
 }
 
 [data-theme-folder="theme-19"] img {

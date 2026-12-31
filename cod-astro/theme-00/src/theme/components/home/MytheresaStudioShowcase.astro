@@ -1,0 +1,178 @@
+---
+import "@/theme/styles/mytheresa.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import MytheresaShowcase, {
+  type MytheresaLabels,
+} from "@/theme/components/home/MytheresaShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+}
+
+const { content, isRTL } = Astro.props;
+
+const labels: MytheresaLabels = {
+  brand: content.mtBrand,
+  expressOverPre: content.mtExpressOverPre,
+  expressMobile: content.mtExpressMobile,
+  regionAria: content.mtRegionAria,
+  signIn: content.mtSignIn,
+  toggleSearchAria: content.mtToggleSearchAria,
+  openBagAria: content.mtOpenBagAria,
+  closeBagAria: content.mtCloseBagAria,
+  closeWishlistAria: content.mtCloseWishlistAria,
+  closeQuickViewAria: content.mtCloseQuickViewAria,
+  clearSearchAria: content.mtClearSearchAria,
+  searchPlaceholder: content.mtSearchPlaceholder,
+  heroes: {
+    Women: {
+      eyebrow: content.mtHeroWomenEyebrow,
+      title: content.mtHeroWomenTitle,
+      subtitle: content.mtHeroWomenSub,
+      cta: content.mtHeroWomenCta,
+      accentTag: content.mtHeroWomenTag,
+    },
+    Men: {
+      eyebrow: content.mtHeroMenEyebrow,
+      title: content.mtHeroMenTitle,
+      subtitle: content.mtHeroMenSub,
+      cta: content.mtHeroMenCta,
+      accentTag: content.mtHeroMenTag,
+    },
+    Kids: {
+      eyebrow: content.mtHeroKidsEyebrow,
+      title: content.mtHeroKidsTitle,
+      subtitle: content.mtHeroKidsSub,
+      cta: content.mtHeroKidsCta,
+      accentTag: content.mtHeroKidsTag,
+    },
+    Life: {
+      eyebrow: content.mtHeroLifeEyebrow,
+      title: content.mtHeroLifeTitle,
+      subtitle: content.mtHeroLifeSub,
+      cta: content.mtHeroLifeCta,
+      accentTag: content.mtHeroLifeTag,
+    },
+  },
+  designersCta: content.mtDesignersCta,
+  curatedKicker: content.mtCuratedKicker,
+  storiesTitle: content.mtStoriesTitle,
+  seeAll: content.mtSeeAll,
+  exploreEdit: content.mtExploreEdit,
+  edits: {
+    "edit-evening": {
+      tag: content.mtEditEveningTag,
+      title: content.mtEditEveningTitle,
+      subtitle: content.mtEditEveningSub,
+    },
+    "edit-bags": {
+      tag: content.mtEditBagsTag,
+      title: content.mtEditBagsTitle,
+      subtitle: content.mtEditBagsSub,
+    },
+    "edit-mens-tailoring": {
+      tag: content.mtEditMensTag,
+      title: content.mtEditMensTitle,
+      subtitle: content.mtEditMensSub,
+    },
+    "edit-life-table": {
+      tag: content.mtEditLifeTag,
+      title: content.mtEditLifeTitle,
+      subtitle: content.mtEditLifeSub,
+    },
+  },
+  allCurated: content.mtAllCurated,
+  newArrivals: content.mtNewArrivals,
+  sortAria: content.mtSortAria,
+  sortCurated: content.mtSortCurated,
+  sortPriceAsc: content.mtSortPriceAsc,
+  sortPriceDesc: content.mtSortPriceDesc,
+  noMatches: content.mtNoMatches,
+  resetFilters: content.mtResetFilters,
+  badges: {
+    newSeason: content.mtBadgeNewSeason,
+    new: content.mtBadgeNew,
+  },
+  saveWishlistAria: content.mtSaveWishlistAria,
+  quickView: content.mtQuickView,
+  less: content.mtLess,
+  more: content.mtMore,
+  addToBag: content.mtAddToBag,
+  addToShoppingBag: content.mtAddToShoppingBag,
+  addShort: content.mtAddShort,
+  footerKicker: content.mtFooterKicker,
+  footerTitle: content.mtFooterTitle,
+  emailPlaceholder: content.mtEmailPlaceholder,
+  signUp: content.mtSignUp,
+  newsletterErr: content.mtNewsletterErr,
+  newsletterOk: content.mtNewsletterOk,
+  clientService: content.mtClientService,
+  concierge: content.mtConcierge,
+  expressWorldwide: content.mtExpressWorldwide,
+  returns30: content.mtReturns30,
+  aboutHouse: content.mtAboutHouse,
+  careers: content.mtCareers,
+  investorRelations: content.mtInvestorRelations,
+  assurance: content.mtAssurance,
+  authenticLuxury: content.mtAuthenticLuxury,
+  easyPickup: content.mtEasyPickup,
+  footerCopy: content.mtFooterCopy,
+  bagTitle: content.mtBagTitle,
+  freeUnlocked: content.mtFreeUnlocked,
+  freeAddPre: content.mtFreeAddPre,
+  freeAddPost: content.mtFreeAddPost,
+  bagEmpty: content.mtBagEmpty,
+  sizePrefix: content.mtSizePrefix,
+  expressDelivery: content.mtExpressDelivery,
+  complimentary: content.mtComplimentary,
+  total: content.mtTotal,
+  proceedCheckout: content.mtProceedCheckout,
+  wishlistTitle: content.mtWishlistTitle,
+  wishlistEmpty: content.mtWishlistEmpty,
+  selectSize: content.mtSelectSize,
+  authSignInTitle: content.mtAuthSignInTitle,
+  authRegisterTitle: content.mtAuthRegisterTitle,
+  authEmailPlaceholder: content.mtAuthEmailPlaceholder,
+  authPasswordPlaceholder: content.mtAuthPasswordPlaceholder,
+  authSubmitSignIn: content.mtAuthSubmitSignIn,
+  authSubmitRegister: content.mtAuthSubmitRegister,
+  authSwitchToReg: content.mtAuthSwitchToReg,
+  authSwitchToSignIn: content.mtAuthSwitchToSignIn,
+  authToast: content.mtAuthToast,
+  toastAddedPre: content.mtToastAddedPre,
+  toastAddedPost: content.mtToastAddedPost,
+  toastRemovedPre: content.mtToastRemovedPre,
+  toastRemovedPost: content.mtToastRemovedPost,
+  checkoutTitle: content.mtCheckoutTitle,
+  algeriaCodLabel: content.mtAlgeriaCodLabel,
+  totalPayable: content.mtTotalPayable,
+  confirmCodOrder: content.mtConfirmCodOrder,
+  completeOrder: content.mtCompleteOrder,
+  orderConfirmedTitle: content.mtOrderConfirmedTitle,
+  orderConfirmedGlobal: content.mtOrderConfirmedGlobal,
+  orderConfirmedDzPre: content.mtOrderConfirmedDzPre,
+  orderConfirmedDzMid: content.mtOrderConfirmedDzMid,
+  returnBoutique: content.mtReturnBoutique,
+  products: {
+    "w-dress-01": { description: content.mtProdWDressDesc, composition: content.mtProdWDressComp },
+    "w-bag-01": { description: content.mtProdWBagDesc, composition: content.mtProdWBagComp },
+    "w-shoe-01": { description: content.mtProdWShoeDesc, composition: content.mtProdWShoeComp },
+    "w-acc-01": { description: content.mtProdWAccDesc, composition: content.mtProdWAccComp },
+    "m-coat-01": { description: content.mtProdMCoatDesc, composition: content.mtProdMCoatComp },
+    "m-shoe-01": { description: content.mtProdMShoeDesc, composition: content.mtProdMShoeComp },
+    "m-bag-01": { description: content.mtProdMBagDesc, composition: content.mtProdMBagComp },
+    "m-acc-01": { description: content.mtProdMAccDesc, composition: content.mtProdMAccComp },
+    "k-knit-01": { description: content.mtProdKKnitDesc, composition: content.mtProdKKnitComp },
+    "k-shoe-01": { description: content.mtProdKShoeDesc, composition: content.mtProdKShoeComp },
+    "l-obj-01": { description: content.mtProdLObj1Desc, composition: content.mtProdLObj1Comp },
+    "l-obj-02": { description: content.mtProdLObj2Desc, composition: content.mtProdLObj2Comp },
+  },
+};
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+/>
+<MytheresaShowcase client:load isRTL={isRTL} labels={labels} />

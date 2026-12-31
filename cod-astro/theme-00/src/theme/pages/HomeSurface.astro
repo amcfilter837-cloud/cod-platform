@@ -23,6 +23,7 @@ import Kord3DCarouselShowcase from "@/theme/components/home/Kord3DCarouselShowca
 import CosmosAlgerieStudioShowcase from "@/theme/components/home/CosmosAlgerieStudioShowcase.astro";
 import MaisonDorStudioShowcase from "@/theme/components/home/MaisonDorStudioShowcase.astro";
 import PerryEllisStudioShowcase from "@/theme/components/home/PerryEllisStudioShowcase.astro";
+import MytheresaStudioShowcase from "@/theme/components/home/MytheresaStudioShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -105,6 +106,7 @@ const isKordStreetwear = registryEntry.archetype === "kord-streetwear";
 const isCosmosAlgerie = registryEntry.archetype === "cosmos-algerie";
 const isMaisonDor = registryEntry.archetype === "maison-dor";
 const isPerryEllis = registryEntry.archetype === "perry-ellis";
+const isMytheresa = registryEntry.archetype === "mytheresa";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -135,6 +137,7 @@ const hasCustomArchetype =
   isCosmosAlgerie ||
   isMaisonDor ||
   isPerryEllis ||
+  isMytheresa ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -186,10 +189,10 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout
-  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis}
-  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis}
-  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis}
-  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis}
+  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa}
+  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa}
+  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa}
+  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa}
 >
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
@@ -281,6 +284,11 @@ const showcaseProducts = catalogProducts.map((p) => {
         href: item.href,
         categoryName: item.categoryName,
       }))}
+    />
+  ) : isMytheresa ? (
+    <MytheresaStudioShowcase
+      content={content}
+      isRTL={isRTL}
     />
   ) : isPerryEllis ? (
     <PerryEllisStudioShowcase
@@ -408,7 +416,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

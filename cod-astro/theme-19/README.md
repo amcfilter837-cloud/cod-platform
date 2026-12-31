@@ -1,5 +1,3 @@
-# Velvetica Luxury (`theme-19`)
+# theme-19 — MYTHERESA Editorial Luxury (`velvetica-luxury`)
 
-- Template ID: `velvetica-luxury`
-- Niche: `luxury`
-- 69-Wilaya COD (`Domicile` / `Stop-Desk`), `DZD` (`dir="ltr"`), quantity bundles (`inherit`/`custom`/`disabled`), and `375px` zero horizontal overflow.
+Editorial luxury storefront on a pure white `#FFFFFF` canvas with `#F5F5F3` studio boxes, crisp `#E5E5E5` hairlines, `#8A6D3B` accents, and Cormorant Garamond + Inter typography. Features sticky `Women` / `Men` / `Kids` / `Life` department tabs, secondary category links, live search, sorting, curated editorial collection strips, 12 designer pieces with studio SVG artwork and expandable size pills, multi-currency switcher (`GBP` / `USD` / `DZD`) with free express delivery progress bar, persistent `localStorage` Wishlist & Shopping Bag drawers (`mytheresa_wishlist_v1`, `mytheresa_bag_v1`), Quick View modal, Sign In / Account modal, and Express Checkout with Algeria `Domicile` / `Stop-Desk` wilaya COD support when `DZD` is active. Supports `ar` / `en` / `fr`.
