@@ -1,5 +1,3 @@
-# Atelier Editorial (`theme-16`)
+# theme-16 — Perry Ellis Modern Menswear (`atelier-editorial`)
 
-- Template ID: `atelier-editorial`
-- Niche: `editorial-fashion`
-- 69-Wilaya COD (`Domicile` / `Stop-Desk`), `DZD` (`dir="ltr"`), quantity bundles (`inherit`/`custom`/`disabled`), and `375px` zero horizontal overflow.
+Architectural menswear storefront with crisp `#FFFFFF` background, `#F5F5F5` studio product frames, `#111111` charcoal ink, `#1B2A4A` slate navy accents, and `#B91C1C` sale badges. Features all 12 menswear items with dynamic recoloring procedural SVG illustrations and inline color swatches, rotating announcement bar, sticky header with live search, `USD` / `DZD` toggle, Store Locator modal, collapsible Size & Fit/Collection filters, Quick View modal, persistent `localStorage` Favorites & Shopping Bag drawers (`pe_favs`, `pe_cart`) with free shipping progress bar and `PERRY10` 10% promo code, and a Checkout modal supporting Card or Cash on Delivery. Supports `ar` / `en` / `fr`.

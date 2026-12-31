@@ -1,0 +1,154 @@
+---
+import "@/theme/styles/perry-ellis.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import PerryEllisShowcase, {
+  type PerryEllisLabels,
+} from "@/theme/components/home/PerryEllisShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+}
+
+const { content, isRTL } = Astro.props;
+
+const labels: PerryEllisLabels = {
+  brand: content.peBrand,
+  announcements: [
+    content.peAnnouncement1,
+    content.peAnnouncement2,
+    content.peAnnouncement3,
+  ],
+  searchAria: content.peSearchAria,
+  searchPlaceholder: content.peSearchPlaceholder,
+  storesAria: content.peStoresAria,
+  storesLabel: content.peStoresLabel,
+  favAria: content.peFavAria,
+  bagAria: content.peBagAria,
+  closeAria: content.peCloseAria,
+  removeAria: content.peRemoveAria,
+  heroKicker: content.peHeroKicker,
+  heroDefaultTitle: content.peHeroDefaultTitle,
+  heroBody: content.peHeroBody,
+  productSingular: content.peProductSingular,
+  productPlural: content.peProductPlural,
+  sizeLabel: content.peSizeLabel,
+  filterBySize: content.peFilterBySize,
+  clearSizes: content.peClearSizes,
+  sortFeatured: content.peSortFeatured,
+  sortNewest: content.peSortNewest,
+  sortPriceAsc: content.peSortPriceAsc,
+  sortPriceDesc: content.peSortPriceDesc,
+  noMatches: content.peNoMatches,
+  resetFilters: content.peResetFilters,
+  quickView: content.peQuickView,
+  addMobile: content.peAddMobile,
+  addShort: content.peAddShort,
+  addToBag: content.peAddToBag,
+  footerStoreLabel: content.peFooterStoreLabel,
+  footerCopyPre: content.peFooterCopyPre,
+  footerCopyPost: content.peFooterCopyPost,
+  colorLabel: content.peColorLabel,
+  selectSize: content.peSelectSize,
+  fabricLabel: content.peFabricLabel,
+  fitLabel: content.peFitLabel,
+  bagTitle: content.peBagTitle,
+  bagEmpty: content.peBagEmpty,
+  freeShipUnlocked: content.peFreeShipUnlocked,
+  freeShipPre: content.peFreeShipPre,
+  freeShipPost: content.peFreeShipPost,
+  sizePrefix: content.peSizePrefix,
+  promoPlaceholder: content.pePromoPlaceholder,
+  promoApply: content.pePromoApply,
+  promoError: content.pePromoError,
+  promoApplied: content.pePromoApplied,
+  discountLabel: content.peDiscountLabel,
+  subtotalLabel: content.peSubtotalLabel,
+  proceedCheckout: content.peProceedCheckout,
+  favTitle: content.peFavTitle,
+  favEmpty: content.peFavEmpty,
+  storeLocatorTitle: content.peStoreLocatorTitle,
+  myStoreLabel: content.peMyStoreLabel,
+  selectLabel: content.peSelectLabel,
+  checkoutTitle: content.peCheckoutTitle,
+  orderTotalLabel: content.peOrderTotalLabel,
+  payCard: content.pePayCard,
+  payCod: content.pePayCod,
+  placeOrder: content.pePlaceOrder,
+  orderConfirmedTitle: content.peOrderConfirmedTitle,
+  orderConfirmedPre: content.peOrderConfirmedPre,
+  orderConfirmedPost: content.peOrderConfirmedPost,
+  continueShopping: content.peContinueShopping,
+  badgeNew: content.peBadgeNew,
+  badgeStretch: content.peBadgeStretch,
+  badgeSale: content.peBadgeSale,
+  products: {
+    "louis-suit-jacket": {
+      subtitle: content.peProdLouisJktSub,
+      fabric: content.peProdLouisJktFab,
+      fitNote: content.peProdLouisJktFit,
+    },
+    "linen-resort-shirt": {
+      subtitle: content.peProdLinenSub,
+      fabric: content.peProdLinenFab,
+      fitNote: content.peProdLinenFit,
+    },
+    "tech-knit-polo": {
+      subtitle: content.peProdPoloSub,
+      fabric: content.peProdPoloFab,
+      fitNote: content.peProdPoloFit,
+    },
+    "total-stretch-pant": {
+      subtitle: content.peProdPantSub,
+      fabric: content.peProdPantFab,
+      fitNote: content.peProdPantFit,
+    },
+    "oxford-button-down": {
+      subtitle: content.peProdOxfordSub,
+      fabric: content.peProdOxfordFab,
+      fitNote: content.peProdOxfordFit,
+    },
+    "modern-leather-derby": {
+      subtitle: content.peProdDerbySub,
+      fabric: content.peProdDerbyFab,
+      fitNote: content.peProdDerbyFit,
+    },
+    "classic-trench-jacket": {
+      subtitle: content.peProdTrenchSub,
+      fabric: content.peProdTrenchFab,
+      fitNote: content.peProdTrenchFit,
+    },
+    "merino-crewneck-sweater": {
+      subtitle: content.peProdMerinoSub,
+      fabric: content.peProdMerinoFab,
+      fitNote: content.peProdMerinoFit,
+    },
+    "stretch-chino-short": {
+      subtitle: content.peProdShortSub,
+      fabric: content.peProdShortFab,
+      fitNote: content.peProdShortFit,
+    },
+    "silk-tie-set": {
+      subtitle: content.peProdTieSub,
+      fabric: content.peProdTieFab,
+      fitNote: content.peProdTieFit,
+    },
+    "court-dress-sneaker": {
+      subtitle: content.peProdSneakerSub,
+      fabric: content.peProdSneakerFab,
+      fitNote: content.peProdSneakerFit,
+    },
+    "louis-suit-trouser": {
+      subtitle: content.peProdLouisTrouserSub,
+      fabric: content.peProdLouisTrouserFab,
+      fitNote: content.peProdLouisTrouserFit,
+    },
+  },
+};
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+/>
+<PerryEllisShowcase client:load isRTL={isRTL} labels={labels} />
