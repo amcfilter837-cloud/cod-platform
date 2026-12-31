@@ -1,14 +1,8 @@
-[data-theme-folder="theme-20"],
-[data-template="dropso-street"] {
-  --theme-stage-bg: #F4F4F5;
-  --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E4E4E7;
-  --theme-stage-ink: #09090B;
-  --theme-stage-accent: #18181B;
-  --theme-stage-radius: 20px;
-}
-
-[data-theme-folder="theme-20"] img {
-  object-fit: contain;
-  object-position: center;
+/* theme-20: Orbit Sneaker Drop Studio tokens */
+:root {
+  --theme-bg: #f5f6f8;
+  --theme-card: #ffffff;
+  --theme-border: #e4e4e7;
+  --theme-ink: #111111;
+  --theme-accent: #ea580c;
 }

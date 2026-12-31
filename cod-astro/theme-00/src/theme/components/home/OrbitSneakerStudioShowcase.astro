@@ -1,0 +1,27 @@
+---
+import OrbitSneakerShowcase from "./OrbitSneakerShowcase";
+import type { Locale, WilayaOption } from "@/theme/showcases/checkout-types";
+
+interface Props {
+  tenantSlug: string;
+  locale: Locale;
+  dir: "rtl" | "ltr";
+  wilayas: WilayaOption[];
+  heroVideoUrl?: string;
+  heroVideoPoster?: string;
+}
+
+const { tenantSlug, locale, dir, wilayas, heroVideoUrl, heroVideoPoster } =
+  Astro.props;
+---
+
+<OrbitSneakerShowcase
+  client:load
+  tenantSlug={tenantSlug}
+  themeId="theme-20"
+  locale={locale}
+  dir={dir}
+  wilayas={wilayas}
+  heroVideoUrl={heroVideoUrl}
+  heroVideoPoster={heroVideoPoster}
+/>
