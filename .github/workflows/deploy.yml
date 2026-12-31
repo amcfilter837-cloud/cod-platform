@@ -53,7 +53,16 @@ jobs:
             echo "Error: localhost URL baked into cod-client-astro/dist/client"
             exit 1
           fi
-          (cd cod-astro/theme-00 && npm run build)
+          for attempt in 1 2 3; do
+            if (cd cod-astro/theme-00 && npm run build); then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Storefront build attempt ${attempt} failed (likely transient font fetch); retrying in 5s..."
+            sleep 5
+          done
 
       - name: Apply D1 migrations & Deploy cod-server
         working-directory: cod-server
