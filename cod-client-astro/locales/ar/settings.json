@@ -527,5 +527,26 @@
     "exchange_href": "مسار رابط الاستبدال",
     "social_title": "روابط التواصل الاجتماعي",
     "preview_title": "معاينة"
+  },
+  "hero_video": {
+    "title": "فيديو إعلاني / Hero Video",
+    "description": "اعرض فيديو قصير ومتكرر في خلفية واجهة المتجر عبر جميع القوالب. يعود تلقائياً إلى صورة الهيرو عند التعطيل أو تعذّر التشغيل.",
+    "enabled_label": "تفعيل فيديو الهيرو",
+    "loading": "جارٍ تحميل إعدادات الفيديو...",
+    "video_url_label": "رابط الفيديو (MP4 / WebM)",
+    "video_url_placeholder": "https://... أو /media/tenants/.../hero.mp4",
+    "upload_video_btn": "رفع فيديو",
+    "video_hint": "الموصى به: 6 إلى 12 ثانية، أقل من 4 ميغابايت (الحد الأقصى 15 ميغابايت، MP4 أو WebM).",
+    "poster_url_label": "رابط صورة الغلاف (اختياري)",
+    "poster_url_placeholder": "https://... أو /media/tenants/.../poster.webp",
+    "upload_poster_btn": "رفع صورة غلاف",
+    "muted_label": "كتم الصوت (موصى به للتشغيل التلقائي على الهاتف)",
+    "loop_label": "تشغيل متكرر",
+    "save_btn": "حفظ إعدادات الفيديو",
+    "clear_btn": "حذف الفيديو",
+    "saved_msg": "تم حفظ إعدادات فيديو الهيرو.",
+    "cleared_msg": "تم حذف الفيديو واستعادة صورة الهيرو الافتراضية.",
+    "error_save": "تعذّر حفظ إعدادات فيديو الهيرو.",
+    "error_upload": "تعذّر رفع الملف."
   }
 }

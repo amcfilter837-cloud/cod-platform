@@ -27,6 +27,7 @@ import { CatalogFeedCard } from "@/features/settings/components/CatalogFeedCard"
 import { WilayaShippingMatrixCard } from "@/features/settings/components/WilayaShippingMatrixCard";
 import { AbSplitTestPanel } from "@/features/landing-pages/components/AbSplitTestPanel";
 import { DashboardLayoutSwitcherCard } from "@/features/settings/components/DashboardLayoutSwitcherCard";
+import { HeroVideoCard } from "@/features/settings/components/HeroVideoCard";
 
 function SettingsContent() {
   const t = useT("settings");
@@ -100,6 +101,7 @@ function SettingsContent() {
         return (
           <div className="space-y-6">
             <DashboardLayoutSwitcherCard />
+            <HeroVideoCard />
             <GeneralSettings storeConfig={storeConfig} onSave={handleSave} />
             <BrandShowcaseSettings />
             <BoutiqueSocialContactCard />

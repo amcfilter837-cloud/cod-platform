@@ -1,6 +1,15 @@
 ---
 import type { StoreFrontContent } from "@/theme/content/types";
 import { Icon } from "astro-icon/components";
+import HeroMedia from "@/theme/components/media/HeroMedia.astro";
+
+interface HeroVideoProps {
+  heroVideoUrl?: string;
+  heroVideoPosterUrl?: string;
+  heroVideoEnabled?: boolean;
+  heroVideoMuted?: boolean;
+  heroVideoLoop?: boolean;
+}
 
 interface NueItem {
   id: string;
@@ -20,6 +29,7 @@ interface Props {
   storeName: string;
   isRTL: boolean;
   products: NueItem[];
+  heroVideo?: HeroVideoProps | null;
 }
 
 const {
@@ -30,6 +40,7 @@ const {
   storeName,
   isRTL,
   products,
+  heroVideo = null,
 } = Astro.props;
 
 const displayCurrency = currency || "DZD";
@@ -104,13 +115,13 @@ const ritualItems = items.slice(0, 4);
           </div>
         </div>
         <div class="nue-discover-media">
-          {heroItem?.image ? (
-            <img
-              src={heroItem.image}
-              alt={heroItem.name}
-              class="nue-cover-img"
-              loading="eager"
-              decoding="async"
+          {(heroVideo?.heroVideoEnabled && heroVideo?.heroVideoUrl) || heroItem?.image ? (
+            <HeroMedia
+              content={content}
+              fallbackImage={heroItem?.image ?? ""}
+              fallbackAlt={heroItem?.name ?? storeName}
+              fit="cover"
+              heroVideo={heroVideo}
             />
           ) : (
             <div class="nue-soft-plate">

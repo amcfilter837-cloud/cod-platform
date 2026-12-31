@@ -1,5 +1,14 @@
 ---
 import type { StoreFrontContent } from "@/theme/content/types";
+import HeroMedia from "@/theme/components/media/HeroMedia.astro";
+
+interface HeroVideoProps {
+  heroVideoUrl?: string;
+  heroVideoPosterUrl?: string;
+  heroVideoEnabled?: boolean;
+  heroVideoMuted?: boolean;
+  heroVideoLoop?: boolean;
+}
 
 interface EditorialItem {
   id: string;
@@ -20,6 +29,7 @@ interface Props {
   isRTL: boolean;
   products: EditorialItem[];
   themeFolder?: string | null;
+  heroVideo?: HeroVideoProps | null;
 }
 
 const {
@@ -31,6 +41,7 @@ const {
   isRTL,
   products,
   themeFolder = null,
+  heroVideo = null,
 } = Astro.props;
 
 const displayCurrency = currency || "DZD";
@@ -58,15 +69,15 @@ const heroProduct = products.find((p) => Boolean(p.image)) ?? null;
   dir={isRTL ? "rtl" : "ltr"}
 >
   <article class="ed-hero">
-    {heroProduct?.image && (
-      <img
-        src={heroProduct.image}
-        alt={heroProduct.name}
-        class="ed-hero-img"
-        loading="eager"
-        decoding="async"
+    <div class="ed-hero-img">
+      <HeroMedia
+        content={content}
+        fallbackImage={heroProduct?.image ?? ""}
+        fallbackAlt={heroProduct?.name ?? storeName}
+        fit="cover"
+        heroVideo={heroVideo}
       />
-    )}
+    </div>
     <div class="ed-hero-scrim" aria-hidden="true"></div>
     <div class="ed-hero-copy page-wrap">
       <span class="ed-kicker">{storeName}</span>

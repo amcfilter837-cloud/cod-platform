@@ -37,6 +37,14 @@ import { resolveStoreThemeLayout } from "@/theme/utils/theme-stage";
 import { resolveStoreTwentyOneTheme } from "@/theme/utils/twenty-one-themes";
 import { resolveThemeRegistryEntry } from "@/theme/registry/theme-registry";
 
+interface HeroVideoPayload {
+  heroVideoUrl?: string;
+  heroVideoPosterUrl?: string;
+  heroVideoEnabled?: boolean;
+  heroVideoMuted?: boolean;
+  heroVideoLoop?: boolean;
+}
+
 interface Props {
   /** The document to render: what the store saved (`null` when absent), or a preview's draft. */
   document: unknown;
@@ -65,6 +73,23 @@ const themeLayout = resolveStoreThemeLayout(Astro.url, config, {
 });
 const twentyOneTheme = resolveStoreTwentyOneTheme(Astro.url, config);
 const registryEntry = resolveThemeRegistryEntry(twentyOneTheme?.folder);
+let heroVideo: HeroVideoPayload | null = null;
+if (!preview) {
+  try {
+    const serverBase = (import.meta.env.COD_SERVER_URL ?? "").trim().replace(/\/$/, "");
+    if (serverBase) {
+      const hvRes = await fetch(`${serverBase}/store/hero-video`, {
+        headers: { Accept: "application/json" },
+      });
+      if (hvRes.ok) {
+        const hvJson = (await hvRes.json()) as { data?: HeroVideoPayload };
+        if (hvJson?.data) heroVideo = hvJson.data;
+      }
+    }
+  } catch {
+    heroVideo = null;
+  }
+}
 const isArcoHandbags = registryEntry.archetype === "arco-handbags";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
@@ -148,6 +173,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       exchangeHref={href("/exchange")}
       storeName={config.name}
       isRTL={isRTL}
+      heroVideo={heroVideo}
       products={showcaseProducts.map((item) => ({
         id: item.id,
         name: item.name,
@@ -275,6 +301,7 @@ const showcaseProducts = catalogProducts.map((p) => {
       storeName={config.name}
       isRTL={isRTL}
       themeFolder={twentyOneTheme?.folder ?? null}
+      heroVideo={heroVideo}
       products={showcaseProducts.map((item) => ({
         id: item.id,
         name: item.name,

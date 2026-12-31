@@ -515,5 +515,26 @@
     "exchange_href": "Exchange Link Href",
     "social_title": "Social Links",
     "preview_title": "Preview"
+  },
+  "hero_video": {
+    "title": "Hero / Promotional Video",
+    "description": "Display a short looping video behind your storefront hero across all themes. Falls back automatically to your hero image when disabled or unavailable.",
+    "enabled_label": "Enable hero video",
+    "loading": "Loading video settings...",
+    "video_url_label": "Video URL (MP4 / WebM)",
+    "video_url_placeholder": "https://... or /media/tenants/.../hero.mp4",
+    "upload_video_btn": "Upload video",
+    "video_hint": "Recommended: 6–12 seconds, under 4 MB (max 15 MB, MP4 or WebM).",
+    "poster_url_label": "Poster image URL (optional)",
+    "poster_url_placeholder": "https://... or /media/tenants/.../poster.webp",
+    "upload_poster_btn": "Upload poster",
+    "muted_label": "Mute audio (recommended for mobile autoplay)",
+    "loop_label": "Loop continuously",
+    "save_btn": "Save video settings",
+    "clear_btn": "Delete video",
+    "saved_msg": "Hero video settings saved.",
+    "cleared_msg": "Hero video removed. Default image hero restored.",
+    "error_save": "Could not save hero video settings.",
+    "error_upload": "Could not upload media file."
   }
 }

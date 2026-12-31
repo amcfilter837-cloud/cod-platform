@@ -1,0 +1,201 @@
+---
+import type { StoreFrontContent } from "@/theme/content/types";
+import { Icon } from "astro-icon/components";
+
+interface HeroVideoProps {
+  heroVideoUrl?: string;
+  heroVideoPosterUrl?: string;
+  heroVideoEnabled?: boolean;
+  heroVideoMuted?: boolean;
+  heroVideoLoop?: boolean;
+}
+
+interface Props {
+  content: StoreFrontContent;
+  fallbackImage?: string;
+  fallbackAlt?: string;
+  fit?: "cover" | "contain";
+  heroVideo?: HeroVideoProps | null;
+  loading?: "eager" | "lazy";
+}
+
+const {
+  content,
+  fallbackImage = "",
+  fallbackAlt = "",
+  fit = "cover",
+  heroVideo = null,
+  loading = "eager",
+} = Astro.props;
+
+const videoUrl = heroVideo?.heroVideoEnabled && heroVideo?.heroVideoUrl ? heroVideo.heroVideoUrl : "";
+const posterUrl = heroVideo?.heroVideoPosterUrl || fallbackImage || undefined;
+const startMuted = heroVideo?.heroVideoMuted !== false;
+const shouldLoop = heroVideo?.heroVideoLoop !== false;
+---
+
+<div
+  class:list={["hero-media-root", fit === "contain" ? "is-contain" : "is-cover"]}
+  data-hero-media
+  data-has-video={videoUrl ? "true" : "false"}
+>
+  {fallbackImage && (
+    <img
+      src={fallbackImage}
+      alt={fallbackAlt}
+      class="hero-media-img"
+      data-hero-media-fallback
+      loading={loading}
+      decoding="async"
+    />
+  )}
+
+  {videoUrl && (
+    <video
+      class="hero-media-video"
+      data-hero-media-video
+      src={videoUrl}
+      poster={posterUrl}
+      autoplay
+      playsinline
+      muted={startMuted}
+      loop={shouldLoop}
+      preload="metadata"
+      aria-label={fallbackAlt}
+    />
+  )}
+
+  {videoUrl && (
+    <div class="hero-media-controls">
+      <button
+        type="button"
+        class="hero-media-btn"
+        data-hero-media-toggle
+        aria-label={content.brumePauseLabel}
+        data-label-play={content.brumePlayLabel}
+        data-label-pause={content.brumePauseLabel}
+      >
+        <span data-hero-icon-pause><Icon name="heroicons:pause-solid" aria-hidden="true" /></span>
+        <span data-hero-icon-play hidden><Icon name="heroicons:play-solid" aria-hidden="true" /></span>
+      </button>
+    </div>
+  )}
+</div>
+
+<script>
+  import { onEachPage } from "@wocart/theme/lifecycle";
+
+  function initHeroMedia() {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll<HTMLElement>("[data-hero-media]").forEach((root) => {
+      if (root.dataset.hmReady === "1") return;
+      root.dataset.hmReady = "1";
+
+      const video = root.querySelector<HTMLVideoElement>("[data-hero-media-video]");
+      if (!video) return;
+
+      const toggleBtn = root.querySelector<HTMLButtonElement>("[data-hero-media-toggle]");
+      const playIcon = root.querySelector<HTMLElement>("[data-hero-icon-play]");
+      const pauseIcon = root.querySelector<HTMLElement>("[data-hero-icon-pause]");
+
+      const syncUi = (paused: boolean) => {
+        if (playIcon) playIcon.hidden = !paused;
+        if (pauseIcon) pauseIcon.hidden = paused;
+        if (toggleBtn) {
+          const next = paused ? toggleBtn.dataset.labelPlay : toggleBtn.dataset.labelPause;
+          if (next) toggleBtn.setAttribute("aria-label", next);
+        }
+      };
+
+      const hideVideoOnFallback = () => {
+        video.hidden = true;
+        if (toggleBtn) toggleBtn.hidden = true;
+      };
+
+      video.addEventListener("error", hideVideoOnFallback);
+
+      if (reduced) {
+        video.removeAttribute("autoplay");
+        video.pause();
+        syncUi(true);
+      }
+
+      toggleBtn?.addEventListener("click", () => {
+        if (video.paused) {
+          void video.play().then(() => syncUi(false)).catch(hideVideoOnFallback);
+        } else {
+          video.pause();
+          syncUi(true);
+        }
+      });
+    });
+  }
+
+  onEachPage(initHeroMedia);
+</script>
+
+<style>
+  .hero-media-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .hero-media-img,
+  .hero-media-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-media-root.is-cover .hero-media-img,
+  .hero-media-root.is-cover .hero-media-video {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-media-root.is-contain .hero-media-img,
+  .hero-media-root.is-contain .hero-media-video {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .hero-media-controls {
+    position: absolute;
+    inset-block-end: var(--space-3, 0.75rem);
+    inset-inline-end: var(--space-3, 0.75rem);
+    z-index: 4;
+    display: inline-flex;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .hero-media-btn {
+    width: var(--theme-stage-touch-min, 44px);
+    height: var(--theme-stage-touch-min, 44px);
+    border-radius: var(--radius-pill, 9999px);
+    border: var(--border-w, 1px) solid var(--clr-on-primary);
+    background: var(--clr-overlay);
+    color: var(--clr-on-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hero-media-btn :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media-video {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+</style>

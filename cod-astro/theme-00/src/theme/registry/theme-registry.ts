@@ -25,11 +25,20 @@ export type FooterVariant =
   | "dtc-dark"
   | "studio-quiet";
 
+export interface ThemeHeroVideoMeta {
+  heroVideoUrl?: string;
+  heroVideoPosterUrl?: string;
+  heroVideoEnabled?: boolean;
+  heroVideoMuted?: boolean;
+  heroVideoLoop?: boolean;
+}
+
 export interface ThemeRegistryEntry {
   folder: string;
   archetype: ThemeArchetype;
   headerVariant: HeaderVariant;
   footerVariant: FooterVariant;
+  heroVideo?: ThemeHeroVideoMeta;
 }
 
 const DEFAULT_ENTRY: ThemeRegistryEntry = {

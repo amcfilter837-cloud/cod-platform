@@ -518,5 +518,26 @@
     "exchange_href": "URL du lien d'échange",
     "social_title": "Réseaux sociaux",
     "preview_title": "Aperçu"
+  },
+  "hero_video": {
+    "title": "Vidéo promotionnelle / Hero Video",
+    "description": "Affichez une courte vidéo en boucle en arrière-plan de la bannière sur tous les thèmes. Revient automatiquement à l'image par défaut si désactivée.",
+    "enabled_label": "Activer la vidéo Hero",
+    "loading": "Chargement des paramètres vidéo...",
+    "video_url_label": "URL de la vidéo (MP4 / WebM)",
+    "video_url_placeholder": "https://... ou /media/tenants/.../hero.mp4",
+    "upload_video_btn": "Importer une vidéo",
+    "video_hint": "Recommandé : 6–12 secondes, moins de 4 Mo (max 15 Mo, MP4 ou WebM).",
+    "poster_url_label": "URL de l'image d'aperçu (optionnel)",
+    "poster_url_placeholder": "https://... ou /media/tenants/.../poster.webp",
+    "upload_poster_btn": "Importer une image",
+    "muted_label": "Couper le son (recommandé pour la lecture auto mobile)",
+    "loop_label": "Lecture en boucle",
+    "save_btn": "Enregistrer la vidéo",
+    "clear_btn": "Supprimer la vidéo",
+    "saved_msg": "Paramètres vidéo enregistrés.",
+    "cleared_msg": "Vidéo supprimée. L'image par défaut est restaurée.",
+    "error_save": "Impossible d'enregistrer les paramètres vidéo.",
+    "error_upload": "Impossible d'importer le fichier."
   }
 }
