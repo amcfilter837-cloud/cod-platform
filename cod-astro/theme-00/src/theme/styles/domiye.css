@@ -1,0 +1,270 @@
+.dm-shell {
+  --dm-bg: #ffffff;
+  --dm-surface: #fafafa;
+  --dm-card: #f6f6f5;
+  --dm-border: #e5e5e5;
+  --dm-border-mid: #d4d4d8;
+  --dm-border-hover: #a1a1aa;
+  --dm-ink: #111111;
+  --dm-ink-soft: #27272a;
+  --dm-ink-body: #3f3f46;
+  --dm-muted: #52525b;
+  --dm-subtle: #71717a;
+  --dm-blush: #e88ea4;
+  --dm-blush-soft: #fceef2;
+  --dm-pill-blue: #e8eef9;
+  --dm-pill-blue-border: #d4dfee;
+  --dm-swatch-1: #e88ea4;
+  --dm-swatch-2: #d6b092;
+  --dm-swatch-3: #b58a70;
+  --dm-award-bg: #7a90e2;
+  --dm-video-bg: #eae8e4;
+  --dm-danger: #dc2626;
+  --dm-header-bg: rgba(255, 255, 255, 0.95);
+  --dm-badge-glass: rgba(255, 255, 255, 0.9);
+  --dm-overlay-45: rgba(0, 0, 0, 0.45);
+  --dm-overlay-55: rgba(0, 0, 0, 0.55);
+  --dm-hero-glow: linear-gradient(180deg, #fceef2 0%, #f6f6f5 100%);
+  --dm-font-sans: "IBM Plex Sans Arabic", "Readex Pro", system-ui, -apple-system, sans-serif;
+  --dm-font-serif: "Amiri", "El Messiri", Georgia, serif;
+  background: var(--dm-bg);
+  color: var(--dm-ink);
+  font-family: var(--dm-font-sans);
+}
+
+.dm-serif {
+  font-family: var(--dm-font-serif);
+}
+
+.dm-bar-dark {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+.dm-header {
+  background: var(--dm-header-bg);
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.dm-nav-active {
+  color: var(--dm-blush);
+}
+
+.dm-nav-idle {
+  color: var(--dm-ink);
+}
+
+.dm-nav-idle:hover {
+  color: var(--dm-blush);
+}
+
+.dm-search-pill {
+  background: var(--dm-card);
+  border: 1px solid var(--dm-border);
+  color: var(--dm-subtle);
+}
+
+.dm-chip {
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+  color: var(--dm-ink);
+}
+
+.dm-chip:hover {
+  border-color: var(--dm-ink);
+}
+
+.dm-hero {
+  background: var(--dm-surface);
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.dm-review-pill {
+  background: var(--dm-pill-blue);
+  border: 1px solid var(--dm-pill-blue-border);
+}
+
+.dm-avatar-1 {
+  background: var(--dm-swatch-1);
+  border: 1px solid var(--dm-bg);
+}
+
+.dm-avatar-2 {
+  background: var(--dm-swatch-2);
+  border: 1px solid var(--dm-bg);
+}
+
+.dm-avatar-3 {
+  background: var(--dm-swatch-3);
+  border: 1px solid var(--dm-bg);
+}
+
+.dm-hero-halo {
+  background: var(--dm-hero-glow);
+}
+
+.dm-card-white {
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+}
+
+.dm-card-muted {
+  background: var(--dm-card);
+  border: 1px solid var(--dm-border);
+}
+
+.dm-surface-card {
+  background: var(--dm-card);
+}
+
+.dm-btn-primary {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+.dm-btn-primary:hover {
+  background: var(--dm-ink-soft);
+}
+
+.dm-btn-outline {
+  background: var(--dm-bg);
+  color: var(--dm-ink);
+  border: 1px solid var(--dm-ink);
+}
+
+.dm-btn-outline:hover {
+  background: var(--dm-surface);
+}
+
+.dm-blush-text {
+  color: var(--dm-blush);
+}
+
+.dm-muted {
+  color: var(--dm-muted);
+}
+
+.dm-subtle {
+  color: var(--dm-subtle);
+}
+
+.dm-body {
+  color: var(--dm-ink-body);
+}
+
+.dm-border {
+  border-color: var(--dm-border);
+}
+
+.dm-kit-row-active {
+  border: 1px solid var(--dm-ink);
+  background: var(--dm-surface);
+}
+
+.dm-kit-row-idle {
+  border: 1px solid var(--dm-border);
+  background: var(--dm-bg);
+}
+
+.dm-kit-row-idle:hover {
+  border-color: var(--dm-border-hover);
+}
+
+.dm-check-active {
+  background: var(--dm-ink);
+  border: 1px solid var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+.dm-check-idle {
+  border: 1px solid var(--dm-border-mid);
+  background: var(--dm-bg);
+}
+
+.dm-progress-track {
+  background: var(--dm-border);
+}
+
+.dm-progress-fill {
+  background: var(--dm-ink);
+}
+
+.dm-glow-band {
+  background: var(--dm-card);
+  border-top: 1px solid var(--dm-border);
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.dm-hs-active {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+  border: 2px solid var(--dm-bg);
+}
+
+.dm-hs-idle {
+  background: var(--dm-bg);
+  color: var(--dm-ink);
+  border: 2px solid var(--dm-ink);
+}
+
+.dm-video-card {
+  background: var(--dm-video-bg);
+}
+
+.dm-glass-pill {
+  background: var(--dm-badge-glass);
+  color: var(--dm-ink);
+}
+
+.dm-award-badge {
+  background: var(--dm-award-bg);
+  color: var(--dm-bg);
+}
+
+.dm-input {
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+  color: var(--dm-ink);
+}
+
+.dm-input:focus {
+  border-color: var(--dm-ink);
+}
+
+.dm-pill-active {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+  border: 1px solid var(--dm-ink);
+}
+
+.dm-pill-idle {
+  background: var(--dm-bg);
+  color: var(--dm-ink);
+  border: 1px solid var(--dm-border);
+}
+
+.dm-mode-active {
+  border-color: var(--dm-ink);
+  background: var(--dm-card);
+}
+
+.dm-mode-idle {
+  border-color: var(--dm-border);
+  background: var(--dm-bg);
+}
+
+.dm-danger {
+  color: var(--dm-danger);
+}
+
+.dm-overlay-45 {
+  background: var(--dm-overlay-45);
+}
+
+.dm-overlay-55 {
+  background: var(--dm-overlay-55);
+}
+
+.dm-link-hover:hover {
+  color: var(--dm-blush);
+}

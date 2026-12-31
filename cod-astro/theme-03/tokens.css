@@ -1,0 +1,8 @@
+/* theme-03: Domiye Beauty Editorial tokens */
+:root {
+  --theme-bg: #ffffff;
+  --theme-surface: #f6f6f5;
+  --theme-border: #e5e5e5;
+  --theme-ink: #111111;
+  --theme-accent: #e88ea4;
+}

@@ -34,6 +34,7 @@ import CocytaStudioShowcase from "@/theme/components/home/CocytaStudioShowcase.a
 import NiceOneStudioShowcase from "@/theme/components/home/NiceOneStudioShowcase.astro";
 import RailStreetwearStudioShowcase from "@/theme/components/home/RailStreetwearStudioShowcase.astro";
 import OrbitSneakerStudioShowcase from "@/theme/components/home/OrbitSneakerStudioShowcase.astro";
+import DomiyeStudioShowcase from "@/theme/components/home/DomiyeStudioShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -143,6 +144,7 @@ const isCocyta = registryEntry.archetype === "cocyta";
 const isNiceOne = registryEntry.archetype === "niceone";
 const isRailStreetwear = registryEntry.archetype === "rail-streetwear";
 const isOrbitSneaker = registryEntry.archetype === "orbit-sneaker";
+const isDomiye = registryEntry.archetype === "domiye-beauty";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -184,6 +186,7 @@ const hasCustomArchetype =
   isNiceOne ||
   isRailStreetwear ||
   isOrbitSneaker ||
+  isDomiye ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -235,10 +238,10 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout
-  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !isWatchStore16 && !isCocyta && !isNiceOne && !isRailStreetwear && !isOrbitSneaker}
-  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !isWatchStore16 && !isCocyta && !isNiceOne && !isRailStreetwear && !isOrbitSneaker}
-  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz || isNishGift || isWatchStore16 || isCocyta || isNiceOne || isRailStreetwear || isOrbitSneaker}
-  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz || isNishGift || isWatchStore16 || isCocyta || isNiceOne || isRailStreetwear || isOrbitSneaker}
+  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !isWatchStore16 && !isCocyta && !isNiceOne && !isRailStreetwear && !isOrbitSneaker && !isDomiye}
+  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !isWatchStore16 && !isCocyta && !isNiceOne && !isRailStreetwear && !isOrbitSneaker && !isDomiye}
+  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz || isNishGift || isWatchStore16 || isCocyta || isNiceOne || isRailStreetwear || isOrbitSneaker || isDomiye}
+  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie || isMaisonDor || isPerryEllis || isMytheresa || isPinkish || isFarfetch || isChildsplay || isClickDz || isNishGift || isWatchStore16 || isCocyta || isNiceOne || isRailStreetwear || isOrbitSneaker || isDomiye}
 >
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
@@ -331,6 +334,8 @@ const showcaseProducts = catalogProducts.map((p) => {
         categoryName: item.categoryName,
       }))}
     />
+  ) : isDomiye ? (
+    <DomiyeStudioShowcase />
   ) : isOrbitSneaker ? (
     <OrbitSneakerStudioShowcase
       tenantSlug={checkoutTenantSlug}
@@ -506,7 +511,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !isWatchStore16 && !isCocyta && !isNiceOne && !isRailStreetwear && !isOrbitSneaker && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !isMaisonDor && !isPerryEllis && !isMytheresa && !isPinkish && !isFarfetch && !isChildsplay && !isClickDz && !isNishGift && !isWatchStore16 && !isCocyta && !isNiceOne && !isRailStreetwear && !isOrbitSneaker && !isDomiye && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

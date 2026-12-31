@@ -21,6 +21,7 @@ export type ThemeArchetype =
   | "niceone"
   | "rail-streetwear"
   | "orbit-sneaker"
+  | "domiye-beauty"
   | "cotton-essentials"
   | "aurel-jewelry"
   | "velle-handbags"
@@ -70,7 +71,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-00": DEFAULT_ENTRY,
   "theme-01": { folder: "theme-01", archetype: "rail-streetwear", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
   "theme-02": { folder: "theme-02", archetype: "click-dz", headerVariant: "boutique-rule", footerVariant: "dtc-dark" },
-  "theme-03": { folder: "theme-03", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-03": { folder: "theme-03", archetype: "domiye-beauty", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-04": { folder: "theme-04", archetype: "cosmos-boutique", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
   "theme-05": { folder: "theme-05", archetype: "dropso-dtc", headerVariant: "dtc-bold", footerVariant: "dtc-dark" },
   "theme-06": { folder: "theme-06", archetype: "nish-gift", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
