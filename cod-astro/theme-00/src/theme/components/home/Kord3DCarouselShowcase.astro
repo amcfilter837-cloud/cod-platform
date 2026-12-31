@@ -1,0 +1,136 @@
+---
+import "@/theme/styles/kord-3d.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import Kord3DCarousel, { type KordLabels } from "@/theme/components/home/Kord3DCarousel";
+
+interface Props {
+  content: StoreFrontContent;
+  currency: string;
+  isRTL: boolean;
+}
+
+const { content, currency, isRTL } = Astro.props;
+
+const labels: KordLabels = {
+  brand: content.kordBrand,
+  openFavAria: content.kordOpenFavAria,
+  openBagAria: content.kordOpenBagAria,
+  prevAria: content.kordPrevAria,
+  nextAria: content.kordNextAria,
+  views: {
+    front: content.kordViewFront,
+    back: content.kordViewBack,
+    "on-model": content.kordViewOnModel,
+    details: content.kordViewDetails,
+  },
+  productInfoAria: content.kordProductInfoAria,
+  saveAria: content.kordSaveAria,
+  addToBag: content.kordAddToBag,
+  added: content.kordAdded,
+  weightLabel: content.kordWeightLabel,
+  organicCotton: content.kordOrganicCotton,
+  printLabel: content.kordPrintLabel,
+  fitLabel: content.kordFitLabel,
+  originLabel: content.kordOriginLabel,
+  careLabel: content.kordCareLabel,
+  savedTitle: content.kordSavedTitle,
+  savedEmpty: content.kordSavedEmpty,
+  moveToBag: content.kordMoveToBag,
+  bagTitle: content.kordBagTitle,
+  bagEmpty: content.kordBagEmpty,
+  subtotal: content.kordSubtotal,
+  checkout: content.kordCheckout,
+  checkoutSub: content.kordCheckoutSub,
+  fullName: content.kordFullName,
+  email: content.kordEmail,
+  address: content.kordAddress,
+  total: content.kordTotal,
+  placeOrder: content.kordPlaceOrder,
+  orderConfirmed: content.kordOrderConfirmed,
+  orderConfirmedBody: content.kordOrderConfirmedBody,
+  backToDrop: content.kordBackToDrop,
+  closeAria: content.kordCloseAria,
+  removeAria: content.kordRemoveAria,
+  products: {
+    "kord-01-brutalist": {
+      subtitle: content.kord01Sub,
+      fit: content.kord01Fit,
+      print: content.kord01Print,
+      care: content.kord01Care,
+      origin: content.kord01Origin,
+      description: content.kord01Desc,
+      modelNote: content.kord01Model,
+    },
+    "kord-02-crimson": {
+      subtitle: content.kord02Sub,
+      fit: content.kord02Fit,
+      print: content.kord02Print,
+      care: content.kord02Care,
+      origin: content.kord02Origin,
+      description: content.kord02Desc,
+      modelNote: content.kord02Model,
+    },
+    "kord-03-terrain": {
+      subtitle: content.kord03Sub,
+      fit: content.kord03Fit,
+      print: content.kord03Print,
+      care: content.kord03Care,
+      origin: content.kord03Origin,
+      description: content.kord03Desc,
+      modelNote: content.kord03Model,
+    },
+    "kord-04-cobalt": {
+      subtitle: content.kord04Sub,
+      fit: content.kord04Fit,
+      print: content.kord04Print,
+      care: content.kord04Care,
+      origin: content.kord04Origin,
+      description: content.kord04Desc,
+      modelNote: content.kord04Model,
+    },
+    "kord-05-dune": {
+      subtitle: content.kord05Sub,
+      fit: content.kord05Fit,
+      print: content.kord05Print,
+      care: content.kord05Care,
+      origin: content.kord05Origin,
+      description: content.kord05Desc,
+      modelNote: content.kord05Model,
+    },
+    "kord-06-volt": {
+      subtitle: content.kord06Sub,
+      fit: content.kord06Fit,
+      print: content.kord06Print,
+      care: content.kord06Care,
+      origin: content.kord06Origin,
+      description: content.kord06Desc,
+      modelNote: content.kord06Model,
+    },
+    "kord-07-burgundy": {
+      subtitle: content.kord07Sub,
+      fit: content.kord07Fit,
+      print: content.kord07Print,
+      care: content.kord07Care,
+      origin: content.kord07Origin,
+      description: content.kord07Desc,
+      modelNote: content.kord07Model,
+    },
+    "kord-08-slate": {
+      subtitle: content.kord08Sub,
+      fit: content.kord08Fit,
+      print: content.kord08Print,
+      care: content.kord08Care,
+      origin: content.kord08Origin,
+      description: content.kord08Desc,
+      modelNote: content.kord08Model,
+    },
+  },
+};
+---
+
+<Kord3DCarousel
+  client:load
+  isRTL={isRTL}
+  dzdSymbol={currency || "DZD"}
+  labels={labels}
+/>

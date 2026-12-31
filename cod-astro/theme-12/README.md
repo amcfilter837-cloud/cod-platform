@@ -1,5 +1,3 @@
-# Streetwear 3D (`theme-12`)
+# theme-12 — KØRD. Streetwear 3D (`streetwear-3d-slider`)
 
-- Template ID: `streetwear-3d-slider`
-- Niche: `streetwear`
-- 69-Wilaya COD (`Domicile` / `Stop-Desk`), `DZD` (`dir="ltr"`), quantity bundles (`inherit`/`custom`/`disabled`), and `375px` zero horizontal overflow.
+Infinite interactive 3D heavyweight boxy T-shirt carousel featuring 8 unique drops (`MONOLITH`, `NOCTURNE`, `TERRAIN`, `VECTOR`, `SOLSTICE`, `STATIC`, `ATELIER`, `PRISM`) with original procedural SVG streetwear graphics on both front and back, dynamic adaptive studio palettes, multilayer parallax ghosted typography, CSS 3D perspective (`translate3d`, `rotateY`, `scale`), pointer drag/swipe, wheel & keyboard navigation, 4 viewing modes (`Front`, `Back` Y-axis flip, `On Model`, `Details` macro zoom), color swatch recoloring, `S–XXL` size selector, product info drawer, `localStorage`-persisted Favorites & Shopping Bag drawers, `USD`/`DZD` currency toggle, and Checkout confirmation modal. Supports `ar` / `en` / `fr`.
