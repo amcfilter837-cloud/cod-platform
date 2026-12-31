@@ -20,6 +20,7 @@ import LineaFurnitureShowcase from "@/theme/components/home/LineaFurnitureShowca
 import SoleBentoStudioShowcase from "@/theme/components/home/SoleBentoStudioShowcase.astro";
 import MaisonBentoStudioShowcase from "@/theme/components/home/MaisonBentoStudioShowcase.astro";
 import Kord3DCarouselShowcase from "@/theme/components/home/Kord3DCarouselShowcase.astro";
+import CosmosAlgerieStudioShowcase from "@/theme/components/home/CosmosAlgerieStudioShowcase.astro";
 import CottonEssentialsShowcase from "@/theme/components/home/CottonEssentialsShowcase.astro";
 import ElanBotanicalShowcase from "@/theme/components/home/ElanBotanicalShowcase.astro";
 import AurelJewelryShowcase from "@/theme/components/home/AurelJewelryShowcase.astro";
@@ -99,6 +100,7 @@ const isLineaFurniture = registryEntry.archetype === "linea-furniture";
 const isSoleBento = registryEntry.archetype === "sole-bento";
 const isMaisonBento = registryEntry.archetype === "maison-bento";
 const isKordStreetwear = registryEntry.archetype === "kord-streetwear";
+const isCosmosAlgerie = registryEntry.archetype === "cosmos-algerie";
 const isCottonEssentials = registryEntry.archetype === "cotton-essentials";
 const isElanBotanical = registryEntry.archetype === "elan-botanical";
 const isAurelJewelry = registryEntry.archetype === "aurel-jewelry";
@@ -126,6 +128,7 @@ const hasCustomArchetype =
   isSoleBento ||
   isMaisonBento ||
   isKordStreetwear ||
+  isCosmosAlgerie ||
   Boolean(distinctThemeFolder);
 const useRalphLaurenEditorial =
   !preview &&
@@ -177,10 +180,10 @@ const showcaseProducts = catalogProducts.map((p) => {
 ---
 
 <StoreLayout
-  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear}
-  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear}
-  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear}
-  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear}
+  header={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie}
+  footer={!isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie}
+  hideMobileNav={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie}
+  hideFloatingBar={isLineaFurniture || isSoleBento || isMaisonBento || isKordStreetwear || isCosmosAlgerie}
 >
   {isNueCosmetics ? (
     <NueCosmeticsShowcase
@@ -272,6 +275,11 @@ const showcaseProducts = catalogProducts.map((p) => {
         href: item.href,
         categoryName: item.categoryName,
       }))}
+    />
+  ) : isCosmosAlgerie ? (
+    <CosmosAlgerieStudioShowcase
+      content={content}
+      isRTL={isRTL}
     />
   ) : isKordStreetwear ? (
     <Kord3DCarouselShowcase
@@ -384,7 +392,7 @@ const showcaseProducts = catalogProducts.map((p) => {
   ) : (
     <Sections theme={homeCatalog} surface="home" document={document} preview={preview} reads={reads} />
   )}
-  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
+  {!isVelleHandbags && !isAurelJewelry && !isElanBotanical && !isCottonEssentials && !isArcoHandbags && !isLineaFurniture && !isSoleBento && !isMaisonBento && !isKordStreetwear && !isCosmosAlgerie && !distinctThemeFolder && !useRalphLaurenEditorial && resolvedMotionTemplate && (
     <StorefrontShowcaseSections
       client:visible
       products={showcaseProducts}

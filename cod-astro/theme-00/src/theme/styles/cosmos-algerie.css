@@ -1,0 +1,66 @@
+.cosmos-shell {
+  --cosmos-bg: #ffffff;
+  --cosmos-surface: #f7f6f3;
+  --cosmos-border: #e6e4df;
+  --cosmos-ink: #111111;
+  --cosmos-accent: #8b4513;
+  --cosmos-sale: #b91c1c;
+  --cosmos-blush: #f4eae3;
+  --cosmos-muted: #525252;
+  --cosmos-muted-light: #a3a3a3;
+  background-color: var(--cosmos-bg);
+  color: var(--cosmos-ink);
+}
+
+.cosmos-btn-dark {
+  background-color: var(--cosmos-ink);
+  color: var(--cosmos-bg);
+}
+
+.cosmos-btn-dark:hover {
+  opacity: 0.9;
+}
+
+.cosmos-surface-card {
+  background-color: var(--cosmos-surface);
+  border-color: var(--cosmos-border);
+}
+
+.cosmos-border {
+  border-color: var(--cosmos-border);
+}
+
+.cosmos-accent-text {
+  color: var(--cosmos-accent);
+}
+
+.cosmos-sale-badge {
+  background-color: var(--cosmos-sale);
+  color: var(--cosmos-bg);
+}
+
+.cosmos-spotlight {
+  background-color: var(--cosmos-blush);
+  border-color: var(--cosmos-border);
+}
+
+@keyframes cosmos-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.cosmos-animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: cosmos-marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmos-animate-marquee {
+    animation: none;
+  }
+}

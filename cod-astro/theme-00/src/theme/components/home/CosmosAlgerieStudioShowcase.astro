@@ -1,0 +1,158 @@
+---
+import "@/theme/styles/cosmos-algerie.css";
+import type { StoreFrontContent } from "@/theme/content/types";
+import CosmosAlgerieShowcase, {
+  type CosmosAlgerieLabels,
+} from "@/theme/components/home/CosmosAlgerieShowcase";
+
+interface Props {
+  content: StoreFrontContent;
+  isRTL: boolean;
+}
+
+const { content, isRTL } = Astro.props;
+
+const labels: CosmosAlgerieLabels = {
+  announcement: content.cosmosDzAnnouncement,
+  brandTop: content.cosmosDzBrandTop,
+  brandBottom: content.cosmosDzBrandBottom,
+  brandInitial: content.cosmosDzBrandInitial,
+  navHome: content.cosmosDzNavHome,
+  navMen: content.cosmosDzNavMen,
+  navWomen: content.cosmosDzNavWomen,
+  navWinter: content.cosmosDzNavWinter,
+  navClearance: content.cosmosDzNavClearance,
+  navTrack: content.cosmosDzNavTrack,
+  searchAria: content.cosmosDzSearchAria,
+  searchPlaceholder: content.cosmosDzSearchPlaceholder,
+  trackAria: content.cosmosDzTrackAria,
+  bagLabel: content.cosmosDzBagLabel,
+  bagEmpty: content.cosmosDzBagEmpty,
+  heroBadge: content.cosmosDzHeroBadge,
+  heroTitle: content.cosmosDzHeroTitle,
+  heroBody: content.cosmosDzHeroBody,
+  heroCta: content.cosmosDzHeroCta,
+  heroSizeCta: content.cosmosDzHeroSizeCta,
+  heroMaterial: content.cosmosDzHeroMaterial,
+  sizeStripLabel: content.cosmosDzSizeStripLabel,
+  sizeAll: content.cosmosDzSizeAll,
+  collectionsTitle: content.cosmosDzCollectionsTitle,
+  collectionsSub: content.cosmosDzCollectionsSub,
+  collectionsReset: content.cosmosDzCollectionsReset,
+  catalogAllTitle: content.cosmosDzCatalogAllTitle,
+  resetFilters: content.cosmosDzResetFilters,
+  noResults: content.cosmosDzNoResults,
+  viewAllCatalog: content.cosmosDzViewAllCatalog,
+  orderNow: content.cosmosDzOrderNow,
+  spotlightKicker: content.cosmosDzSpotlightKicker,
+  spotlightTitle: content.cosmosDzSpotlightTitle,
+  spotlightBody: content.cosmosDzSpotlightBody,
+  spotlightCta: content.cosmosDzSpotlightCta,
+  pillar1Title: content.cosmosDzPillar1Title,
+  pillar1Desc: content.cosmosDzPillar1Desc,
+  pillar2Title: content.cosmosDzPillar2Title,
+  pillar2Desc: content.cosmosDzPillar2Desc,
+  pillar3Title: content.cosmosDzPillar3Title,
+  pillar3Desc: content.cosmosDzPillar3Desc,
+  claimCta: content.cosmosDzClaimCta,
+  marqueeText: content.cosmosDzMarqueeText,
+  footerTitle: content.cosmosDzFooterTitle,
+  footerCopy: content.cosmosDzFooterCopy,
+  quickViewSize: content.cosmosDzQuickViewSize,
+  addToCart: content.cosmosDzAddToCart,
+  sizePrefix: content.cosmosDzSizePrefix,
+  subtotal: content.cosmosDzSubtotal,
+  singleFeeNote: content.cosmosDzSingleFeeNote,
+  proceedCod: content.cosmosDzProceedCod,
+  orderConfirmed: content.cosmosDzOrderConfirmed,
+  orderTrackingLabel: content.cosmosDzOrderTrackingLabel,
+  orderContactPre: content.cosmosDzOrderContactPre,
+  orderContactMid: content.cosmosDzOrderContactMid,
+  orderTotalPayable: content.cosmosDzOrderTotalPayable,
+  continueShopping: content.cosmosDzContinueShopping,
+  checkoutTitle: content.cosmosDzCheckoutTitle,
+  checkoutSub: content.cosmosDzCheckoutSub,
+  fullNamePlaceholder: content.cosmosDzFullNamePlaceholder,
+  phonePlaceholder: content.cosmosDzPhonePlaceholder,
+  communePlaceholder: content.cosmosDzCommunePlaceholder,
+  homeDelivery: content.cosmosDzHomeDelivery,
+  stopDeskDelivery: content.cosmosDzStopDeskDelivery,
+  subtotalItemsPre: content.cosmosDzSubtotalItemsPre,
+  subtotalItemsPost: content.cosmosDzSubtotalItemsPost,
+  deliveryLabel: content.cosmosDzDeliveryLabel,
+  totalPayLabel: content.cosmosDzTotalPayLabel,
+  confirmOrder: content.cosmosDzConfirmOrder,
+  trackTitle: content.cosmosDzTrackTitle,
+  trackSub: content.cosmosDzTrackSub,
+  trackPlaceholder: content.cosmosDzTrackPlaceholder,
+  trackSubmit: content.cosmosDzTrackSubmit,
+  trackEta: content.cosmosDzTrackEta,
+  trackSteps: [
+    content.cosmosDzTrackStep1,
+    content.cosmosDzTrackStep2,
+    content.cosmosDzTrackStep3,
+    content.cosmosDzTrackStep4,
+  ],
+  claimTitle: content.cosmosDzClaimTitle,
+  claimSentTitle: content.cosmosDzClaimSentTitle,
+  claimSentBody: content.cosmosDzClaimSentBody,
+  claimOrderPlaceholder: content.cosmosDzClaimOrderPlaceholder,
+  claimPhonePlaceholder: content.cosmosDzClaimPhonePlaceholder,
+  claimDescPlaceholder: content.cosmosDzClaimDescPlaceholder,
+  claimSubmit: content.cosmosDzClaimSubmit,
+  closeAria: content.cosmosDzCloseAria,
+  removeAria: content.cosmosDzRemoveAria,
+  products: {
+    "explore-v2": {
+      subtitle: content.cosmosDzProdExploreV2Sub,
+      material: content.cosmosDzProdExploreV2Mat,
+    },
+    "boots-derby": {
+      subtitle: content.cosmosDzProdDerbySub,
+      material: content.cosmosDzProdDerbyMat,
+    },
+    "chelsea-boots": {
+      subtitle: content.cosmosDzProdChelseaSub,
+      material: content.cosmosDzProdChelseaMat,
+    },
+    "camden-boots": {
+      subtitle: content.cosmosDzProdCamdenSub,
+      material: content.cosmosDzProdCamdenMat,
+    },
+    "boots-v3": {
+      subtitle: content.cosmosDzProdBootsV3Sub,
+      material: content.cosmosDzProdBootsV3Mat,
+    },
+    chester: {
+      subtitle: content.cosmosDzProdChesterSub,
+      material: content.cosmosDzProdChesterMat,
+    },
+    "cosmos-downtown": {
+      subtitle: content.cosmosDzProdDowntownSub,
+      material: content.cosmosDzProdDowntownMat,
+    },
+    "cosmos-marco": {
+      subtitle: content.cosmosDzProdMarcoSub,
+      material: content.cosmosDzProdMarcoMat,
+    },
+    "cosmos-como": {
+      subtitle: content.cosmosDzProdComoSub,
+      material: content.cosmosDzProdComoMat,
+    },
+    "valencia-2026": {
+      subtitle: content.cosmosDzProdValenciaSub,
+      material: content.cosmosDzProdValenciaMat,
+    },
+    estiva: {
+      subtitle: content.cosmosDzProdEstivaSub,
+      material: content.cosmosDzProdEstivaMat,
+    },
+    "sandale-but": {
+      subtitle: content.cosmosDzProdSandaleButSub,
+      material: content.cosmosDzProdSandaleButMat,
+    },
+  },
+};
+---
+
+<CosmosAlgerieShowcase client:load isRTL={isRTL} labels={labels} />

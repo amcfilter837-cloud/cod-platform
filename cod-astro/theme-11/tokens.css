@@ -1,10 +1,10 @@
 [data-theme-folder="theme-11"],
 [data-template="cosmos-footwear"] {
-  --theme-stage-bg: #F6F6F4;
+  --theme-stage-bg: #F7F6F3;
   --theme-stage-surface: #FFFFFF;
-  --theme-stage-border: #E2E2DF;
-  --theme-stage-ink: #161616;
-  --theme-stage-accent: #171717;
+  --theme-stage-border: #E6E4DF;
+  --theme-stage-ink: #111111;
+  --theme-stage-accent: #8B4513;
   --theme-stage-radius: 20px;
 }
 
