@@ -226,6 +226,38 @@ export function getCheckoutLabels(locale: Locale): CheckoutLabels {
   return CHECKOUT_LABELS[locale] ?? CHECKOUT_LABELS.ar;
 }
 
+export interface ActionBarLabels {
+  add: string;
+  orderNow: string;
+  decreaseAria: string;
+  increaseAria: string;
+}
+
+export const ACTION_BAR_LABELS: Record<Locale, ActionBarLabels> = {
+  ar: {
+    add: "أضف إلى السلة",
+    orderNow: "اطلب الآن",
+    decreaseAria: "تقليل الكمية",
+    increaseAria: "زيادة الكمية",
+  },
+  fr: {
+    add: "Ajouter au panier",
+    orderNow: "Commander",
+    decreaseAria: "Diminuer la quantité",
+    increaseAria: "Augmenter la quantité",
+  },
+  en: {
+    add: "Add to cart",
+    orderNow: "Order now",
+    decreaseAria: "Decrease quantity",
+    increaseAria: "Increase quantity",
+  },
+};
+
+export function getActionBarLabels(locale: Locale = "ar"): ActionBarLabels {
+  return ACTION_BAR_LABELS[locale] ?? ACTION_BAR_LABELS.ar;
+}
+
 export function buildWilayaOptions(
   rates?: ShippingRates | null,
   locale: Locale = "ar",
@@ -234,12 +266,14 @@ export function buildWilayaOptions(
     const code = String(w.id).padStart(2, "0");
     const rate = rates?.[String(w.id)] ?? rates?.[code];
     const domicileFee =
-      typeof rate?.home === "number" && Number.isFinite(rate.home)
-        ? Math.max(0, Math.round(rate.home))
+      typeof rate?.home === "number" && Number.isFinite(rate.home) && rate.home > 0
+        ? Math.round(rate.home)
         : DEFAULT_DOMICILE_FEE_DZD;
     const stopDeskFee =
-      typeof rate?.stopDesk === "number" && Number.isFinite(rate.stopDesk)
-        ? Math.max(0, Math.round(rate.stopDesk))
+      typeof rate?.stopDesk === "number" &&
+      Number.isFinite(rate.stopDesk) &&
+      rate.stopDesk > 0
+        ? Math.round(rate.stopDesk)
         : DEFAULT_STOP_DESK_FEE_DZD;
     const rawCommunes = communesForWilaya(w.id) ?? [];
     const communes = rawCommunes.map((c) =>

@@ -22,6 +22,7 @@ export type ThemeArchetype =
   | "rail-streetwear"
   | "orbit-sneaker"
   | "domiye-beauty"
+  | "domiye-box"
   | "rail-minimal"
   | "cotton-essentials"
   | "aurel-jewelry"
@@ -83,7 +84,7 @@ export const THEME_REGISTRY: Record<string, ThemeRegistryEntry> = {
   "theme-11": { folder: "theme-11", archetype: "cosmos-algerie", headerVariant: "boutique-rule", footerVariant: "boutique-light" },
   "theme-12": { folder: "theme-12", archetype: "kord-streetwear", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-13": { folder: "theme-13", archetype: "maison-bento", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
-  "theme-14": { folder: "theme-14", archetype: "motion-showcase", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
+  "theme-14": { folder: "theme-14", archetype: "domiye-box", headerVariant: "studio-pure", footerVariant: "studio-quiet" },
   "theme-15": { folder: "theme-15", archetype: "pinkish", headerVariant: "centered-minimal", footerVariant: "boutique-light" },
   "theme-16": { folder: "theme-16", archetype: "perry-ellis", headerVariant: "centered-minimal", footerVariant: "minimal-links" },
   "theme-17": { folder: "theme-17", archetype: "farfetch", headerVariant: "studio-pure", footerVariant: "studio-quiet" },

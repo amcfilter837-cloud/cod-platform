@@ -1,6 +1,7 @@
 ---
 import "@/theme/styles/pinkish.css";
 import type { StoreFrontContent } from "@/theme/content/types";
+import type { Locale, WilayaOption } from "@/theme/showcases/checkout-types";
 import PinkishShowcase, {
   type PinkishLabels,
 } from "@/theme/components/home/PinkishShowcase";
@@ -8,9 +9,11 @@ import PinkishShowcase, {
 interface Props {
   content: StoreFrontContent;
   isRTL: boolean;
+  locale?: Locale;
+  wilayas?: WilayaOption[];
 }
 
-const { content, isRTL } = Astro.props;
+const { content, isRTL, locale, wilayas } = Astro.props;
 
 const labels: PinkishLabels = {
   brandEn: content.pkBrandEn,
@@ -167,4 +170,4 @@ const labels: PinkishLabels = {
 };
 ---
 
-<PinkishShowcase client:load isRTL={isRTL} labels={labels} />
+<PinkishShowcase client:load isRTL={isRTL} locale={locale} wilayas={wilayas} labels={labels} />

@@ -133,3 +133,67 @@
 .px-co-divider {
   border-top: 1px solid var(--px-co-border);
 }
+
+.px-act-bar {
+  --px-act-border: #d4d4d8;
+  --px-act-bg: #ffffff;
+  --px-act-ink: #18181b;
+  --px-act-add-bg: #e11d48;
+  --px-act-add-hover: #be123c;
+  --px-act-add-fg: #ffffff;
+  --px-act-order-bg: #18181b;
+  --px-act-order-hover: #27272a;
+  --px-act-order-fg: #ffffff;
+  --px-act-radius: 9999px;
+}
+
+.px-act-stepper {
+  border: 1px solid var(--px-act-border);
+  border-radius: var(--px-act-radius);
+  background: var(--px-act-bg);
+  color: var(--px-act-ink);
+  min-width: 108px;
+  min-height: 44px;
+}
+
+.px-act-step-btn {
+  min-width: 32px;
+  min-height: 36px;
+  color: var(--px-act-ink);
+  transition: opacity 0.15s ease;
+}
+
+.px-act-step-btn:hover:not(:disabled) {
+  opacity: 0.7;
+}
+
+.px-act-step-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.px-act-add {
+  min-width: 132px;
+  min-height: 44px;
+  border-radius: var(--px-act-radius);
+  background: var(--px-act-add-bg);
+  color: var(--px-act-add-fg);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.px-act-add:hover:not(:disabled) {
+  background: var(--px-act-add-hover);
+}
+
+.px-act-order {
+  min-width: 132px;
+  min-height: 44px;
+  border-radius: var(--px-act-radius);
+  background: var(--px-act-order-bg);
+  color: var(--px-act-order-fg);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.px-act-order:hover:not(:disabled) {
+  background: var(--px-act-order-hover);
+}

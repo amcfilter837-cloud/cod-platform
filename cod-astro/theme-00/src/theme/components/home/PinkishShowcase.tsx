@@ -22,14 +22,11 @@ import {
   X,
 } from "lucide-react";
 import {
-  PK_ALGERIA_WILAYAS,
   PK_CATEGORY_KEYS,
   PK_CONCERN_KEYS,
-  PK_DOMICILE_FEE,
   PK_FREE_SHIPPING_THRESHOLD,
   PK_HERO_ART,
   PK_PRODUCTS,
-  PK_STOPDESK_FEE,
   PK_SVG_TOKENS,
   generatePinkishOrderCode,
   loadPkCart,
@@ -49,6 +46,13 @@ import {
   type PkProductSpec,
   type PkSortKey,
 } from "@/theme/showcases/pinkish-data";
+import {
+  buildWilayaOptions,
+  pxWilayaOptionLabel,
+  type Locale,
+  type WilayaOption,
+} from "@/theme/showcases/checkout-types";
+import ProductActionButtons from "@/theme/components/checkout/ProductActionButtons";
 
 export interface PkProductCopy {
   title: string;
@@ -151,6 +155,8 @@ export interface PinkishLabels {
 
 interface Props {
   isRTL: boolean;
+  locale?: Locale;
+  wilayas?: WilayaOption[];
   labels: PinkishLabels;
 }
 
@@ -307,7 +313,20 @@ interface AiMessage {
   recIds?: string[];
 }
 
-export default function PinkishShowcase({ isRTL, labels }: Props) {
+export default function PinkishShowcase({
+  isRTL,
+  locale,
+  wilayas: wilayasProp,
+  labels,
+}: Props) {
+  const effectiveLocale: Locale = locale ?? (isRTL ? "ar" : "fr");
+  const wilayaOptions = useMemo(
+    () =>
+      wilayasProp && wilayasProp.length > 0
+        ? wilayasProp
+        : buildWilayaOptions(undefined, effectiveLocale),
+    [wilayasProp, effectiveLocale],
+  );
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<PkCategoryKey>("all");
   const [selectedConcern, setSelectedConcern] = useState<PkConcernKey>("all");
@@ -322,11 +341,14 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
   const [cartOpen, setCartOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<PkProductSpec | null>(null);
   const [quickQty, setQuickQty] = useState(1);
+  const [directOrderItem, setDirectOrderItem] = useState<PkCartItem | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [wilaya, setWilaya] = useState<string>(PK_ALGERIA_WILAYAS[0]);
+  const [wilayaCode, setWilayaCode] = useState<string>(
+    wilayaOptions[0]?.code ?? "16",
+  );
   const [address, setAddress] = useState("");
   const [deliveryType, setDeliveryType] = useState<PkDeliveryMode>("domicile");
   const [orderConfirmed, setOrderConfirmed] = useState<ConfirmedOrder | null>(null);
@@ -397,17 +419,34 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
     return list;
   }, [selectedCategory, selectedConcern, searchQuery, sortBy, labels.products, labels.concerns]);
 
+  const selectedWilaya = useMemo(
+    () => wilayaOptions.find((w) => w.code === wilayaCode) ?? wilayaOptions[0],
+    [wilayaOptions, wilayaCode],
+  );
+  const domicileFeeDzd = selectedWilaya?.domicileFee ?? 600;
+  const stopDeskFeeDzd = selectedWilaya?.stopDeskFee ?? 400;
+
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
   const cartSubtotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.qty, 0), [cart]);
+  const activeCheckoutItems = useMemo(
+    () => (directOrderItem ? [directOrderItem] : cart),
+    [directOrderItem, cart],
+  );
+  const checkoutCount = useMemo(
+    () => activeCheckoutItems.reduce((sum, item) => sum + item.qty, 0),
+    [activeCheckoutItems],
+  );
+  const checkoutSubtotal = useMemo(
+    () => activeCheckoutItems.reduce((sum, item) => sum + item.price * item.qty, 0),
+    [activeCheckoutItems],
+  );
   const shippingFee =
-    cart.length === 0
+    activeCheckoutItems.length === 0
       ? 0
-      : cartSubtotal >= PK_FREE_SHIPPING_THRESHOLD
-        ? 0
-        : deliveryType === "domicile"
-          ? PK_DOMICILE_FEE
-          : PK_STOPDESK_FEE;
-  const orderTotal = cartSubtotal + shippingFee;
+      : deliveryType === "domicile"
+        ? domicileFeeDzd
+        : stopDeskFeeDzd;
+  const orderTotal = checkoutSubtotal + shippingFee;
   const freeShippingProgress = Math.min(100, (cartSubtotal / PK_FREE_SHIPPING_THRESHOLD) * 100);
 
   const toggleWishlist = (product: PkProductSpec) => {
@@ -456,13 +495,31 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
     );
   };
 
+  const handleOrderNow = (product: PkProductSpec, qty = 1) => {
+    setDirectOrderItem({
+      id: product.id,
+      brand: product.brand,
+      price: product.price,
+      artType: product.artType,
+      primaryHex: product.primaryHex,
+      accentHex: product.accentHex,
+      size: product.size,
+      qty,
+    });
+    setQuickViewProduct(null);
+    setOrderConfirmed(null);
+    setCheckoutOpen(true);
+  };
+
   const handleCheckoutSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!fullName.trim() || !phone.trim()) return;
     setOrderConfirmed({
       orderNumber: generatePinkishOrderCode(),
       customer: fullName,
-      wilaya,
+      wilaya: selectedWilaya
+        ? pxWilayaOptionLabel(selectedWilaya, isRTL ? "rtl" : "ltr")
+        : wilayaCode,
       deliveryType,
       total: orderTotal,
     });
@@ -1001,36 +1058,15 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                 )}
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <div className="flex items-center border pk-border rounded-full h-11 px-2">
-                  <button
-                    type="button"
-                    aria-label="-"
-                    onClick={() => setQuickQty((q) => Math.max(1, q - 1))}
-                    className="w-8 h-8 flex items-center justify-center"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-7 text-center text-xs pk-font-en font-semibold tabular-nums">
-                    {quickQty}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="+"
-                    onClick={() => setQuickQty((q) => q + 1)}
-                    className="w-8 h-8 flex items-center justify-center"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => addToCart(quickViewProduct, quickQty)}
-                  className="flex-1 h-11 rounded-full pk-btn-rose text-xs font-semibold"
-                >
-                  {labels.addToCart}
-                </button>
+              <div className="pt-2">
+                <ProductActionButtons
+                  locale={effectiveLocale}
+                  qty={quickQty}
+                  onQtyChange={setQuickQty}
+                  addLabel={labels.addToCart}
+                  onAddToCart={(qty) => addToCart(quickViewProduct, qty)}
+                  onOrderNow={(qty) => handleOrderNow(quickViewProduct, qty)}
+                />
               </div>
             </div>
           </div>
@@ -1208,6 +1244,7 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                 <button
                   type="button"
                   onClick={() => {
+                    setDirectOrderItem(null);
                     setCartOpen(false);
                     setOrderConfirmed(null);
                     setCheckoutOpen(true);
@@ -1224,7 +1261,13 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
 
       {checkoutOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div onClick={() => setCheckoutOpen(false)} className="absolute inset-0 bg-black/55" />
+          <div
+            onClick={() => {
+              setDirectOrderItem(null);
+              setCheckoutOpen(false);
+            }}
+            className="absolute inset-0 bg-black/55"
+          />
           <div className="relative bg-white rounded-3xl border pk-border w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-7">
             {orderConfirmed ? (
               <div className="text-center space-y-4 py-6">
@@ -1263,7 +1306,11 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                 <button
                   type="button"
                   onClick={() => {
-                    setCart([]);
+                    if (directOrderItem) {
+                      setDirectOrderItem(null);
+                    } else {
+                      setCart([]);
+                    }
                     setCheckoutOpen(false);
                   }}
                   className="px-8 h-11 rounded-full pk-btn-ink text-xs font-semibold"
@@ -1278,7 +1325,10 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                   <button
                     type="button"
                     aria-label={labels.closeAria}
-                    onClick={() => setCheckoutOpen(false)}
+                    onClick={() => {
+                      setDirectOrderItem(null);
+                      setCheckoutOpen(false);
+                    }}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1313,13 +1363,13 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                 <div className="space-y-1">
                   <label className="text-xs font-medium">{labels.wilayaLabel}</label>
                   <select
-                    value={wilaya}
-                    onChange={(e) => setWilaya(e.target.value)}
+                    value={wilayaCode}
+                    onChange={(e) => setWilayaCode(e.target.value)}
                     className="w-full h-11 px-3 rounded-xl border pk-border text-xs bg-white outline-none pk-focus-rose"
                   >
-                    {PK_ALGERIA_WILAYAS.map((w) => (
-                      <option key={w} value={w}>
-                        {w}
+                    {wilayaOptions.map((w) => (
+                      <option key={w.code} value={w.code}>
+                        {pxWilayaOptionLabel(w, isRTL ? "rtl" : "ltr")}
                       </option>
                     ))}
                   </select>
@@ -1349,7 +1399,7 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                   >
                     <p className="font-bold">{labels.domicileTitle}</p>
                     <p className="pk-font-en text-[11px] pk-text-muted mt-0.5 tabular-nums" dir="ltr">
-                      {pkFeeLabel(cartSubtotal >= PK_FREE_SHIPPING_THRESHOLD ? 0 : PK_DOMICILE_FEE)}
+                      {pkFeeLabel(domicileFeeDzd)}
                     </p>
                   </button>
                   <button
@@ -1363,7 +1413,7 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                   >
                     <p className="font-bold">{labels.stopDeskTitle}</p>
                     <p className="pk-font-en text-[11px] pk-text-muted mt-0.5 tabular-nums" dir="ltr">
-                      {pkFeeLabel(cartSubtotal >= PK_FREE_SHIPPING_THRESHOLD ? 0 : PK_STOPDESK_FEE)}
+                      {pkFeeLabel(stopDeskFeeDzd)}
                     </p>
                   </button>
                 </div>
@@ -1371,10 +1421,10 @@ export default function PinkishShowcase({ isRTL, labels }: Props) {
                 <div className="rounded-2xl pk-bg-blush border pk-border p-4 space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span>
-                      {labels.itemsCountLabel} ({cartCount})
+                      {labels.itemsCountLabel} ({checkoutCount})
                     </span>
                     <span className="pk-font-en tabular-nums" dir="ltr">
-                      {pkFormatDA(cartSubtotal)}
+                      {pkFormatDA(checkoutSubtotal)}
                     </span>
                   </div>
                   <div className="flex justify-between">

@@ -7,6 +7,9 @@ import {
 import {
   buildWilayaOptions,
   computeCheckoutTotals,
+  DEFAULT_DOMICILE_FEE_DZD,
+  DEFAULT_STOP_DESK_FEE_DZD,
+  getActionBarLabels,
   getCheckoutLabels,
   normalizeCheckoutPhone,
   validateCheckoutInput,
@@ -58,6 +61,22 @@ describe("Shared Checkout Contract — 69 wilayas & communes", () => {
     const algiers = wilayas.find((w) => w.code === "16")!;
     expect(algiers.domicileFee).toBe(500);
     expect(algiers.stopDeskFee).toBe(300);
+  });
+
+  it("falls back to default fees instead of 0 DA when rates are unset or zero", () => {
+    const wilayas = buildWilayaOptions(
+      { "16": { home: 0, stopDesk: 0 } },
+      "ar",
+    );
+    const algiers = wilayas.find((w) => w.code === "16")!;
+    expect(algiers.domicileFee).toBe(DEFAULT_DOMICILE_FEE_DZD);
+    expect(algiers.stopDeskFee).toBe(DEFAULT_STOP_DESK_FEE_DZD);
+  });
+
+  it("exposes localized action bar labels for ar, fr, and en", () => {
+    expect(getActionBarLabels("ar").orderNow).toBe("اطلب الآن");
+    expect(getActionBarLabels("fr").orderNow).toBe("Commander");
+    expect(getActionBarLabels("en").orderNow).toBe("Order now");
   });
 });
 
